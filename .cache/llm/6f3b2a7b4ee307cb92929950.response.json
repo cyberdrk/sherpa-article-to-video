@@ -1,0 +1,56 @@
+```json
+{
+  "hook_question": "My villain feels flat. How do I write one that listeners love to hate and keep coming back for?",
+  "chapters": [
+    {
+      "title": "Name it, see through it",
+      "point": "Listeners love to hate a villain when three things are true: they can say what the villain wants in one line, they see through the villain while the other characters don't, and they trust that payback is coming. The fun comes from that gap between what the listener sees and what the characters see. The waiting for payback keeps them tuned in.",
+      "example": "Signed & Bound: at Hazel's wrecked wedding, Caroline 'defends' Hazel in a way that makes Hazel look worse, and Hazel's fiancé Ryan steps in to protect Caroline. We see the trick and Ryan doesn't. Describe this scene instead of playing it, and leave out the father's raised hand.",
+      "cites": ["b12", "b13", "b27", "b28", "b29"]
+    },
+    {
+      "title": "Payback where people see",
+      "point": "Promise payback, then deliver it where other people can see. If the snob is punished where nobody can see it, the listener feels cheated. Even a one-episode villain gets to change a little.",
+      "example": "Insta Empire: Ms. Gray, a bank clerk, judges Kevin by his clothes and blocks him from the VIP windows. He asks to withdraw two million dollars in cash. The manager sees his black card, and Ms. Gray has to carry the two million to a private room. Kevin takes out five hundred and puts the rest back. She realizes she deserved it. Describe this, with no judgment beyond what the story shows.",
+      "cites": ["b06", "b07", "b08", "b09", "b10", "b47"]
+    },
+    {
+      "title": "Close villain or ladder",
+      "point": "Female-lead romance usually keeps one villain close (a sister, a stepmother, an ex, a friend) for a long time, fighting with reputation and family. Male-lead drama and fantasy usually climb a ladder: small rivals fall fast so the listener gets a win every few episodes, and bigger ones stay so there is always a bigger win to wait for. Neither pattern is a rule. If you borrow the other kind of story's villain, make it a choice.",
+      "example": "Two examples, each in one line. Caroline turns up in more than half of Signed & Bound's first 200 episodes, including the first and the 200th. In Rise of the Beastmaster, Albie lasts from Episode 7 to 34, Lydia falls in Episode 138, and Niall Redfern is still in Jasper's way more than 180 episodes in. Use episode numbers only and describe no fight scenes.",
+      "cites": ["b20", "b21", "b22"]
+    },
+    {
+      "title": "Four questions first",
+      "point": "Before you write a villain, answer four questions. (1) What do they want, and why? Keep asking why until you reach something personal. (2) What does losing look like, and will they stop? A villain who won't accept defeat gives you a comeback later. (3) When did it start? (4) Why do they keep going? Each answer to a ruined plan must fit what they want, or listeners stop believing in them.",
+      "example": "My Vampire System: a level 2 bully takes credits from Quinn and Peter because someone above him will beat him if he doesn't collect. One line of motive gives him a reason and shows the next rung of the ladder.",
+      "cites": ["b16", "b35", "b36", "b37"]
+    },
+    {
+      "title": "Never just 'evil'",
+      "point": "'Evil' is never a reason. Give every villain a reason the listener can understand. A villain who is sure she's right is scarier than one who knows she's cruel, because nothing anyone says will stop her. Test it: tell the story from the villain's side in three lines. In that version, they should be the hero.",
+      "example": "The Duke's Masked Bride: Kate plans to bury her sister Alessandra's mother's wedding dress and believes it's fair. In her mind she is taking back what is hers, and the dress 'deserved to be buried'. Use the dress only and leave out the kitten.",
+      "cites": ["b17", "b31", "b32", "b33"]
+    }
+  ],
+  "covers_in_short": [
+    {"item": 1, "chapter": 1},
+    {"item": 2, "chapter": 2},
+    {"item": 3, "chapter": 3},
+    {"item": 4, "chapter": 4},
+    {"item": 5, "chapter": 5}
+  ],
+  "cuts": [
+    {"what": "The full six-type list (snob, smiling enemy, villain who thinks she's right, bully with a bully, world that says no, ex with excuses) as a separate chapter", "why": "Time. Four types already appear inside the chapters as examples, and a list of six names would repeat them with less detail."},
+    {"what": "The Alpha's Bride: the council of Elders and Elder Parker ('give a system villain a face')", "why": "Time, and it is the least central of the six types. The article also describes Elder Parker and Marcy, but neither appears in the excerpt."},
+    {"what": "I'm Married to a Stranger: Jake's speech and Keira's 'Thank you for not marrying me'", "why": "Time. The 'see clearly' idea is already covered by chapter 1."},
+    {"what": "Bradley in Insta Empire (Episode 2 to 24)", "why": "Repetition. Insta Empire already appears through Ms. Gray, and Rise of the Beastmaster shows the ladder more clearly."},
+    {"what": "Kate near Episode 200 and Sophia's run of more than 100 episodes in Twists of Love & Revenge", "why": "Repetition. Caroline alone proves the long close-villain pattern."},
+    {"what": "System villains as rewards ('the stronger they are, the more they pay')", "why": "Time. It only applies to system fantasy, and the bully example already carries the motive point."},
+    {"what": "The claim that villains are among the most talked-about characters in comments", "why": "Relevance. It gives no data and is not needed for any step."},
+    {"what": "The illustrative sister who frames the lead the same way in Episodes 5, 15 and 25, and the villain who vanishes for 40 episodes", "why": "Time. These are pitfalls that sit beside the main points, and chapter 4's 'why do they keep going' covers the core of the first one."},
+    {"what": "Kate killing the kitten, and the father about to slap Hazel", "why": "Relevance. Each example makes its point without the violent detail, so the narration describes the scene around it."}
+  ],
+  "end_action": "Take your next villain and write one line that says what they want, then three lines that tell the story from their side, where they are the hero."
+}
+```

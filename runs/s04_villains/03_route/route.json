@@ -1,0 +1,14 @@
+{
+  "format": "explainer",
+  "reason": "11-minute read: explainer, length set by its module",
+  "runtime_s": [
+    225,
+    270
+  ],
+  "read_min": 11,
+  "topic": "build-characters",
+  "module_band_why": "craft with case studies",
+  "needs_sherpa_ui": false,
+  "money_article": false,
+  "inventory_notes": "6 excerpts, 6 villains. Long: compression ~5:1."
+}
