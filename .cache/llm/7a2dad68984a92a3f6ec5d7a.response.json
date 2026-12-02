@@ -1,0 +1,12 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"You’ll see Application submitted .","problem":""},
+{"n":2,"same":true,"quote":"While we review, your story shows Gold contract review in progress .","problem":""},
+{"n":3,"same":true,"quote":"We aim to reply within 15 days.","problem":""},
+{"n":4,"same":true,"quote":"Keep publishing while you wait","problem":""},
+{"n":5,"same":true,"quote":"Every decision comes with a note. Yes or no, your editor tells you why","problem":""},
+{"n":6,"same":true,"quote":"Your story card shows Congratulations, your Gold contract is ready! Select Sign contract to review and sign it.","problem":""},
+{"n":7,"same":true,"quote":"Your story card tells you the application wasn’t approved and how many attempts you have left. Select Review feedback to read your editor’s note","problem":""},
+{"n":8,"same":true,"quote":"Select Review feedback to read your editor’s note, then Reapply when you’ve made changes. ... you can revise and apply again right away, as long as you have attempts left.","problem":""}
+]}
+```

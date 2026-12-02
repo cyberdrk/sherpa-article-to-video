@@ -2,9 +2,9 @@
   "run": "s02_gold",
   "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
   "status": "awaiting_approval",
-  "reason": "final_cut",
-  "resume_at": "13_library",
-  "cost_usd": 0.1688,
+  "reason": "script_and_storyboard",
+  "resume_at": "08b_capture",
+  "cost_usd": 1.2579,
   "stack": "premium",
   "model_mode": "api"
 }

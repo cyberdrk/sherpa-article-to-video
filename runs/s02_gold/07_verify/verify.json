@@ -6,22 +6,29 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 26,
-      "supported_share": 0.885,
+      "sentences": 29,
+      "supported_share": 0.931,
       "contradicts": 0,
       "escalated": [
-        "Eligible means approved, ongoing, and not signed elsewhere.",
         "Editors read the form alongside your published story.",
-        "These standards may change over time, and your contract governs."
+        "It also tells you what's missing."
       ]
     },
     "reviewers": {
       "google": {
-        "objections": 0
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
       },
       "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
         "objections": 0
-      }
+      },
+      "completed": [
+        "anthropic_review"
+      ]
     },
     "registry": {
       "flags": [
@@ -36,9 +43,9 @@
   "problems": [],
   "coverage": 1.0,
   "stats": {
-    "planned_runtime_s": 163,
-    "vo_words": 359,
-    "mean_sentence_words": 7.5,
+    "planned_runtime_s": 192,
+    "vo_words": 427,
+    "mean_sentence_words": 7.8,
     "scenes": 15,
     "chapters": 6
   }

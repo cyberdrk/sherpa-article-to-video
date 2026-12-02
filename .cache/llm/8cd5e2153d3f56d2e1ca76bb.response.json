@@ -1,0 +1,7 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"Think of your application as a trailer.","problem":""},
+{"n":2,"same":true,"quote":"In one minute, a busy editor should know why listeners will love your story.","problem":""},
+{"n":3,"same":false,"quote":"“If we have to read your whole show to understand your application, the application isn’t doing its job.” ... Short, specific answers work best.","problem":"The source says 'If we have to read your whole show to understand your application' (the editors, 'we'), and the statement changes this to 'If they must read your whole show', which shifts the speaker's 'we' to 'they'. The statement also changes the source's 'have to read ... to understand your application' into 'must read your whole show', dropping the 'to understand your application' condition. The quoted fragment and the 'Short, specific answers work best' line are otherwise present, but the combination alters the conditional wording and adds a causal link ('then') that the source does not draw between the two sentences."}
+]}
+```

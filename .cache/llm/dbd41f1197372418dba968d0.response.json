@@ -1,0 +1,9 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"The form opens as Gold contract application .","problem":""},
+{"n":2,"same":true,"quote":"The badge next to the title, such as 1/3 APPLICATION ATTEMPT , tells you which of your three attempts this is.","problem":""},
+{"n":3,"same":true,"quote":"Each story gets three application attempts, so it pays to get the first one right.","problem":""},
+{"n":4,"same":true,"quote":"Complete this application yourself. Avoid AI-generated content.","problem":"The source says to complete the application yourself and also says to avoid AI-generated content. The statement mentions only the first part. That is a shortened version, but it does not change the meaning."},
+{"n":5,"same":true,"quote":"Editors want to hear you, not a tool.","problem":""}
+]}
+```

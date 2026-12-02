@@ -1,0 +1,3 @@
+```json
+{"verdicts":[{"n":1,"same":true,"quote":"Read your answers once more","problem":""},{"n":2,"same":true,"quote":"check they match the story you’ve published","problem":""},{"n":3,"same":true,"quote":"If a required field is empty or too short, the form flags it in red","problem":""},{"n":4,"same":true,"quote":"and tells you what’s missing","problem":""},{"n":5,"same":true,"quote":"When everything looks right, select Submit .","problem":""}]}
+```
