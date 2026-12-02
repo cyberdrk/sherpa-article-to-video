@@ -1,0 +1,107 @@
+[
+ {
+  "check": "secret ANTHROPIC_API_KEY",
+  "ok": true,
+  "note": "present"
+ },
+ {
+  "check": "secret OPENAI_API_KEY",
+  "ok": false,
+  "note": "missing"
+ },
+ {
+  "check": "secret GOOGLE_API_KEY",
+  "ok": true,
+  "note": "present"
+ },
+ {
+  "check": "secret ELEVENLABS_API_KEY",
+  "ok": true,
+  "note": "present"
+ },
+ {
+  "check": "secret VIDIQ_API_KEY",
+  "ok": true,
+  "note": "present"
+ },
+ {
+  "check": "secret DEMO_PASSCODE",
+  "ok": true,
+  "note": "present"
+ },
+ {
+  "check": "secret RELAY_SHARED_SECRET",
+  "ok": true,
+  "note": "present"
+ },
+ {
+  "check": "secret CLOUDFLARE_API_TOKEN",
+  "ok": true,
+  "note": "present"
+ },
+ {
+  "check": "secret CLOUDFLARE_ACCOUNT_ID",
+  "ok": false,
+  "note": "missing"
+ },
+ {
+  "check": "secret RELAY_GITHUB_TOKEN",
+  "ok": false,
+  "note": "missing"
+ },
+ {
+  "check": "anthropic writer",
+  "ok": true,
+  "note": "claude-opus-5-5: HTTP 200"
+ },
+ {
+  "check": "openai reviewer",
+  "ok": false,
+  "note": "no key"
+ },
+ {
+  "check": "openai models",
+  "ok": false,
+  "note": "no key"
+ },
+ {
+  "check": "google models",
+  "ok": true,
+  "note": "gemini-2.5-flash-image, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.1-pro-preview-customtools, gemini-3.1-flash-lite-preview, gemini-3.1-flash-lite, gemini-3-pro-image-preview, gemini-3-pro-image, gemini-3.1-flash-image-preview, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.5-transcribe, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, gemini-4-argon, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-3.1-flash-tts-preview, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.5-transcribe-live, gemini-3.1-flash-live-preview, gemini-3.8-live, gemini-3.8-live-extended-thinking, gemini-4-live, gemini-3.5-live-translate-preview, gemini-4-live-translate"
+ },
+ {
+  "check": "elevenlabs",
+  "ok": true,
+  "note": "plan payg; 23 voices"
+ },
+ {
+  "check": "sherpa reachable",
+  "ok": true,
+  "note": "HTTP 200, 375726 chars (server HTML; the headless browser renders the rest)"
+ },
+ {
+  "check": "youtube reachable",
+  "ok": false,
+  "note": "o manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies"
+ },
+ {
+  "check": "github pages",
+  "ok": true,
+  "note": "HTTP 200 build_type=workflow"
+ },
+ {
+  "check": "workflow permissions",
+  "ok": false,
+  "note": "HTTP 403 "
+ },
+ {
+  "check": "cloudflare token",
+  "ok": true,
+  "note": "HTTP 200"
+ },
+ {
+  "check": "relay github token",
+  "ok": false,
+  "note": "no token"
+ }
+]
