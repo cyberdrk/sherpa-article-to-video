@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch a run</title><link rel="stylesheet" href="style.css">
+<style>
+.rail{display:flex;gap:6px;overflow-x:auto;padding:8px 0 14px}.pill{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;background:var(--panel);color:var(--muted);cursor:pointer;white-space:nowrap}
+.pill.running{border-color:var(--gold);color:var(--gold)}.pill.passed{color:var(--green)}.pill.repaired{color:var(--amber)}.pill.held{color:var(--red)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.feed{max-height:70vh;overflow:auto;padding-right:6px}.ev{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:var(--panel)}
+.ev.check_fail,.ev.hold{border-left-color:var(--red)}.ev.repair,.ev.rewind{border-left-color:var(--amber)}.ev.check_pass,.ev.run_end{border-left-color:var(--green)}.ev.decision{border-left-color:var(--blue)}.ev.fallback{border-left-color:var(--amber)}
+.ev .say{font-size:16px}.ev .meta{font-size:12px;color:var(--muted);font-family:var(--mono)}.ev details{margin-top:6px}.ev pre{white-space:pre-wrap;font-size:12px;color:var(--muted);margin:6px 0 0}
+.tag{font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.tour{position:sticky;bottom:12px;background:var(--panel2);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-top:10px;display:none}
+.tabs button{margin-right:6px}.panel{max-height:62vh;overflow:auto;margin-top:10px}
+.stat{display:inline-block;margin-right:16px}
+</style></head><body>
+<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em>run tracker</em></div><nav></nav>
+<button id="play">Play</button><button id="step">Next decision</button><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select><label class="muted"><input type="checkbox" id="tourOn" checked> Tour</label><button id="theme">Light</button></header>
+<main>
+<h1 id="title" style="font-size:28px">Loading run…</h1>
+<p class="muted" id="sub"></p>
+<p><span class="stat" id="st-elapsed"></span><span class="stat" id="st-cost"></span><span class="stat" id="st-status"></span></p>
+<div class="rail" id="rail"></div>
+<div class="wrap">
+ <section><div class="feed" id="feed" aria-live="polite"></div><div class="tour" id="tour"><b id="tour-say"></b><p class="muted" id="tour-why" style="margin:6px 0 0"></p></div></section>
+ <section class="card"><div class="tabs"><button data-t="screenplay">Screenplay</button><button data-t="storyboard">Storyboard</button><button data-t="checks">Checks</button><button data-t="cost">Cost</button><button data-t="video">Video</button></div><div class="panel" id="panel"><p class="muted">Pick a tab.</p></div></section>
+</div></main>
+<script src="config.js"></script><script src="theme.js"></script>
+<script>
+const STAGES=["01_fetch","02_structure","03_route","04_extract","05_plan","06_screenplay","07_verify","08_storyboard","08b_capture","08c_imagery","09_voice","10_render","11_master","12_package","13_library"];
+const NAMES={"01_fetch":"Fetch","02_structure":"Structure","03_route":"Route","04_extract":"Extract","05_plan":"Plan","06_screenplay":"Screenplay","07_verify":"Verify","08_storyboard":"Storyboard","08b_capture":"Sherpa screens","08c_imagery":"Imagery","09_voice":"Voice","10_render":"Render","11_master":"Master","12_package":"Package","13_library":"Library"};
+const q=new URLSearchParams(location.search), RUN=q.get('run'), LIVE=q.get('live')==='1', base='runs/'+RUN;
+let all=[], shown=0, playing=!LIVE, notes={}, state={}, filter=null;
+const esc=s=>(s||'').toString().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function rail(){document.getElementById('rail').innerHTML=STAGES.map(s=>{const st=state[s]||'waiting';const icon={waiting:'○',running:'◐',passed:'✓',repaired:'↺',held:'■'}[st];return `<span class="pill ${st}" data-s="${s}">${icon} ${s.slice(0,3)} ${NAMES[s]} · ${st}</span>`}).join('');
+ document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{filter=filter===p.dataset.s?null:p.dataset.s;redraw()})}
+function card(e){return `<div class="ev ${e.type}"><div class="meta"><span class="tag">${e.type.replace('_',' ')}</span>${e.stage} · ${Math.floor(e.elapsed_s/60)}:${String(Math.floor(e.elapsed_s%60)).padStart(2,'0')}</div><div class="say">${esc(e.say)}</div>${Object.keys(e.detail||{}).length?`<details><summary class="muted">Details</summary><pre>${esc(JSON.stringify(e.detail,null,1)).slice(0,4000)}</pre></details>`:''}</div>`}
+function apply(e){if(e.type==='stage_start')state[e.stage]='running';if(e.type==='stage_end'&&state[e.stage]!=='repaired')state[e.stage]='passed';if(e.type==='repair'){state['07_verify']='repaired';state['06_screenplay']='repaired'}if(e.type==='hold')Object.keys(state).forEach(k=>{if(state[k]==='running')state[k]='held'});
+ document.getElementById('st-elapsed').textContent='Elapsed '+Math.floor(e.elapsed_s/60)+'m '+Math.floor(e.elapsed_s%60)+'s';
+ const cost=all.slice(0,shown).reduce((a,x)=>a+(x.cost_usd||0),0);document.getElementById('st-cost').textContent='Cost $'+cost.toFixed(2);
+ if(e.type==='run_end')document.getElementById('st-status').textContent='Done';if(e.type==='hold')document.getElementById('st-status').textContent='Held';}
+function redraw(){const f=document.getElementById('feed');const list=all.slice(0,shown).filter(e=>!filter||e.stage===filter);f.innerHTML=list.map(card).join('');f.scrollTop=f.scrollHeight;rail()}
+function stepOne(){if(shown>=all.length)return false;const e=all[shown++];apply(e);redraw();
+ if(document.getElementById('tourOn').checked&&notes[e.type]&&['check_fail','repair','rewind','fallback','hold','decision','cache_hit'].includes(e.type)){const t=document.getElementById('tour');t.style.display='block';document.getElementById('tour-say').textContent=e.say;document.getElementById('tour-why').textContent=notes[e.type];return 'pause'}return true}
+function tick(){if(!playing)return;const r=stepOne();if(r==='pause'){setTimeout(tick,2600/ +document.getElementById('speed').value*2)}else if(r){setTimeout(tick,600/ +document.getElementById('speed').value)}else if(!LIVE){playing=false;document.getElementById('play').textContent='Replay'}}
+document.getElementById('play').onclick=()=>{if(shown>=all.length&&!LIVE){shown=0;state={}}playing=!playing;document.getElementById('play').textContent=playing?'Pause':'Play';tick()};
+document.getElementById('step').onclick=()=>{playing=false;document.getElementById('play').textContent='Play';while(shown<all.length){const e=all[shown];stepOne();if(['decision','check_fail','repair','rewind','fallback','hold'].includes(e.type))break}};
+async function loadReplay(){const t=await (await fetch(base+'/events.jsonl')).text();all=t.trim().split('\n').map(l=>JSON.parse(l)).sort((a,b)=>a.seq-b.seq)}
+async function poll(){try{const r=await fetch(A2V.RELAY_URL+'/events/'+RUN+'?after='+(all.length?all[all.length-1].seq:0));const j=await r.json();j.events.forEach(e=>all.push(JSON.parse(e)));while(stepOne()===true){} }catch(e){} if(!all.length||all[all.length-1].type!=='run_end'&&all[all.length-1].type!=='hold')setTimeout(poll,2000)}
+async function tab(t){const p=document.getElementById('panel');try{
+ if(t==='screenplay'){p.innerHTML=await (await fetch(base+'/package/screenplay.html')).text()}
+ if(t==='storyboard'){p.innerHTML='<iframe src="'+base+'/package/storyboard.html" style="width:100%;height:60vh;border:0"></iframe>'}
+ if(t==='checks'){const s=await (await fetch(base+'/package/scorecard.json')).json();p.innerHTML='<pre class="mono">'+esc(JSON.stringify(s.gates,null,1))+'</pre><p>Coverage of In short points: '+s.coverage+'</p>'}
+ if(t==='cost'){const c=await (await fetch(base+'/cost.json')).json().catch(()=>[]);p.innerHTML='<table><tr><th>Stage</th><th>What</th><th>Provider</th><th>$</th></tr>'+c.map(x=>`<tr><td>${x.stage}</td><td>${esc(x.what)}</td><td>${esc(x.provider)}${x.cache_hit?' (reused)':''}</td><td>${x.usd.toFixed(3)}</td></tr>`).join('')+'</table>'}
+ if(t==='video'){p.innerHTML='<video controls style="width:100%" src="'+base+'/package/video.mp4"><track kind="captions" src="'+base+'/package/captions.vtt" default></video>'}
+ }catch(e){p.innerHTML='<p class="muted">Not available for this run yet.</p>'}}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+(async()=>{notes=await (await fetch('tour_notes.json')).json();
+ try{const st=await (await fetch(base+'/status.json')).json();document.getElementById('title').textContent=(st.url||'').split('/').pop().replace(/-/g,' ');document.getElementById('sub').innerHTML='<a href="'+st.url+'">'+st.url+'</a> · '+st.stack+' stack · '+st.model_mode+' mode';}catch(e){document.getElementById('title').textContent=RUN}
+ if(LIVE&&A2V.RELAY_URL){poll()}else{await loadReplay();rail();document.getElementById('play').textContent='Pause';tick()}})();
+</script></body></html>

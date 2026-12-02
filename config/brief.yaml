@@ -8,7 +8,9 @@ owner_content: content-team          # GitHub assignee for held articles (a pers
 
 format:
   aspect: {value: "16:9", source: dipti, owner: dipti, note: "verticals rebuilt from scenes, never cropped"}
-  runtime_s: {value: [180, 240], source: balaji, owner: dipti, note: "3-4 min for most; per-module bands in routing.yaml; longer or shorter where merited (Balaji 3 Dec)"}
+  runtime_s: {value: [180, 240], source: balaji, owner: dipti, note: "3-4 min for most; longer or shorter where merited (Balaji 3 Dec)"}
+  module_bands: {value: "routing.yaml module_profiles", source: judgement, owner: claude, note: "Claude's inference from read times; Balaji said modules differ but gave no numbers; Dipti approved as soft targets"}
+  runtime_tolerance: {value: 0.15, source: dipti, owner: dipti, note: "bands are soft: +/-15% is fine; never cut content abruptly or pad it out"}
   short_articles: {value: "no clubbing; reads of 2 minutes or less get an image instead (out of scope)", source: balaji, owner: dipti}
   scope: {value: "five samples, plus the ability to run any academy article on demand; not all 58", source: balaji, owner: dipti}
   long_chaptered_max_s: {value: 420, source: dipti, owner: dipti, note: "12+ minute reads with one arc"}
@@ -38,12 +40,12 @@ structure:
 on_screen:
   max_words: {value: 12, source: judgement, owner: claude}
   max_lines: {value: 2, source: judgement, owner: claude}
-  text_share_target: {value: [0.6, 0.8], source: reference, owner: measured, method: model_estimate, evidence: "Pocket 80-90%, StudioBinder 75%, TED-Ed 40%"}
+  text_share_target: {value: [0.6, 0.8], source: reference, owner: model_estimate, method: model_estimate, evidence: "Pocket 80-90%, StudioBinder 75%, TED-Ed 40%"}
   repeat_vo_verbatim: {value: false, source: reference, owner: measured, evidence: "no reference repeats narration word for word"}
 
 picture:
-  mean_shot_s: {value: [4, 6], source: reference, owner: measured, method: model_estimate, evidence: "Pocket house 3.5-5.5 s; StudioBinder 3.5 s; TED-Ed 8.6 s"}
-  max_shot_s: {value: 10, source: reference, owner: measured, method: model_estimate}
+  mean_shot_s: {value: [4, 6], source: reference, owner: model_estimate, method: model_estimate, evidence: "Pocket house 3.5-5.5 s; StudioBinder 3.5 s; TED-Ed 8.6 s"}
+  max_shot_s: {value: 10, source: reference, owner: model_estimate, method: model_estimate}
   long_camera_move_max_s: {value: 20, source: judgement, owner: claude, note: "one deliberate move per video"}
   text_in_generated_images: {value: false, source: judgement, owner: claude, note: "all words rendered by HyperFrames from the script"}
   mocked_screens: {value: false, source: dipti, owner: dipti}
@@ -88,6 +90,7 @@ audience:
 
 source_of_truth:
   article: {value: "the article is the source of truth", source: balaji, owner: dipti}
+  conflicts_rule: {value: "the article being narrated wins; conflicts with other articles go to content_notes.md and are not resolved", source: balaji, owner: dipti, note: "also applies at the money_facts gate"}
   report_typos: {value: true, source: balaji, owner: dipti, note: "Balaji 3 Dec: 'unless you find a typo, then let me know'. Stage 13 writes content_notes.md: typos and cross-article conflicts, never auto-corrected"}
   internal_feed: {value: "not available to us; scrape the public pages", source: balaji, owner: dipti, note: "raw article files exist internally but cannot be shared; 01_fetch keeps an adapter seam for them"}
 

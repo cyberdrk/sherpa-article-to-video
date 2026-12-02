@@ -86,6 +86,12 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
     if prev.exists():
         st = json.loads(prev.read_text())
         if st.get("status") == "awaiting_approval" and st.get("resume_at") in order:
+            # A fresh machine has no article text (it is never committed): re-run the free code stages.
+            if not (ctx.run_dir / "02_structure" / "article_ir.json").exists():
+                for free in ("01_fetch", "02_structure"):
+                    _stage(free).run(ctx)
+            if not (ctx.run_dir / "03_route" / "route.json").exists():
+                _stage("03_route").run(ctx)
             i = order.index(st["resume_at"])
             log.emit("orchestrator", "decision", f"Resuming at {st['resume_at']} after the approval step.", st)
     try:

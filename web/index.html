@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sherpa article to video</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="logo">Article to Video<em>Sherpa Academy · Pocket FM</em></div><nav><a href="#samples">Samples</a><a href="#run">Run it</a><a href="note.html">The note</a><a href="#cost-sec">Cost</a><a href="how.html">How it works</a></nav><button id="theme">Light</button></header>
+<main>
+<p class="muted mono">Take-home for Pocket FM · 3 December 2026</p>
+<h1>An agent that turns any Sherpa academy article into a checked screenplay, storyboard and video. It invents nothing.</h1>
+<p class="lede">Paste an article. Watch every decision as it happens: what was cut and why, which check failed, what was repaired. A person approves before anything expensive is made.</p>
+<section id="run"><h2>Run it on an article</h2>
+<div class="runbox"><input id="url" placeholder="https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers" aria-label="Article URL"><input id="pass" type="password" placeholder="Demo passcode" aria-label="Passcode" style="max-width:200px"><button class="btn primary" id="go">Run</button></div>
+<p class="muted" id="runmsg">Runs take about 20 to 35 minutes on the premium stack. While one runs, replay a finished sample below.</p></section>
+<section id="samples"><h2>Five samples, one per module</h2><div class="grid" id="sample-grid"><p class="muted">Loading…</p></div></section>
+<section id="cost-sec"><h2>Cost: a large budget, still a fraction of hand-made</h2><div class="card" id="cost"></div></section>
+</main>
+<script src="config.js"></script><script src="theme.js"></script><script src="cost.js"></script>
+<script>
+fetch('samples.json').then(r=>r.json()).then(list=>{
+ const g=document.getElementById('sample-grid');
+ g.innerHTML=list.map(s=>`<div class="card"><div class="muted mono">${s.module}</div><h3 style="margin:6px 0">${s.title}</h3>
+ <p class="muted" style="margin:0 0 10px">${s.runtime} · first step at ${s.first_step} · ${s.chapters} chapters · ${s.gates}</p>
+ <p style="margin:0"><a href="${s.base}/video.mp4">Video</a> · <a href="${s.base}/screenplay.html">Screenplay</a> · <a href="${s.base}/storyboard.html">Storyboard</a> · <a href="track.html?run=${s.run}">Watch the run</a></p></div>`).join('')||'<p class="muted">No samples yet.</p>';
+}).catch(()=>{document.getElementById('sample-grid').innerHTML='<p class="muted">Samples are being generated.</p>'});
+document.getElementById('go').onclick=async()=>{
+ const url=document.getElementById('url').value.trim(), pass=document.getElementById('pass').value, msg=document.getElementById('runmsg');
+ if(!/^https:\/\/sherpa\.pocketfm\.com\/academy\/[a-z0-9-]+\/[a-z0-9-]+\/?$/.test(url)){msg.textContent='Please paste a Sherpa academy article URL.';return}
+ if(!A2V.RELAY_URL){msg.innerHTML='Live runs from this page need the relay, which is not switched on. Use GitHub: <a href="https://github.com/'+A2V.REPO+'/actions/workflows/run.yml">Actions → Run on an article</a>, or replay a sample.';return}
+ msg.textContent='Starting…';
+ try{const r=await fetch(A2V.RELAY_URL+'/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url,passcode:pass})});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status); location.href='track.html?run='+j.run_id+'&live=1';
+ }catch(e){msg.textContent='Could not start: '+e.message}};
+</script></body></html>

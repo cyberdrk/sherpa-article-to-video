@@ -1,0 +1,33 @@
+name: setup check (doctor)
+on:
+  workflow_dispatch:
+  push:
+    paths: [status/doctor_trigger.txt, scripts/doctor.py, .github/workflows/doctor.yml]
+permissions: {contents: write, pages: read, actions: read}
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      VIDIQ_API_KEY: ${{ secrets.VIDIQ_API_KEY }}
+      DEMO_PASSCODE: ${{ secrets.DEMO_PASSCODE }}
+      RELAY_SHARED_SECRET: ${{ secrets.RELAY_SHARED_SECRET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      RELAY_GITHUB_TOKEN: ${{ secrets.RELAY_GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests pyyaml yt-dlp
+      - run: python scripts/doctor.py | tee -a $GITHUB_STEP_SUMMARY
+      - name: commit the report (no secret values in it)
+        run: |
+          git config user.name "doctor-bot"; git config user.email "actions@users.noreply.github.com"
+          git add status/doctor.json status/doctor.md
+          git commit -m "Setup check report" || echo "nothing new"
+          git pull --rebase && git push

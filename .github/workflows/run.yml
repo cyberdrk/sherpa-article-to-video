@@ -1,0 +1,55 @@
+name: Run on an article
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "Sherpa academy article URL", required: true}
+      stack: {description: "premium or lean", default: "premium"}
+      run_id: {description: "optional run id", default: ""}
+      until: {description: "optional: stop after this stage (e.g. 08_storyboard)", default: ""}
+  push:
+    paths: [requests/*.json]
+permissions: {contents: write, issues: write}
+concurrency: {group: runs, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      VIDIQ_API_KEY: ${{ secrets.VIDIQ_API_KEY }}
+      RELAY_URL: ${{ secrets.RELAY_URL }}
+      RELAY_SHARED_SECRET: ${{ secrets.RELAY_SHARED_SECRET }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install pyyaml beautifulsoup4 lxml jsonschema rapidfuzz requests playwright jiwer
+          python -m playwright install --with-deps chromium
+          pip install kokoro soundfile faster-whisper || echo "optional voice and speech-to-text packages unavailable"
+          pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main" || pip install transformers torch --index-url https://download.pytorch.org/whl/cpu || true
+      - name: run
+        run: |
+          if [ -n "${{ github.event.inputs.url }}" ]; then
+            ARGS="${{ github.event.inputs.url }} --stack ${{ github.event.inputs.stack }}"
+            [ -n "${{ github.event.inputs.run_id }}" ] && ARGS="$ARGS --run-id ${{ github.event.inputs.run_id }}"
+            [ -n "${{ github.event.inputs.until }}" ] && ARGS="$ARGS --until ${{ github.event.inputs.until }}"
+            python -m agent run $ARGS || true
+          else
+            for f in $(git diff --name-only HEAD~1 HEAD -- requests/); do python scripts/run_request.py "$f" || true; done
+          fi
+      - name: commit run outputs
+        run: |
+          git config user.name "run-bot"; git config user.email "actions@users.noreply.github.com"
+          find runs -name 'cache' -prune -o -name '*.wav' -print | xargs -r rm -f
+          git add runs data/library.json .cache/llm 2>/dev/null || true
+          git commit -m "Run outputs" || echo "nothing new"
+          git pull --rebase && git push

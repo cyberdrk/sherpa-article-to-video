@@ -1,0 +1,7 @@
+# The five samples (one per module). run: the run id whose package is published.
+- {module: "Write your episodes", url: "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers", run: ""}
+- {module: "Earn", url: "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract", run: ""}
+- {module: "Getting started", url: "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes", run: ""}
+- {module: "Build characters", url: "https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate", run: ""}
+- {module: "Grow your audience", url: "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story", run: ""}
+# test fixture (not published)

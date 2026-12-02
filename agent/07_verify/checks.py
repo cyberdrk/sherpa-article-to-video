@@ -215,9 +215,10 @@ def first_step(sp, ir, brief, route):
 def runtime(sp, ir, brief, route):
     total = sum(scene_seconds(s, brief) for s in sp["scenes"])
     lo, hi = route["runtime_s"]
-    if total < lo * 0.95 or total > hi:
+    tol = brief.get("format", {}).get("runtime_tolerance", {}).get("value", 0.15)
+    if total < lo * (1 - tol) or total > hi * (1 + tol):
         return [{"rule": "runtime", "scene": sp["scenes"][-1]["id"],
-                 "say": f"Planned runtime is {total:.0f} s; the band is {lo} to {hi} s.", "total_s": round(total)}]
+                 "say": f"Planned runtime is {total:.0f} s; the band is {lo} to {hi} s, give or take {tol:.0%}.", "total_s": round(total)}]
     return []
 
 

@@ -1,0 +1,17 @@
+:root{--ground:#0E0B10;--panel:#17121A;--panel2:#211A25;--line:#33293A;--ink:#F4EEE6;--muted:#B9AFA4;--gold:#F2A93B;--red:#E0566B;--green:#5FC08A;--amber:#E9A23B;--blue:#7FA6E8;
+--disp:Inter,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+[data-theme=light]{--ground:#FBF8F3;--panel:#FFFFFF;--panel2:#F3EEE7;--line:#E2D9CE;--ink:#1C1620;--muted:#5E5560;--gold:#A8650B;--red:#B3263A;--green:#1E7A4B;--amber:#9A5E00;--blue:#2E5AA8}
+*{box-sizing:border-box}html{background:var(--ground);color:var(--ink);font:16px/1.55 var(--disp)}body{margin:0}
+a{color:var(--gold)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ground);z-index:5}
+header .logo{font-weight:700}header .logo em{font-style:normal;color:var(--muted);font-weight:400;margin-left:8px}header nav{display:flex;gap:14px;flex:1}header nav a{color:var(--muted);text-decoration:none}
+button,.btn{font:inherit;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.primary{background:var(--gold);color:#1C1620;border-color:var(--gold);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 80px}
+h1{font-size:40px;line-height:1.1;margin:8px 0 12px;letter-spacing:-.02em}h2{font-size:26px;margin:40px 0 12px}.lede{color:var(--muted);font-size:19px;max-width:760px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.runbox{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.runbox input{flex:1;min-width:240px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.muted{color:var(--muted)}.mono{font-family:var(--mono);font-size:13px}.k{color:var(--gold)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500}
+@media (max-width:700px){h1{font-size:30px}header nav{display:none}}

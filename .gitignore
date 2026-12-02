@@ -6,3 +6,15 @@ references/transcripts/
 runs/*/cache/
 node_modules/
 .pytest_cache/
+.cache/assets/
+runs/*/10_render/project/
+runs/*/09_voice/*.wav
+runs/*/09_voice/*.mp3
+runs/*/10_render/*.wav
+_site/
+# Public repo: no article text is committed. Articles are fetched live at run time.
+data/snapshots/*
+!data/snapshots/test-article/
+runs/*/01_fetch/raw.json
+runs/*/02_structure/article_ir.json
+runs/*/handoff/*.request.json
