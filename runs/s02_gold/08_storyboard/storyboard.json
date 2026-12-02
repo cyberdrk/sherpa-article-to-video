@@ -52,7 +52,9 @@
       "highlight": "eligible",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": "series"
+      "sherpa_page": "series",
+      "screen": "08b_capture/scene_3_series.png",
+      "screen_date": "2026-12-02"
     },
     {
       "scene": 4,
@@ -250,7 +252,9 @@
       "highlight": "Read the note",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": "series"
+      "sherpa_page": "series",
+      "screen": "08b_capture/scene_14_series.png",
+      "screen_date": "2026-12-02"
     },
     {
       "scene": 15,
