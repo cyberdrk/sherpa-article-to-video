@@ -1,0 +1,449 @@
+{
+  "title": "End Your Episode So They Tap the Next One",
+  "chapters": [
+    {
+      "title": "Name the question",
+      "scene": 2
+    },
+    {
+      "title": "Let something change",
+      "scene": 5
+    },
+    {
+      "title": "Cut before the answer",
+      "scene": 8
+    },
+    {
+      "title": "Open on the answer",
+      "scene": 11
+    },
+    {
+      "title": "Danger isn't the only pull",
+      "scene": 14
+    },
+    {
+      "title": "Rotate, never close",
+      "scene": 20
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "chapter": "Intro",
+      "vo": "How do I end my episode so the listener taps the next one? You finished the scene. Now you stare at the last line. It feels flat, and you are tired. Here is a calm way to build an ending. A cliffhanger ends your episode just before an answer the listener wants. We will build one in four steps. Then we will look at more options.",
+      "on_screen": "The ending that earns\nthe next tap",
+      "visual_note": "Dim desk at night. A laptop shows a script; the cursor blinks after the last line. Slow push in on the blinking cursor.",
+      "bgm": "Soft, warm piano, low and slow",
+      "sfx": "Quiet keyboard tap",
+      "cites": [
+        "b02",
+        "b07",
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 2,
+      "role": "step",
+      "chapter": "Name the question",
+      "vo": "Start with the question. Before you write the ending, ask one thing. What should the listener want to know when it stops? Say it in one sentence. A cliffhanger puts a question in their head. Then it stops before the answer. The skill is choosing the question, and choosing where to stop.",
+      "on_screen": "Step 1 of 4\nName the question",
+      "visual_note": "Chapter card. Then a blank notebook line; a pen writes a single line ending in a large question mark.",
+      "bgm": "Piano continues, a light pulse enters",
+      "sfx": "Pen scratch",
+      "cites": [
+        "b13",
+        "b74"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 3,
+      "role": "example",
+      "chapter": "Name the question",
+      "vo": "Here is a real ending, from Signed & Bound. Hazel stands in her wedding dress. Her wedding has just been called off. Her mother's will leaves her an inheritance only if she marries into the Carter family. So she walks up to the groom's uncle, Landon. She asks, \"Sir, would you like to get married?\" The question you carry away is simple: \"Will Landon say yes?\"",
+      "on_screen": "Signed & Bound, Episode 1\nThe question: his answer",
+      "visual_note": "Illustrated silhouettes in an empty wedding hall: a woman in a white dress crossing toward a man in a suit. Show title and genre tag 'Romance'.",
+      "bgm": "Strings swell slightly, romantic tension",
+      "sfx": "Soft murmur of a hall, footsteps",
+      "cites": [
+        "b08",
+        "b09",
+        "b74"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 4,
+      "role": "recap",
+      "chapter": "Name the question",
+      "vo": "Recap: write the listener's question in one sentence first.",
+      "on_screen": "One question.\nOne sentence.",
+      "visual_note": "Notebook line with the question mark, circled once.",
+      "bgm": "Music settles",
+      "sfx": "Soft chime",
+      "cites": [
+        "b74"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 5,
+      "role": "step",
+      "chapter": "Let something change",
+      "vo": "Next, let something change before you cut. It could be a proposal, or a reveal. It could be a threat, or a choice. With no change, there is no open question.",
+      "on_screen": "Step 2 of 4\nSomething must shift",
+      "visual_note": "Chapter card. Four simple icons appear in a row: a ring, an opened envelope, a warning sign, a fork in a road.",
+      "bgm": "Light pulse picks up a little",
+      "sfx": "Four soft clicks as icons appear",
+      "cites": [
+        "b75"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 6,
+      "role": "example",
+      "chapter": "Let something change",
+      "vo": "Take Hazel in Signed & Bound. Jilted at her own wedding, she walks up to the groom's uncle and proposes. The episode ends there.",
+      "on_screen": "The proposal = the change",
+      "visual_note": "Ring icon glows. Behind it, the wedding-hall silhouette from scene 3 freezes as the woman holds out her hand.",
+      "bgm": "Strings hold one note",
+      "sfx": "",
+      "cites": [
+        "b75",
+        "b79",
+        "b10"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 7,
+      "role": "recap",
+      "chapter": "Let something change",
+      "vo": "Recap: no change, no question. Make something shift first.",
+      "on_screen": "Shift first,\nthen cut",
+      "visual_note": "The four icons again; one lights up.",
+      "bgm": "Music settles",
+      "sfx": "Soft chime",
+      "cites": [
+        "b75"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 8,
+      "role": "step",
+      "chapter": "Cut before the answer",
+      "vo": "Now find the line where the answer would land. That might be a reply, or a result. End your episode on the line before it. Hazel asks her question. Then the episode ends. Landon doesn't get to speak.",
+      "on_screen": "Step 3 of 4\nStop one line early",
+      "visual_note": "Chapter card. A script page scrolls; a red line is drawn just above the reply line, and the reply line fades to grey.",
+      "bgm": "Pulse continues, slightly tighter",
+      "sfx": "Paper slide, then a soft cut sound",
+      "cites": [
+        "b76",
+        "b73"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 9,
+      "role": "example",
+      "chapter": "Cut before the answer",
+      "vo": "Why does this matter so much on Pocket FM? A reader can glance at the next page. A listener gets silence. The last line you write is the last thing they hear. They decide in that silence whether to tap. Your endings decide whether a stranger becomes a listener. And whether a listener stays. Every ending is a fresh decision.",
+      "on_screen": "Book: next page.\nAudio: silence, then a choice.",
+      "visual_note": "Split screen: left, a hand turning a book page; right, a phone with an audio waveform that goes flat. A 'next episode' button waits on the phone.",
+      "bgm": "Music drops out completely for two seconds after 'silence', then returns softly",
+      "sfx": "Page turn on the left; silence on the right",
+      "cites": [
+        "b14",
+        "b07",
+        "b15"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 10,
+      "role": "recap",
+      "chapter": "Cut before the answer",
+      "vo": "Recap: end on the line just before the answer lands.",
+      "on_screen": "Cut where the\nanswer would land",
+      "visual_note": "The red cut line on the script page from scene 8.",
+      "bgm": "Music settles",
+      "sfx": "Soft chime",
+      "cites": [
+        "b76"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 11,
+      "role": "step",
+      "chapter": "Open on the answer",
+      "vo": "Last step: open the next episode on the answer. Pay off the question in the first lines. Then open a new one straight away.",
+      "on_screen": "Step 4 of 4\nAnswer first, then ask again",
+      "visual_note": "Chapter card. A new script page; the first line is highlighted, then a fresh question mark appears lower down.",
+      "bgm": "Warm, lifting chord",
+      "sfx": "Page flip",
+      "cites": [
+        "b77",
+        "b18"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 12,
+      "role": "example",
+      "chapter": "Open on the answer",
+      "vo": "Signed & Bound does exactly this. Episode 2 opens on Landon's reply: \"Miss Ellington, are you kidding me?\" The question is answered right away. Now you want to know why he'd agree.",
+      "on_screen": "Episode 2: his reply\nNew question: why agree?",
+      "visual_note": "The man's silhouette from scene 3 turns toward the woman. Text card with the show title and 'Episode 2'.",
+      "bgm": "Strings return, playful",
+      "sfx": "",
+      "cites": [
+        "b10",
+        "b77",
+        "b27"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 13,
+      "role": "recap",
+      "chapter": "Open on the answer",
+      "vo": "Recap: pay off the question early, then raise the next one.",
+      "on_screen": "Pay off.\nOpen a new question.",
+      "visual_note": "Old question mark turns into a tick; a new question mark appears beside it.",
+      "bgm": "Music settles",
+      "sfx": "Soft chime",
+      "cites": [
+        "b77"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 14,
+      "role": "step",
+      "chapter": "Danger isn't the only pull",
+      "vo": "So far, we've seen one kind of ending. Danger is only one option. A question, half a secret, or a refusal can pull just as hard. So can a hidden card. Pocket FM's biggest hits use ten kinds of ending again and again. Here are a few, quickly.",
+      "on_screen": "Many kinds of pull,\nnot just danger",
+      "visual_note": "Chapter card. A row of cards fans out, labelled: Half a secret, Refusal, Hidden card, Twist, Emotional.",
+      "bgm": "Brighter, slightly faster rhythm",
+      "sfx": "Card shuffle",
+      "cites": [
+        "b07",
+        "b20"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 15,
+      "role": "example",
+      "chapter": "Danger isn't the only pull",
+      "vo": "Half a secret. In My Vampire System, Quinn's old book finally opens. A voice begins, \"Congratulations you have been granted the Va\" and he passes out. You can guess the word. That's fine. You still want to know what it means for Quinn.",
+      "on_screen": "Half a secret\nOne missing word",
+      "visual_note": "Card 'Half a secret' flips. An old closed book glows; a message line types out and stops mid-word. Show title, 'Episode 1', 'Fantasy'.",
+      "bgm": "Low mysterious synth",
+      "sfx": "Typing that stops abruptly",
+      "cites": [
+        "b30",
+        "b31",
+        "b32",
+        "b80"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 16,
+      "role": "example",
+      "chapter": "Danger isn't the only pull",
+      "vo": "The refusal. In The Alpha's Bride, the Elders want Damon married. He refuses in two words: \"Watch me\". The title says he'll marry. So you want to see who changes his mind. A refusal works when the title already shows where the story goes.",
+      "on_screen": "The refusal\nThe title promises; the hero says no",
+      "visual_note": "Card 'Refusal' flips. A book cover with the title The Alpha's Bride, then a bold 'No' stamp over it. Tag 'Romantasy'.",
+      "bgm": "Short percussive hit, then steady",
+      "sfx": "Stamp thud",
+      "cites": [
+        "b61",
+        "b62",
+        "b63",
+        "b64",
+        "b86"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 17,
+      "role": "example",
+      "chapter": "Danger isn't the only pull",
+      "vo": "The hidden card. In Insta Empire, Kevin's in-laws treat him as a broke failure. They don't know an investment has just made him a billionaire. He makes a call. He phones his grandpa. He offers to help the family \"with my money.\" His price: a necklace, and a rival removed. Nobody in Kevin's life knows what just happened. You do. Episode 4 opens with \"The tables have turned.\" That card still pays off in Episode 8.",
+      "on_screen": "The hidden card\nPlayed once, pays off for weeks",
+      "visual_note": "Card 'Hidden card' flips to reveal a crown face. A phone screen shows an outgoing call labelled 'Grandpa'. A simple timeline marks Episode 3, Episode 4 and Episode 8.",
+      "bgm": "Confident, sly groove",
+      "sfx": "Phone dial tone",
+      "cites": [
+        "b67",
+        "b68",
+        "b69",
+        "b70",
+        "b87"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 18,
+      "role": "example",
+      "chapter": "Danger isn't the only pull",
+      "vo": "In My Dragon Princess, Jacob jokes about dragons with business cards. Then he reads one. The old dragon helps run his own university. A twist hits hardest when it lands on a light moment. In Weakest Beast Tamer, Ren gets the weakest beast ever recorded. The crowd laughs. He refuses to let them see him cry. Nothing is unresolved in the plot. You just want him to prove them wrong.",
+      "on_screen": "Twist: after a laugh\nEmotion: no plot question needed",
+      "visual_note": "Card 'Twist' flips: a business card slides into view, its text blurred. Card 'Emotional' flips: a small grey cloud of spores floats above an open palm in a temple.",
+      "bgm": "Light, playful, then a soft emotional turn",
+      "sfx": "Card slide; faint crowd laughter",
+      "cites": [
+        "b23",
+        "b24",
+        "b25",
+        "b78",
+        "b40",
+        "b41",
+        "b42",
+        "b82"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 19,
+      "role": "recap",
+      "chapter": "Danger isn't the only pull",
+      "vo": "Recap: endings don't need danger. Other kinds pull just as hard.",
+      "on_screen": "Secret, refusal, card,\ntwist, feeling",
+      "visual_note": "All five cards laid out face up.",
+      "bgm": "Music settles",
+      "sfx": "Soft chime",
+      "cites": [
+        "b07",
+        "b20"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 20,
+      "role": "step",
+      "chapter": "Rotate, never close",
+      "vo": "Finally, change your ending type from episode to episode. And never close the story for the night. Ten life-or-death endings in a row, and listeners stop believing anyone is in danger. Rotate types. Not every episode needs a big one. A quiet ending is fine, as long as something is still open.",
+      "on_screen": "Mix your endings\nKeep one thing open",
+      "visual_note": "Chapter card. A row of episode tiles, each with a different card icon. One tile has a small open-door icon for the quiet ending.",
+      "bgm": "Calm, steady",
+      "sfx": "",
+      "cites": [
+        "b72",
+        "b07"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 21,
+      "role": "example",
+      "chapter": "Rotate, never close",
+      "vo": "Watch for a few common mistakes. First, closing the night. The fight is settled, everyone's fine, someone goes to sleep. Our editors call this one out by name. If an episode ends with a character going to bed, move the cut. Next, the cheat. The next episode reveals it was only a dream or a misunderstanding. Do it often, and listeners stop trusting your endings. Then, the shock from nowhere. The lead is about to confess, and a sudden accident cuts in. A twist that has nothing to do with the scene throws away the tension you built. Let your ending grow out of what the scene was about. Last, don't hold the answer too long. Answer the question soon, or give the listener something else in the meantime.",
+      "on_screen": "Avoid: bedtime, the cheat,\nrandom shock, waiting too long",
+      "visual_note": "Simple checklist with crosses: a moon icon, a thought bubble, a lightning bolt, an hourglass. Text only for the shock example; no accident, vehicle or injury is shown.",
+      "bgm": "Calm, steady",
+      "sfx": "Soft tick for each item",
+      "cites": [
+        "b72"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 22,
+      "role": "recap",
+      "chapter": "Rotate, never close",
+      "vo": "Recap: vary your endings, and leave something open every night.",
+      "on_screen": "Different each time.\nNever fully closed.",
+      "visual_note": "Episode tiles from scene 20, the last one with a glowing question mark.",
+      "bgm": "Music settles",
+      "sfx": "Soft chime",
+      "cites": [
+        "b72",
+        "b07"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 23,
+      "role": "summary",
+      "chapter": "Summary",
+      "vo": "So, four steps. Name the question. Let something change. Cut before the answer. Open the next episode on it. Then rotate your endings.",
+      "on_screen": "Question. Change. Cut.\nAnswer. Rotate.",
+      "visual_note": "Four step cards stack up, with a fifth 'Rotate' card on top.",
+      "bgm": "Warm piano returns from the opening",
+      "sfx": "",
+      "cites": [
+        "b07",
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 24,
+      "role": "end",
+      "chapter": "Summary",
+      "vo": "Tonight, open your latest episode. Write the listener's question in one sentence. Then find the line where the answer lands. Move your last line to just before it.",
+      "on_screen": "Tonight: find the question,\nmove the cut",
+      "visual_note": "Back to the desk and laptop from scene 1. The cursor moves up one line, and the script ends there. Screen fades.",
+      "bgm": "Piano resolves gently",
+      "sfx": "Single keyboard tap",
+      "cites": [
+        "b73",
+        "b74"
+      ],
+      "illustrative": false
+    }
+  ],
+  "cut_log": [
+    {
+      "what": "'97 to 99 of every 100 listeners' figure (b15)",
+      "why": "No source, time period or definition of 'top shows'. Scene 9 keeps only 'every ending is a fresh decision'."
+    },
+    {
+      "what": "Paid-episode claim, that listeners pay to resolve your ending (b14)",
+      "why": "This is not a money video, and the claim depends on conditions. The silence point stays without it."
+    },
+    {
+      "what": "The Duke's Masked Bride life-or-death example (b35-b37, b81)",
+      "why": "The blocks are flagged sensitive and the excerpt is violent. The 'ten in a row' warning already covers life-or-death endings."
+    },
+    {
+      "what": "The Eclipse Princess and the open-on-the-ending-then-rewind technique (b11, b45-b48, b83)",
+      "why": "Sensitive content, and it is a separate technique. It would also push the runtime too far."
+    },
+    {
+      "what": "The Royal Accident example (b51-b53, b84)",
+      "why": "Chapter 4 already makes the 'pay off, then open a new question' point."
+    },
+    {
+      "what": "Insta Empire dilemma (b56-b58, b85)",
+      "why": "Insta Empire already appears through the hidden card. Scene 17 mentions the Episode 8 payoff."
+    },
+    {
+      "what": "Quinn's 112 attempts to open the book (b30)",
+      "why": "The number is not needed to show half a secret."
+    },
+    {
+      "what": "Elder Liam's exact title and the 'son-in-law' line (b24)",
+      "why": "Kept short for time. Scene 18 says the dragon 'helps run' the university, which is the wording in b25."
+    },
+    {
+      "what": "Full walk-through of all ten ending types (b20)",
+      "why": "Time. Chapter 5 shows five types briefly."
+    }
+  ],
+  "flags": [
+    "Blocks b08, b14, b32 and b77 carry a 'money' flag. They are cited only for story and silence content, with no money claims, and none carries the 'your contract governs' disclaimer. Please confirm this use is fine.",
+    "The plan called the 'confess, then a car hits them' example made up, but it is in the article (b72). We marked the scene illustrative, framed it with 'for example', and softened the wording to 'a sudden accident cuts in'. Nothing violent is shown on screen.",
+    "Scene 15 quotes the half-word from b31 as \"Congratulations you have been granted the Va\", without the angle brackets and trailing dots. Please check this meets the word-for-word rule.",
+    "Scene 21 says 'someone goes to bed' where b72 says 'a character going to bed'. It is not in quotes, so it is a paraphrase.",
+    "Total voiceover is about 840 words. At 140 words a minute, the first step starts at about 0:28, after 66 words in the hook."
+  ]
+}

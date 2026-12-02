@@ -1,0 +1,64 @@
+```json
+{
+  "hook_question": "How do I end my episode so the listener taps the next one?",
+  "chapters": [
+    {
+      "title": "Name the question",
+      "point": "A cliffhanger ends your episode just before an answer the listener wants. First, say in one sentence what the listener wants to know when the episode ends. The skill is in choosing that question and choosing where to stop.",
+      "example": "Signed & Bound: Hazel was jilted at her wedding. She inherits only if she marries into the Carter family. She asks the groom's uncle Landon, \"Sir, would you like to get married?\" The question is: \"Will Landon say yes?\"",
+      "cites": ["b07", "b13", "b74", "b08", "b09", "b10", "b27"]
+    },
+    {
+      "title": "Let something change",
+      "point": "Before you cut, something must shift: a proposal, a reveal, a threat or a choice. If nothing has changed, there is no question to leave open. A twist hits hardest when it lands on a light moment and pulls the strange world into the hero's everyday one.",
+      "example": "My Dragon Princess: Elder Liam's business card reveals he is Managing Vice President of Jacob's university, and that Jacob is the dragon king's son-in-law.",
+      "cites": ["b75", "b07", "b23", "b24", "b25"]
+    },
+    {
+      "title": "Cut before anyone answers",
+      "point": "Find the line where the reply or the result would land, and end on the line before it. On Pocket FM this matters more than in a book. A reader can glance at the next page, but a listener gets silence and decides in that silence whether to tap. Your endings decide whether a stranger becomes a listener and whether a listener stays. Every ending is a fresh decision.",
+      "example": "My Vampire System: Quinn passes out while hearing \"<Congratulations you have been granted the Va....>\". The cut lands in the middle of the answer. Half a secret works even when listeners can guess the rest, because they want to know what it means for him.",
+      "cites": ["b76", "b73", "b14", "b15", "b07", "b30", "b31", "b32"]
+    },
+    {
+      "title": "Open on the answer",
+      "point": "Pay off the question in the first lines of the next episode, then open a new question. Some shows open Episode 1 on its own ending line, so the listener spends the episode working out how the scene comes about.",
+      "example": "Signed & Bound: Episode 1 opens on Hazel's proposal and ends on it. Episode 2 opens with Landon's answer: \"Miss Ellington, are you kidding me?\"",
+      "cites": ["b77", "b18", "b07", "b11", "b79"]
+    },
+    {
+      "title": "Danger is one option",
+      "point": "You don't need a life-or-death ending. A question, half a secret, a refusal or a hidden card can pull just as hard. The refusal works especially well in contract-marriage and romantasy stories, because the title already tells you where the story is headed. A hidden card can keep paying off for many episodes.",
+      "example": "The Alpha's Bride: the Elders demand that Damon marry, and he answers \"Watch me.\" The title already tells the listener he will. Also mention, briefly: in Insta Empire, Kevin's hidden card opens Episode 4 with \"The tables have turned\" and is still paying off in Episode 8.",
+      "cites": ["b07", "b61", "b62", "b63", "b64", "b86", "b67", "b69", "b70"]
+    },
+    {
+      "title": "Rotate, never close",
+      "point": "Change your type of ending from episode to episode. Ten life-or-death endings in a row and listeners stop believing anyone is in danger. A quiet ending is fine, as long as something is still open. Mistakes to avoid: closing the night, the cheat (\"it was only a dream\"), the shock from nowhere, the same ending every week, and holding the answer too long. Answer soon, or give the listener something else in the meantime.",
+      "example": "Closing the night, which Pocket FM editors call out by name: an episode ends with the character going to bed and the next starts with them waking up. Move the cut. For the shock from nowhere, describe the made-up case without detail: the lead is about to confess and is suddenly hit by a car.",
+      "cites": ["b07", "b72", "b32"]
+    }
+  ],
+  "covers_in_short": [
+    {"item": 1, "chapter": 1},
+    {"item": 2, "chapter": 3},
+    {"item": 3, "chapter": 5},
+    {"item": 4, "chapter": 2},
+    {"item": 4, "chapter": 3},
+    {"item": 4, "chapter": 4},
+    {"item": 5, "chapter": 6}
+  ],
+  "cuts": [
+    {"what": "\"In our top shows, most episodes keep 97 to 99 of every 100 listeners\" (b15)", "why": "Relevance. The number has no source, time period or definition. The method does not need it, and chapter 3 makes the same point without a number."},
+    {"what": "Ending as what listeners pay to resolve after the free episodes (b14)", "why": "Relevance. This is not a money video, and the claim only applies to some shows. The silence-and-decide point stays."},
+    {"what": "The Duke's Masked Bride: Rowan's words about killing (b35-b37)", "why": "Time and repetition. It illustrates the danger ending, which chapter 5 deliberately plays down. It is also violent, so a full retelling would need extra description time."},
+    {"what": "The Eclipse Princess: teased death, then a jump back to age four (b45-b48)", "why": "Repetition. The 'open on your own ending' idea is already shown with Signed & Bound in chapter 4."},
+    {"what": "The Royal Accident: new problem grows out of the solved one (b51-b53)", "why": "Time. Chapter 4 already says 'pay off, then open a new question'."},
+    {"what": "Insta Empire: Lily's dilemma and dramatic irony (b56-b58)", "why": "Time. Insta Empire already appears through Kevin's hidden card in chapter 5."},
+    {"what": "Weakest Beast Tamer: emotional ending (b40-b42)", "why": "Time. Chapter 6 says a quiet ending is fine if something stays open, which carries the idea."},
+    {"what": "Walking through all ten ending types from the tabs (b20)", "why": "Time. Ten types will not fit in 240-420 seconds with four steps. The video names the four from the 'In short' list and points to the article for the rest."},
+    {"what": "Widget and placeholder content (b03-b05, b17-b18)", "why": "Relevance. It is UI residue with no content."}
+  ],
+  "end_action": "Open tonight's episode. Write in one sentence the question the listener has at the end. Then find the line where the answer would land, and end on the line before it."
+}
+```

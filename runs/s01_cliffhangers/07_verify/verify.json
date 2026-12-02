@@ -1,0 +1,15 @@
+{
+  "layers": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 1
+    }
+  },
+  "problems": [
+    {
+      "rule": "sentence_length",
+      "scene": 17,
+      "say": "Scene 17 has a 26-word sentence; the cap is 20."
+    }
+  ]
+}

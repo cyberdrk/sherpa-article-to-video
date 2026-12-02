@@ -1,0 +1,92 @@
+```json
+{
+  "hook_question": "How do I end my episode so the listener taps the next one?",
+  "chapters": [
+    {
+      "title": "Name the question",
+      "point": "A cliffhanger ends your episode just before an answer the listener wants. Start by saying in one sentence what the listener wants to know when the episode ends. The skill is in choosing that question and choosing where to stop.",
+      "example": "Signed & Bound: Hazel was left at her wedding. She inherits only if she marries into the Carter family, so she asks the groom's uncle Landon to marry her. The question is \"Will Landon say yes?\"",
+      "cites": ["b74", "b07", "b13", "b08", "b09", "b10"]
+    },
+    {
+      "title": "Let something change",
+      "point": "Before you cut, something has to shift: a proposal, a reveal, a threat or a choice. If nothing has changed, there is no question to leave open.",
+      "example": "My Dragon Princess: Elder Liam's business card shows he is Managing Vice President of Jacob's university, and that Jacob is the dragon king's son-in-law. A light moment turns, and the strange world enters Jacob's everyday one.",
+      "cites": ["b75", "b07", "b23", "b24", "b25"]
+    },
+    {
+      "title": "Cut before anyone answers",
+      "point": "Find the line where the reply or the result would land, and end on the line before it.",
+      "example": "Signed & Bound: Episode 1 ends on Hazel's line, \"Sir, would you like to get married?\", before Landon can reply.",
+      "cites": ["b76", "b73", "b11", "b27"]
+    },
+    {
+      "title": "Open on the answer",
+      "point": "Pay off the question in the first lines of the next episode, then open a new one.",
+      "example": "Signed & Bound: Episode 2 opens on Landon's reply, \"Miss Ellington, are you kidding me?\" My Dragon Princess works the same way: Episode 10 opens with \"Dragon… dragon king?\"",
+      "cites": ["b77", "b18", "b07", "b79", "b78"]
+    },
+    {
+      "title": "Why the stop matters",
+      "point": "Your endings decide whether a stranger becomes a listener, and whether a listener stays. A book reader can glance at the next page. A Pocket FM listener gets silence, and in that silence decides whether to tap the next episode. Every ending is a new decision for them.",
+      "example": null,
+      "cites": ["b07", "b14", "b15"]
+    },
+    {
+      "title": "Danger is one option",
+      "point": "You don't need danger every time. A question, half a secret, a refusal or a hidden card can pull just as hard. These ending types keep turning up in Pocket FM's biggest hits.",
+      "example": null,
+      "cites": ["b07", "b20"]
+    },
+    {
+      "title": "Half a secret",
+      "point": "Give part of a secret and stop. This works even when listeners can guess the rest, because they want to hear what it means for the character.",
+      "example": "My Vampire System: Quinn passes out while hearing \"Congratulations, you have been granted the Va…\". In Episode 2 he finds the world only goes blurry when he wears his glasses.",
+      "cites": ["b30", "b31", "b32", "b80"]
+    },
+    {
+      "title": "The refusal",
+      "point": "End on a character saying no to what the story needs. Contract-marriage and romantasy hits use this a lot, because the title already tells listeners where the story is going.",
+      "example": "The Alpha's Bride: the Elders demand that Damon marry, and he answers, \"Watch me.\"",
+      "cites": ["b61", "b62", "b63", "b64", "b86"]
+    },
+    {
+      "title": "The hidden card",
+      "point": "Let the listener know something the lead doesn't. This dramatic irony can turn a tense ending into a delicious one, and one hidden card can keep paying off for many episodes.",
+      "example": "Insta Empire: Lily must let her company fall or take a deal with Williams Media, the company that already humiliated her family (\"What choice did Lily have?\"). Meanwhile Kevin calls his grandfather and offers his money for the Dream Lover necklace and Bradley's removal. Episode 4 opens with \"The tables have turned.\" Later his family gives him Williams Media, which pays off Lily's Episode 8 dilemma.",
+      "cites": ["b56", "b57", "b58", "b85", "b67", "b68", "b69", "b70", "b87"]
+    },
+    {
+      "title": "The emotional ending",
+      "point": "An emotional ending needs nothing open in the plot. The pull comes from the gap between how the character is treated and what the listener wants for them.",
+      "example": "Weakest Beast Tamer: Ren gets the weakest beast ever recorded and refuses to let the crowd see him cry.",
+      "cites": ["b40", "b41", "b42", "b82"]
+    },
+    {
+      "title": "A new problem grows",
+      "point": "Solve one problem and let a new one grow out of the solution. The story keeps moving forward.",
+      "example": "The Royal Accident: Amelia is promised 18 years of child support if she accepts shared custody on demand and lives in the father's home. Episode 3 opens with her chair hitting the floor.",
+      "cites": ["b51", "b52", "b53", "b84"]
+    },
+    {
+      "title": "Life or death",
+      "point": "A threat can land even when the person in danger is unlikeable, because of what it shows about someone else.",
+      "example": "The Duke's Masked Bride (sensitive: describe it, don't act it out): Rowan tells Desmond he remembers the same words from a past killing he did for his master. The point is what this tells us about Rowan.",
+      "cites": ["b35", "b36", "b37", "b81"]
+    },
+    {
+      "title": "Rotate your endings",
+      "point": "Change your ending type from episode to episode, and never close the story for the night. After ten life-or-death endings in a row, listeners stop believing anyone is in danger. A quiet ending is fine, as long as something is still open.",
+      "example": null,
+      "cites": ["b07", "b72"]
+    },
+    {
+      "title": "Mistakes to avoid",
+      "point": "Five mistakes. Closing the night: Pocket FM editors call this out by name, so if a character goes to bed and the next episode starts with them waking up, move the cut. The cheat: if you often reveal it was only a dream or a misunderstanding, listeners stop trusting your endings. The shock from nowhere. The same ending every week. And holding the answer too long: answer soon, or give the listener something else in the meantime.",
+      "example": "Shock from nowhere (made-up example, say so on screen): the lead is about to confess, and a car hits them.",
+      "cites": ["b72", "b32"]
+    }
+  ],
+  "covers_in_short": [
+    {"item": 1, "chapter": 1},
+    
