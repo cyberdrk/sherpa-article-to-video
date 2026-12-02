@@ -40,12 +40,43 @@ def gen_google(prompt: str, n: int) -> list[bytes]:
     return out
 
 
-def image_provider() -> tuple[str, object] | None:
+_DEAD: set = set()
+
+
+def providers() -> list:
+    out = []
     if os.environ.get("OPENAI_API_KEY"):
-        return "openai:gpt-image-2", gen_openai
+        out.append(("openai:gpt-image-2", gen_openai))
     if os.environ.get("GOOGLE_API_KEY"):
-        return "google:" + os.environ.get("GOOGLE_IMAGE_MODEL", "gemini-3-pro-image"), gen_google
-    return None
+        out.append(("google:" + os.environ.get("GOOGLE_IMAGE_MODEL", "gemini-3-pro-image"), gen_google))
+    return out
+
+
+def image_provider():
+    p = providers()
+    return p[0] if p else None
+
+
+def generate(ctx, prompt: str, n: int, scene) -> tuple[str, list[bytes]]:
+    """Try each image model in turn, with a short backoff on rate limits. Raises only if all fail."""
+    import time
+    last = None
+    for name, fn in providers():
+        if name in _DEAD:
+            continue
+        for wait in (0, 8, 20):
+            if wait:
+                time.sleep(wait)
+            try:
+                return name, fn(prompt, n)
+            except requests.HTTPError as e:
+                last = e
+                code = e.response.status_code if e.response is not None else 0
+                if code not in (429, 500, 502, 503, 504):
+                    break
+        _DEAD.add(name)   # rate-limited or failing: skip it for the rest of this run
+        ctx.log.emit("08c_imagery", "fallback", f"Scene {scene}: {name} failed ({type(last).__name__}); using the next image model for the rest of this run.")
+    raise last or RuntimeError("no image model available")
 
 
 def critic_pick(ctx, scene, prompt, images: list[bytes]) -> tuple[int, dict]:
@@ -96,8 +127,12 @@ def run(ctx):
             ctx.log.emit("08c_imagery", "cache_hit", f"Scene {f['scene']}: reused the image made for an unchanged scene.")
             continue
         for attempt in range(1, 4):
-            imgs = prov[1](prompt, n)
-            ctx.charge("08c_imagery", prov[0], len(imgs), ctx.prices["image_each"], f"scene {f['scene']}")
+            try:
+                used, imgs = generate(ctx, prompt, n, f["scene"])
+            except Exception as e:
+                ctx.log.emit("08c_imagery", "fallback", f"Scene {f['scene']}: no image model worked ({type(e).__name__}); using a designed background.")
+                break
+            ctx.charge("08c_imagery", used, len(imgs), ctx.prices["image_each"], f"scene {f['scene']}")
             idx, rep = critic_pick(ctx, f, prompt, imgs)
             if idx >= 0:
                 p = cache_put(key, ".png", imgs[idx])
@@ -107,6 +142,8 @@ def run(ctx):
                 break
             ctx.log.emit("08c_imagery", "check_fail", f"Scene {f['scene']}: the critic rejected all {len(imgs)} images (attempt {attempt}).", rep)
         else:
+            f["scene_type"] = "kinetic_type"
+        if not f.get("image") and f.get("scene_type") in NEEDS_IMAGE:
             f["scene_type"] = "kinetic_type"
             ctx.log.emit("08c_imagery", "rewind", f"Scene {f['scene']}: no image passed after 3 tries; switching to kinetic type.")
     if tools.get("motion", "none") != "none":
