@@ -52,3 +52,9 @@ def test_step_labels_in_words_are_not_statistics():
     import importlib
     c = importlib.import_module("agent.07_verify.checks")
     assert c.numbers_in("Step two of four: let something change.") == set()
+
+
+def test_approval_event_type_is_allowed(tmp_path):
+    from agent.events import EventLog
+    log = EventLog(tmp_path, "r_t")
+    assert log.emit("orchestrator", "approval_requested", "Waiting for a person.")["type"] == "approval_requested"

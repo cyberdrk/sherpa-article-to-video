@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 TYPES = {"run_start", "stage_start", "decision", "check_pass", "check_fail", "repair", "rewind",
-         "fallback", "cache_hit", "artifact", "hold", "stage_end", "run_end"}
+         "fallback", "cache_hit", "artifact", "hold", "stage_end", "run_end", "approval_requested"}
 
 
 class EventLog:
