@@ -1,13 +1,30 @@
 # Format routing. Read time is the article's own label.
-explainer: {read_min: [4, 11]}
+# Updated 3 Dec after Balaji's reply:
+#   - "3-4 minutes for most articles. If something merits a longer one we can do it.
+#      If something is shorter we can also do that."
+#   - "I don't think we need to combine short ones. If it's so short then maybe it doesn't
+#      merit a video. We could just keep an image there instead" (out of scope).
+#   - "Each module has a different video requirement. Some would be shorter, some longer."
+image_only: {read_min_at_most: 2, note: "too short to merit a video; an image instead (out of scope for this assignment)"}
+explainer: {read_min: [3, 11]}
 long_chaptered: {read_min_at_least: 12, when: "one arc", max_runtime_s: 420}
 two_part: {read_min_at_least: 12, when: "two natural halves", split_hint_field: split_at}
-club: {read_min_at_most: 3}
-clubs:
-  club_a_trust_and_help: [stay-safe, who-helps-you]
-  club_b_after_you_apply: [how-we-evaluate-gold-applications, what-happens-after-you-apply, pocket-fm-contract-faqs]
+
+# Runtime band per module (topic). Claude's proposal from read times and article type;
+# Balaji confirmed modules differ but did not give numbers. Within a band, shorter reads
+# sit at the low end and longer reads at the high end.
+module_profiles:
+  getting-started:     {runtime_s: [120, 210], why: "product how-to: short and practical"}
+  plan-your-story:     {runtime_s: [180, 240], why: "craft method"}
+  write-your-episodes: {runtime_s: [180, 240], why: "craft method"}
+  build-characters:    {runtime_s: [180, 270], why: "craft with case studies"}
+  grow-your-audience:  {runtime_s: [150, 240], why: "how the platform works"}
+  earn:                {runtime_s: [120, 210], why: "money and procedure: crisp, every figure exact"}
+  genre-guides:        {runtime_s: [180, 270], why: "playbooks with excerpts"}
+  learn-from-the-hits: {runtime_s: [240, 360], why: "case studies told as a story: longer merited"}
+default_profile: {runtime_s: [180, 240]}
+
 overrides:
-  how-to-earn-on-pocket-fm: explainer      # 3 min but money; a video of its own
   my-vampire-system: two_part
   cliffhangers: long_chaptered
 # Test fixtures only: the tiny test article cannot fill 3 minutes.

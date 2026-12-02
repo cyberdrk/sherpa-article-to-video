@@ -47,8 +47,22 @@ def test_routing_matches_inventory():
     routing = load_yaml("routing.yaml")
     rows = list(csv.DictReader(open(ROOT / "data" / "inventory.csv")))
     assert len(rows) == 58
-    want = {"explainer": "explainer", "clubbed video": "club", "two-part explainer": {"two_part", "long_chaptered"}}
+    want = {"explainer": "explainer", "image only": "image_only", "two-part explainer": {"two_part", "long_chaptered"}}
     for r in rows:
         fmt, _ = route.route(r["slug"], int(r["read_min"]), routing)
         exp = want[r["format"]]
         assert fmt in (exp if isinstance(exp, set) else {exp}), (r["slug"], fmt, r["format"])
+
+
+def test_runtime_band_by_module():
+    routing = load_yaml("routing.yaml")
+    assert route.runtime_band("explainer", "earn", 4, routing)[1] <= 210
+    lo, hi = route.runtime_band("explainer", "learn-from-the-hits", 11, routing)
+    assert hi > 300
+    assert route.runtime_band("long_chaptered", "write-your-episodes", 12, routing) == [240, 420]
+
+
+def test_short_reads_get_an_image_not_a_club():
+    routing = load_yaml("routing.yaml")
+    assert route.route("stay-safe", 2, routing)[0] == "image_only"
+    assert route.route("who-helps-you", 3, routing)[0] == "explainer"

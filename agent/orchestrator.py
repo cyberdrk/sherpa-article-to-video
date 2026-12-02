@@ -5,9 +5,48 @@ the rules files are fingerprinted at the start and checked at the end.
 """
 from __future__ import annotations
 import importlib, json, os, subprocess, time, traceback
+from pathlib import Path
 
 from .core import Hold, RunContext, StageFailed, rules_fingerprint, val
 from .llm import HandoffPending
+
+
+class ApprovalPending(Exception):
+    """A human approval gate is waiting. Balaji, 3 Dec: happy to have critical stages
+    reviewed by a person, especially where it saves wasted expense."""
+    def __init__(self, gate: dict):
+        super().__init__(gate["id"])
+        self.gate = gate
+
+
+def _gates(ctx: RunContext) -> list[dict]:
+    ap = ctx.brief.get("approvals", {})
+    mode = os.environ.get("APPROVALS") or val(ap.get("mode", {"value": "auto"}))
+    return [] if mode == "auto" else ap.get("gates", [])
+
+
+def _gate_applies(ctx: RunContext, gate: dict) -> bool:
+    if gate.get("when") == "money_article":
+        try:
+            return bool(ctx.read_json("03_route", "route.json").get("money_article"))
+        except FileNotFoundError:
+            return False
+    return True
+
+
+def _approval(ctx: RunContext, gate_id: str) -> dict | None:
+    f = ctx.run_dir / "approvals" / f"{gate_id}.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def approve(run_id: str, gate_id: str, approved: bool = True, note: str = "", by: str = "reviewer") -> Path:
+    from .core import ROOT
+    d = ROOT / "runs" / run_id / "approvals"
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / f"{gate_id}.json"
+    f.write_text(json.dumps({"gate": gate_id, "approved": approved, "note": note, "by": by,
+                             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=2))
+    return f
 
 ORDER = ["01_fetch", "02_structure", "03_route", "04_extract", "05_plan", "06_screenplay", "07_verify",
          "08_storyboard", "08b_capture", "08c_imagery", "09_voice", "10_render", "11_master",
@@ -43,9 +82,36 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
              {"url": url, "stack": ctx.stack, "model_mode": ctx.model_mode, "rules": rules})
     order = ORDER if not until else ORDER[:ORDER.index(until) + 1]
     i, rewinds, t0 = 0, 0, time.time()
+    prev = ctx.run_dir / "status.json"
+    if prev.exists():
+        st = json.loads(prev.read_text())
+        if st.get("status") == "awaiting_approval" and st.get("resume_at") in order:
+            i = order.index(st["resume_at"])
+            log.emit("orchestrator", "decision", f"Resuming at {st['resume_at']} after the approval step.", st)
     try:
         while i < len(order):
             name = order[i]
+            for gate in _gates(ctx):
+                if gate.get("before") != name or not _gate_applies(ctx, gate):
+                    continue
+                ok = _approval(ctx, gate["id"])
+                if ok is None:
+                    raise ApprovalPending(gate)
+                if not ok.get("approved"):
+                    rewinds += 1
+                    if rewinds > max_rewinds:
+                        raise Hold(f"Sent back by the reviewer {rewinds - 1} times already; holding.")
+                    note = ok.get("note", "")
+                    log.emit(name, "rewind", f"The reviewer sent it back: {note or 'no note'}. Going back to 06_screenplay.",
+                             {"gate": gate["id"], "note": note})
+                    ctx.state.setdefault("rewind_notes", {})["06_screenplay"] = {"from": gate["id"], "reason": note}
+                    (ctx.run_dir / "approvals" / f"{gate['id']}.json").unlink()
+                    i = order.index("06_screenplay")
+                    break
+                log.emit(name, "decision", f"Approved by {ok.get('by', 'reviewer')} at the '{gate['id']}' step."
+                         + (f" Note: {ok['note']}" if ok.get("note") else ""), {"gate": gate["id"]})
+            if order[i] != name:
+                continue
             if (time.time() - t0) / 60 > max_minutes:
                 raise Hold(f"The run passed its {max_minutes}-minute budget.")
             mod = _stage(name)
@@ -54,6 +120,11 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
                 mod.run(ctx)
                 log.emit(name, "stage_end", f"{name} done.", {"cost_so_far": ctx.total_cost()})
                 i += 1
+                if name == "03_route" and ctx.read_json("03_route", "route.json")["format"] == "image_only":
+                    log.emit("orchestrator", "run_end", "Stopped: this article is too short to merit a video. An image is recommended instead.",
+                             {"status": "image_only"})
+                    _write_status(ctx, "image_only", "too short to merit a video")
+                    return ctx
             except StageFailed as f:
                 if name == "07_verify" and f.scenes and not f.rewind_to:
                     _repair_loop(ctx, f)          # rewrites only failing scenes, re-verifies
@@ -89,6 +160,13 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
                  {"status": "done", "cost_usd": ctx.total_cost(), "repairs": ctx.state.get("repairs", 0),
                   "rewinds": rewinds})
         _write_status(ctx, "done")
+    except ApprovalPending as ap:
+        g = ap.gate
+        log.emit("orchestrator", "approval_requested",
+                 f"Waiting for a person to approve: {g.get('why', g['id'])}",
+                 {"gate": g["id"], "before": g["before"], "cost_so_far": ctx.total_cost(),
+                  "how": f"python -m agent approve {ctx.run_id} {g['id']}  (or --reject 'note')"})
+        _write_status(ctx, "awaiting_approval", g["id"], resume_at=g["before"])
     except HandoffPending as hp:
         log.emit("orchestrator", "decision", f"Paused: {hp} Re-run with the same run id once it is answered.",
                  {"handoff_dir": str(ctx.run_dir / 'handoff')})
@@ -118,9 +196,9 @@ def _repair_loop(ctx: RunContext, failure: StageFailed):
     raise Hold(f"Scene(s) {f.scenes} still fail after {limit} repairs: {f}")
 
 
-def _write_status(ctx: RunContext, status: str, reason: str = ""):
+def _write_status(ctx: RunContext, status: str, reason: str = "", resume_at: str | None = None):
     (ctx.run_dir / "status.json").write_text(json.dumps(
-        {"run": ctx.run_id, "url": ctx.url, "status": status, "reason": reason,
+        {"run": ctx.run_id, "url": ctx.url, "status": status, "reason": reason, "resume_at": resume_at,
          "cost_usd": ctx.total_cost(), "stack": ctx.stack, "model_mode": ctx.model_mode}, indent=2))
 
 

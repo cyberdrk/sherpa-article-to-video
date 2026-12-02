@@ -2,13 +2,15 @@
 # Each value carries: source (article | balaji | audience | reference | judgement | dipti),
 # owner (dipti | claude | measured) and the date it was set. Change a value here and every
 # future video changes. Rules files are hashed at run start; a run whose rules change mid-run is invalid.
-version: 5.1
-updated: 2026-12-03
+version: 5.2
+updated: 2026-12-03   # 5.2: Balaji's answers of 3 Dec applied
 owner_content: content-team          # GitHub assignee for held articles (a person outside the pipeline)
 
 format:
   aspect: {value: "16:9", source: dipti, owner: dipti, note: "verticals rebuilt from scenes, never cropped"}
-  runtime_s: {value: [180, 240], source: balaji, owner: dipti, note: "email asks for 3 to 4 minutes"}
+  runtime_s: {value: [180, 240], source: balaji, owner: dipti, note: "3-4 min for most; per-module bands in routing.yaml; longer or shorter where merited (Balaji 3 Dec)"}
+  short_articles: {value: "no clubbing; reads of 2 minutes or less get an image instead (out of scope)", source: balaji, owner: dipti}
+  scope: {value: "five samples, plus the ability to run any academy article on demand; not all 58", source: balaji, owner: dipti}
   long_chaptered_max_s: {value: 420, source: dipti, owner: dipti, note: "12+ minute reads with one arc"}
   fps: {value: 30, source: judgement, owner: claude}
   resolution: {value: [1920, 1080], source: judgement, owner: claude}
@@ -47,13 +49,14 @@ picture:
   mocked_screens: {value: false, source: dipti, owner: dipti}
 
 sound:
+  music_source: {value: "our pick: Eleven Music (licensed for commercial use); a licensed library as fallback", source: balaji, owner: dipti, note: "Balaji 3 Dec: pick anything relevant"}
   music_under_vo: {value: "throughout, ducked", source: reference, owner: measured}
   sfx: {value: "one at each section change and on story beats; no constant swishes", source: reference, owner: measured}
   loudness_lufs: {value: -14, source: judgement, owner: claude, note: "platform standard, not measured from a reference"}
   true_peak_dbtp: {value: -1, source: judgement, owner: claude}
 
 voice:
-  premium: {value: "elevenlabs:eleven_v4", source: dipti, owner: dipti}
+  premium: {value: "elevenlabs:eleven_v4", source: balaji, owner: dipti, note: "Balaji 3 Dec: indifferent to the voice; any professional-sounding voice. Our pick."}
   lean: {value: "kokoro:af_heart", source: dipti, owner: dipti}
   calibrated_speed: {value: null, source: measured, owner: measured, note: "set by stage 09a on first run"}
 
@@ -75,3 +78,23 @@ recovery:
   repairs_per_scene: {value: 5, source: judgement, owner: claude}
   rewinds_per_run: {value: 3, source: judgement, owner: claude}
   run_minutes_max: {value: 45, source: judgement, owner: claude}
+
+brand:
+  logo: {value: "the Sherpa logo, downloaded from sherpa.pocketfm.com during the fetch; the only brand asset used", source: balaji, owner: dipti, note: "Balaji 3 Dec: the brand kit is licensed and cannot be shared; do not solve for it"}
+  palette_and_type: {value: "our own (style_bible.yaml), not Pocket FM's licensed brand kit", source: balaji, owner: dipti}
+
+audience:
+  language: {value: "English only", source: balaji, owner: dipti, note: "Balaji 3 Dec: English-speaking audience is the priority; languages are not built for this assignment"}
+
+source_of_truth:
+  article: {value: "the article is the source of truth", source: balaji, owner: dipti}
+  report_typos: {value: true, source: balaji, owner: dipti, note: "Balaji 3 Dec: 'unless you find a typo, then let me know'. Stage 13 writes content_notes.md: typos and cross-article conflicts, never auto-corrected"}
+  internal_feed: {value: "not available to us; scrape the public pages", source: balaji, owner: dipti, note: "raw article files exist internally but cannot be shared; 01_fetch keeps an adapter seam for them"}
+
+approvals:   # Balaji 3 Dec: "very happy to have this reviewed by a human, especially if it will save unnecessary or wasted expenses"
+  mode: {value: required, options: [required, auto], source: balaji, owner: dipti, note: "APPROVALS=auto for unattended or demo runs"}
+  gates:
+    - {id: script_and_storyboard, before: 08b_capture, why: "approve the screenplay and storyboard before paying for screens, images, voice, music and render: the last cheap point to change your mind"}
+    - {id: money_facts, before: 08b_capture, when: money_article, why: "Earn and contract videos: a person confirms every figure against the article"}
+    - {id: final_cut, before: 13_library, why: "watch the finished video before it is published"}
+

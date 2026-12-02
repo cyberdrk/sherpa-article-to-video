@@ -37,6 +37,22 @@ async () => {
 """
 
 
+LOGO = ROOT / "data" / "brand" / "sherpa_logo.png"
+
+
+def _save_logo(pg) -> None:
+    """Balaji, 3 Dec: the brand kit is licensed; use only the Sherpa logo from the website.
+    Captured once from the page header and reused on every end card."""
+    if LOGO.exists():
+        return
+    try:
+        el = pg.locator('a[href="/dashboard"] img, a[href="/dashboard"] svg, header img').first
+        LOGO.parent.mkdir(parents=True, exist_ok=True)
+        el.screenshot(path=str(LOGO), omit_background=True, timeout=5000)
+    except Exception:
+        pass   # not fatal: the end card falls back to the words "Sherpa by Pocket FM"
+
+
 def fetch_playwright(url: str) -> dict:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -45,6 +61,7 @@ def fetch_playwright(url: str) -> dict:
         pg.goto(url, wait_until="networkidle", timeout=60000)
         pg.wait_for_selector("article, main", timeout=20000)
         data = pg.evaluate(JS_PANELS)
+        _save_logo(pg)
         b.close()
     data["source"] = "playwright"
     return data
