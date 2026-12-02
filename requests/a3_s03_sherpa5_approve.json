@@ -1,0 +1,2 @@
+{"url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes", "stack": "premium", "mode": "api", "run_id": "s03_sherpa5", "approvals": "required",
+ "approve": [{"gate": "script_and_storyboard", "approved": true, "by": "dipti (delegated)", "note": "A clear first-session map. Thresholds match the article."}]}
