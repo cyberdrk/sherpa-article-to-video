@@ -1,0 +1,19 @@
+```json
+{"frames": [
+  {"scene": 1, "scene_type": "cold_open", "image_prompt": "A cinematic digital painting of a quiet writer's desk late at night. A single brass lamp casts warm rim light across scattered notebooks, a cooling mug and an open laptop. The laptop screen is a soft abstract glow. Deep night-blue shadows fill the room, with dusk tones through a window behind. Painterly texture, intimate and calm. No people visible, no text, no logos.", "highlight": "50,000", "transition": "cut", "camera": "slow push", "sherpa_page": null},
+  {"scene": 2, "scene_type": "step_card", "image_prompt": null, "highlight": "Approved, ongoing", "transition": "cut", "camera": "static", "sherpa_page": null},
+  {"scene": 3, "scene_type": "sherpa_screen", "image_prompt": null, "highlight": "eligible", "transition": "crossfade", "camera": "slow push", "sherpa_page": "series"},
+  {"scene": 4, "scene_type": "step_card", "image_prompt": null, "highlight": "1/3", "transition": "cut", "camera": "static", "sherpa_page": null},
+  {"scene": 5, "scene_type": "motion_shot", "image_prompt": "A cinematic digital painting of three small glass lanterns resting in a row on a dark wooden desk at dusk. Only the first lantern glows warm gold; the other two are unlit. Beside them lies a fountain pen catching warm rim light. A deep night ground fades to soft amber. Painterly texture, hopeful mood. No text, no logos.", "highlight": "Your words", "transition": "crossfade", "camera": "drift left", "sherpa_page": null},
+  {"scene": 6, "scene_type": "step_card", "image_prompt": null, "highlight": "wow factor", "transition": "cut", "camera": "static", "sherpa_page": null},
+  {"scene": 7, "scene_type": "before_after", "image_prompt": "A cinematic digital painting split into two halves. On one side, a small vintage film projector throws a short, bright beam of warm light into the dark, compact and inviting. On the other side, an endless parchment scroll unrolls off a desk and pools on the floor, heavy and dim. Dusk tones, warm rim light, painterly texture. No writing on the scroll, no text, no logos.", "highlight": "trailer", "transition": "cut", "camera": "drift left", "sherpa_page": null},
+  {"scene": 8, "scene_type": "kinetic_type", "image_prompt": null, "highlight": "All required", "transition": "crossfade", "camera": "static", "sherpa_page": null},
+  {"scene": 9, "scene_type": "step_card", "image_prompt": null, "highlight": "Premise", "transition": "cut", "camera": "static", "sherpa_page": null},
+  {"scene": 10, "scene_type": "diagram", "image_prompt": null, "highlight": "clean record", "transition": "crossfade", "camera": "slow push", "sherpa_page": null},
+  {"scene": 11, "scene_type": "step_card", "image_prompt": null, "highlight": "Red", "transition": "cut", "camera": "static", "sherpa_page": null},
+  {"scene": 12, "scene_type": "kinetic_type", "image_prompt": null, "highlight": "Submit", "transition": "crossfade", "camera": "static", "sherpa_page": null},
+  {"scene": 13, "scene_type": "step_card", "image_prompt": null, "highlight": "15 days", "transition": "cut", "camera": "static", "sherpa_page": null},
+  {"scene": 14, "scene_type": "sherpa_screen", "image_prompt": null, "highlight": "Read the note", "transition": "crossfade", "camera": "slow push", "sherpa_page": "series"},
+  {"scene": 15, "scene_type": "end_card", "image_prompt": "A cinematic digital painting returning to the late-night writer's desk. The brass lamp is still glowing, and a hand reaches gently toward a phone that lies face-up with a soft, abstract screen glow. The hand is anonymous and shown only from the wrist. Warm rim light against a deep night ground, dusk tones, painterly texture, a quiet sense of resolve. No readable screen, no text, no logos.", "highlight": "contract card", "transition": "crossfade", "camera": "slow push", "sherpa_page": null}
+]}
+```

@@ -1,0 +1,74 @@
+```json
+{
+  "core_idea": "Once your story reaches 50,000 words, you can apply for a Gold contract by opening it in Sherpa, selecting Apply for contract and completing a seven-field form that editors read alongside your published story. They aim to reply within 15 days, and you should keep publishing while you wait.",
+  "key_points": [
+    {"text": "Reaching 50,000 words unlocks the Gold contract application. You start it by opening the story in Sherpa and selecting Apply for contract.", "cites": ["b02", "b07", "b17", "b27"]},
+    {"text": "A story can apply if it is approved and still ongoing on Pocket FM, has at least 50,000 words and isn't signed with another platform. Completed stories can't apply.", "cites": ["b12", "b13"]},
+    {"text": "Each story gets three application attempts, so it pays to get the first one right.", "cites": ["b14", "b29", "b46", "b52"]},
+    {"text": "You can apply at 50,000 words, at 80,000 or later, whenever you feel ready.", "cites": ["b14"]},
+    {"text": "Editors look for: at least 50,000 words, listeners who keep coming back (passing internal retention benchmarks), a strong premise in a genre Pocket FM listeners enjoy, a consistent posting cadence, episodes that generally run 8 to 12 minutes, a story that's yours to sign (not contracted elsewhere, copied or plagiarized), and a clean author track record.", "cites": ["b08", "b17"]},
+    {"text": "Word count, retention and episode length come straight from the published story. The form is where you make the case for the rest in your own words.", "cites": ["b18"]},
+    {"text": "Editors read the form alongside the story you've published, so make it count.", "cites": ["b08"]},
+    {"text": "The form has seven required fields, each marked with an asterisk.", "cites": ["b08", "b31", "b56"]},
+    {"text": "Complete the application yourself and avoid AI-generated content. Editors want to hear you, not a tool.", "cites": ["b22", "b29"]},
+    {"text": "Think of the application as a trailer: in one minute, a busy editor should know why listeners will love your story.", "cites": ["b23", "b24"]},
+    {"text": "Short, specific answers work best. If an editor can already hear the show from your outline, you've done the job.", "cites": ["b33"]},
+    {"text": "While the story is under review it shows Gold contract review in progress. Reviews can take up to 15 days.", "cites": ["b39"]},
+    {"text": "Keep publishing. Editors give more weight to writers who publish steadily, before and after they apply.", "cites": ["b08", "b40", "b53"]},
+    {"text": "Only one application per story can be open at a time. You can't send another until you get a reply.", "cites": ["b40"]},
+    {"text": "Every decision, yes or no, comes with an editor's note explaining why.", "cites": ["b40", "b52"]},
+    {"text": "If approved, the story card shows Congratulations, your Gold contract is ready! and you select Sign contract.", "cites": ["b42"]},
+    {"text": "If not approved, the card shows how many attempts are left. You select Review feedback to read the Note from the editor, then Reapply after making changes.", "cites": ["b44", "b45", "b59", "b60"]},
+    {"text": "Reaching 50,000 words means you can apply. It doesn't guarantee a contract.", "cites": ["b47"]},
+    {"text": "Gold is step 2 of a three-step path. Step 3 is an invitation to the upgraded Platinum contract for audio series with the strongest listener retention.", "cites": ["b51", "b52", "b53"]}
+  ],
+  "steps": [
+    {"name": "Step 1: Select Apply for contract", "text": "Open your story in Sherpa. When it's eligible, the contract card on the story shows Apply for contract. Select it to open the application.", "cites": ["b26", "b27", "b49", "b54"]},
+    {"name": "Step 2: Check the top of the form", "text": "The form opens as Gold contract application. A badge such as 1/3 APPLICATION ATTEMPT shows which of your three attempts this is. Below it you'll see when your answers were last saved, and the reminder to write the application yourself.", "cites": ["b28", "b29", "b55"]},
+    {"name": "Step 3: Fill in every field", "text": "Complete all seven required fields: Email, Story outline, Main character, Book's wow factor, Release Frequency, Estimated length, and Have you posted it on other platforms?", "cites": ["b30", "b31", "b32", "b56"]},
+    {"name": "Step 4: Check your answers, then select Submit", "text": "Reread your answers and check they match your published story. Empty or too-short required fields are flagged in red with what's missing. Select Submit when ready, or Cancel to step away.", "cites": ["b34", "b35", "b55"]},
+    {"name": "Step 5: Confirm your application is in", "text": "You'll see Application submitted. Select Continue writing to return to your story.", "cites": ["b36", "b37", "b57"]}
+  ],
+  "examples": [
+    {"text": "Attempt badge next to the form title: 1/3 APPLICATION ATTEMPT.", "cites": ["b29"], "illustrative": false, "show": "", "sensitive": false},
+    {"text": "Release Frequency dropdown option example: \"Updates 1-3 days a week\".", "cites": ["b32"], "illustrative": false, "show": "", "sensitive": false},
+    {"text": "Estimated length dropdown option example: \"Less than 100 chapters\".", "cites": ["b32"], "illustrative": false, "show": "", "sensitive": false},
+    {"text": "Quote: \"If we have to read your whole show to understand your application, the application isn't doing its job.\"", "cites": ["b23"], "illustrative": false, "show": "", "sensitive": false}
+  ],
+  "claims": [
+    {"text": "Once your story reaches 50,000 words, you're ready to apply for a Gold contract.", "cites": ["b02", "b07"], "certainty": "conditional", "risk": "policy"},
+    {"text": "A story can apply only if it is approved and still ongoing on Pocket FM, has at least 50,000 words and isn't signed with another platform. Completed stories can't apply.", "cites": ["b12", "b13"], "certainty": "conditional", "risk": "policy"},
+    {"text": "Each story gets three application attempts.", "cites": ["b14", "b46", "b52"], "certainty": "stated", "risk": "policy"},
+    {"text": "If declined, you can revise and apply again right away, as long as you have attempts left.", "cites": ["b46"], "certainty": "conditional", "risk": "policy"},
+    {"text": "You can't send another application for the same story until editors reply.", "cites": ["b40"], "certainty": "stated", "risk": "policy"},
+    {"text": "Stories must pass internal retention benchmarks.", "cites": ["b17"], "certainty": "stated", "risk": "policy"},
+    {"text": "Episodes generally run 8 to 12 minutes.", "cites": ["b17"], "certainty": "stated", "risk": "craft"},
+    {"text": "Gold is only for stories that haven't been contracted elsewhere and aren't copied or plagiarized.", "cites": ["b17", "b32"], "certainty": "stated", "risk": "policy"},
+    {"text": "Field limits: Email up to 60 characters. Story outline, Main character and Book's wow factor each at least 100 and up to 3,500 characters.", "cites": ["b32"], "certainty": "stated", "risk": "policy"},
+    {"text": "Editors aim to reply within 15 days. Reviews can take up to 15 days.", "cites": ["b08", "b39", "b51", "b57"], "certainty": "stated", "risk": "policy"},
+    {"text": "Editors give more weight to writers who publish steadily, before and after they apply.", "cites": ["b40"], "certainty": "stated", "risk": "craft"},
+    {"text": "Every decision comes with an editor's note explaining why.", "cites": ["b40"], "certainty": "stated", "risk": "policy"},
+    {"text": "Once approved, Gold benefits kick in.", "cites": ["b52"], "certainty": "conditional", "risk": "money"},
+    {"text": "Audio series with the strongest listener retention are invited to the upgraded Platinum contract.", "cites": ["b53"], "certainty": "stated", "risk": "money"},
+    {"text": "Reaching 50,000 words doesn't guarantee a contract.", "cites": ["b47"], "certainty": "stated", "risk": "policy"}
+  ],
+  "disclaimers": [
+    {"text": "These are the standards the editorial team uses for Gold today. They may change over time.", "cites": ["b16"]},
+    {"text": "Reaching 50,000 words means you can apply. It doesn't guarantee a contract.", "cites": ["b47"]}
+  ],
+  "uncertainties": [
+    "b09 ('The path from Sherpa's Earnings page', flagged money) and b10 ('Step 3 of 3. Get invited to Platinum') appear out of place near the top of the article, with no surrounding context.",
+    "The reply timing is worded differently across blocks: 'aim to reply within 15 days' (b08), 'reply within 15 days' (b51), 'We'll share our decision within 15 days' (b57) and 'can take up to 15 days' (b39). It is unclear whether 15 days is a target or a guarantee.",
+    "b27 mentions a '100,000-word reminder' and links to other articles, but this article doesn't explain what the reminder is.",
+    "The internal retention benchmarks (b17, b32) are not specified.",
+    "'A clean author track record' (b17) is not defined.",
+    "Gold benefits (b52) and Platinum contract terms or invitation criteria beyond 'strongest listener retention' (b53) are not described.",
+    "The article doesn't say what happens after all three attempts are used (b14, b46).",
+    "The eligibility wording differs: 'isn't signed with another platform' (b13), 'hasn't been contracted elsewhere' (b17, b32), and the form question 'Have you posted it on other platforms?' (b32). It is unclear whether answering Yes (posted but not contracted) disqualifies a story.",
+    "Only one example option is given for each of the Release Frequency and Estimated length dropdowns (b32). The full option lists aren't shown.",
+    "The image block (b50) has no content. The tabs describe 7 screens (b54–b60), while the text describes 5 steps (b26–b37).",
+    "b14 is flagged money, but its only money-like wording is the figurative 'it pays to get the first one right'.",
+    "The quote in b23 has no stated attribution."
+  ]
+}
+```

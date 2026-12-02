@@ -1,0 +1,320 @@
+{
+  "title": "How do I apply for a Gold contract?",
+  "chapters": [
+    {
+      "title": "Select Apply for contract",
+      "scene": 2
+    },
+    {
+      "title": "Check the form's top",
+      "scene": 4
+    },
+    {
+      "title": "Fill all seven fields",
+      "scene": 6
+    },
+    {
+      "title": "What editors look for",
+      "scene": 9
+    },
+    {
+      "title": "Check, then Submit",
+      "scene": 11
+    },
+    {
+      "title": "Submit, then keep publishing",
+      "scene": 13
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "chapter": "Intro",
+      "vo": "Your story just reached 50,000 words. Now you wonder: how do I apply for a Gold contract?",
+      "on_screen": "50,000 words. What comes next?",
+      "visual_note": "Late-night desk, lamp on. A word counter in a writing app ticks up and stops at 50,000.",
+      "bgm": "Soft, warm piano, low and calm",
+      "sfx": "Gentle chime as the counter stops",
+      "cites": [
+        "b01",
+        "b02"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 2,
+      "role": "step",
+      "chapter": "Select Apply for contract",
+      "vo": "Open your story in Sherpa. When it's eligible, the contract card shows Apply for contract. Eligible means approved, ongoing, and not signed elsewhere. You need at least 50,000 words. Completed stories can't apply. You can apply at 50,000 words, at 80,000, or later. Apply whenever you feel ready. Reaching 50,000 words doesn't guarantee a contract.",
+      "on_screen": "Approved, ongoing, 50,000+ words, not signed elsewhere",
+      "visual_note": "Phone mockup of Sherpa. The story page opens, and the contract card is highlighted with an Apply for contract button. A three-item checklist appears beside it.",
+      "bgm": "Piano continues, light pulse enters",
+      "sfx": "Soft tap on the button",
+      "cites": [
+        "b02",
+        "b13",
+        "b14",
+        "b27",
+        "b47",
+        "b54"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 3,
+      "role": "recap",
+      "chapter": "Select Apply for contract",
+      "vo": "So: check the card, then select Apply for contract.",
+      "on_screen": "Button showing? You're eligible.",
+      "visual_note": "Close-up of the contract card button glowing once.",
+      "bgm": "Hold",
+      "sfx": "",
+      "cites": [
+        "b27"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 4,
+      "role": "step",
+      "chapter": "Check the form's top",
+      "vo": "The form opens as Gold contract application. A badge shows which of your three attempts this is. So get the first one right. A reminder asks you to write it yourself. Editors want to hear you, not a tool.",
+      "on_screen": "Badge: 1/3 APPLICATION ATTEMPT",
+      "visual_note": "Top of the form on a phone. Zoom on the badge next to the title, then on the last-saved line and the write-it-yourself reminder below.",
+      "bgm": "Steady, unhurried",
+      "sfx": "Light paper rustle",
+      "cites": [
+        "b14",
+        "b22",
+        "b29",
+        "b55"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 5,
+      "role": "recap",
+      "chapter": "Check the form's top",
+      "vo": "So: mind your attempts, and use your own voice.",
+      "on_screen": "Three tries. Your words only.",
+      "visual_note": "Three small circles appear, the first one filled. A pen icon replaces a robot icon.",
+      "bgm": "Hold",
+      "sfx": "",
+      "cites": [
+        "b14",
+        "b22"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 6,
+      "role": "step",
+      "chapter": "Fill all seven fields",
+      "vo": "Next, fill in all seven fields. Editors read the form alongside your published story. So make every answer count.",
+      "on_screen": "Email, outline, character, wow factor, frequency, length, other platforms",
+      "visual_note": "The full form scrolls slowly. Each of the seven field labels lights up with its red asterisk.",
+      "bgm": "Gentle build",
+      "sfx": "Soft tick per field",
+      "cites": [
+        "b08",
+        "b31",
+        "b32",
+        "b56"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 7,
+      "role": "example",
+      "chapter": "Fill all seven fields",
+      "vo": "Think of it as a trailer. In one minute, a busy editor should know your story. If they must read your whole show, then \"the application isn’t doing its job.\" Short, specific answers work best.",
+      "on_screen": "A trailer, not the whole show",
+      "visual_note": "Dropdowns open as examples. Release Frequency shows Updates 1-3 days a week. Estimated length shows Less than 100 chapters. Then a short film-trailer frame plays beside a long scroll of text.",
+      "bgm": "Light, a little lift",
+      "sfx": "Projector click",
+      "cites": [
+        "b23",
+        "b24",
+        "b32",
+        "b33"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 8,
+      "role": "recap",
+      "chapter": "Fill all seven fields",
+      "vo": "So: seven fields, each short and specific.",
+      "on_screen": "All required. Keep them tight.",
+      "visual_note": "The seven fields collapse into a neat checklist, all ticked.",
+      "bgm": "Hold",
+      "sfx": "",
+      "cites": [
+        "b31",
+        "b33"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 9,
+      "role": "step",
+      "chapter": "What editors look for",
+      "vo": "Editors look for a strong premise in a genre listeners enjoy. They want steady posting, and listeners who keep coming back. Episodes generally run 8 to 12 minutes. The story must be yours, never copied. Your author track record should be clean. These standards may change over time, and your contract governs.",
+      "on_screen": "Premise, steady posting, 8 to 12 minute episodes",
+      "visual_note": "An editor's checklist fills in line by line. Icons: a lightbulb for premise, a calendar for posting, headphones for returning listeners, a clock for episode length, a shield for ownership.",
+      "bgm": "Calm, focused",
+      "sfx": "Pen tick per item",
+      "cites": [
+        "b08",
+        "b16",
+        "b17",
+        "b18"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 10,
+      "role": "recap",
+      "chapter": "What editors look for",
+      "vo": "So: premise, steady posting, and a story that's yours.",
+      "on_screen": "Strong story, steady pace, clean record",
+      "visual_note": "The checklist shrinks to three bold ticks.",
+      "bgm": "Hold",
+      "sfx": "",
+      "cites": [
+        "b17"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 11,
+      "role": "step",
+      "chapter": "Check, then Submit",
+      "vo": "Read your answers once more. Check they match your published story. An empty or short field is flagged in red. When it looks right, select Submit.",
+      "on_screen": "Red means missing or too short",
+      "visual_note": "Split screen: the form on one side, the published story on the other. One field turns red with a short message, gets filled in, and turns normal. The Submit button is tapped.",
+      "bgm": "Quiet, careful",
+      "sfx": "Soft alert, then a confirm click",
+      "cites": [
+        "b35",
+        "b55"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 12,
+      "role": "recap",
+      "chapter": "Check, then Submit",
+      "vo": "So: reread, fix anything red, then Submit.",
+      "on_screen": "Reread. Fix. Submit.",
+      "visual_note": "Three words appear in sequence, each with a small tick.",
+      "bgm": "Hold",
+      "sfx": "",
+      "cites": [
+        "b35"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 13,
+      "role": "step",
+      "chapter": "Submit, then keep publishing",
+      "vo": "You'll see Application submitted. Select Continue writing. Your story shows Gold contract review in progress. Editors aim to reply within 15 days. Keep publishing while you wait. Every decision comes with an editor's note. If it's a yes, select Sign contract. If not, select Review feedback. Revise, then select Reapply while attempts remain.",
+      "on_screen": "Reply aim: within 15 days",
+      "visual_note": "Confirmation screen, then the story card with the review-in-progress label. A calendar flips through days while new episodes stack up. The screen branches into two cards, one with Sign contract and one with Review feedback and Reapply.",
+      "bgm": "Warm, hopeful swell",
+      "sfx": "Envelope whoosh",
+      "cites": [
+        "b08",
+        "b37",
+        "b39",
+        "b40",
+        "b42",
+        "b44",
+        "b46",
+        "b57",
+        "b59"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 14,
+      "role": "recap",
+      "chapter": "Submit, then keep publishing",
+      "vo": "So: submit, keep publishing, and read your note.",
+      "on_screen": "Publish on. Read the note.",
+      "visual_note": "An editor's note card opens with a Got it button.",
+      "bgm": "Hold",
+      "sfx": "",
+      "cites": [
+        "b40",
+        "b45"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 15,
+      "role": "end",
+      "chapter": "Next step",
+      "vo": "Tonight, open your story in Sherpa. Does the contract card show Apply for contract?",
+      "on_screen": "Sherpa, your story, contract card",
+      "visual_note": "Back at the late-night desk. A hand picks up the phone and opens Sherpa. The contract card comes into view.",
+      "bgm": "Piano resolves softly",
+      "sfx": "",
+      "cites": [
+        "b27",
+        "b49"
+      ],
+      "illustrative": false
+    }
+  ],
+  "cut_log": [
+    {
+      "what": "Exact field character limits (Email up to 60; outline, character and wow factor 100 to 3,500 characters)",
+      "why": "Time. Chapter 5 covers the red flags, which tell writers when a field is too short."
+    },
+    {
+      "what": "Screen-by-screen walkthrough of approved and declined story cards",
+      "why": "Time. Only the key buttons are named: Sign contract, Review feedback, Reapply."
+    },
+    {
+      "what": "Gold as step 2 of a three-step path, and the Platinum invitation",
+      "why": "Relevance. It doesn't help the writer apply tonight."
+    },
+    {
+      "what": "Gold benefits",
+      "why": "Relevance. The article doesn't describe them."
+    },
+    {
+      "what": "100,000-word reminder and 150,000 link",
+      "why": "Relevance. They point to other articles and would add confusing numbers."
+    },
+    {
+      "what": "Earnings page and Step 3 of 3 fragments (b09, b10)",
+      "why": "Relevance. They have no context in this article."
+    },
+    {
+      "what": "The asterisk detail, the Cancel option, the one-open-application rule, and the line that steady writers get more weight",
+      "why": "Word budget. The voiceover had to stay under 377 words."
+    },
+    {
+      "what": "The line that the form makes the case for criteria not taken from the published story (b18)",
+      "why": "Word budget. Scene 6 keeps the core point that editors read the form alongside the story."
+    },
+    {
+      "what": "Hook line about going one screen at a time (b07)",
+      "why": "Word budget. It also gets the first step on screen sooner."
+    },
+    {
+      "what": "Words in b17 that are on the banned list (the word for opening up access, and the listener-return metric term)",
+      "why": "Banned words. They are paraphrased as listeners who keep coming back."
+    }
+  ],
+  "flags": [
+    "b16 is tagged disclaimer but says only that standards may change over time. Scene 9 adds 'your contract governs' to satisfy the rule. Please confirm this framing is acceptable, since the article does not say it.",
+    "b39 says reviews can take up to 15 days, and b08 says editors aim to reply within 15 days. The script uses 'aim to reply within 15 days'.",
+    "b14 is tagged money but holds no money figures. It is cited only for timing (80,000 words) and the three attempts.",
+    "The dropdown examples in scene 7 (Updates 1-3 days a week, Less than 100 chapters) are shown on screen only, not spoken. They are not flagged illustrative in the blocks."
+  ]
+}

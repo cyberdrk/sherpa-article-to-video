@@ -1,0 +1,133 @@
+{
+  "hook_question": "My story just reached 50,000 words. How do I apply for a Gold contract?",
+  "chapters": [
+    {
+      "title": "Select Apply for contract",
+      "point": "Once your story reaches 50,000 words, open it in Sherpa. If it is eligible, the contract card shows Apply for contract. Select it to open the application. A story is eligible if it is approved and still ongoing on Pocket FM, has at least 50,000 words and isn't signed with another platform. Completed stories can't apply. You can apply at 50,000 words, at 80,000 or later, whenever you feel ready. Reaching 50,000 words means you can apply. It doesn't guarantee a contract.",
+      "example": null,
+      "cites": [
+        "b02",
+        "b07",
+        "b12",
+        "b13",
+        "b14",
+        "b26",
+        "b27",
+        "b47",
+        "b49",
+        "b54"
+      ]
+    },
+    {
+      "title": "Check the form's top",
+      "point": "The form opens as Gold contract application. A badge shows which of your three attempts this is, so it pays to get the first one right. Below the badge you see when your answers were last saved, and a reminder to write the application yourself. Avoid AI-generated content. Editors want to hear you, not a tool.",
+      "example": "Attempt badge next to the form title: 1/3 APPLICATION ATTEMPT.",
+      "cites": [
+        "b14",
+        "b22",
+        "b28",
+        "b29",
+        "b46",
+        "b55"
+      ]
+    },
+    {
+      "title": "Fill all seven fields",
+      "point": "Complete all seven required fields. Each one is marked with an asterisk. The fields are Email, Story outline, Main character, Book's wow factor, Release Frequency, Estimated length, and Have you posted it on other platforms? Editors read the form alongside the story you've published, so make it count. Think of it as a trailer: in one minute, a busy editor should know why listeners will love your story. Short, specific answers work best.",
+      "example": "Dropdown options shown on screen: Release Frequency \"Updates 1-3 days a week\" and Estimated length \"Less than 100 chapters\". Also the quote: \"If we have to read your whole show to understand your application, the application isn't doing its job.\"",
+      "cites": [
+        "b08",
+        "b23",
+        "b24",
+        "b30",
+        "b31",
+        "b32",
+        "b33",
+        "b56"
+      ]
+    },
+    {
+      "title": "What editors look for",
+      "point": "Editors look for a strong premise in a genre Pocket FM listeners enjoy, steady posting, and listeners who keep coming back. They also check that episodes generally run 8 to 12 minutes, that the story is yours to sign (not contracted elsewhere, copied or plagiarized), and that you have a clean author track record. Word count, retention and episode length come straight from your published story. The form is where you make the case for the rest, in your own words. These standards may change over time.",
+      "example": null,
+      "cites": [
+        "b08",
+        "b16",
+        "b17",
+        "b18"
+      ]
+    },
+    {
+      "title": "Check, then Submit",
+      "point": "Reread your answers and check they match your published story. If a required field is empty or too short, it is flagged in red with what's missing. Select Submit when you're ready, or Cancel to step away.",
+      "example": null,
+      "cites": [
+        "b34",
+        "b35",
+        "b55"
+      ]
+    },
+    {
+      "title": "Submit, then keep publishing",
+      "point": "You'll see Application submitted. Select Continue writing to return to your story. During review, the story shows Gold contract review in progress. Editors aim to reply within 15 days. Keep publishing while you wait, because editors give more weight to writers who publish steadily, before and after they apply. Only one application per story can be open at a time. Every decision, yes or no, comes with an editor's note. If the story is approved, select Sign contract. If not, select Review feedback, make changes, then select Reapply. You can do this as long as you have attempts left.",
+      "example": null,
+      "cites": [
+        "b08",
+        "b36",
+        "b37",
+        "b39",
+        "b40",
+        "b42",
+        "b44",
+        "b45",
+        "b46",
+        "b57"
+      ]
+    }
+  ],
+  "covers_in_short": [
+    {
+      "item": 1,
+      "chapter": 1
+    },
+    {
+      "item": 2,
+      "chapter": 3
+    },
+    {
+      "item": 3,
+      "chapter": 4
+    },
+    {
+      "item": 4,
+      "chapter": 6
+    }
+  ],
+  "cuts": [
+    {
+      "what": "Exact field character limits (Email up to 60; outline, character and wow factor 100–3,500 characters)",
+      "why": "Time. Chapter 5 already covers the red flags, and they tell writers when a field is too short."
+    },
+    {
+      "what": "Full screen-by-screen walkthrough of the approved and declined story cards",
+      "why": "Time. The video is about applying, so chapter 6 names only the key buttons: Sign contract, Review feedback and Reapply."
+    },
+    {
+      "what": "Gold as step 2 of a three-step path, and the Platinum invitation",
+      "why": "Relevance. It doesn't help the writer apply tonight, and the article doesn't describe Platinum's terms."
+    },
+    {
+      "what": "Gold benefits",
+      "why": "Relevance. The article doesn't describe them, and this money video shouldn't make vague claims about benefits."
+    },
+    {
+      "what": "The 100,000-word reminder and the link mentioning 150,000",
+      "why": "Relevance. Both point to other articles about reminders and aren't explained here. Mentioning them would add confusing numbers."
+    },
+    {
+      "what": "The out-of-place Earnings page and 'Step 3 of 3' fragments (b09, b10)",
+      "why": "Relevance. They have no context in this article."
+    }
+  ],
+  "end_action": "Open your story in Sherpa tonight and check whether its contract card shows Apply for contract."
+}

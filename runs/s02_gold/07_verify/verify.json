@@ -1,0 +1,50 @@
+{
+  "layers": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 26,
+      "supported_share": 0.885,
+      "contradicts": 0,
+      "escalated": [
+        "Eligible means approved, ongoing, and not signed elsewhere.",
+        "Editors read the form alongside your published story.",
+        "These standards may change over time, and your contract governs."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "objections": 0
+      },
+      "openai": {
+        "objections": 0
+      }
+    },
+    "registry": {
+      "flags": [
+        {
+          "conflict": "payout_timing",
+          "said": "by the 15th",
+          "note": "Other articles state this differently: by the 15th, within the first 15 business days"
+        },
+        {
+          "conflict": "episode_audio_minutes",
+          "said": "8 to 12 minutes",
+          "note": "Other articles state this differently: 11 to 15 minutes, 8 to 12 minutes"
+        }
+      ]
+    }
+  },
+  "problems": [],
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 163,
+    "vo_words": 359,
+    "mean_sentence_words": 7.5,
+    "scenes": 15,
+    "chapters": 6
+  }
+}
