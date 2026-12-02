@@ -1,0 +1,61 @@
+```json
+{
+  "core_idea": "Pocket FM's recommendation system first shows a series to a small group of likely listeners, then widens the circle step by step only if those listeners keep going. Your title, cover, description and genre decide who is in the first group, your first episodes decide whether there is a next group, and regular publishing keeps the system interested.",
+  "key_points": [
+    {"text": "A series doesn't go out to everyone at once. It goes to a small group, and that group's listening decides who hears it next.", "cites": ["b08", "b06"]},
+    {"text": "The system works in repeating steps. It works out what the series is, picks likely listeners, recommends to a small group, waits for at least 30 to 40 listeners, watches who continues, and widens the circle if they keep going.", "cites": ["b10", "b11", "b12"]},
+    {"text": "Each circle of listeners earns the next one. The loop doesn't consider how long you've been writing or how many followers you have elsewhere. It asks only whether the people who heard it wanted more.", "cites": ["b12"]},
+    {"text": "Genre, title, description and cover tell the system what the series is and who to show it to. Together they decide the first group.", "cites": ["b14", "b15", "b06"]},
+    {"text": "Picking a bigger genre reaches more people, but the wrong people. They stop early, which the system reads as the story not holding listeners. The wrong first group can stop a good series before the right listeners see it.", "cites": ["b16", "b29"]},
+    {"text": "The biggest drop in listeners is between Episode 1 and Episode 2, so the early episodes are where a series earns its next audience.", "cites": ["b18", "b19"]},
+    {"text": "Visibility depends on performance and on new episodes arriving. A series that stops updating gives listeners nothing to come back for.", "cites": ["b23", "b24"]},
+    {"text": "Discovery is driven by listener behavior. The best way to be shown to more people is to give the people who found you a reason to keep going.", "cites": ["b29"]}
+  ],
+  "steps": [
+    {"name": "Understand the series", "text": "The system reads the title, description, genre and the story itself to work out what the series is.", "cites": ["b11"]},
+    {"name": "Decide genre and listeners", "text": "It picks the kind of listener most likely to enjoy the story.", "cites": ["b11"]},
+    {"name": "Recommend to a small group", "text": "It shows the series to some of those listeners first.", "cites": ["b11"]},
+    {"name": "Wait for enough listeners", "text": "It waits for at least 30 to 40 people to start listening. Until then it doesn't have enough to judge.", "cites": ["b11", "b06"]},
+    {"name": "Watch behavior", "text": "It watches who presses play on the next episode and who stops.", "cites": ["b11"]},
+    {"name": "Widen the circle", "text": "If listeners keep going, it shows the series to more people like them: 30 to 40 becomes 100, then 300, then 1,000, and so on. Then the loop repeats with the bigger group.", "cites": ["b11", "b12", "b06"]}
+  ],
+  "examples": [
+    {"text": "Hypothetical scenario: you publish Episode 1 tonight, and by tomorrow a few dozen people have pressed play. Between them they decide whether anyone else gets to hear it.", "cites": ["b07"], "illustrative": true, "show": "", "sensitive": false},
+    {"text": "A romance with a magic twist in Episode 40 is a romance until Episode 40. Choose the genre your first episodes deliver.", "cites": ["b15"], "illustrative": true, "show": "", "sensitive": false},
+    {"text": "Titles that signal their genre, such as \"System\", \"Alpha\" or \"Billionaire\", help both the system and the listener.", "cites": ["b15"], "illustrative": true, "show": "", "sensitive": false},
+    {"text": "A fantasy fan who presses play on a contract-marriage romance stops after one episode. To the system, that looks like the story failed to hold listeners.", "cites": ["b16"], "illustrative": true, "show": "", "sensitive": false},
+    {"text": "If your series is about revenge, the betrayal belongs in the opening episodes, not Episode 15.", "cites": ["b21"], "illustrative": true, "show": "", "sensitive": false},
+    {"text": "If nothing happens until Episode 5, many in the first group will never get there.", "cites": ["b29"], "illustrative": true, "show": "", "sensitive": false}
+  ],
+  "claims": [
+    {"text": "The system waits for at least 30 to 40 people to start listening before it judges a series.", "cites": ["b11", "b06"], "certainty": "stated", "risk": "craft"},
+    {"text": "Only if the first listeners keep going does the system widen the circle: 30 to 40, then 100, then 300, then 1,000, and so on.", "cites": ["b11", "b06"], "certainty": "conditional", "risk": "craft"},
+    {"text": "In every one of Pocket FM's biggest shows, the biggest drop is between Episode 1 and Episode 2.", "cites": ["b18"], "certainty": "stated", "risk": "craft"},
+    {"text": "Even among shows that have earned more than a million dollars, somewhere between about 45 and 80 of every 100 Episode 1 listeners press play on Episode 2.", "cites": ["b19"], "certainty": "stated", "risk": "money"},
+    {"text": "Past Episode 10, most episodes keep at least 97 of every 100 listeners.", "cites": ["b19"], "certainty": "stated", "risk": "craft"},
+    {"text": "The first ten episodes are when the system is deciding how far to widen the circle.", "cites": ["b21"], "certainty": "stated", "risk": "craft"},
+    {"text": "A series goes live as soon as the first chapter is published.", "cites": ["b23", "b27"], "certainty": "stated", "risk": "policy"},
+    {"text": "At 25,000 words, the series is reviewed against content guidelines. It stays visible only if it passes.", "cites": ["b27"], "certainty": "conditional", "risk": "policy"},
+    {"text": "At 50,000 words, the system has seen enough of the story and enough early listeners to start finding the audience properly.", "cites": ["b27", "b06"], "certainty": "stated", "risk": "craft"},
+    {"text": "At 50,000 words, you can apply for a Gold contract.", "cites": ["b27", "b06"], "certainty": "conditional", "risk": "money"},
+    {"text": "Changing your title again and again can make your series harder to find.", "cites": ["b29"], "certainty": "stated", "risk": "craft"},
+    {"text": "The first cover is built from the description.", "cites": ["b15"], "certainty": "stated", "risk": "policy"},
+    {"text": "A feature isn't something you can request.", "cites": ["b25", "b29"], "certainty": "stated", "risk": "policy"}
+  ],
+  "disclaimers": [
+    {"text": "Nothing guarantees that a series is featured, and a feature isn't something you can request.", "cites": ["b25"]},
+    {"text": "Publishing steadily improves your chances of being discovered. It doesn't guarantee discovery.", "cites": ["b25"]},
+    {"text": "Don't judge your series by its numbers before 50,000 words.", "cites": ["b27"]}
+  ],
+  "uncertainties": [
+    "b06 and b27 say the system starts finding your audience 'properly' at 50,000 words. Meanwhile b11, b12 and b21 describe circle-widening from the first 30 to 40 listeners and during the first ten episodes. How the 50,000-word milestone relates to the earlier loop is unclear.",
+    "b19's 45-to-80 range applies to shows that earned more than a million dollars, and it is approximate ('about'). It isn't stated whether this is typical for other shows.",
+    "b27 doesn't describe the 25,000-word content guidelines or the review process.",
+    "b27 doesn't explain what a Gold contract is or what the eligibility terms are. It says only that you can apply at 50,000 words.",
+    "b15 says the first cover is built from the description but doesn't say who builds it (the writer, Pocket FM or a tool).",
+    "The article doesn't define how much of a gap between episodes counts as a 'long gap' or what publishing cadence counts as regular (b24, b29).",
+    "b03 and b04 are navigation or sharing boilerplate, and b05 is a table of contents. They contain no substantive content.",
+    "b07 is a hypothetical scenario, but its block is not flagged illustrative. I marked it illustrative based on its wording."
+  ]
+}
+```

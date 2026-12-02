@@ -1,0 +1,14 @@
+{
+  "format": "explainer",
+  "reason": "5-minute read: explainer, length set by its module",
+  "runtime_s": [
+    150,
+    217
+  ],
+  "read_min": 5,
+  "topic": "grow-your-audience",
+  "module_band_why": "how the platform works",
+  "needs_sherpa_ui": false,
+  "money_article": false,
+  "inventory_notes": "30-40 first listeners; 100/300/1,000 circles; '97 of every 100'."
+}

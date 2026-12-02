@@ -1,0 +1,62 @@
+```json
+{
+  "hook_question": "How does Pocket FM decide who gets to hear my series, and what can I do about it?",
+  "chapters": [
+    {
+      "title": "A small group first",
+      "point": "Your series is not shown to everyone at once. The system reads your title, description, genre and story to work out what the series is. It picks the listeners most likely to enjoy it and shows it to a small group of them first.",
+      "example": "Hypothetical: you publish Episode 1 tonight. By tomorrow a few dozen people have pressed play, and those people decide whether anyone else gets to hear it.",
+      "cites": ["b06", "b07", "b08", "b11"]
+    },
+    {
+      "title": "Listeners earn the next circle",
+      "point": "The system waits until at least 30 to 40 people have started listening. Then it watches who presses play on the next episode and who stops. Only if they keep going does it show the series to more people like them: 100, then 300, then 1,000, and on. It doesn't count your followers elsewhere or how long you've been writing. It asks only whether listeners wanted more.",
+      "example": null,
+      "cites": ["b06", "b11", "b12"]
+    },
+    {
+      "title": "Your labels pick listeners",
+      "point": "Your title, cover, description and genre tell the system who to show your series to. A bigger genre reaches more people, but the wrong people. They stop early, and the system reads that as the story not holding listeners. Choose the genre your first episodes actually deliver.",
+      "example": "A fantasy fan who presses play on a contract-marriage romance stops after one episode. To the system, that looks like the story failed to hold listeners.",
+      "cites": ["b06", "b14", "b15", "b16", "b29"]
+    },
+    {
+      "title": "Early episodes decide",
+      "point": "The biggest drop in listeners comes between Episode 1 and Episode 2, even in Pocket FM's biggest shows. During the first ten episodes the system is deciding how far to widen the circle, so put your strongest hook early. Past Episode 10, most episodes keep at least 97 of every 100 listeners.",
+      "example": "If your series is about revenge, the betrayal belongs in the opening episodes, not Episode 15.",
+      "cites": ["b18", "b19", "b21"]
+    },
+    {
+      "title": "Keep episodes coming",
+      "point": "Visibility depends on how listeners respond and also on new episodes arriving. A series that stops updating gives listeners nothing to come back for. Publishing steadily improves your chances of being discovered, but it doesn't guarantee discovery. Nothing guarantees a feature, and you can't request one.",
+      "example": null,
+      "cites": ["b23", "b24", "b25", "b29"]
+    },
+    {
+      "title": "The 50,000-word milestone",
+      "point": "By 50,000 words, the system has seen enough of your story and enough early listeners to start finding your audience properly. That is also when you can apply for a Gold contract. Don't judge your series by its numbers before then.",
+      "example": null,
+      "cites": ["b06", "b27"]
+    }
+  ],
+  "covers_in_short": [
+    {"item": 1, "chapter": 1},
+    {"item": 2, "chapter": 2},
+    {"item": 3, "chapter": 3},
+    {"item": 3, "chapter": 4},
+    {"item": 4, "chapter": 5},
+    {"item": 5, "chapter": 6}
+  ],
+  "cuts": [
+    {"what": "Range of about 45 to 80 of every 100 Episode 1 listeners going on to Episode 2", "why": "Relevance: it applies only to shows that earned more than a million dollars, and the article doesn't say it's typical. The plain 'biggest drop is Episode 1 to 2' point does the job in less time."},
+    {"what": "Romance with a magic twist in Episode 40", "why": "Repetition: it makes the same 'choose the genre your first episodes deliver' point as the fantasy-fan example in chapter 3."},
+    {"what": "Genre-signalling title words (\"System\", \"Alpha\", \"Billionaire\")", "why": "Time: chapter 3 already covers labels that match the genre, and the runtime is tight."},
+    {"what": "'If nothing happens until Episode 5' example", "why": "Repetition: the revenge-betrayal example in chapter 4 makes the same point."},
+    {"what": "25,000-word content-guidelines review", "why": "Relevance and time: the article gives no detail on the guidelines or the process, so it would raise questions the video can't answer. It isn't part of the discovery loop."},
+    {"what": "Changing your title again and again makes a series harder to find", "why": "Time: it's a secondary warning, not one of the In short points."},
+    {"what": "The first cover is built from the description", "why": "Relevance: the article doesn't say who builds it, and it isn't needed to understand how the first group is chosen."},
+    {"what": "Series goes live as soon as the first chapter is published", "why": "Repetition: chapter 1's 'you publish Episode 1 tonight' scenario already implies it."}
+  ],
+  "end_action": "Tonight, check that the genre you picked matches what your first episodes actually deliver, not what happens later in the story."
+}
+```
