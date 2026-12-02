@@ -38,3 +38,17 @@ def test_approve_writes_a_record(tmp_path, monkeypatch):
     f = orch.approve("r_x", "script_and_storyboard", approved=False, note="scene 3 too long")
     rec = json.loads(f.read_text())
     assert rec["approved"] is False and rec["note"] == "scene 3 too long"
+
+
+def test_only_factual_sentences_are_scored():
+    import importlib
+    v = importlib.import_module("agent.07_verify.run")
+    assert not v._is_claim("Say it in one sentence.")
+    assert not v._is_claim("What does the listener want to know?")
+    assert v._is_claim("Most episodes keep 97 to 99 of every 100 listeners.")
+
+
+def test_step_labels_in_words_are_not_statistics():
+    import importlib
+    c = importlib.import_module("agent.07_verify.checks")
+    assert c.numbers_in("Step two of four: let something change.") == set()

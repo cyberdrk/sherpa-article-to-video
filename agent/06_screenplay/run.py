@@ -31,6 +31,15 @@ def run(ctx):
     sp = llm.ask(ctx, "06_screenplay", "screenplay draft", system, user, max_tokens=12000)
     if not sp.get("scenes"):
         raise StageFailed("The screenplay came back with no scenes.")
+    words = sum(len(s.get("vo", "").split()) for s in sp["scenes"])
+    if words < words_lo * 0.85 or words > words_hi * 1.1:   # fix the length here, before the checks
+        ctx.log.emit("06_screenplay", "repair", f"The draft has {words} spoken words; the band needs {words_lo} to {words_hi}. "
+                     "Asking for a draft of the right length.", {"words": words, "band": [words_lo, words_hi]})
+        user2 = user + (f"\n\nYOUR LAST DRAFT HAD {words} SPOKEN WORDS. Write {words_lo} to {words_hi} spoken words in total. "
+                        "Use more of the article's own steps and examples to fill it; do not pad, repeat or invent.")
+        sp2 = llm.ask(ctx, "06_screenplay", "screenplay draft (length fix)", system, user2, max_tokens=14000)
+        if sp2.get("scenes"):
+            sp = sp2
     ctx.write_json("06_screenplay", "screenplay_first_draft.json", sp) if not (ctx.run_dir / "06_screenplay" / "screenplay_first_draft.json").exists() else None
     ctx.write_json("06_screenplay", "screenplay.json", sp)
     words = sum(len(s.get("vo", "").split()) for s in sp["scenes"])

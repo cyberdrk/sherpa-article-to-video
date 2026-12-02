@@ -21,6 +21,23 @@ def _sentences(text):
     return [s.strip() for s in checks.SENT.split(text or "") if len(s.split()) >= 4]
 
 
+IMPERATIVE = {"open", "read", "try", "say", "now", "name", "let", "cut", "start", "find", "pick", "write", "look", "listen",
+              "ask", "check", "rotate", "move", "remember", "notice", "step", "keep", "make", "give", "end", "put", "go",
+              "think", "picture", "imagine", "watch", "hear", "use", "add", "skip", "avoid", "don't", "do", "stop", "choose",
+              "plan", "mark", "set", "build", "show", "tell", "here's", "so", "and", "but", "then", "next", "first", "finally"}
+
+
+def _is_claim(sent: str) -> bool:
+    """Instructions, questions and short transitions are not factual claims; numbers always are."""
+    t = sent.strip()
+    if any(ch.isdigit() for ch in t):
+        return True
+    words = t.split()
+    if t.endswith("?") or len(words) < 6:
+        return False
+    return words[0].lower().strip(",.:;\"'") not in IMPERATIVE
+
+
 def run(ctx):
     sp = ctx.read_json("06_screenplay", "screenplay.json")
     ir = ctx.read_json("02_structure", "article_ir.json")
@@ -35,18 +52,28 @@ def run(ctx):
             ctx.log.emit("07_verify", "check_fail", p["say"], p)
         report["problems"] = probs
         ctx.write_json("07_verify", "verify.json", report)
+        length = [p for p in probs if p["rule"] == "runtime"]
+        if length:   # length is a whole-script problem: rewriting one scene cannot fix it, so re-plan
+            raise StageFailed("The script is the wrong length for its band.", rewind_to="05_plan",
+                              detail={"problems": length, "runtime_band_s": route["runtime_s"],
+                                      "planned_s": length[0].get("total_s"),
+                                      "fix": "Plan enough beats to fill the band without padding: keep the steps, add the next most "
+                                             "useful examples or ending types from the article, never invent."})
         raise StageFailed(f"{len(probs)} code check(s) failed.", scenes=sorted({p["scene"] for p in probs}),
                           detail={"problems": probs})
     ctx.log.emit("07_verify", "check_pass", f"All {len(checks.HARD)} code checks pass on {len(sp['scenes'])} scenes.")
 
     # layer 3: local grounded checker, sentence by sentence against cited blocks
     by = {b["id"]: b for b in ir["blocks"]}
-    pairs, index = [], []
+    pairs, index, skipped = [], [], 0
     for s in sp["scenes"]:
         if s.get("role") in ("end", "cta"):
             continue
         src = " ".join(by[c]["text"] for c in s.get("cites", []) if c in by)
         for sent in _sentences(s.get("vo")):
+            if not _is_claim(sent):
+                skipped += 1
+                continue
             pairs.append((src, sent)); index.append((s["id"], sent))
     res = local_checker.check(pairs)
     if res["model"] == "none":
@@ -65,7 +92,8 @@ def run(ctx):
             for p in probs:
                 ctx.log.emit("07_verify", "check_fail", p["say"], p)
             raise StageFailed("Local fact-checker objections.", scenes=sorted({p["scene"] for p in probs}), detail={"problems": probs})
-        ctx.log.emit("07_verify", "check_pass", f"Local checker ({res['model']}): {share:.0%} of {len(pairs)} sentences follow from their sources.")
+        ctx.log.emit("07_verify", "check_pass", f"Local checker ({res['model']}): {share:.0%} of {len(pairs)} factual sentences follow from their sources "
+                     f"({skipped} instructions, questions and transitions are not factual claims and were not scored).")
 
     # layer 4: reviewer models from other companies, shown one passage and its statements, not told it is a script
     reviewers = [r.split(":")[0] for r in ctx.tools.get("reviewers", [])]

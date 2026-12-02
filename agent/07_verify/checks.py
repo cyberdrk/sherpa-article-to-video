@@ -15,7 +15,8 @@ SPELLED = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "ei
            "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "thousand": 1000,
            "million": 1_000_000, "half": 0.5}
 NUM = re.compile(r"\$?\d[\d,]*(?:\.\d+)?%?")
-LABEL = re.compile(r"\b(step|chapter|part|ending|type|tip|scene|episode|ep\.?)\s*#?\d+\b", re.I)
+_N = r"(?:#?\d+|one|two|three|four|five|six|seven|eight|nine|ten)"
+LABEL = re.compile(r"\b(step|chapter|part|ending|type|tip|scene|episode|ep\.?|number|no\.)\s*" + _N + r"(?:\s+of\s+" + _N + r")?\b", re.I)
 QUOTE = re.compile(r"[\"“”]([^\"“”]{3,})[\"“”]")
 SENT = re.compile(r"(?<=[.!?])\s+")
 GREETING = re.compile(r"^\s*(hello|hi|hey|welcome|greetings)\b", re.I)
