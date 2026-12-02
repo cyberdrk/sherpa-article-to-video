@@ -1,0 +1,3 @@
+```json
+{"scenes": [{"id": 9, "role": "recap", "chapter": "The editor's three parts", "vo": "Chat left, episode middle, Storyboard right.", "on_screen": "Recap: one screen, every tool in reach", "visual_note": "The editor layout simplified into labelled blocks: chat on the left, episode in the middle, Storyboard on the right.", "bgm": "Piano holds.", "sfx": "Gentle chime", "cites": ["b20"], "illustrative": false}]}
+```

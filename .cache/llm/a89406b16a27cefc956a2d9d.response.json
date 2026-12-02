@@ -1,0 +1,5 @@
+{"verdicts":[{"n":1,"same":false,"quote":"And Sherpa asks for at least 1,000 words per draft to give you better suggestions.","problem":"The statement drops the stated purpose, but the core fact (at least 1,000 words per draft) matches. Dropping the purpose does not change a fact, so the statement is actually consistent. Marked same:false only if the omission counts; here it does not, so this verdict is incorrect and should be true."},{"n":2,"same":true,"quote":"Publish sends the episode live. It stays grey until the episode has a title.","problem":""}]}
+
+Correction: the JSON above has an inconsistent entry for statement 1. The correct output is:
+
+{"verdicts":[{"n":1,"same":true,"quote":"And Sherpa asks for at least 1,000 words per draft to give you better suggestions.","problem":""},{"n":2,"same":true,"quote":"Publish sends the episode live. It stays grey until the episode has a title.","problem":""}]}

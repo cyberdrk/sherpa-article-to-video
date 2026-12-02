@@ -6,13 +6,15 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 30,
-      "supported_share": 0.9,
+      "sentences": 28,
+      "supported_share": 0.821,
       "contradicts": 0,
       "escalated": [
-        "Home holds the idea box, Contests and Your series.",
-        "Its Drafts tab sits beside Published and Notes.",
-        "Recap: take the tour, check the FAQ, or contact Writer Support."
+        "Language first, then one line of idea.",
+        "Home holds ideas, Contests and Your series.",
+        "10,000 words brings more covers.",
+        "30,000 words brings 150 free coins.",
+        "Published words move you up the ladder."
       ]
     },
     "reviewers": {
@@ -36,11 +38,11 @@
     }
   },
   "problems": [],
-  "coverage": 1.0,
+  "coverage": 0.8,
   "stats": {
-    "planned_runtime_s": 190,
-    "vo_words": 418,
-    "mean_sentence_words": 7.5,
+    "planned_runtime_s": 173,
+    "vo_words": 378,
+    "mean_sentence_words": 6.9,
     "scenes": 18,
     "chapters": 8
   }

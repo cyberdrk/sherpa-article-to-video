@@ -1,0 +1,6 @@
+```json
+{"scenes": [
+{"id": 9, "role": "recap", "chapter": "The editor's three parts", "vo": "Chat left, episode middle. Storyboard, Notes and Feedback right.", "on_screen": "Recap: one screen, every tool in reach", "visual_note": "The editor layout simplified into labelled blocks: chat on the left, episode in the middle, and a right block with three labelled tabs: Storyboard, Notes and Feedback.", "bgm": "Piano holds.", "sfx": "Gentle chime", "cites": ["b20"], "illustrative": false},
+{"id": 14, "role": "step", "chapter": "Track your progress", "vo": "Tap Track progress. It shows a ladder of published words. First rung: publish your first episode. 10,000 words brings more covers. 30,000 brings 150 free coins. From 50,000, you can apply for a Gold contract. After 50,000, 300 coins every 20,000 words. At 100,000, a reminder to apply, not a new threshold.", "on_screen": "Gold contract: apply from 50,000 words", "visual_note": "Cursor taps Track progress. A vertical ladder titled \"Journey to top writer\" appears. Each rung lights as it is named: first episode, 10,000, 30,000, 50,000, then the 100,000 rung marked as a reminder.", "bgm": "Gentle rising build.", "sfx": "Soft step tone per rung", "cites": ["b17"], "illustrative": false}
+]}
+```

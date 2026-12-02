@@ -1,0 +1,3 @@
+```json
+{"verdicts":[{"n":1,"same":false,"quote":"Left: Sherpa chat | ... Middle: your episode | ... Right: Storyboard, Notes, Feedback","problem":"The source puts Storyboard, Notes and Feedback together in the right panel. The statement lists only Storyboard there, which drops Notes and Feedback and so changes what is on the right."}]}
+```
