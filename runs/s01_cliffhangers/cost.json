@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "04_extract",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "fact ledger",
+    "units": 1,
+    "unit_price": 0.628725,
+    "usd": 0.6287,
+    "cache_hit": false
+  },
+  {
+    "stage": "05_plan",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "beat plan",
+    "units": 1,
+    "unit_price": 0.38809499999999997,
+    "usd": 0.3881,
+    "cache_hit": false
+  }
+]

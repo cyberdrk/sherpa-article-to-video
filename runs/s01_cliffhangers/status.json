@@ -1,0 +1,10 @@
+{
+  "run": "s01_cliffhangers",
+  "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers",
+  "status": "held",
+  "reason": "05_plan failed: JSONDecodeError: Expecting property name enclosed in double quotes: line 72 column 160 (char 5526)",
+  "resume_at": null,
+  "cost_usd": 1.0168,
+  "stack": "premium",
+  "model_mode": "api"
+}
