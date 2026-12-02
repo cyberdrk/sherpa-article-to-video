@@ -1,0 +1,2 @@
+{"url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes", "stack": "premium", "mode": "api", "run_id": "s03_sherpa5", "approvals": "required",
+ "approve": [{"gate": "script_and_storyboard", "approved": false, "by": "dipti (delegated)", "note": "Two fixes only, keep everything else. Scene 14 opens with a broken sentence (Track progress on your series page shows a ladder): make it two plain sentences. Scene 8 says read carefully and then read it like a draft: keep only the co-writer line."}]}
