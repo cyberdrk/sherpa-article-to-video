@@ -1,0 +1,361 @@
+{
+  "core_idea": "A cliffhanger ends an episode just before an answer the listener wants. You let something change, cut before anyone answers, open the next episode on the answer, and rotate among many kinds of ending so the story never closes for the night.",
+  "key_points": [
+    {
+      "text": "A cliffhanger ends your episode just before an answer the listener wants. It puts a question in the listener's head and stops before the answer.",
+      "cites": [
+        "b07",
+        "b13"
+      ]
+    },
+    {
+      "text": "The skill is in choosing the question and choosing where to stop.",
+      "cites": [
+        "b13"
+      ]
+    },
+    {
+      "text": "Endings decide whether a stranger becomes a listener, and whether a listener stays.",
+      "cites": [
+        "b07"
+      ]
+    },
+    {
+      "text": "Danger is only one option. A question, half a secret, a refusal or a hidden card can pull just as hard.",
+      "cites": [
+        "b07"
+      ]
+    },
+    {
+      "text": "On Pocket FM the stop matters more than in a book. A reader can glance at the next page, but a listener gets silence and decides in that silence whether to tap the next episode.",
+      "cites": [
+        "b14"
+      ]
+    },
+    {
+      "text": "Every ending is a fresh decision for the listener.",
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "text": "Some shows open on their own ending and then rewind, so the listener spends the episode working out how the scene comes about.",
+      "cites": [
+        "b11",
+        "b48"
+      ]
+    },
+    {
+      "text": "A twist hits hardest when it lands on a light moment and pulls the strange world into the hero's everyday one.",
+      "cites": [
+        "b25"
+      ]
+    },
+    {
+      "text": "Half a secret works even when listeners can guess the answer, because they want to hear what it means for the character.",
+      "cites": [
+        "b32"
+      ]
+    },
+    {
+      "text": "A threat can land even when the person in danger is unlikeable, because of what it reveals about someone else.",
+      "cites": [
+        "b37"
+      ]
+    },
+    {
+      "text": "An emotional ending needs nothing unresolved in the plot. The pull comes from the gap between how the character is treated and what the listener wants for them.",
+      "cites": [
+        "b42"
+      ]
+    },
+    {
+      "text": "When a new problem grows out of the solved one, the story keeps moving forward.",
+      "cites": [
+        "b53"
+      ]
+    },
+    {
+      "text": "Dramatic irony, where the listener knows something the lead doesn't, can turn an ending from tense into delicious.",
+      "cites": [
+        "b58",
+        "b69"
+      ]
+    },
+    {
+      "text": "A single hidden card can keep paying off across many episodes, from Episode 3 to Episode 8 in Insta Empire.",
+      "cites": [
+        "b70"
+      ]
+    },
+    {
+      "text": "Rotate your endings, and never close the story for the night.",
+      "cites": [
+        "b07",
+        "b72"
+      ]
+    },
+    {
+      "text": "Mistakes to avoid: closing the night, the cheat, the shock from nowhere, the same ending every week, and holding the answer too long.",
+      "cites": [
+        "b72"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "Name the question",
+      "text": "Say in one sentence what the listener wants to know when the episode ends. Hazel: \"Will Landon say yes?\"",
+      "cites": [
+        "b74"
+      ]
+    },
+    {
+      "name": "Let something change",
+      "text": "Before you cut, something has to shift: a proposal, a reveal, a threat or a choice. If nothing has changed, there's no question to leave open.",
+      "cites": [
+        "b75",
+        "b07"
+      ]
+    },
+    {
+      "name": "Cut before anyone answers",
+      "text": "Find the line where the reply or the result would land, and end on the line before it.",
+      "cites": [
+        "b76",
+        "b73"
+      ]
+    },
+    {
+      "name": "Start the next episode on the answer",
+      "text": "Pay off the question in the first lines, then open a new one.",
+      "cites": [
+        "b77",
+        "b18",
+        "b07"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "text": "Jilted at her wedding, and set to inherit only if she marries into the Carter family, Hazel asks the groom's uncle Landon, \"Sir, would you like to get married?\" Episode 1 ends there and also opens on that line. Episode 2 opens on \"Miss Ellington, are you kidding me?\"",
+      "cites": [
+        "b08",
+        "b09",
+        "b10",
+        "b11",
+        "b27",
+        "b79"
+      ],
+      "illustrative": false,
+      "show": "Signed & Bound",
+      "sensitive": false
+    },
+    {
+      "text": "Sudden twist: Elder Liam's business card reveals he is Managing Vice President of Jacob's university, and that Jacob is the dragon king's son-in-law. Episode 10 opens with \"Dragon… dragon king?\"",
+      "cites": [
+        "b23",
+        "b24",
+        "b25",
+        "b78"
+      ],
+      "illustrative": false,
+      "show": "My Dragon Princess",
+      "sensitive": false
+    },
+    {
+      "text": "Half a secret: Quinn passes out hearing \"<Congratulations you have been granted the Va....>\". In Episode 2 he finds the world only goes blurry when he wears his glasses.",
+      "cites": [
+        "b30",
+        "b31",
+        "b32",
+        "b80"
+      ],
+      "illustrative": false,
+      "show": "My Vampire System",
+      "sensitive": false
+    },
+    {
+      "text": "Life or death: Rowan tells Desmond he remembers the same words from when he killed his master's first wife's father.",
+      "cites": [
+        "b35",
+        "b36",
+        "b37",
+        "b81"
+      ],
+      "illustrative": false,
+      "show": "The Duke's Masked Bride",
+      "sensitive": true
+    },
+    {
+      "text": "Emotional ending: Ren gets the weakest beast ever recorded and refuses to let the crowd see him cry.",
+      "cites": [
+        "b40",
+        "b41",
+        "b42",
+        "b82"
+      ],
+      "illustrative": false,
+      "show": "Weakest Beast Tamer",
+      "sensitive": false
+    },
+    {
+      "text": "Teased reveal: the narrator says Neveah would not return alive from the trip. The episode also opens on a promise of her death, and Episode 2 jumps back to her at age four.",
+      "cites": [
+        "b45",
+        "b46",
+        "b47",
+        "b48",
+        "b83"
+      ],
+      "illustrative": false,
+      "show": "The Eclipse Princess",
+      "sensitive": true
+    },
+    {
+      "text": "One problem solved, a new one opens: 18 years of child support is guaranteed if Amelia agrees to shared custody on demand and to live in the father's home. Episode 3 opens with her chair hitting the floor.",
+      "cites": [
+        "b51",
+        "b52",
+        "b53",
+        "b84"
+      ],
+      "illustrative": false,
+      "show": "The Royal Accident",
+      "sensitive": false
+    },
+    {
+      "text": "Dilemma: Lily must either let her company fall or take on the Williams Media deal that already humiliated her family. \"What choice did Lily have?\"",
+      "cites": [
+        "b56",
+        "b57",
+        "b58",
+        "b85"
+      ],
+      "illustrative": false,
+      "show": "Insta Empire",
+      "sensitive": false
+    },
+    {
+      "text": "Refusal: Damon answers the Elders' demand that he marry with \"Watch me.\" The show is called The Alpha's Bride.",
+      "cites": [
+        "b61",
+        "b62",
+        "b63",
+        "b86"
+      ],
+      "illustrative": false,
+      "show": "The Alpha's Bride",
+      "sensitive": false
+    },
+    {
+      "text": "Hidden card: Kevin calls his grandfather and offers his money in exchange for the Dream Lover necklace and Bradley's removal. Episode 4 opens with \"The tables have turned.\" Later his family hands him Williams Media, which pays off Lily's Episode 8 dilemma.",
+      "cites": [
+        "b67",
+        "b68",
+        "b69",
+        "b70",
+        "b87"
+      ],
+      "illustrative": false,
+      "show": "Insta Empire",
+      "sensitive": false
+    },
+    {
+      "text": "Shock from nowhere: the lead is about to confess and a car hits them.",
+      "cites": [
+        "b72"
+      ],
+      "illustrative": true,
+      "show": "",
+      "sensitive": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "In our top shows, most episodes keep 97 to 99 of every 100 listeners for the next one.",
+      "cites": [
+        "b15"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "Once your show moves past its free episodes, your ending is also what listeners pay to resolve.",
+      "cites": [
+        "b14"
+      ],
+      "certainty": "conditional",
+      "risk": "money"
+    },
+    {
+      "text": "The ten ending types keep turning up in Pocket FM's biggest hits.",
+      "cites": [
+        "b20"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "Contract-marriage and romantasy hits use the refusal a lot, because the title already tells you where the story is headed.",
+      "cites": [
+        "b64"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "Pocket FM editors call out 'closing the night' by name. If an episode ends with a character going to bed and the next starts with them waking up, move the cut.",
+      "cites": [
+        "b72"
+      ],
+      "certainty": "conditional",
+      "risk": "policy"
+    },
+    {
+      "text": "If you use the cheat (it was only a dream or a misunderstanding) often, listeners stop trusting your endings.",
+      "cites": [
+        "b72"
+      ],
+      "certainty": "conditional",
+      "risk": "craft"
+    },
+    {
+      "text": "Ten life-or-death endings in a row and listeners stop believing anyone is in danger.",
+      "cites": [
+        "b72"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "A quiet ending is fine, as long as something is still open.",
+      "cites": [
+        "b72"
+      ],
+      "certainty": "conditional",
+      "risk": "craft"
+    },
+    {
+      "text": "Answer the question soon, or give the listener something else in the meantime.",
+      "cites": [
+        "b72",
+        "b32"
+      ],
+      "certainty": "conditional",
+      "risk": "craft"
+    }
+  ],
+  "disclaimers": [],
+  "uncertainties": [
+    "b15: the 97–99 retention figure gives no source, time period, or definition of 'top shows'. It is not flagged illustrative or money, so I kept it as stated with craft risk. Review whether it should count as a money or performance claim.",
+    "b08 is flagged money, but its money content is plot (Hazel's inheritance), not a claim about earnings.",
+    "b32 and b77 are flagged money, but neither contains an explicit monetary claim. 'Pays' appears to be used figuratively.",
+    "b17 and b18 are interactive-widget residue. b18 shows only Step 4, and the full steps appear out of order at b74–b77, after the CTA (b73).",
+    "b03, b04 and b05 are UI or placeholder content with no substance. b04 is an untitled image.",
+    "b46 (Eclipse Princess excerpt, promised death) is not flagged sensitive, but b45 is. I marked the example sensitive because it cites b45.",
+    "No disclaimers appear in the article.",
+    "The shock-from-nowhere example (b72) is a made-up hypothetical but is not block-flagged illustrative. I marked it illustrative: true on content grounds.",
+    "b67 refers to the 'Williams Family' crisis while b56 and b70 refer to Williams Media. The relationship between the family and the company is implied but never stated."
+  ]
+}
