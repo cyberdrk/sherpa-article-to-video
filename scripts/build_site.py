@@ -30,7 +30,7 @@ def main():
     shutil.copytree(ROOT / "web", SITE)
     samples = yaml.safe_load((ROOT / "config" / "samples.yaml").read_text())
     published, costs = [], []
-    runs = sorted((ROOT / "runs").glob("r_*"))
+    runs = sorted(d for d in (ROOT / "runs").iterdir() if d.is_dir() and d.name != "r_test")
     for d in runs:
         pk = d / "package"
         st = d / "status.json"
