@@ -1,0 +1,64 @@
+```json
+{
+  "core_idea": "Sherpa starts from a story idea, typed, spoken or uploaded, and helps you shape it into a series across three places: Home, your series page, and the editor, with the Storyboard as the foundation the rest of Sherpa works from.",
+  "key_points": [
+    {"text": "Sherpa opens on a conversation, not a form. You type or say a story idea, and Sherpa helps you shape it into a series.", "cites": ["b06", "b07", "b08"]},
+    {"text": "You don't need a finished plan before you begin. You can type an idea, use voice chat, or drop in files you've already written.", "cites": ["b08"]},
+    {"text": "Your work lives in three places: Home, your series page, and the editor.", "cites": ["b06"]},
+    {"text": "Home holds, from top to bottom, the idea box (with Let's start, voice chat and Recent chats), a file drop for notes or chapters you've already written, Contests (live contests with prize money and a genre filter), and Your series (shortcuts to every series you've started).", "cites": ["b10", "b11"]},
+    {"text": "The language selector is at the top right of Home. Choose your writing language before you start a series.", "cites": ["b12"]},
+    {"text": "You open the series page from Home or the Series tab. It shows total words, total listeners and earnings. It also has Share audio trailer, Post an update (updates are visible to fans), a trophy icon for any contest the series is in, More options (Edit series, Delete, Help), and Episodes tabs (Published, Drafts, Notes) with a New episode button.", "cites": ["b14", "b15"]},
+    {"text": "Edit series lets you change the title, description, tags, genre and status.", "cites": ["b15"]},
+    {"text": "Draft rules: up to three draft episodes at a time, published in order. Sherpa asks for at least 1,000 words per draft to give better suggestions.", "cites": ["b16"]},
+    {"text": "Track progress shows the 'Journey to top writer', a ladder of milestones measured in published words.", "cites": ["b17"]},
+    {"text": "The editor has three parts. Sherpa chat is on the left, your episode is in the middle, and Storyboard, Notes and Feedback are on the right.", "cites": ["b06", "b19", "b20"]},
+    {"text": "In the middle panel, above the text, you'll find undo, redo, zoom, the word count, spelling marks and Version history.", "cites": ["b20"]},
+    {"text": "Storyboard holds your core idea, characters, world and story direction. Notes keeps anything you want close while writing. Feedback reviews structure, pacing, prose and spelling.", "cites": ["b20"]},
+    {"text": "The Storyboard is 'your story's foundation'. It shows the central conflict, the current arc, and episodes grouped into sequences. A clear storyboard makes every chat and feedback pass more useful.", "cites": ["b22"]},
+    {"text": "Version history keeps earlier versions of each episode, each with its time and word count, so you can look back if a revision goes wrong.", "cites": ["b23"]},
+    {"text": "The editor menu next to Publish holds Help & Support, How to use Sherpa, and Show tutorial.", "cites": ["b06", "b21"]},
+    {"text": "The series page tracks your progress toward a contract, with free coins along the way.", "cites": ["b06", "b17"]}
+  ],
+  "steps": [
+    {"name": "Pick your language", "text": "Choose your language at the top right of Home.", "cites": ["b25", "b12"]},
+    {"name": "Start from an idea", "text": "Type it in the idea box, or open New series under the Series tab.", "cites": ["b25"]},
+    {"name": "Fill in series details", "text": "Add a title of up to 25 characters, a description, a genre and subgenre. Then confirm two things: the work is your own, and it has no sexual content unsuitable for readers under 18.", "cites": ["b25"]},
+    {"name": "Check the Storyboard", "text": "Open the Storyboard and check that Sherpa has your lead, your conflict and your setting right. Fix anything it got wrong.", "cites": ["b25", "b22"]},
+    {"name": "Write your first draft", "text": "Open your first draft and write, or ask Sherpa in chat to help you plan the opening scene.", "cites": ["b25"]}
+  ],
+  "examples": [
+    {"text": "A sample idea typed out above the idea box on first sign-in: \"Or the weakest student unlocking limitless powers.\"", "cites": ["b07"], "illustrative": false, "show": "", "sensitive": false}
+  ],
+  "claims": [
+    {"text": "The Publish button stays grey until the episode has a title.", "cites": ["b21"], "certainty": "conditional", "risk": "craft"},
+    {"text": "You can keep up to three draft episodes at a time, and they publish in order.", "cites": ["b16", "b29"], "certainty": "stated", "risk": "policy"},
+    {"text": "Sherpa asks for at least 1,000 words per draft to give you better suggestions.", "cites": ["b16"], "certainty": "stated", "risk": "craft"},
+    {"text": "Milestone ladder: publish your first episode, then 10,000 words to unlock more covers, then 30,000 words for 150 free coins.", "cites": ["b17"], "certainty": "stated", "risk": "money"},
+    {"text": "You earn 300 coins at every 20,000 words after 50,000 words.", "cites": ["b17"], "certainty": "stated", "risk": "money"},
+    {"text": "You can apply for a Gold contract from 50,000 words.", "cites": ["b17"], "certainty": "conditional", "risk": "money"},
+    {"text": "At 100,000 words you get a reminder about applying for a Gold contract. 100,000 is a reminder, not another review threshold.", "cites": ["b17"], "certainty": "stated", "risk": "money"},
+    {"text": "Series details require a title of up to 25 characters and confirmations that the work is your own and has no sexual content unsuitable for readers under 18.", "cites": ["b25"], "certainty": "stated", "risk": "policy"},
+    {"text": "Chat and feedback lean on the Storyboard. If the Storyboard is wrong, the suggestions will be too.", "cites": ["b29", "b22"], "certainty": "conditional", "risk": "craft"},
+    {"text": "Show tutorial walks you through the Storyboard, Notes, Feedback, chat and editor in five short steps.", "cites": ["b27"], "certainty": "stated", "risk": "craft"},
+    {"text": "The FAQ covers publishing, voices, covers, contests, contracts and payments.", "cites": ["b27"], "certainty": "stated", "risk": "craft"},
+    {"text": "The Writer Support form asks you to pick an issue category, name the series, and describe the problem.", "cites": ["b27"], "certainty": "stated", "risk": "craft"},
+    {"text": "Contests on Home carry prize money.", "cites": ["b11"], "certainty": "stated", "risk": "money"}
+  ],
+  "disclaimers": [
+    {"text": "\"Sherpa chat uses AI and can make mistakes.\"", "cites": ["b20"]},
+    {"text": "Don't trust every suggestion. Read what Sherpa writes the way you'd read a co-writer's draft.", "cites": ["b29"]},
+    {"text": "100,000 words is a reminder to apply for a Gold contract, not another review threshold. You can apply from 50,000 words.", "cites": ["b17"]}
+  ],
+  "uncertainties": [
+    "b17: It's unclear whether reaching 50,000 words itself earns 300 coins, or whether the first 300-coin award comes at 70,000.",
+    "b17: The block mentions 150,000 words in a linked question title ('Do I need to wait for 100,000 or 150,000 words?') but never explains that figure. The linked articles ('When can I apply?' and that question) are not included.",
+    "b17: The block doesn't describe Gold contract terms or the review process.",
+    "b16: It's unclear whether the 1,000-word minimum per draft is a hard requirement for publishing or only a recommendation for better suggestions.",
+    "b15: 'Earnings' is listed without saying how earnings are calculated.",
+    "b11: Contest prize money is mentioned without amounts or rules.",
+    "b01 vs b24: The title says '5 minutes', but the section heading says 'Your first ten minutes'.",
+    "b06 vs b17: b06 says progress is tracked on the series page, while b17 places it behind a Track progress tap. This is consistent, but b17 doesn't say exactly where the button sits.",
+    "b03, b04: These are page boilerplate (share prompt, table-of-contents label) with no content."
+  ]
+}
+```

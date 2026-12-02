@@ -1,0 +1,47 @@
+[
+  {
+    "stage": "04_extract",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "fact ledger",
+    "units": 1,
+    "unit_price": 0.31689,
+    "usd": 0.3169,
+    "cache_hit": false
+  },
+  {
+    "stage": "05_plan",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "beat plan",
+    "units": 1,
+    "unit_price": 0.27987,
+    "usd": 0.2799,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "screenplay draft",
+    "units": 1,
+    "unit_price": 0.973605,
+    "usd": 0.9736,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "screenplay draft (re-ask)",
+    "units": 1,
+    "unit_price": 0.711975,
+    "usd": 0.712,
+    "cache_hit": false
+  },
+  {
+    "stage": "08_storyboard",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "storyboard",
+    "units": 1,
+    "unit_price": 0.37197,
+    "usd": 0.372,
+    "cache_hit": false
+  }
+]

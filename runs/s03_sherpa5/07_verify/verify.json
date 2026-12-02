@@ -1,0 +1,45 @@
+{
+  "layers": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 25,
+      "supported_share": 0.88,
+      "contradicts": 0,
+      "escalated": [
+        "Home holds the idea box, Contests and Your series.",
+        "Its Drafts tab sits beside Published and Notes.",
+        "The chat warns: \"Sherpa chat uses AI and can make mistakes.\" Read it like a co-writer's draft."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "objections": 0
+      },
+      "openai": {
+        "objections": 0
+      }
+    },
+    "registry": {
+      "flags": [
+        {
+          "conflict": "payout_timing",
+          "said": "by the 15th",
+          "note": "Other articles state this differently: by the 15th, within the first 15 business days"
+        }
+      ]
+    }
+  },
+  "problems": [],
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 163,
+    "vo_words": 356,
+    "mean_sentence_words": 6.8,
+    "scenes": 18,
+    "chapters": 8
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format": "explainer",
+  "reason": "4-minute read: explainer, length set by its module",
+  "runtime_s": [
+    120,
+    176
+  ],
+  "read_min": 4,
+  "topic": "getting-started",
+  "module_band_why": "product how-to: short and practical",
+  "needs_sherpa_ui": true,
+  "money_article": true,
+  "inventory_notes": "Heavy product tour: Home, series page, editor 3-panel, Track progress, tutorial. Gold 50k, 100k reminder, 150k mention."
+}

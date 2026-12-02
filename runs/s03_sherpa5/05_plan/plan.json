@@ -1,0 +1,144 @@
+{
+  "hook_question": "I just opened Sherpa. Where do I start, and where is everything?",
+  "chapters": [
+    {
+      "title": "Start with your idea",
+      "point": "Sherpa opens on a conversation, not a form. First pick your writing language at the top right of Home. Then type your story idea in the idea box, say it with voice chat, or drop in files you've already written. You don't need a finished plan.",
+      "example": "The sample idea shown above the idea box on first sign-in: \"Or the weakest student unlocking limitless powers.\"",
+      "cites": [
+        "b06",
+        "b07",
+        "b08",
+        "b12",
+        "b25"
+      ]
+    },
+    {
+      "title": "Fill in series details",
+      "point": "Add a title of up to 25 characters, a description, a genre and a subgenre. Then confirm two things: the work is your own, and it has no sexual content unsuitable for readers under 18.",
+      "example": null,
+      "cites": [
+        "b25"
+      ]
+    },
+    {
+      "title": "Three places for work",
+      "point": "Your work lives in three places. Home holds the idea box, the file drop, Contests and Your series. Your series page shows your words, listeners and earnings, and has Episodes tabs (Published, Drafts, Notes) with a New episode button. The third place is the editor.",
+      "example": null,
+      "cites": [
+        "b06",
+        "b10",
+        "b11",
+        "b14",
+        "b15"
+      ]
+    },
+    {
+      "title": "The editor's three parts",
+      "point": "Sherpa chat is on the left, your episode is in the middle, and Storyboard, Notes and Feedback are on the right. Sherpa chat uses AI and can make mistakes, so read its suggestions the way you'd read a co-writer's draft.",
+      "example": null,
+      "cites": [
+        "b06",
+        "b19",
+        "b20",
+        "b29"
+      ]
+    },
+    {
+      "title": "Check the Storyboard",
+      "point": "The Storyboard is your story's foundation. Check that Sherpa has your lead, your conflict and your setting right, and fix anything wrong. Chat and feedback lean on it, so if the Storyboard is wrong, the suggestions will be too.",
+      "example": null,
+      "cites": [
+        "b22",
+        "b25",
+        "b29"
+      ]
+    },
+    {
+      "title": "Write your first draft",
+      "point": "Open your first draft and write, or ask Sherpa in chat to help plan the opening scene. You can keep up to three drafts at a time, and they publish in order. Sherpa asks for at least 1,000 words per draft to give better suggestions. Publish stays grey until the episode has a title.",
+      "example": null,
+      "cites": [
+        "b16",
+        "b21",
+        "b25"
+      ]
+    },
+    {
+      "title": "Track your progress",
+      "point": "On your series page, Track progress shows a ladder measured in published words. First comes your first episode. At 10,000 words you unlock more covers, and at 30,000 words you get 150 free coins. From 50,000 words you can apply for a Gold contract, and after 50,000 you earn 300 coins every 20,000 words. At 100,000 words you get a reminder to apply. It is not a new threshold.",
+      "example": null,
+      "cites": [
+        "b06",
+        "b17"
+      ]
+    },
+    {
+      "title": "Where to get help",
+      "point": "The editor menu next to Publish holds three kinds of help. Show tutorial is a guided tour in five short steps. How to use Sherpa is the how-to. Help & Support is a form: pick an issue category, name your series and describe the problem.",
+      "example": null,
+      "cites": [
+        "b06",
+        "b21",
+        "b27"
+      ]
+    }
+  ],
+  "covers_in_short": [
+    {
+      "item": 1,
+      "chapter": 1
+    },
+    {
+      "item": 2,
+      "chapter": 3
+    },
+    {
+      "item": 3,
+      "chapter": 4
+    },
+    {
+      "item": 4,
+      "chapter": 7
+    },
+    {
+      "item": 5,
+      "chapter": 8
+    }
+  ],
+  "cuts": [
+    {
+      "what": "Version history and the middle-panel toolbar (undo, redo, zoom, word count, spelling marks)",
+      "why": "Time: useful, but not needed for a first session. Eight chapters already fill the runtime."
+    },
+    {
+      "what": "Series page extras: Share audio trailer, Post an update, trophy icon, More options (Edit series, Delete, Help)",
+      "why": "Time and relevance: none of these is needed to start writing."
+    },
+    {
+      "what": "Edit series fields (title, description, tags, genre, status)",
+      "why": "Repetition: chapter 2 already covers the same fields when the series is created."
+    },
+    {
+      "what": "The 150,000-word figure",
+      "why": "Relevance: the source only mentions it in a linked question title and never explains it. Stating it would add an unsupported money claim."
+    },
+    {
+      "what": "Whether 50,000 words itself earns 300 coins",
+      "why": "The source is ambiguous. The video says 'after 50,000, every 20,000 words' exactly as written and adds no more."
+    },
+    {
+      "what": "Contest prize amounts, how earnings are calculated, Gold contract terms and review process",
+      "why": "Relevance: the source gives no details, so there is nothing accurate to say beyond the feature existing."
+    },
+    {
+      "what": "FAQ topic list (publishing, voices, covers, contests, contracts, payments)",
+      "why": "Time: chapter 8 already points to the how-to, and listing topics adds length without helping a first step."
+    },
+    {
+      "what": "'5 minutes' vs 'first ten minutes' mismatch, and page boilerplate (b03, b04)",
+      "why": "Relevance: no content for the viewer."
+    }
+  ],
+  "end_action": "Open your Storyboard tonight and check that Sherpa has your lead, your conflict and your setting right. Fix anything it got wrong."
+}
