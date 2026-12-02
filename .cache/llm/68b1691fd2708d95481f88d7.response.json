@@ -1,0 +1,14 @@
+<invoke name="x">
+</invoke>
+```json
+{"verdicts":[
+{"n":1,"same":false,"quote":"The episode ends there. Episode 2 opens on Landon's reply","problem":"The source never gives the title \"Signed & Bound\" and never labels this as Episode 1. Episode 1 can only be inferred from the mention of Episode 2."},
+{"n":2,"same":true,"quote":"her wedding is already over... the groom's family has called everything off","problem":""},
+{"n":3,"same":true,"quote":"A paid stranger has claimed to be her lover","problem":""},
+{"n":4,"same":true,"quote":"her late mother's will leaves Hazel an inheritance only if she marries into the Carter family","problem":""},
+{"n":5,"same":true,"quote":"leaves Hazel an inheritance only if she marries into the Carter family","problem":""},
+{"n":6,"same":true,"quote":"she walks up to the groom's uncle and proposes","problem":""},
+{"n":7,"same":true,"quote":"\"Sir, would you like to get married?\" The episode ends there.","problem":""},
+{"n":8,"same":false,"quote":"Name the question What does the listener want to know when the episode ends? Say it in one sentence. Hazel: \"Will Landon say yes?\"","problem":"The source gives the instruction first, then the example answer. The statement reverses the order and adds a causal \"So:\" that the source does not contain. The instruction is also presented as following from the question, which changes the logic."}
+]}
+```

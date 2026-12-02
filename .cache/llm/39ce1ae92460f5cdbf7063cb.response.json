@@ -1,0 +1,11 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"On Pocket FM, the stop matters more than it would in a book.","problem":""},
+{"n":2,"same":true,"quote":"A reader can glance at the next page.","problem":""},
+{"n":3,"same":true,"quote":"A listener gets silence.","problem":""},
+{"n":4,"same":true,"quote":"They decide in that silence whether to tap.","problem":""},
+{"n":5,"same":true,"quote":"Your endings decide whether a stranger becomes a listener, and whether a listener stays.","problem":"The statement gives only the first half of the source sentence. What it says is still accurate, and it does not claim the endings decide only that."},
+{"n":6,"same":true,"quote":"Every ending is a fresh decision for the listener.","problem":"The statement omits 'for the listener'. The meaning is unchanged because the source context makes clear whose decision it is."},
+{"n":7,"same":true,"quote":"Cut before anyone answers.","problem":"The imperative matches the source's step heading. The 'So:' is only a connector, and the source does not state the causal link outright."}
+]}
+```

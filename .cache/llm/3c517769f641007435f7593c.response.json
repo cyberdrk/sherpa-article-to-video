@@ -1,0 +1,8 @@
+```json
+{"verdicts":[
+{"n":1,"same":false,"quote":"What does the listener want to know when the episode ends?","problem":"The source asks what the listener wants to know. The statement changes this to what the listener 'should' want to know, which turns a description into a prescription. It also adds 'Ask yourself', though the question form implies something similar."},
+{"n":2,"same":true,"quote":"Say it in one sentence.","problem":""},
+{"n":3,"same":true,"quote":"The skill is in choosing the question and choosing where to stop.","problem":""},
+{"n":4,"same":true,"quote":"The skill is in choosing the question and choosing where to stop.","problem":""}
+]}
+```

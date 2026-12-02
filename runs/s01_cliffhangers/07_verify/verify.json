@@ -2,43 +2,14 @@
   "layers": {
     "provenance_and_code": {
       "checks": 15,
-      "problems": 0
-    },
-    "local_checker": {
-      "model": "nli-deberta-v3-base",
-      "sentences": 54,
-      "supported_share": 0.852,
-      "contradicts": 0,
-      "escalated": [
-        "She asks, \"Sir, would you like to get married?\" Your question is simple.",
-        "In Signed and Bound, the proposal is the change.",
-        "These kinds keep turning up in Pocket FM's biggest hits.",
-        "The title gives a strong guess, and that's fine.",
-        "In The Alpha's Bride, the Elders want Damon married.",
-        "In Episode 3, he calls his grandfather and offers his money.",
-        "Episode 4 opens on \"The tables have turned.\" That card is still paying off in Episode 8.",
-        "Closing the night means a character goes to bed."
-      ]
-    },
-    "reviewers": {
-      "google": {
-        "objections": 0
-      },
-      "openai": {
-        "objections": 0
-      }
-    },
-    "registry": {
-      "flags": []
+      "problems": 1
     }
   },
-  "problems": [],
-  "coverage": 1.0,
-  "stats": {
-    "planned_runtime_s": 364,
-    "vo_words": 818,
-    "mean_sentence_words": 7.4,
-    "scenes": 22,
-    "chapters": 6
-  }
+  "problems": [
+    {
+      "rule": "quote_exact",
+      "scene": 13,
+      "say": "Scene 13 quotes \"The tables have turned,\", which is not word for word in its cited blocks."
+    }
+  ]
 }

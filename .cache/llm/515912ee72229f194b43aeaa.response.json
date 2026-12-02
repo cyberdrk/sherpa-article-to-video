@@ -1,0 +1,9 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"Cut before anyone answers.","problem":""},
+{"n":2,"same":true,"quote":"Find the line where the reply or the result would land","problem":""},
+{"n":3,"same":false,"quote":"Find the line where the reply or the result would land, and end on the line before it.","problem":"The source gives 'end on the line before it' as part of one instruction joined by 'and'. The statement adds the sequencing word 'Then', which presents it as a separate, following step. This is a slight change, and arguably the order is implied, but the source does not say 'then'."},
+{"n":4,"same":true,"quote":"Hazel: \"Sir, would you like to get married?\" The episode ends.","problem":""},
+{"n":5,"same":true,"quote":"Landon doesn't get to speak.","problem":""}
+]}
+```

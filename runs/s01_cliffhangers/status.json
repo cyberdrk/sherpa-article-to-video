@@ -1,10 +1,10 @@
 {
   "run": "s01_cliffhangers",
   "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers",
-  "status": "awaiting_approval",
-  "reason": "script_and_storyboard",
-  "resume_at": "08b_capture",
-  "cost_usd": 2.7812,
+  "status": "held",
+  "reason": "Scene(s) [1, 3, 18] still fail after 5 repairs: Reviewer anthropic_review (same company as writer) objected.",
+  "resume_at": null,
+  "cost_usd": 2.4075,
   "stack": "premium",
   "model_mode": "api"
 }

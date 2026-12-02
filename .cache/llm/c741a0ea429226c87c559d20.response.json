@@ -1,0 +1,30 @@
+```json
+{
+  "verdicts": [
+    {
+      "n": 1,
+      "same": true,
+      "quote": "Kevin's in-laws treat him as a broke failure. They don't know his rich Chicago family threw him out over an investment that has just made him a billionaire",
+      "problem": ""
+    },
+    {
+      "n": 2,
+      "same": true,
+      "quote": "\"Hello Grandpa. ... I'm calling to let you know that I can help solve the crisis of Williams Family with my money.\" ... \"One hidden card, played in Episode 3\"",
+      "problem": ""
+    },
+    {
+      "n": 3,
+      "same": true,
+      "quote": "\"One, before six o'clock tonight, you will give me a 'Dream Lover' necklace. Second, ... there is a person named Bradley. I want him removed from the building immediately.\"",
+      "problem": "The statement is a shortened version. It leaves out the six o'clock deadline and 'from the building', but the two conditions are the same."
+    },
+    {
+      "n": 4,
+      "same": false,
+      "quote": "Episode 4 opens with Kevin hanging up and thinking, \"The tables have turned. Now I finally have all the power.\" ... \"One hidden card, played in Episode 3, is still paying off in Episode 8.\"",
+      "problem": "The statement ties 'that card' to the line 'The tables have turned.' In the source, the hidden card is Kevin's secret power, played in Episode 3 with the call. The Episode 4 line is only Kevin's thought after hanging up. It is not the card, and the card was not played in Episode 4."
+    }
+  ]
+}
+```
