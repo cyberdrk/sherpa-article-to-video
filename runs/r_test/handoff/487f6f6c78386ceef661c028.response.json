@@ -1,0 +1,8 @@
+{"frames":[
+ {"scene":1,"scene_type":"cold_open","image_prompt":"an empty theatre at night, one doorway glowing gold","highlight":"press play","transition":"crossfade","camera":"slow push","sherpa_page":null},
+ {"scene":2,"scene_type":"step_card","image_prompt":null,"highlight":"question","transition":"cut","camera":"static","sherpa_page":null},
+ {"scene":3,"scene_type":"excerpt_card","image_prompt":"a wedding hall at dusk, a bride seen from behind, painterly","highlight":"silence","transition":"crossfade","camera":"drift left","sherpa_page":null},
+ {"scene":4,"scene_type":"step_card","image_prompt":null,"highlight":"change","transition":"cut","camera":"static","sherpa_page":null},
+ {"scene":5,"scene_type":"kinetic_type","image_prompt":null,"highlight":"stay","transition":"crossfade","camera":"static","sherpa_page":null},
+ {"scene":6,"scene_type":"sherpa_screen","image_prompt":null,"highlight":"cut","transition":"crossfade","camera":"slow push","sherpa_page":"home"},
+ {"scene":7,"scene_type":"end_card","image_prompt":null,"highlight":"tonight","transition":"crossfade","camera":"static","sherpa_page":null}]}

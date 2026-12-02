@@ -1,0 +1,43 @@
+{
+  "engine": "espeak-ng",
+  "speed": 0.987,
+  "lines": [
+    {
+      "scene": 1,
+      "file": "09_voice/scene_01.wav",
+      "seconds": 3.29
+    },
+    {
+      "scene": 2,
+      "file": "09_voice/scene_02.wav",
+      "seconds": 6.04
+    },
+    {
+      "scene": 3,
+      "file": "09_voice/scene_03.wav",
+      "seconds": 6.6
+    },
+    {
+      "scene": 4,
+      "file": "09_voice/scene_04.wav",
+      "seconds": 7.55
+    },
+    {
+      "scene": 5,
+      "file": "09_voice/scene_05.wav",
+      "seconds": 7.83
+    },
+    {
+      "scene": 6,
+      "file": "09_voice/scene_06.wav",
+      "seconds": 5.69
+    },
+    {
+      "scene": 7,
+      "file": "09_voice/scene_07.wav",
+      "seconds": 4.83
+    }
+  ],
+  "total_s": 44.3,
+  "measured_wpm": 139.1
+}

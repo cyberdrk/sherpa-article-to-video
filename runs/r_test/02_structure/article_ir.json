@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "Cliffhangers: a test article",
+    "subtitle": "How to end an episode so listeners press play",
+    "read_min": 12,
+    "topic": "write-your-episodes",
+    "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/test-article",
+    "slug": "test-article",
+    "source_hash": "8a8994388bc14c79",
+    "fetched_at": "2026-12-03T00:00:00+00:00"
+  },
+  "blocks": [
+    {
+      "id": "b01",
+      "type": "title",
+      "section": "",
+      "text": "Cliffhangers: a test article",
+      "flags": {},
+      "hash": "8eb7d3f541"
+    },
+    {
+      "id": "b02",
+      "type": "subtitle",
+      "section": "",
+      "text": "How to end an episode so listeners press play",
+      "flags": {},
+      "hash": "705d8e8244"
+    },
+    {
+      "id": "b03",
+      "type": "summary",
+      "section": "",
+      "text": "A cliffhanger ends your episode just before an answer the listener wants. Let something change, then cut before anyone answers.",
+      "flags": {},
+      "hash": "82de7ccfb5",
+      "items": [
+        "A cliffhanger ends your episode just before an answer the listener wants.",
+        "Let something change, then cut before anyone answers."
+      ]
+    },
+    {
+      "id": "b04",
+      "type": "paragraph",
+      "section": "",
+      "text": "In our top shows, most episodes keep 97 to 99 of every 100 listeners for the next one.",
+      "flags": {},
+      "hash": "34becc892d"
+    },
+    {
+      "id": "b05",
+      "type": "heading",
+      "section": "How to build an ending",
+      "text": "How to build an ending",
+      "flags": {},
+      "hash": "388490ed1b",
+      "level": 2
+    },
+    {
+      "id": "b06",
+      "type": "excerpt",
+      "section": "How to build an ending",
+      "text": "\"Sir, would you like to get married?\"",
+      "flags": {},
+      "hash": "eff4946e84",
+      "caption": "Show A , Episode 1, Romance"
+    },
+    {
+      "id": "b07",
+      "type": "excerpt",
+      "section": "How to build an ending",
+      "text": "\"I remember these words when I killed his first wife's father.\"",
+      "flags": {
+        "sensitive": true
+      },
+      "hash": "250d41634e",
+      "caption": "Show B , Episode 26, Romance"
+    },
+    {
+      "id": "b08",
+      "type": "heading",
+      "section": "A made-up example",
+      "text": "A made-up example",
+      "flags": {
+        "illustrative": true
+      },
+      "hash": "3edbdd18c0",
+      "level": 2
+    },
+    {
+      "id": "b09",
+      "type": "paragraph",
+      "section": "A made-up example",
+      "text": "Say your series earns $250 in a month. Your share would be $30.",
+      "flags": {
+        "money": true,
+        "illustrative": true
+      },
+      "hash": "f65bb7f2e3"
+    },
+    {
+      "id": "b10",
+      "type": "paragraph",
+      "section": "A made-up example",
+      "text": "These figures are indicative; your contract governs.",
+      "flags": {
+        "disclaimer": true,
+        "illustrative": true
+      },
+      "hash": "d7ce7a53f3"
+    },
+    {
+      "id": "b11",
+      "type": "paragraph",
+      "section": "A made-up example",
+      "text": "The contest closes on December 22 with a prize pool of $4,000.",
+      "flags": {
+        "money": true,
+        "dated": true,
+        "illustrative": true
+      },
+      "hash": "d2bf575a8a"
+    },
+    {
+      "id": "b12",
+      "type": "heading",
+      "section": "Mistakes to avoid",
+      "text": "Mistakes to avoid",
+      "flags": {},
+      "hash": "181ab324cb",
+      "level": 2
+    },
+    {
+      "id": "b13",
+      "type": "list",
+      "section": "Mistakes to avoid",
+      "text": "Closing the night. Do not end with a character going to bed.",
+      "flags": {},
+      "hash": "d7e1e3e4c1",
+      "items": [
+        "Closing the night. Do not end with a character going to bed."
+      ]
+    },
+    {
+      "id": "b14",
+      "type": "step",
+      "section": "Mistakes to avoid",
+      "text": "Step 1 of 2 Name the question Say it in one sentence.",
+      "flags": {},
+      "hash": "cc47376ca9",
+      "tab": "1 Name the question",
+      "tablist": "Steps"
+    },
+    {
+      "id": "b15",
+      "type": "step",
+      "section": "Mistakes to avoid",
+      "text": "Step 2 of 2 Let something change. Something in the scene must shift.",
+      "flags": {},
+      "hash": "d9102b2509",
+      "tab": "2 Let something change",
+      "tablist": "Steps"
+    }
+  ]
+}

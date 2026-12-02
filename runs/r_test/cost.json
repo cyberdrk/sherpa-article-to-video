@@ -1,0 +1,65 @@
+[
+  {
+    "stage": "09_voice",
+    "provider": "espeak-ng",
+    "what": "scene 1",
+    "units": 48,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "espeak-ng",
+    "what": "scene 2",
+    "units": 80,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "espeak-ng",
+    "what": "scene 3",
+    "units": 86,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "espeak-ng",
+    "what": "scene 4",
+    "units": 98,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "espeak-ng",
+    "what": "scene 5",
+    "units": 86,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "espeak-ng",
+    "what": "scene 6",
+    "units": 71,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "espeak-ng",
+    "what": "scene 7",
+    "units": 67,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  }
+]

@@ -1,0 +1,24 @@
+premium:
+  writer: anthropic:claude-opus-5-5
+  reviewers: [google:gemini-4-neon, openai:sol-6.1]
+  local_checker: minicheck
+  voice: elevenlabs:eleven_v4
+  music: elevenlabs:music_v2
+  image: openai:gpt-image-2
+  image_candidates: 4
+  motion: google:veo-3.1
+  motion_shots: 3
+  critic: google:gemini-4-neon
+  render: hyperframes
+lean:
+  writer: anthropic:claude-opus-5-5
+  reviewers: []
+  local_checker: minicheck
+  voice: kokoro:af_heart
+  music: none
+  image: none
+  image_candidates: 0
+  motion: none
+  motion_shots: 0
+  critic: code_only
+  render: hyperframes

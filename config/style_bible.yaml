@@ -1,0 +1,22 @@
+# Derived from Sherpa's live site (dark UI, warm cinematic illustration), Sherpa's in-product guide
+# videos, and Pocket FM's Dec 2025 guide video (vidIQ watch): AI fantasy illustration, deep reds,
+# purples and blues, key words highlighted orange-gold.
+palette:
+  ground: "#0E0B10"
+  ink: "#F4EEE6"
+  ink_muted: "#B9AFA4"
+  accent_gold: "#F2A93B"
+  accent_red: "#B3263A"
+  accent_purple: "#5B3A8C"
+  accent_blue: "#1F3B73"
+type:
+  display: "Inter, system-ui, sans-serif"
+  excerpt: "Georgia, 'Times New Roman', serif"
+  highlight_rule: "one or two key words per card in accent_gold"
+illustration:
+  style: "cinematic digital painting, warm rim light, dusk tones, painterly texture, no text, no logos"
+  negative: "text, letters, captions, watermark, logo, extra fingers, deformed hands, gore"
+scene_types: [cold_open, kinetic_type, step_card, sherpa_screen, excerpt_card, before_after, diagram, chart, character_card, motion_shot, end_card]
+motion:
+  ken_burns_max_zoom: 1.12
+  transition: "crossfade 0.4 s; hard cut on section change"

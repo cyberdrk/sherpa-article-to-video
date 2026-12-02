@@ -1,0 +1,13 @@
+{
+  "format": "long_chaptered",
+  "reason": "12-minute read: one chaptered video up to 7 minutes",
+  "runtime_s": [
+    20,
+    240
+  ],
+  "read_min": 12,
+  "topic": "write-your-episodes",
+  "needs_sherpa_ui": false,
+  "money_article": false,
+  "inventory_notes": ""
+}

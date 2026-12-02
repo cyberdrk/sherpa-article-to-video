@@ -1,0 +1,116 @@
+{
+  "title": "Cliffhangers in two steps",
+  "chapters": [
+    {
+      "title": "Name the question",
+      "scene": 2
+    },
+    {
+      "title": "Let something change",
+      "scene": 4
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "chapter": "",
+      "vo": "Why do listeners press play on the next episode?",
+      "on_screen": "Why press play?",
+      "visual_note": "A dark theatre, one door glowing.",
+      "bgm": "low pad",
+      "sfx": "",
+      "cites": [
+        "b03"
+      ]
+    },
+    {
+      "id": 2,
+      "role": "step",
+      "chapter": "Name the question",
+      "vo": "Step one. Name the question the listener wants answered. Say it in one sentence.",
+      "on_screen": "Name the question",
+      "visual_note": "Step card.",
+      "bgm": "pad continues",
+      "sfx": "soft hit",
+      "cites": [
+        "b14"
+      ]
+    },
+    {
+      "id": 3,
+      "role": "example",
+      "chapter": "Name the question",
+      "vo": "A bride asks a stranger: \"Sir, would you like to get married?\" The episode ends there.",
+      "on_screen": "A proposal, then silence",
+      "visual_note": "Wedding hall at dusk, painterly.",
+      "bgm": "pad drops",
+      "sfx": "",
+      "cites": [
+        "b06"
+      ]
+    },
+    {
+      "id": 4,
+      "role": "step",
+      "chapter": "Let something change",
+      "vo": "Step two. Let something change in the scene. Something must shift, then cut before anyone answers.",
+      "on_screen": "Let something change",
+      "visual_note": "Step card.",
+      "bgm": "pad",
+      "sfx": "soft hit",
+      "cites": [
+        "b15",
+        "b03"
+      ]
+    },
+    {
+      "id": 5,
+      "role": "example",
+      "chapter": "Let something change",
+      "vo": "In our top shows, most episodes keep 97 to 99 of every 100 listeners for the next one.",
+      "on_screen": "Most listeners stay",
+      "visual_note": "Kinetic type.",
+      "bgm": "pad",
+      "sfx": "",
+      "cites": [
+        "b04"
+      ]
+    },
+    {
+      "id": 6,
+      "role": "recap",
+      "chapter": "Let something change",
+      "vo": "So: name the question, let something change, and cut before the answer.",
+      "on_screen": "Question, change, cut",
+      "visual_note": "Recap card.",
+      "bgm": "pad",
+      "sfx": "",
+      "cites": [
+        "b03",
+        "b14",
+        "b15"
+      ]
+    },
+    {
+      "id": 7,
+      "role": "end",
+      "chapter": "",
+      "vo": "Open your draft tonight and find the question your episode ends on.",
+      "on_screen": "Find your question tonight",
+      "visual_note": "End card.",
+      "bgm": "pad resolves",
+      "sfx": "",
+      "cites": []
+    }
+  ],
+  "cut_log": [
+    {
+      "what": "Contest date and prize",
+      "why": "Expires"
+    }
+  ],
+  "flags": [
+    "The test article's '97 to 99 of 100' differs from other articles."
+  ]
+}

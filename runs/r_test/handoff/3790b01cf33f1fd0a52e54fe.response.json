@@ -1,0 +1,12 @@
+{"core_idea":"A cliffhanger ends an episode just before an answer the listener wants.",
+ "key_points":[{"text":"A cliffhanger ends your episode just before an answer the listener wants.","cites":["b03"]},
+  {"text":"Let something change, then cut before anyone answers.","cites":["b03"]},
+  {"text":"In top shows, most episodes keep 97 to 99 of every 100 listeners for the next one.","cites":["b04"]}],
+ "steps":[{"name":"Name the question","text":"Say it in one sentence.","cites":["b14"]},
+  {"name":"Let something change","text":"Something in the scene must shift.","cites":["b15"]}],
+ "examples":[{"text":"A proposal that ends the episode before the answer.","cites":["b06"],"illustrative":false,"show":"Show A","sensitive":false},
+  {"text":"A threat about a killing.","cites":["b07"],"illustrative":false,"show":"Show B","sensitive":true}],
+ "claims":[{"text":"Most episodes keep 97 to 99 of every 100 listeners.","cites":["b04"],"certainty":"stated","risk":"craft"},
+  {"text":"Say your series earns $250; your share would be $30.","cites":["b09"],"certainty":"illustrative","risk":"money"}],
+ "disclaimers":[{"text":"These figures are indicative; your contract governs.","cites":["b10"]}],
+ "uncertainties":["b11 names a contest date and prize; it will expire and is not spoken."]}

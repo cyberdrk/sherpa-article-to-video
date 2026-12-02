@@ -1,0 +1,5 @@
+# Exact model ids per provider. Set these to the ids on your accounts; env vars override
+# (ANTHROPIC_MODEL, OPENAI_MODEL, GOOGLE_MODEL).
+anthropic: claude-opus-5-5
+openai: gpt-6.1-sol
+google: gemini-4-neon

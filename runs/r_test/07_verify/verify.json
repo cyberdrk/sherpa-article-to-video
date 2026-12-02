@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "status": "not run"
+    },
+    "reviewers": {
+      "status": "not run (lean stack)"
+    },
+    "registry": {
+      "flags": []
+    }
+  },
+  "problems": [],
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 46,
+    "vo_words": 97,
+    "mean_sentence_words": 8.8,
+    "scenes": 7,
+    "chapters": 2
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "html": "<article>\n<h1>Cliffhangers: a test article</h1>\n<p>How to end an episode so listeners press play</p>\n<p><a href=\"/academy/write-your-episodes\">Write your episodes</a> · 12 min read</p>\n<section role=\"region\" aria-label=\"In short\"><h2>In short</h2><ul>\n<li>A cliffhanger ends your episode just before an answer the listener wants.</li>\n<li>Let something change, then cut before anyone answers.</li></ul></section>\n<p>In our top shows, most episodes keep 97 to 99 of every 100 listeners for the next one.</p>\n<h2>How to build an ending</h2>\n<div role=\"region\" aria-label=\"Steps\"><div role=\"tablist\" aria-label=\"Steps\"><button role=\"tab\">1 Name the question</button><button role=\"tab\">2 Let something change</button></div>\n<div role=\"tabpanel\"><p>Step 1 of 2</p><h3>Name the question</h3><p>Say it in one sentence.</p></div></div>\n<figure aria-label=\"Show A, Episode 1, Romance\"><blockquote><p>\"Sir, would you like to get married?\"</p></blockquote><figcaption><strong>Show A</strong>, Episode 1, Romance</figcaption></figure>\n<figure aria-label=\"Show B, Episode 26, Romance\"><blockquote><p>\"I remember these words when I killed his first wife's father.\"</p></blockquote><figcaption><strong>Show B</strong>, Episode 26, Romance</figcaption></figure>\n<h2>A made-up example</h2>\n<p>Say your series earns $250 in a month. Your share would be $30.</p>\n<p>These figures are indicative; your contract governs.</p>\n<p>The contest closes on December 22 with a prize pool of $4,000.</p>\n<h2>Mistakes to avoid</h2>\n<ul><li><strong>Closing the night.</strong> Do not end with a character going to bed.</li></ul>\n<p>Was this article helpful?</p>\n<p>Up next: something else</p>\n</article>\n",
+  "panels": [
+    {
+      "tablist": "Steps",
+      "tab": "1 Name the question",
+      "text": "Step 1 of 2 Name the question Say it in one sentence."
+    },
+    {
+      "tablist": "Steps",
+      "tab": "2 Let something change",
+      "text": "Step 2 of 2 Let something change. Something in the scene must shift."
+    }
+  ],
+  "tab_count": 2,
+  "title": "test",
+  "fetched_at": "2026-12-03T00:00:00+00:00",
+  "source": "snapshot 2026-12-03T00:00:00+00:00",
+  "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/test-article",
+  "hash": "8a8994388bc14c79"
+}

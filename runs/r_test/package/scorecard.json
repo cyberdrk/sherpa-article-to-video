@@ -1,0 +1,47 @@
+{
+  "run": "r_test",
+  "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/test-article",
+  "format": "long_chaptered",
+  "runtime_s": 46.1,
+  "first_step_s": 3.64,
+  "chapters": 2,
+  "scenes": 7,
+  "gates": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "status": "not run"
+    },
+    "reviewers": {
+      "status": "not run (lean stack)"
+    },
+    "registry": {
+      "flags": []
+    }
+  },
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 46,
+    "vo_words": 97,
+    "mean_sentence_words": 8.8,
+    "scenes": 7,
+    "chapters": 2
+  },
+  "voice": {
+    "engine": "espeak-ng",
+    "measured_wpm": 139.1,
+    "speed": 0.987
+  },
+  "master": {
+    "lufs": -13.97,
+    "true_peak": -0.98,
+    "asr": "not run"
+  },
+  "repairs": 1,
+  "cost_usd": 0,
+  "stack": "lean",
+  "model_mode": "handoff",
+  "edit_distance": 0.019
+}

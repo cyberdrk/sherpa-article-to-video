@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+references/transcripts/
+runs/*/cache/
+node_modules/
+.pytest_cache/

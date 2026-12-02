@@ -1,0 +1,21 @@
+[project]
+name = "sherpa-article-to-video"
+version = "1.0.0"
+description = "Turns a Sherpa academy article into a checked screenplay, storyboard and explainer video."
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml>=6",
+  "beautifulsoup4>=4.12",
+  "lxml>=5",
+  "jsonschema>=4.21",
+  "rapidfuzz>=3.6",
+  "requests>=2.31",
+]
+[project.optional-dependencies]
+fetch = ["playwright>=1.47"]
+api = ["anthropic>=0.40"]
+check = ["transformers>=4.44", "torch>=2.3", "sentencepiece"]
+voice = ["kokoro>=0.9", "soundfile", "faster-whisper>=1.0", "jiwer>=3.0"]
+dev = ["pytest>=8"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

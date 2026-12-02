@@ -1,0 +1,18 @@
+# Unit prices in USD, checked 2026-12-02/03 from public price pages. Estimates; change freely.
+checked: 2026-12-03
+llm_per_video_premium: 6.0        # writing best-of-3 + two reviewer families + repairs (estimate)
+llm_per_video_lean: 0.8
+elevenlabs_per_1m_chars: 80
+kokoro_per_1m_chars: 0
+image_each: 0.15
+motion_per_second: 0.40
+music_per_video: 2.0
+critic_per_video: 1.5
+machine_per_video: 0.5
+# per million tokens (estimates; set to your contract prices)
+anthropic_in_per_mtok: 15
+anthropic_out_per_mtok: 75
+openai_in_per_mtok: 5
+openai_out_per_mtok: 20
+google_in_per_mtok: 3
+google_out_per_mtok: 12

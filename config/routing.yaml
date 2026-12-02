@@ -1,0 +1,15 @@
+# Format routing. Read time is the article's own label.
+explainer: {read_min: [4, 11]}
+long_chaptered: {read_min_at_least: 12, when: "one arc", max_runtime_s: 420}
+two_part: {read_min_at_least: 12, when: "two natural halves", split_hint_field: split_at}
+club: {read_min_at_most: 3}
+clubs:
+  club_a_trust_and_help: [stay-safe, who-helps-you]
+  club_b_after_you_apply: [how-we-evaluate-gold-applications, what-happens-after-you-apply, pocket-fm-contract-faqs]
+overrides:
+  how-to-earn-on-pocket-fm: explainer      # 3 min but money; a video of its own
+  my-vampire-system: two_part
+  cliffhangers: long_chaptered
+# Test fixtures only: the tiny test article cannot fill 3 minutes.
+test_runtime:
+  test-article: [20, 240]

@@ -1,0 +1,3 @@
+{"scenes":[
+ {"id":1,"role":"hook","chapter":"","vo":"Why do listeners press play on the next episode?","on_screen":"Why press play?","visual_note":"A dark theatre, one door glowing.","bgm":"low pad","sfx":"","cites":["b03"]},
+ {"id":5,"role":"example","chapter":"Let something change","vo":"In our top shows, most episodes keep 97 to 99 of every 100 listeners for the next one.","on_screen":"Most listeners stay","visual_note":"Kinetic type.","bgm":"pad","sfx":"","cites":["b04"]}]}

@@ -1,0 +1,7 @@
+{"hook_question":"Why do listeners press play on the next episode?",
+ "chapters":[{"title":"Name the question","point":"Know what the listener wants answered.","example":"The proposal","cites":["b14","b06"]},
+  {"title":"Let something change","point":"Shift the scene, then cut.","example":null,"cites":["b15","b03"]}],
+ "covers_in_short":[{"item":1,"chapter":1},{"item":2,"chapter":2}],
+ "cuts":[{"what":"The contest date and prize","why":"It expires; the video would go out of date."},
+  {"what":"The threat excerpt read aloud","why":"Violent content; described instead."}],
+ "end_action":"Open your draft and find the question your episode ends on."}

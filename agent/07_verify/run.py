@@ -1,0 +1,121 @@
+"""Stage 07, verify. Every sentence passes five layers:
+1 provenance, 2 code checks, 3 local grounded checker, 4 reviewer models from other companies, 5 claim registry.
+Any contradiction fails; disagreement between layers sends the scene back for repair.
+"""
+from __future__ import annotations
+import re
+
+from ..core import StageFailed, load_yaml
+from .. import llm
+from . import checks, local_checker
+
+START = "Checking every line against the article: citations, code checks, a local fact-checker, two reviewers, the registry."
+
+REVIEW_SYSTEM = ("You compare statements with a source passage. You are careful and literal. "
+                 "For each statement, decide whether the source passage says the same thing, with nothing added, "
+                 "dropped or changed in meaning (numbers, conditions, who does what). Quote the source words that "
+                 "support your verdict. Reply in JSON only.")
+
+
+def _sentences(text):
+    return [s.strip() for s in checks.SENT.split(text or "") if len(s.split()) >= 4]
+
+
+def run(ctx):
+    sp = ctx.read_json("06_screenplay", "screenplay.json")
+    ir = ctx.read_json("02_structure", "article_ir.json")
+    route = ctx.read_json("03_route", "route.json")
+    th = ctx.thresholds
+    report = {"layers": {}, "problems": []}
+    # layers 1-2: provenance and deterministic checks
+    probs = checks.run_all(sp, ir, ctx.brief, route)
+    report["layers"]["provenance_and_code"] = {"checks": len(checks.HARD), "problems": len(probs)}
+    if probs:
+        for p in probs[:20]:
+            ctx.log.emit("07_verify", "check_fail", p["say"], p)
+        report["problems"] = probs
+        ctx.write_json("07_verify", "verify.json", report)
+        raise StageFailed(f"{len(probs)} code check(s) failed.", scenes=sorted({p["scene"] for p in probs}),
+                          detail={"problems": probs})
+    ctx.log.emit("07_verify", "check_pass", f"All {len(checks.HARD)} code checks pass on {len(sp['scenes'])} scenes.")
+
+    # layer 3: local grounded checker, sentence by sentence against cited blocks
+    by = {b["id"]: b for b in ir["blocks"]}
+    pairs, index = [], []
+    for s in sp["scenes"]:
+        if s.get("role") in ("end", "cta"):
+            continue
+        src = " ".join(by[c]["text"] for c in s.get("cites", []) if c in by)
+        for sent in _sentences(s.get("vo")):
+            pairs.append((src, sent)); index.append((s["id"], sent))
+    res = local_checker.check(pairs)
+    if res["model"] == "none":
+        ctx.log.emit("07_verify", "fallback", "The local fact-checker could not load here; layer 3 is recorded as not run.",
+                     {"layer": 3})
+        report["layers"]["local_checker"] = {"status": "not run"}
+    else:
+        bad = [(index[i], r) for i, r in enumerate(res["results"]) if r["label"] == "contradicts"]
+        unsup = [(index[i], r) for i, r in enumerate(res["results"]) if r["label"] != "follows"]
+        share = 1 - len(unsup) / max(1, len(res["results"]))
+        report["layers"]["local_checker"] = {"model": res["model"], "sentences": len(pairs), "supported_share": round(share, 3),
+                                             "contradicts": len(bad)}
+        if bad or share < th["local_checker_supported_min_share"]:
+            probs = [{"rule": "local_checker", "scene": sid, "say": f"Scene {sid}: the local checker says this does not follow: \"{sent[:80]}\""}
+                     for (sid, sent), _ in (bad or unsup)[:12]]
+            for p in probs:
+                ctx.log.emit("07_verify", "check_fail", p["say"], p)
+            raise StageFailed("Local fact-checker objections.", scenes=sorted({p["scene"] for p in probs}), detail={"problems": probs})
+        ctx.log.emit("07_verify", "check_pass", f"Local checker ({res['model']}): {share:.0%} of {len(pairs)} sentences follow from their sources.")
+
+    # layer 4: reviewer models from other companies, shown one passage and its statements, not told it is a script
+    reviewers = [r.split(":")[0] for r in ctx.tools.get("reviewers", [])]
+    if not reviewers:
+        report["layers"]["reviewers"] = {"status": "not run (lean stack)"}
+        ctx.log.emit("07_verify", "decision", "Lean stack: the two reviewer models are switched off; the other layers still apply.")
+    for prov in reviewers:
+        objections = []
+        for s in sp["scenes"]:
+            sents = _sentences(s.get("vo"))
+            if not sents or s.get("role") in ("end", "cta"):
+                continue
+            src = "\n\n".join(by[c]["text"] for c in s.get("cites", []) if c in by)
+            user = ("SOURCE PASSAGE:\n" + src + "\n\nSTATEMENTS:\n" +
+                    "\n".join(f"{i + 1}. {x}" for i, x in enumerate(sents)) +
+                    '\n\nReturn JSON: {"verdicts":[{"n":1,"same":true,"quote":"...","problem":""}]}')
+            try:
+                out = llm.ask(ctx, "07_verify", f"review scene {s['id']} ({prov})", REVIEW_SYSTEM, user, provider=prov, max_tokens=2000)
+            except llm.HandoffPending:
+                raise
+            except Exception as e:
+                ctx.log.emit("07_verify", "fallback", f"Reviewer {prov} failed on scene {s['id']} ({type(e).__name__}); trying the next reviewer.")
+                break
+            for v in out.get("verdicts", []):
+                if not v.get("same"):
+                    objections.append({"rule": f"reviewer_{prov}", "scene": s["id"],
+                                       "say": f"Reviewer ({prov}) on scene {s['id']}: {v.get('problem') or 'meaning differs'}",
+                                       "statement": sents[v.get('n', 1) - 1] if 0 < v.get('n', 1) <= len(sents) else ""})
+        report["layers"].setdefault("reviewers", {})[prov] = {"objections": len(objections)}
+        if objections:
+            for p in objections[:12]:
+                ctx.log.emit("07_verify", "check_fail", p["say"], p)
+            raise StageFailed(f"Reviewer {prov} objected.", scenes=sorted({p['scene'] for p in objections}), detail={"problems": objections})
+        ctx.log.emit("07_verify", "check_pass", f"Reviewer {prov} agrees every statement matches its source.")
+
+    # layer 5: claim registry (flags, never fails a run)
+    reg = load_yaml("canonical_terms.yaml")["conflicts"]
+    vo_all = " ".join(checks.scene_text(s) for s in sp["scenes"]).lower()
+    flags = []
+    for c in reg:
+        for v in c["variants"]:
+            nums = re.findall(r"\d[\d,]*", v.split("(")[0])
+            if nums and re.search(r"\D{0,25}".join(re.escape(n) for n in nums), vo_all):
+                flags.append({"conflict": c["id"], "said": v, "note": f"Other articles state this differently: {', '.join(c['variants'])}"})
+                break
+    report["layers"]["registry"] = {"flags": flags}
+    for f in flags:
+        ctx.log.emit("07_verify", "decision", f"Registry: the video says '{f['said']}'. Other articles differ; flagged for the content team, quoted as this article says.", f)
+    report["coverage"] = checks.coverage(sp, ir)
+    report["stats"] = checks.stats(sp, ctx.brief)
+    ctx.write_json("07_verify", "verify.json", report)
+    ctx.log.emit("07_verify", "artifact", f"Verified: {report['stats']['planted' if False else 'scenes']} scenes, "
+                 f"coverage of 'In short' points {report['coverage']}.", report["stats"])

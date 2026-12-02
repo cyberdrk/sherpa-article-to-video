@@ -1,0 +1,17 @@
+# Claim registry seed: figures that differ across articles. The agent flags; it never picks a winner.
+conflicts:
+  - id: continuation_97
+    claim: "share of listeners who continue or stay"
+    variants: ["97 of every 100", "at least 97 of 100", "97 to 99 of 100", "97 of 100"]
+  - id: episode_length_words
+    claim: "recommended episode length"
+    variants: ["1,500-1,800", "1,500-2,000", "1,000-2,000", "1,100-2,100"]
+  - id: payout_timing
+    claim: "when payouts arrive"
+    variants: ["by the 15th", "within the first 15 business days"]
+  - id: episode_audio_minutes
+    claim: "episode audio length"
+    variants: ["11 to 15 minutes", "8 to 12 minutes"]
+  - id: gold_threshold_slug
+    claim: "words needed to apply for Gold"
+    variants: ["50,000 (text)", "150,000 (a link slug)"]
