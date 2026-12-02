@@ -1,0 +1,3 @@
+{"url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract", "stack": "premium", "mode": "api", "run_id": "s02_gold", "approvals": "required",
+ "approve": [{"gate": "script_and_storyboard", "approved": true, "by": "dipti (delegated)", "note": "Re-checked script: the invented line about the contract governing is gone, and required-field wording is restored. Clear steps, 15-day reply, three attempts."},
+             {"gate": "money_facts", "approved": true, "by": "dipti (delegated)", "note": "Money facts as the article states them: apply from 50,000 words, 50,000 is no guarantee, three attempts, editors aim to reply within 15 days."}]}
