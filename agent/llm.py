@@ -95,6 +95,17 @@ def ask(ctx, stage: str, role: str, system: str, user: str, provider: str = "ant
     tout = usage.get("output_tokens") or len(text) / 4
     usd = tin / 1e6 * pr[f"{provider}_in_per_mtok"] + tout / 1e6 * pr[f"{provider}_out_per_mtok"]
     ctx.charge(stage, f"{provider}:{_model(provider)}", 1, usd, role)
+    if want_json:
+        try:
+            _parse(text, True)
+        except ValueError as err:   # json.JSONDecodeError is a ValueError
+            ctx.log.emit(stage, "repair", f"{role}: the answer was not valid JSON ({str(err)[:80]}). Asking again.")
+            fix_user = (user + "\n\nYour previous reply was not valid JSON (" + str(err)[:200] +
+                        "). Reply again with valid JSON only: double-quoted keys and strings, no comments, no trailing commas.")
+            text, usage2 = CALL[provider](system, fix_user, max_tokens)
+            tout2 = usage2.get("output_tokens") or len(text) / 4
+            ctx.charge(stage, f"{provider}:{_model(provider)}", 1, tout2 / 1e6 * pr[f"{provider}_out_per_mtok"], role + " (re-ask)")
+            _parse(text, True)      # raises if still broken: the orchestrator holds with the reason
     shared.mkdir(parents=True, exist_ok=True)
     (shared / f"{key}.response.json").write_text(text, encoding="utf-8")
     ctx.log.emit(stage, "artifact", f"{role}: answer from {provider} in {time.time() - t0:.0f} s.",
@@ -110,4 +121,13 @@ def _parse(text: str, want_json: bool):
     if m:
         t = m.group(1)
     start = min([i for i in (t.find("{"), t.find("[")) if i >= 0], default=0)
-    return json.loads(t[start:])
+    t = t[start:]
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        try:
+            from json_repair import repair_json   # fixes unquoted keys, trailing commas, stray quotes
+            return json.loads(repair_json(t))
+        except ImportError:
+            raise
+

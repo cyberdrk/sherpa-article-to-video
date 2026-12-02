@@ -10,6 +10,7 @@ dependencies = [
   "jsonschema>=4.21",
   "rapidfuzz>=3.6",
   "requests>=2.31",
+  "json-repair>=0.30",
 ]
 [project.optional-dependencies]
 fetch = ["playwright>=1.47"]
