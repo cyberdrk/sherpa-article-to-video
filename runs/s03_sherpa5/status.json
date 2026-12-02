@@ -2,9 +2,9 @@
   "run": "s03_sherpa5",
   "url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes",
   "status": "awaiting_approval",
-  "reason": "money_facts",
-  "resume_at": "08b_capture",
-  "cost_usd": 0,
+  "reason": "final_cut",
+  "resume_at": "13_library",
+  "cost_usd": 0.1624,
   "stack": "premium",
   "model_mode": "api"
 }

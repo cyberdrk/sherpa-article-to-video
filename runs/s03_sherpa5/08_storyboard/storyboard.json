@@ -11,12 +11,14 @@
       "visual_note": "Screen recording of the Sherpa Home screen on first sign-in. The cursor rests near the idea box. Sample ideas are typing themselves out above it.",
       "bgm": "Soft, calm piano. Low volume, steady pace.",
       "sfx": "",
-      "scene_type": "cold_open",
+      "scene_type": "kinetic_type",
       "image_prompt": "A quiet writer's desk at dusk beside a tall window, a single lamp casting warm rim light across a closed notebook and a cooling cup of tea, deep night-blue shadows pooling in the corners, a folded hand-drawn map with blank unmarked paths resting on the desk, cinematic digital painting, painterly texture, no text, no logos",
       "highlight": "map",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 0.0,
+      "render_duration_s": 6.27
     },
     {
       "scene": 2,
@@ -34,7 +36,9 @@
       "highlight": "Language first",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 6.27,
+      "render_duration_s": 13.43
     },
     {
       "scene": 3,
@@ -52,7 +56,9 @@
       "highlight": "Step 1",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 19.7,
+      "render_duration_s": 3.71
     },
     {
       "scene": 4,
@@ -70,7 +76,9 @@
       "highlight": "25 characters",
       "transition": "cut",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 23.41,
+      "render_duration_s": 14.47
     },
     {
       "scene": 5,
@@ -88,7 +96,9 @@
       "highlight": "Step 2",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 37.88,
+      "render_duration_s": 4.11
     },
     {
       "scene": 6,
@@ -106,7 +116,9 @@
       "highlight": "Series page",
       "transition": "cut",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 41.99,
+      "render_duration_s": 17.43
     },
     {
       "scene": 7,
@@ -124,7 +136,9 @@
       "highlight": "Three places",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 59.42,
+      "render_duration_s": 4.27
     },
     {
       "scene": 8,
@@ -142,7 +156,9 @@
       "highlight": "episode",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 63.69,
+      "render_duration_s": 16.87
     },
     {
       "scene": 9,
@@ -160,7 +176,9 @@
       "highlight": "drafts",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 80.56,
+      "render_duration_s": 4.19
     },
     {
       "scene": 10,
@@ -178,7 +196,9 @@
       "highlight": "conflict",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 84.75,
+      "render_duration_s": 12.07
     },
     {
       "scene": 11,
@@ -196,7 +216,9 @@
       "highlight": "Good Storyboard",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 96.82,
+      "render_duration_s": 3.39
     },
     {
       "scene": 12,
@@ -214,7 +236,9 @@
       "highlight": "1,000+ words",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 100.21,
+      "render_duration_s": 16.39
     },
     {
       "scene": 13,
@@ -232,7 +256,9 @@
       "highlight": "sequence",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 116.6,
+      "render_duration_s": 4.19
     },
     {
       "scene": 14,
@@ -250,7 +276,9 @@
       "highlight": "50,000 words",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 120.79,
+      "render_duration_s": 23.03
     },
     {
       "scene": 15,
@@ -268,7 +296,11 @@
       "highlight": "reminder",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": "series"
+      "sherpa_page": "series",
+      "screen": "08b_capture/scene_15_series.png",
+      "screen_date": "2026-12-02",
+      "render_start_s": 143.82,
+      "render_duration_s": 3.31
     },
     {
       "scene": 16,
@@ -286,7 +318,9 @@
       "highlight": "Support form",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 147.13,
+      "render_duration_s": 13.27
     },
     {
       "scene": 17,
@@ -304,7 +338,9 @@
       "highlight": "next to Publish",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 160.4,
+      "render_duration_s": 4.03
     },
     {
       "scene": 18,
@@ -322,7 +358,9 @@
       "highlight": "Storyboard check",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 164.43,
+      "render_duration_s": 8.15
     }
   ],
   "total_s": 163.3

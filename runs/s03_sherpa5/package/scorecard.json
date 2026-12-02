@@ -1,0 +1,65 @@
+{
+  "run": "s03_sherpa5",
+  "url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes",
+  "format": "explainer",
+  "runtime_s": 172.6,
+  "first_step_s": 6.27,
+  "chapters": 8,
+  "scenes": 18,
+  "gates": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 25,
+      "supported_share": 0.88,
+      "contradicts": 0,
+      "escalated": [
+        "Home holds the idea box, Contests and Your series.",
+        "Its Drafts tab sits beside Published and Notes.",
+        "The chat warns: \"Sherpa chat uses AI and can make mistakes.\" Read it like a co-writer's draft."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "objections": 0
+      },
+      "openai": {
+        "objections": 0
+      }
+    },
+    "registry": {
+      "flags": [
+        {
+          "conflict": "payout_timing",
+          "said": "by the 15th",
+          "note": "Other articles state this differently: by the 15th, within the first 15 business days"
+        }
+      ]
+    }
+  },
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 163,
+    "vo_words": 356,
+    "mean_sentence_words": 6.8,
+    "scenes": 18,
+    "chapters": 8
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "measured_wpm": 132.8,
+    "speed": 0.942
+  },
+  "master": {
+    "lufs": -14.13,
+    "true_peak": -0.77,
+    "asr": "not run"
+  },
+  "repairs": 0,
+  "cost_usd": 0.1624,
+  "stack": "premium",
+  "model_mode": "api"
+}

@@ -1,47 +1,164 @@
 [
   {
-    "stage": "04_extract",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "fact ledger",
-    "units": 1,
-    "unit_price": 0.31689,
-    "usd": 0.3169,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 1",
+    "units": 88,
+    "unit_price": 8e-05,
+    "usd": 0.007,
     "cache_hit": false
   },
   {
-    "stage": "05_plan",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "beat plan",
-    "units": 1,
-    "unit_price": 0.27987,
-    "usd": 0.2799,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 2",
+    "units": 167,
+    "unit_price": 8e-05,
+    "usd": 0.0134,
     "cache_hit": false
   },
   {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "screenplay draft",
-    "units": 1,
-    "unit_price": 0.973605,
-    "usd": 0.9736,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 3",
+    "units": 27,
+    "unit_price": 8e-05,
+    "usd": 0.0022,
     "cache_hit": false
   },
   {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "screenplay draft (re-ask)",
-    "units": 1,
-    "unit_price": 0.711975,
-    "usd": 0.712,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 4",
+    "units": 177,
+    "unit_price": 8e-05,
+    "usd": 0.0142,
     "cache_hit": false
   },
   {
-    "stage": "08_storyboard",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "storyboard",
-    "units": 1,
-    "unit_price": 0.37197,
-    "usd": 0.372,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 5",
+    "units": 39,
+    "unit_price": 8e-05,
+    "usd": 0.0031,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 6",
+    "units": 216,
+    "unit_price": 8e-05,
+    "usd": 0.0173,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 7",
+    "units": 33,
+    "unit_price": 8e-05,
+    "usd": 0.0026,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 8",
+    "units": 229,
+    "unit_price": 8e-05,
+    "usd": 0.0183,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 9",
+    "units": 28,
+    "unit_price": 8e-05,
+    "usd": 0.0022,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 10",
+    "units": 166,
+    "unit_price": 8e-05,
+    "usd": 0.0133,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 11",
+    "units": 32,
+    "unit_price": 8e-05,
+    "usd": 0.0026,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 12",
+    "units": 217,
+    "unit_price": 8e-05,
+    "usd": 0.0174,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 13",
+    "units": 38,
+    "unit_price": 8e-05,
+    "usd": 0.003,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 14",
+    "units": 261,
+    "unit_price": 8e-05,
+    "usd": 0.0209,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 15",
+    "units": 25,
+    "unit_price": 8e-05,
+    "usd": 0.002,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 16",
+    "units": 161,
+    "unit_price": 8e-05,
+    "usd": 0.0129,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 17",
+    "units": 29,
+    "unit_price": 8e-05,
+    "usd": 0.0023,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 18",
+    "units": 96,
+    "unit_price": 8e-05,
+    "usd": 0.0077,
     "cache_hit": false
   }
 ]
