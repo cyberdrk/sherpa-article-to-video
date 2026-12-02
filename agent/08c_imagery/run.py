@@ -13,25 +13,36 @@ START = "Making the illustrations in Pocket FM's style, and letting a critic pic
 NEEDS_IMAGE = {"cold_open", "excerpt_card", "character_card", "before_after", "motion_shot", "diagram"}
 
 
+def _check(r):
+    """Raise with the provider's own error message (never the request, so never the key)."""
+    if r.ok:
+        return
+    try:
+        msg = (r.json().get("error") or {}).get("message", "") if isinstance(r.json().get("error"), dict) else str(r.json().get("error", ""))
+    except Exception:
+        msg = r.text[:200]
+    raise requests.HTTPError(f"HTTP {r.status_code}: {msg[:200]}", response=r)
+
+
 def gen_openai(prompt: str, n: int) -> list[bytes]:
     model = os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2")
     r = requests.post("https://api.openai.com/v1/images/generations", timeout=300,
                       headers={"authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
                       json={"model": model, "prompt": prompt, "n": n, "size": "1536x1024"})
-    r.raise_for_status()
+    _check(r)
     return [base64.b64decode(d["b64_json"]) for d in r.json()["data"]]
 
 
-def gen_google(prompt: str, n: int) -> list[bytes]:
+def gen_google(prompt: str, n: int, model: str | None = None) -> list[bytes]:
     """Fallback image model (Gemini image). One call per candidate."""
-    model = os.environ.get("GOOGLE_IMAGE_MODEL", "gemini-3-pro-image")
+    model = model or os.environ.get("GOOGLE_IMAGE_MODEL", "gemini-3-pro-image")
     out = []
     for _ in range(n):
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                           params={"key": os.environ["GOOGLE_API_KEY"]}, timeout=300,
                           json={"contents": [{"parts": [{"text": prompt + " Wide 3:2 frame."}]}],
-                                "generationConfig": {"responseModalities": ["IMAGE"]}})
-        r.raise_for_status()
+                                "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}})
+        _check(r)
         for part in r.json()["candidates"][0]["content"]["parts"]:
             data = (part.get("inlineData") or part.get("inline_data") or {}).get("data")
             if data:
@@ -48,7 +59,9 @@ def providers() -> list:
     if os.environ.get("OPENAI_API_KEY"):
         out.append(("openai:gpt-image-2", gen_openai))
     if os.environ.get("GOOGLE_API_KEY"):
-        out.append(("google:" + os.environ.get("GOOGLE_IMAGE_MODEL", "gemini-3-pro-image"), gen_google))
+        names = os.environ.get("GOOGLE_IMAGE_MODELS", "gemini-3-pro-image,gemini-3.1-flash-image,gemini-2.5-flash-image")
+        for m in [x.strip() for x in names.split(",") if x.strip()]:
+            out.append(("google:" + m, lambda p, n, m=m: gen_google(p, n, m)))
     return out
 
 
@@ -75,7 +88,7 @@ def generate(ctx, prompt: str, n: int, scene) -> tuple[str, list[bytes]]:
                 if code not in (429, 500, 502, 503, 504):
                     break
         _DEAD.add(name)   # rate-limited or failing: skip it for the rest of this run
-        ctx.log.emit("08c_imagery", "fallback", f"Scene {scene}: {name} failed ({type(last).__name__}); using the next image model for the rest of this run.")
+        ctx.log.emit("08c_imagery", "fallback", f"Scene {scene}: {name} failed ({str(last)[:160]}); using the next image model for the rest of this run.")
     raise last or RuntimeError("no image model available")
 
 
@@ -130,7 +143,7 @@ def run(ctx):
             try:
                 used, imgs = generate(ctx, prompt, n, f["scene"])
             except Exception as e:
-                ctx.log.emit("08c_imagery", "fallback", f"Scene {f['scene']}: no image model worked ({type(e).__name__}); using a designed background.")
+                ctx.log.emit("08c_imagery", "fallback", f"Scene {f['scene']}: no image model worked ({str(e)[:160]}); using a designed background.")
                 break
             ctx.charge("08c_imagery", used, len(imgs), ctx.prices["image_each"], f"scene {f['scene']}")
             idx, rep = critic_pick(ctx, f, prompt, imgs)

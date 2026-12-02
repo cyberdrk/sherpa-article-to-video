@@ -77,5 +77,5 @@ def run(ctx):
         ctx.log.emit("11_master", "check_pass" if wer <= ctx.thresholds["overall_word_error_max"] * 3 else "check_fail",
                      f"Transcribed our own audio: word error {wer:.1%} against the script.", {"wer": wer})
     except Exception as e:
-        ctx.log.emit("11_master", "fallback", f"Speech-to-text check not run here ({type(e).__name__}).")
+        ctx.log.emit("11_master", "fallback", f"Speech-to-text check not run here ({type(e).__name__}: {str(e)[:140]}).")
     ctx.write_json("11_master", "master.json", report)

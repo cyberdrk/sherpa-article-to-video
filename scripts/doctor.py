@@ -112,10 +112,30 @@ def relay_token():
     return r.ok, f"HTTP {r.status_code}"
 
 
+def image_probe(provider):
+    import importlib
+    m = importlib.import_module("agent.08c_imagery.run")
+    def go():
+        for name, fn in m.providers():
+            if name.startswith(provider + ":"):
+                yield name, fn
+    def run():
+        notes, any_ok = [], False
+        for name, fn in go():
+            try:
+                imgs = fn("A plain blue circle on a white background.", 1)
+                notes.append(f"{name}: ok ({len(imgs)} image)"); any_ok = any_ok or bool(imgs)
+            except Exception as e:
+                notes.append(f"{name}: {str(e)[:150]}")
+        return any_ok, "; ".join(notes) or "no key"
+    return run
+
+
 for name, fn in [("anthropic writer", anthropic), ("openai reviewer", openai_text), ("openai models", openai_models),
                  ("google models", google), ("elevenlabs", eleven), ("sherpa reachable", sherpa),
                  ("youtube reachable", youtube), ("github pages", pages), ("workflow permissions", perms),
-                 ("cloudflare token", cloudflare), ("relay github token", relay_token)]:
+                 ("cloudflare token", cloudflare), ("relay github token", relay_token),
+                 ("image openai", image_probe("openai")), ("image google", image_probe("google"))]:
     check(name, fn)
 
 Path("status").mkdir(exist_ok=True)
