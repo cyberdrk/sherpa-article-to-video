@@ -2,19 +2,37 @@
   {
     "stage": "06_screenplay",
     "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [1, 3, 6, 12, 18, 19, 22]",
+    "what": "screenplay draft",
     "units": 1,
-    "unit_price": 0.44816999999999996,
-    "usd": 0.4482,
+    "unit_price": 1.5454949999999998,
+    "usd": 1.5455,
     "cache_hit": false
   },
   {
     "stage": "06_screenplay",
     "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [18]",
+    "what": "repair scenes [3, 12, 21]",
     "units": 1,
-    "unit_price": 0.19666499999999998,
-    "usd": 0.1967,
+    "unit_price": 0.282735,
+    "usd": 0.2827,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "repair scenes [5, 9, 11, 14]",
+    "units": 1,
+    "unit_price": 0.306045,
+    "usd": 0.306,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "repair scenes [14]",
+    "units": 1,
+    "unit_price": 0.197955,
+    "usd": 0.198,
     "cache_hit": false
   },
   {
@@ -22,8 +40,8 @@
     "provider": "anthropic:claude-opus-5-5",
     "what": "storyboard",
     "units": 1,
-    "unit_price": 0.458655,
-    "usd": 0.4587,
+    "unit_price": 0.44901,
+    "usd": 0.449,
     "cache_hit": false
   }
 ]

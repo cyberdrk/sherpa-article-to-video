@@ -6,22 +6,18 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 61,
-      "supported_share": 0.803,
+      "sentences": 54,
+      "supported_share": 0.852,
       "contradicts": 0,
       "escalated": [
-        "Before you write the ending, ask one thing.",
-        "Take Signed & Bound, Episode 1.",
-        "She asks, \"Sir, would you like to get married?\" The question you carry away is simple: \"Will Landon say yes?\"",
-        "In Signed & Bound, the proposal is the change.",
-        "That might be a reply, or a result.",
-        "Last step: open the next episode on the answer.",
-        "Signed & Bound does exactly this.",
-        "Episode 2 opens on Landon's reply: \"Miss Ellington, are you kidding me?\" Now you want to know why he'd agree.",
-        "These types keep turning up in Pocket FM's biggest hits.",
+        "She asks, \"Sir, would you like to get married?\" Your question is simple.",
+        "In Signed and Bound, the proposal is the change.",
+        "These kinds keep turning up in Pocket FM's biggest hits.",
+        "The title gives a strong guess, and that's fine.",
         "In The Alpha's Bride, the Elders want Damon married.",
-        "Episode 4 opens with \"The tables have turned.\" That card, played in Episode 3, still pays off in Episode 8.",
-        "You just want him to prove them wrong."
+        "In Episode 3, he calls his grandfather and offers his money.",
+        "Episode 4 opens on \"The tables have turned.\" That card is still paying off in Episode 8.",
+        "Closing the night means a character goes to bed."
       ]
     },
     "reviewers": {
@@ -39,10 +35,10 @@
   "problems": [],
   "coverage": 1.0,
   "stats": {
-    "planned_runtime_s": 407,
-    "vo_words": 917,
-    "mean_sentence_words": 8.1,
-    "scenes": 24,
+    "planned_runtime_s": 364,
+    "vo_words": 818,
+    "mean_sentence_words": 7.4,
+    "scenes": 22,
     "chapters": 6
   }
 }
