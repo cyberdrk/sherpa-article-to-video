@@ -1,0 +1,65 @@
+{
+  "run": "s02_gold",
+  "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
+  "format": "explainer",
+  "runtime_s": 166.3,
+  "first_step_s": 7.31,
+  "chapters": 6,
+  "scenes": 15,
+  "gates": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 26,
+      "supported_share": 0.885,
+      "contradicts": 0,
+      "escalated": [
+        "Eligible means approved, ongoing, and not signed elsewhere.",
+        "Editors read the form alongside your published story.",
+        "These standards may change over time, and your contract governs."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "objections": 0
+      },
+      "openai": {
+        "objections": 0
+      }
+    },
+    "registry": {
+      "flags": [
+        {
+          "conflict": "episode_audio_minutes",
+          "said": "8 to 12 minutes",
+          "note": "Other articles state this differently: 11 to 15 minutes, 8 to 12 minutes"
+        }
+      ]
+    }
+  },
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 163,
+    "vo_words": 359,
+    "mean_sentence_words": 7.5,
+    "scenes": 15,
+    "chapters": 6
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "measured_wpm": 137.3,
+    "speed": 0.962
+  },
+  "master": {
+    "lufs": -14.1,
+    "true_peak": -0.9,
+    "asr": "not run"
+  },
+  "repairs": 2,
+  "cost_usd": 0.1688,
+  "stack": "premium",
+  "model_mode": "api"
+}

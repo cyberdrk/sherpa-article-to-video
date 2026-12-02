@@ -11,12 +11,14 @@
       "visual_note": "Late-night desk, lamp on. A word counter in a writing app ticks up and stops at 50,000.",
       "bgm": "Soft, warm piano, low and calm",
       "sfx": "Gentle chime as the counter stops",
-      "scene_type": "cold_open",
+      "scene_type": "kinetic_type",
       "image_prompt": "A cinematic digital painting of a quiet writer's desk late at night. A single brass lamp casts warm rim light across scattered notebooks, a cooling mug and an open laptop. The laptop screen is a soft abstract glow. Deep night-blue shadows fill the room, with dusk tones through a window behind. Painterly texture, intimate and calm. No people visible, no text, no logos.",
       "highlight": "50,000",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 0.0,
+      "render_duration_s": 7.31
     },
     {
       "scene": 2,
@@ -34,7 +36,9 @@
       "highlight": "Approved, ongoing",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 7.31,
+      "render_duration_s": 26.95
     },
     {
       "scene": 3,
@@ -54,7 +58,9 @@
       "camera": "slow push",
       "sherpa_page": "series",
       "screen": "08b_capture/scene_3_series.png",
-      "screen_date": "2026-12-02"
+      "screen_date": "2026-12-02",
+      "render_start_s": 34.26,
+      "render_duration_s": 4.75
     },
     {
       "scene": 4,
@@ -72,7 +78,9 @@
       "highlight": "1/3",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 39.01,
+      "render_duration_s": 15.03
     },
     {
       "scene": 5,
@@ -85,12 +93,14 @@
       "visual_note": "Three small circles appear, the first one filled. A pen icon replaces a robot icon.",
       "bgm": "Hold",
       "sfx": "",
-      "scene_type": "motion_shot",
+      "scene_type": "kinetic_type",
       "image_prompt": "A cinematic digital painting of three small glass lanterns resting in a row on a dark wooden desk at dusk. Only the first lantern glows warm gold; the other two are unlit. Beside them lies a fountain pen catching warm rim light. A deep night ground fades to soft amber. Painterly texture, hopeful mood. No text, no logos.",
       "highlight": "Your words",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 54.04,
+      "render_duration_s": 4.27
     },
     {
       "scene": 6,
@@ -108,7 +118,9 @@
       "highlight": "wow factor",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 58.31,
+      "render_duration_s": 9.59
     },
     {
       "scene": 7,
@@ -121,12 +133,14 @@
       "visual_note": "Dropdowns open as examples. Release Frequency shows Updates 1-3 days a week. Estimated length shows Less than 100 chapters. Then a short film-trailer frame plays beside a long scroll of text.",
       "bgm": "Light, a little lift",
       "sfx": "Projector click",
-      "scene_type": "before_after",
+      "scene_type": "kinetic_type",
       "image_prompt": "A cinematic digital painting split into two halves. On one side, a small vintage film projector throws a short, bright beam of warm light into the dark, compact and inviting. On the other side, an endless parchment scroll unrolls off a desk and pools on the floor, heavy and dim. Dusk tones, warm rim light, painterly texture. No writing on the scroll, no text, no logos.",
       "highlight": "trailer",
       "transition": "cut",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 67.9,
+      "render_duration_s": 13.71
     },
     {
       "scene": 8,
@@ -144,7 +158,9 @@
       "highlight": "All required",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 81.61,
+      "render_duration_s": 4.35
     },
     {
       "scene": 9,
@@ -162,7 +178,9 @@
       "highlight": "Premise",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 85.96,
+      "render_duration_s": 21.51
     },
     {
       "scene": 10,
@@ -180,7 +198,9 @@
       "highlight": "clean record",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 107.47,
+      "render_duration_s": 5.15
     },
     {
       "scene": 11,
@@ -198,7 +218,9 @@
       "highlight": "Red",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 112.62,
+      "render_duration_s": 10.79
     },
     {
       "scene": 12,
@@ -216,7 +238,9 @@
       "highlight": "Submit",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 123.41,
+      "render_duration_s": 5.15
     },
     {
       "scene": 13,
@@ -234,7 +258,9 @@
       "highlight": "15 days",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 128.56,
+      "render_duration_s": 26.47
     },
     {
       "scene": 14,
@@ -254,7 +280,9 @@
       "camera": "slow push",
       "sherpa_page": "series",
       "screen": "08b_capture/scene_14_series.png",
-      "screen_date": "2026-12-02"
+      "screen_date": "2026-12-02",
+      "render_start_s": 155.03,
+      "render_duration_s": 4.27
     },
     {
       "scene": 15,
@@ -272,7 +300,9 @@
       "highlight": "contract card",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 159.3,
+      "render_duration_s": 7.03
     }
   ],
   "total_s": 162.9

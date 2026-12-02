@@ -1,10 +1,10 @@
 {
   "run": "s02_gold",
   "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
-  "status": "held",
-  "reason": "08c_imagery failed: HTTPError: 429 Client Error: Too Many Requests for url: https://api.openai.com/v1/images/generations",
-  "resume_at": null,
-  "cost_usd": 0,
+  "status": "awaiting_approval",
+  "reason": "final_cut",
+  "resume_at": "13_library",
+  "cost_usd": 0.1688,
   "stack": "premium",
   "model_mode": "api"
 }

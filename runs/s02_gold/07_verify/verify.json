@@ -26,11 +26,6 @@
     "registry": {
       "flags": [
         {
-          "conflict": "payout_timing",
-          "said": "by the 15th",
-          "note": "Other articles state this differently: by the 15th, within the first 15 business days"
-        },
-        {
           "conflict": "episode_audio_minutes",
           "said": "8 to 12 minutes",
           "note": "Other articles state this differently: 11 to 15 minutes, 8 to 12 minutes"
