@@ -11,10 +11,13 @@ from . import checks, local_checker
 
 START = "Checking every line against the article: citations, code checks, a local fact-checker, two reviewers, the registry."
 
-REVIEW_SYSTEM = ("You compare statements with a source passage. You are careful and literal. "
-                 "For each statement, decide whether the source passage says the same thing, with nothing added, "
-                 "dropped or changed in meaning (numbers, conditions, who does what). Quote the source words that "
-                 "support your verdict. Reply in JSON only.")
+REVIEW_SYSTEM = ("You compare statements with a source passage. You are careful and literal about facts. "
+                 "For each statement, decide whether the source passage says the same thing, with no fact added, "
+                 "dropped or changed in meaning: numbers, conditions, limits, names, quotes, who does what. "
+                 "Names and titles listed under CONTEXT come from the same article and may be used. "
+                 "Paraphrase, second person ('you'), ordering words (next, then, last), short recaps of the passage "
+                 "and plain framing are fine unless they change a fact. Quote the source words that support your "
+                 "verdict. Reply in JSON only.")
 
 
 def _sentences(text):
@@ -106,15 +109,17 @@ def run(ctx):
     if not reviewers:
         report["layers"]["reviewers"] = {"status": "not run (lean stack)"}
         ctx.log.emit("07_verify", "decision", "Lean stack: the two reviewer models are switched off; the other layers still apply.")
+    context = "\n".join(b["text"][:120] for b in ir["blocks"] if b.get("type") in ("title", "subtitle", "heading", "tab"))[:4000]
+
     def review(prov):
         """Returns objections, or raises if the reviewer could not finish every scene."""
         objections = []
         for s in sp["scenes"]:
-            sents = _sentences(s.get("vo"))
+            sents = [x for x in _sentences(s.get("vo")) if _is_claim(x)]   # same rule as layer 3: claims only
             if not sents or s.get("role") in ("end", "cta"):
                 continue
             src = "\n\n".join(by[c]["text"] for c in s.get("cites", []) if c in by)
-            user = ("SOURCE PASSAGE:\n" + src + "\n\nSTATEMENTS:\n" +
+            user = ("CONTEXT (article title and headings):\n" + context + "\n\nSOURCE PASSAGE:\n" + src + "\n\nSTATEMENTS:\n" +
                     "\n".join(f"{i + 1}. {x}" for i, x in enumerate(sents)) +
                     '\n\nReturn JSON: {"verdicts":[{"n":1,"same":true,"quote":"...","problem":""}]}')
             out = llm.ask(ctx, "07_verify", f"review scene {s['id']} ({prov})", REVIEW_SYSTEM, user, provider=prov, max_tokens=2000)
