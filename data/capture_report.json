@@ -1,0 +1,48 @@
+[
+ {
+  "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers",
+  "tabs": 14,
+  "panels": 14,
+  "chars": 66102
+ },
+ {
+  "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
+  "tabs": 10,
+  "panels": 10,
+  "chars": 47775
+ },
+ {
+  "url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes",
+  "tabs": 0,
+  "panels": 0,
+  "chars": 18579
+ },
+ {
+  "url": "https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate",
+  "tabs": 0,
+  "panels": 0,
+  "chars": 33783
+ },
+ {
+  "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story",
+  "tabs": 0,
+  "panels": 0,
+  "chars": 19391
+ },
+ {
+  "screen": "home",
+  "ok": true
+ },
+ {
+  "screen": "series",
+  "ok": true
+ },
+ {
+  "screen": "earnings",
+  "ok": true
+ },
+ {
+  "screen": "academy",
+  "ok": true
+ }
+]
