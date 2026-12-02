@@ -58,6 +58,9 @@ def parse(raw: dict) -> dict:
             stopped = True
             continue
         label = (el.get("aria-label") or "").strip()
+        if not label and (el.get("role") == "region" or el.name == "section"):
+            hd = el.find(["h2", "h3"])          # live pages label regions with aria-labelledby -> heading
+            label = hd.get_text(" ").strip() if hd else ""
         if el.get("role") == "region" or el.name == "section":
             if label.lower() == "in short":
                 items = [clean(li.get_text(" ")) for li in el.find_all("li")]
