@@ -11,12 +11,14 @@
       "visual_note": "Late evening desk. A phone lies face up beside a half-finished episode draft. A cursor blinks in the empty space after the last line.",
       "bgm": "Soft, slow piano. Calm and unhurried, low in the mix.",
       "sfx": "Faint keyboard tap, then silence",
-      "scene_type": "cold_open",
+      "scene_type": "kinetic_type",
       "image_prompt": "A quiet writer's desk late in the evening, a smartphone lying face up beside loose blank pages and a softly glowing laptop with a blank screen, warm lamp rim light against deep blue dusk through a window, cinematic digital painting, painterly texture, no text, no logos",
       "highlight": "Who hears",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 0.0,
+      "render_duration_s": 11.23
     },
     {
       "scene": 2,
@@ -34,7 +36,9 @@
       "highlight": "first group",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 11.23,
+      "render_duration_s": 11.99
     },
     {
       "scene": 3,
@@ -47,12 +51,14 @@
       "visual_note": "Night turns to morning over a phone screen. Small play icons appear one by one beside an Episode 1 card. The listener icons are faceless silhouettes.",
       "bgm": "Same bed, slightly brighter",
       "sfx": "Gentle play-button clicks",
-      "scene_type": "motion_shot",
+      "scene_type": "kinetic_type",
       "image_prompt": "Night sky slowly giving way to dawn over a phone resting on a windowsill, tiny points of warm light appearing one by one around it like distant listeners, faceless silhouettes faintly visible in far-off lit windows, warm rim light, dusk-to-morning tones, painterly texture, cinematic digital painting, no text, no logos",
       "highlight": "strangers",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 23.22,
+      "render_duration_s": 15.23
     },
     {
       "scene": 4,
@@ -70,7 +76,9 @@
       "highlight": "1,000",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 38.45,
+      "render_duration_s": 18.15
     },
     {
       "scene": 5,
@@ -88,7 +96,9 @@
       "highlight": "want more",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 56.6,
+      "render_duration_s": 14.67
     },
     {
       "scene": 6,
@@ -106,7 +116,9 @@
       "highlight": "really delivers",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 71.27,
+      "render_duration_s": 16.39
     },
     {
       "scene": 7,
@@ -119,12 +131,14 @@
       "visual_note": "A silhouette with a dragon icon above it taps play on a romance cover, then swipes away. On a simple dashboard, a 'kept listening' bar dips.",
       "bgm": "Brief minor-key note, then resolves",
       "sfx": "Swipe-away sound",
-      "scene_type": "character_card",
+      "scene_type": "kinetic_type",
       "image_prompt": "A faceless silhouetted listener seated in a dim room wearing headphones, a faint dragon-shaped shadow cast on the wall behind them, turning away from a softly glowing screen showing an abstract rose motif, warm rim light, dusk tones, painterly texture, cinematic digital painting, no recognisable person, no text, no logos",
       "highlight": "leaves early",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 87.66,
+      "render_duration_s": 14.91
     },
     {
       "scene": 8,
@@ -142,7 +156,9 @@
       "highlight": "Biggest drop",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 102.57,
+      "render_duration_s": 23.11
     },
     {
       "scene": 9,
@@ -155,12 +171,14 @@
       "visual_note": "A story timeline. A card labelled 'Betrayal' is dragged from far along the line to the opening tiles. No violent imagery, only labelled cards.",
       "bgm": "Rhythm eases",
       "sfx": "Card drag and click",
-      "scene_type": "before_after",
+      "scene_type": "kinetic_type",
       "image_prompt": "A long winding road at dusk with a single dramatic lantern far in the distance, beside the same road with that lantern now placed right at the starting gate, warm rim light, calm mood, no violence, painterly texture, cinematic digital painting, no text, no logos",
       "highlight": "Betrayal early",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 125.68,
+      "render_duration_s": 13.23
     },
     {
       "scene": 10,
@@ -178,7 +196,9 @@
       "highlight": "Steady episodes",
       "transition": "cut",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 138.91,
+      "render_duration_s": 20.31
     },
     {
       "scene": 11,
@@ -196,7 +216,9 @@
       "highlight": "50,000 words",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 159.22,
+      "render_duration_s": 16.71
     },
     {
       "scene": 12,
@@ -214,7 +236,9 @@
       "highlight": "like a stranger",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 175.93,
+      "render_duration_s": 11.83
     }
   ],
   "total_s": 197.9

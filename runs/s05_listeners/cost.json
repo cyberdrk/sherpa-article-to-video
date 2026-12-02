@@ -1,47 +1,110 @@
 [
   {
-    "stage": "04_extract",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "fact ledger",
-    "units": 1,
-    "unit_price": 0.302385,
-    "usd": 0.3024,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 1",
+    "units": 159,
+    "unit_price": 8e-05,
+    "usd": 0.0127,
     "cache_hit": false
   },
   {
-    "stage": "05_plan",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "beat plan",
-    "units": 1,
-    "unit_price": 0.27303,
-    "usd": 0.273,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 2",
+    "units": 163,
+    "unit_price": 8e-05,
+    "usd": 0.013,
     "cache_hit": false
   },
   {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "screenplay draft",
-    "units": 1,
-    "unit_price": 0.973665,
-    "usd": 0.9737,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 3",
+    "units": 212,
+    "unit_price": 8e-05,
+    "usd": 0.017,
     "cache_hit": false
   },
   {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [5, 8]",
-    "units": 1,
-    "unit_price": 0.20343,
-    "usd": 0.2034,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 4",
+    "units": 208,
+    "unit_price": 8e-05,
+    "usd": 0.0166,
     "cache_hit": false
   },
   {
-    "stage": "08_storyboard",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "storyboard",
-    "units": 1,
-    "unit_price": 0.268755,
-    "usd": 0.2688,
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 5",
+    "units": 210,
+    "unit_price": 8e-05,
+    "usd": 0.0168,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 6",
+    "units": 234,
+    "unit_price": 8e-05,
+    "usd": 0.0187,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 7",
+    "units": 201,
+    "unit_price": 8e-05,
+    "usd": 0.0161,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 8",
+    "units": 285,
+    "unit_price": 8e-05,
+    "usd": 0.0228,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 9",
+    "units": 167,
+    "unit_price": 8e-05,
+    "usd": 0.0134,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 10",
+    "units": 283,
+    "unit_price": 8e-05,
+    "usd": 0.0226,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 11",
+    "units": 222,
+    "unit_price": 8e-05,
+    "usd": 0.0178,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "elevenlabs",
+    "what": "scene 12",
+    "units": 165,
+    "unit_price": 8e-05,
+    "usd": 0.0132,
     "cache_hit": false
   }
 ]
