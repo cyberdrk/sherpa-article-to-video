@@ -1,0 +1,23 @@
+```json
+{"scenes": [
+{"id": 1, "role": "hook", "chapter": "Intro",
+ "vo": "You've written the episode. Now one question is left. How do I end it so the listener taps the next one? Start with this line: \"A cliffhanger ends your episode just before an answer the listener wants.\"",
+ "on_screen": "Stop right before the answer",
+ "visual_note": "A blinking cursor sits under the last line of a manuscript page. A phone screen shows a 'Next episode' button glowing.",
+ "bgm": "Soft, calm piano, low volume", "sfx": "",
+ "cites": ["b08"], "illustrative": false},
+{"id": 5, "role": "step", "chapter": "Let something change",
+ "vo": "The second step is to let something change. Something has to shift before you cut. It can be a proposal or a reveal. It can be a threat or a choice. If nothing has changed, there's no question to leave open.",
+ "on_screen": "Step 2 of 4\nShift something before the cut",
+ "visual_note": "A clean card reading 'Step 2 of 4' slides in. Four simple icons appear in a row: a ring, an open envelope, a warning sign, a fork in a road.",
+ "bgm": "Same", "sfx": "soft click per icon",
+ "cites": ["b83"], "illustrative": false},
+{"id": 11, "role": "step", "chapter": "Answer, then reopen",
+ "vo": "Next, start the next episode on the answer. The last line you write is the last thing they hear. The next episode is one tap away. So give them the answer right at the top. Hazel asked, and Landon didn't get to speak. So the next episode opens on his reply. Then the loop begins again. Let something change, then cut before anyone answers. Later, your show moves past its free episodes. Then your ending is also what they pay to resolve.",
+ "on_screen": "Answer, then reopen\nReply first, new question, cut again",
+ "visual_note": "A clean title card reading 'Answer, then reopen' slides in. The black screen from scene 9 holds, then a glowing 'Next episode' button appears. A finger taps it. The screen opens on a blank page with a speech bubble labelled 'Landon'. The bubble fills right at the top of the page. A circular arrow draws itself: 'answer', 'change', 'cut', back to 'answer'. Then a simple path, 'Free episodes' to 'Paid episodes', with a cut mark at the boundary.",
+ "bgm": "Piano returns with a gentle forward pulse, steady under the loop.",
+ "sfx": "soft tap; page slide",
+ "cites": ["b08", "b15", "b84"], "illustrative": false}
+]}
+```

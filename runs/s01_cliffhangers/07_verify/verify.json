@@ -1,0 +1,16 @@
+{
+  "layers": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 1
+    }
+  },
+  "problems": [
+    {
+      "rule": "runtime",
+      "scene": 11,
+      "say": "Planned runtime is 145 s; the band is 240 to 420 s, give or take 15%.",
+      "total_s": 145
+    }
+  ]
+}
