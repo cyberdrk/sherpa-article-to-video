@@ -5,7 +5,7 @@ Any contradiction fails; disagreement between layers sends the scene back for re
 from __future__ import annotations
 import re
 
-from ..core import StageFailed, load_yaml
+from ..core import Hold, StageFailed, load_yaml
 from .. import llm
 from . import checks, local_checker
 
@@ -106,7 +106,8 @@ def run(ctx):
     if not reviewers:
         report["layers"]["reviewers"] = {"status": "not run (lean stack)"}
         ctx.log.emit("07_verify", "decision", "Lean stack: the two reviewer models are switched off; the other layers still apply.")
-    for prov in reviewers:
+    def review(prov):
+        """Returns objections, or raises if the reviewer could not finish every scene."""
         objections = []
         for s in sp["scenes"]:
             sents = _sentences(s.get("vo"))
@@ -116,24 +117,42 @@ def run(ctx):
             user = ("SOURCE PASSAGE:\n" + src + "\n\nSTATEMENTS:\n" +
                     "\n".join(f"{i + 1}. {x}" for i, x in enumerate(sents)) +
                     '\n\nReturn JSON: {"verdicts":[{"n":1,"same":true,"quote":"...","problem":""}]}')
-            try:
-                out = llm.ask(ctx, "07_verify", f"review scene {s['id']} ({prov})", REVIEW_SYSTEM, user, provider=prov, max_tokens=2000)
-            except llm.HandoffPending:
-                raise
-            except Exception as e:
-                ctx.log.emit("07_verify", "fallback", f"Reviewer {prov} failed on scene {s['id']} ({type(e).__name__}); trying the next reviewer.")
-                break
+            out = llm.ask(ctx, "07_verify", f"review scene {s['id']} ({prov})", REVIEW_SYSTEM, user, provider=prov, max_tokens=2000)
             for v in out.get("verdicts", []):
                 if not v.get("same"):
                     objections.append({"rule": f"reviewer_{prov}", "scene": s["id"],
                                        "say": f"Reviewer ({prov}) on scene {s['id']}: {v.get('problem') or 'meaning differs'}",
                                        "statement": sents[v.get('n', 1) - 1] if 0 < v.get('n', 1) <= len(sents) else ""})
-        report["layers"].setdefault("reviewers", {})[prov] = {"objections": len(objections)}
+        return objections
+
+    def judge(prov, label):
+        try:
+            objections = review(prov)
+        except llm.HandoffPending:
+            raise
+        except Exception as e:
+            report["layers"].setdefault("reviewers", {})[label] = {"status": "failed", "reason": str(e)[:200]}
+            ctx.log.emit("07_verify", "fallback", f"Reviewer {label} could not run ({str(e)[:140]}). Its verdict is not counted.")
+            return False
+        report["layers"].setdefault("reviewers", {})[label] = {"objections": len(objections)}
         if objections:
             for p in objections[:12]:
                 ctx.log.emit("07_verify", "check_fail", p["say"], p)
-            raise StageFailed(f"Reviewer {prov} objected.", scenes=sorted({p['scene'] for p in objections}), detail={"problems": objections})
-        ctx.log.emit("07_verify", "check_pass", f"Reviewer {prov} agrees every statement matches its source.")
+            raise StageFailed(f"Reviewer {label} objected.", scenes=sorted({p['scene'] for p in objections}), detail={"problems": objections})
+        ctx.log.emit("07_verify", "check_pass", f"Reviewer {label} checked every scene and agrees each statement matches its source.")
+        return True
+
+    done = [prov for prov in reviewers if judge(prov, prov)]
+    if reviewers and not done:
+        ctx.log.emit("07_verify", "decision", "Both outside reviewers failed. Using a different Claude model as a last-resort reviewer. "
+                     "It comes from the same company as the writer, so it is less independent; the scorecard says so.")
+        if judge("anthropic_review", "anthropic_review (same company as writer)"):
+            done.append("anthropic_review")
+    report["layers"].setdefault("reviewers", {})["completed"] = done
+    escalated = report["layers"].get("local_checker", {}).get("escalated", [])
+    if reviewers and not done:
+        raise Hold(f"No reviewer model could run, and {len(escalated)} sentence(s) need a reviewer to confirm them. "
+                   "The run waits rather than pass unchecked lines. Check the provider credits, then run again.")
 
     # layer 5: claim registry (flags, never fails a run)
     reg = load_yaml("canonical_terms.yaml")["conflicts"]

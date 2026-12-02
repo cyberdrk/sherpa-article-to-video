@@ -10,6 +10,11 @@ if r.get("approve"):
     from agent.orchestrator import approve
     for a in r["approve"]:
         approve(r["run_id"], a["gate"], approved=a.get("approved", True), note=a.get("note", ""), by=a.get("by", "reviewer"))
+if r.get("from_stage"):   # re-run from a stage on the script already written (e.g. 07_verify to check it afresh)
+    st = os.path.join("runs", r["run_id"], "status.json")
+    os.makedirs(os.path.dirname(st), exist_ok=True)
+    json.dump({"run": r["run_id"], "url": r["url"], "status": "awaiting_approval", "reason": "re-run requested",
+               "resume_at": r["from_stage"]}, open(st, "w"))
 env = dict(os.environ)
 if r.get("approvals"):
     env["APPROVALS"] = r["approvals"]

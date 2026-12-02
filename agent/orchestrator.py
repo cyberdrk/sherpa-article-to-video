@@ -39,12 +39,20 @@ def _approval(ctx: RunContext, gate_id: str) -> dict | None:
     return json.loads(f.read_text()) if f.exists() else None
 
 
+def _script_sha(run_dir: Path) -> str | None:
+    import hashlib
+    f = run_dir / "06_screenplay" / "screenplay.json"
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:16] if f.exists() else None
+
+
 def approve(run_id: str, gate_id: str, approved: bool = True, note: str = "", by: str = "reviewer") -> Path:
+    """Records a decision, tied to the exact script it was made on: if the script changes later, it is asked again."""
     from .core import ROOT
-    d = ROOT / "runs" / run_id / "approvals"
+    rd = ROOT / "runs" / run_id
+    d = rd / "approvals"
     d.mkdir(parents=True, exist_ok=True)
     f = d / f"{gate_id}.json"
-    f.write_text(json.dumps({"gate": gate_id, "approved": approved, "note": note, "by": by,
+    f.write_text(json.dumps({"gate": gate_id, "approved": approved, "note": note, "by": by, "script_sha": _script_sha(rd),
                              "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=2))
     return f
 
@@ -93,7 +101,7 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
             if not (ctx.run_dir / "03_route" / "route.json").exists():
                 _stage("03_route").run(ctx)
             i = order.index(st["resume_at"])
-            log.emit("orchestrator", "decision", f"Resuming at {st['resume_at']} after the approval step.", st)
+            log.emit("orchestrator", "decision", f"Resuming at {st['resume_at']} ({st.get('reason') or 'after the approval step'}).", st)
     try:
         while i < len(order):
             name = order[i]
@@ -101,6 +109,11 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
                 if gate.get("before") != name or not _gate_applies(ctx, gate):
                     continue
                 ok = _approval(ctx, gate["id"])
+                if ok and ok.get("approved") and ok.get("script_sha") and ok["script_sha"] != _script_sha(ctx.run_dir):
+                    log.emit(name, "decision", f"The script changed after the '{gate['id']}' approval, so it is asked again.",
+                             {"gate": gate["id"]})
+                    (ctx.run_dir / "approvals" / f"{gate['id']}.json").unlink()
+                    ok = None
                 if ok is None:
                     raise ApprovalPending(gate)
                 if not ok.get("approved"):

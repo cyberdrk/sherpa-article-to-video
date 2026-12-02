@@ -3,3 +3,5 @@
 anthropic: claude-opus-5-5
 openai: gpt-6.1-sol
 google: gemini-4-neon
+# last-resort reviewer when both outside reviewers fail: a different Claude model (same company as the writer, so less independent)
+anthropic_review: claude-sonnet-5-5

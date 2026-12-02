@@ -16,3 +16,5 @@ openai_in_per_mtok: 5
 openai_out_per_mtok: 20
 google_in_per_mtok: 3
 google_out_per_mtok: 12
+anthropic_review_in_per_mtok: 3
+anthropic_review_out_per_mtok: 15

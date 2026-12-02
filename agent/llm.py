@@ -20,17 +20,30 @@ class HandoffPending(Exception):
 
 
 def _model(provider: str) -> str:
-    env = {"anthropic": "ANTHROPIC_MODEL", "openai": "OPENAI_MODEL", "google": "GOOGLE_MODEL"}[provider]
+    env = {"anthropic": "ANTHROPIC_MODEL", "anthropic_review": "ANTHROPIC_REVIEW_MODEL",
+           "openai": "OPENAI_MODEL", "google": "GOOGLE_MODEL"}[provider]
     return os.environ.get(env) or load_yaml("models.yaml")[provider]
 
 
-def _call_anthropic(system, user, max_tokens):
+def _check(r):
+    """Raise with the provider's own error message. Never includes the request, so never a key."""
+    if r.ok:
+        return
+    try:
+        e = r.json().get("error")
+        msg = e.get("message", "") if isinstance(e, dict) else str(e or "")
+    except Exception:
+        msg = r.text[:200]
+    raise requests.HTTPError(f"HTTP {r.status_code}: {msg[:200]}", response=r)
+
+
+def _call_anthropic(system, user, max_tokens, model=None):
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=300, headers={
         "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
         "content-type": "application/json"},
-        json={"model": _model("anthropic"), "max_tokens": max_tokens, "system": system,
+        json={"model": model or _model("anthropic"), "max_tokens": max_tokens, "system": system,
               "messages": [{"role": "user", "content": user}]})
-    r.raise_for_status()
+    _check(r)
     j = r.json()
     return "".join(b.get("text", "") for b in j["content"]), j.get("usage", {})
 
@@ -40,7 +53,7 @@ def _call_openai(system, user, max_tokens):
         "authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
         json={"model": _model("openai"), "max_completion_tokens": max_tokens,
               "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
-    r.raise_for_status()
+    _check(r)
     j = r.json()
     u = j.get("usage", {})
     return j["choices"][0]["message"]["content"], {"input_tokens": u.get("prompt_tokens"), "output_tokens": u.get("completion_tokens")}
@@ -53,15 +66,21 @@ def _call_google(system, user, max_tokens):
                       json={"systemInstruction": {"parts": [{"text": system}]},
                             "contents": [{"role": "user", "parts": [{"text": user}]}],
                             "generationConfig": {"maxOutputTokens": max_tokens}})
-    r.raise_for_status()
+    _check(r)
     j = r.json()
     text = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
     u = j.get("usageMetadata", {})
     return text, {"input_tokens": u.get("promptTokenCount"), "output_tokens": u.get("candidatesTokenCount")}
 
 
-CALL = {"anthropic": _call_anthropic, "openai": _call_openai, "google": _call_google}
-KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "google": "GOOGLE_API_KEY"}
+def _call_anthropic_review(system, user, max_tokens):
+    return _call_anthropic(system, user, max_tokens, model=_model("anthropic_review"))
+
+
+CALL = {"anthropic": _call_anthropic, "anthropic_review": _call_anthropic_review,
+        "openai": _call_openai, "google": _call_google}
+KEYS = {"anthropic": "ANTHROPIC_API_KEY", "anthropic_review": "ANTHROPIC_API_KEY",
+        "openai": "OPENAI_API_KEY", "google": "GOOGLE_API_KEY"}
 
 
 def available(provider: str) -> bool:
