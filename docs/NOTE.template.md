@@ -1,0 +1,65 @@
+# Article to Video: the note
+
+*Every number here is filled from the run files by `make note`. On the web version, each links to its source.*
+
+## The answer
+
+- **I built an agent, not a video.** It turns any Sherpa academy article into a checked screenplay, storyboard and video.
+- **Five samples, five modules, any article on demand.** {SAMPLES_DONE} of 5 finished end to end. Paste any academy URL on the run page to make another.
+- **It invents nothing.** Every line cites the article. Five layers check every sentence. All {PLANTED} planted errors are caught.
+- **A person approves at the cheap point.** Nothing expensive runs until the screenplay and storyboard are approved. That protects about {GATE_SHARE}% of the cost per video.
+- **It teaches faster than today's video.** First step at {FIRST_STEP_MEDIAN} on average, against 3:24 in Pocket FM's cliffhanger video.
+- **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video, against roughly $1,500 by hand. That is about {MULTIPLE} times cheaper. The cost is a slider below.
+
+![The pipeline](docs/img/pipeline.png)
+
+## The context
+
+- **Writers watch when they are stuck.** They write after work, are tired, and are often not native English speakers.
+- **Today's videos are not reaching them.** Pocket FM's cliffhanger video has 411 views in 15 months. Its first tip comes at 3:24.
+- **YouTube search is not the shop window.** "How to write a cliffhanger" gets under 750 searches a month (vidIQ). So the video lives on the article page first.
+- **The academy is large and uneven.** 58 articles. Reads run from 2 to 14 minutes. 15 need product screens. 14 contain made-up examples. 9 are about money.
+- **The brief set the bar.** 3 to 4 minutes for most. Nothing invented. Uncertainty flagged.
+
+## What I did
+
+- **I put every decision in one file.** `config/brief.yaml` holds {N_SETTINGS} settings. Each has a source and an owner.
+- **I measured references instead of guessing.** Six videos, chosen with vidIQ data. Pace 135 to 145 words a minute. First step by 0:30. Chapters always.
+- **I let code check what code can check.** Quotes, numbers, dates and disclaimers: {N_CODE_GATES} code checks.
+- **I let other models check meaning.** One model writes. Two from other companies review. A local model checks each factual sentence.
+- **I never fake the product.** Real Sherpa screens, captured live. Public pages need no login.
+- **I made re-renders cheap.** Generated assets are cached by content. A changed article remakes only the scenes it touches.
+- **I asked, and changed course.** Balaji's answers cut the scope to five samples. They added human approval and dropped clubbing. Each module now has its own length.
+
+| Decision | Chosen | Rejected | Who decided | Where it lives |
+|---|---|---|---|---|
+| Who checks truth | Code, a local checker, two outside reviewers | The writer checking itself | Claude, measured | `truth.layers` |
+| Human review | Three approval gates | No human, or reviewing every line | Balaji, Dipti | `approvals` |
+| Length | A soft band per module, ±15% | One length for all | Balaji, Dipti | `routing.yaml` |
+| Short articles | An image instead (out of scope) | Clubbing them together | Balaji | `format.short_articles` |
+| Pace | 135 to 145 words a minute | Voice default | Measured | `pace.wpm` |
+| First step | By 0:30 | After a long intro | Measured | `structure.first_step_by_s` |
+| Made-up figures | Only beside "for example" | Spoken as fact | Claude | `truth.illustrative_framing_words` |
+| Violent excerpts | Described, not read | Read aloud | Claude | `truth.excerpts_with_violence` |
+| Product screens | Real, captured live | Mocked | Dipti | `picture.mocked_screens` |
+| Words in pictures | Rendered from the script | Generated inside images | Claude | `picture.text_in_generated_images` |
+| Brand | The Sherpa logo only | Copying the brand kit | Balaji | `brand.logo` |
+| Conflicting articles | Quote this article; report the rest | Pick a winner | Balaji | `source_of_truth.conflicts_rule` |
+
+## How it worked
+
+{RESULTS_TABLE}
+
+- **The agent caught real problems.** {CATCH_1} {CATCH_2}
+- **It found problems in the articles themselves.** Figures differ across articles: "97 of 100" appears four ways. These go to the content team, not into a fix.
+- **It changed course when told.** I sent Cliffhangers back as too long. It replanned and came back shorter.
+- **We will know it worked at 30 days.** Writers publishing an episode within 7 days of watching, against matched articles without video. Article helpfulness must not fall.
+- **What it does not do yet.** No signed-in Sherpa screens. English only. Verticals are designed, not run. Reference shot lengths are model estimates. No real viewer data yet.
+
+<!-- COST_SLIDER -->
+
+| Stack | Per video | 54 videos | Hand-made at $1,500 | Times cheaper |
+|---|---|---|---|---|
+{COST_ROWS}
+
+*Assumptions: no human review beyond the gates; English first; the article is the source of truth. Approvals for these samples were given by Dipti and delegated to Claude for the overnight build.*

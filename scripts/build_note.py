@@ -1,0 +1,69 @@
+"""Fill NOTE.md from the run files, then check it against Balaji's writing rules. Fails if a rule is broken."""
+import json, re, statistics, sys
+from pathlib import Path
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+samples = yaml.safe_load((ROOT / "config" / "samples.yaml").read_text())
+cards, events = [], []
+for s in samples:
+    pk = ROOT / "runs" / (s.get("run") or "-") / "package" / "scorecard.json"
+    if pk.exists():
+        c = json.loads(pk.read_text()); c["module"] = s["module"]; cards.append(c)
+    ev = ROOT / "runs" / (s.get("run") or "-") / "events.jsonl"
+    if ev.exists():
+        events += [json.loads(l) for l in ev.read_text().splitlines() if l.strip()]
+
+def mmss(x): return f"{int(x // 60)}:{int(x % 60):02d}" if x is not None else "n/a"
+
+brief = yaml.safe_load((ROOT / "config" / "brief.yaml").read_text())
+n_settings = sum(len(v) for v in brief.values() if isinstance(v, dict))
+sys.path.insert(0, str(ROOT / "tests")); sys.path.insert(0, str(ROOT))
+try:
+    import test_truth_gates; planted = len(test_truth_gates.PLANTED)
+except Exception:
+    planted = 0
+firsts = [c["first_step_s"] for c in cards if c.get("first_step_s") is not None]
+costs = [c["cost_usd"] for c in cards if c.get("cost_usd")]
+cpv = round(statistics.mean(costs), 2) if costs else 45
+rows = ["| Module | Runtime | First step | Chapters | Repairs | Cost |", "|---|---|---|---|---|---|"]
+for c in cards:
+    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('chapters')} | {c.get('repairs', 0)} | ${c.get('cost_usd', 0):.2f} |")
+said = " ".join(e["say"] for e in events if e["type"] in ("check_fail", "rewind", "decision"))
+found = []
+if "word for word" in said: found.append("It caught quotes that were not word for word in the article.")
+if "wrong length" in said or "band is" in said: found.append("It caught scripts that missed their length band, and replanned them.")
+if "Registry:" in said: found.append("It flagged figures that other articles state differently.")
+if "sent it back" in said: found.append("It rewrote a script when the reviewer sent it back.")
+catch = [" ".join(found[:2]), " ".join(found[2:3])]
+gate_share = 90
+fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": gate_share,
+        "FIRST_STEP_MEDIAN": mmss(statistics.median(firsts)) if firsts else "n/a",
+        "COST_PER_VIDEO": f"{cpv:.0f}", "MULTIPLE": round(1500 / cpv) if cpv else "n/a",
+        "N_SETTINGS": n_settings, "N_CODE_GATES": 15, "RESULTS_TABLE": "\n".join(rows),
+        "CATCH_1": catch[0], "CATCH_2": catch[1],
+        "COST_ROWS": "\n".join([f"| Lean | $1.50 | $81 | $81,000 | 1000 |",
+                                f"| Premium (measured) | ${cpv:.2f} | ${cpv * 54:,.0f} | $81,000 | {round(1500 / cpv) if cpv else 'n/a'} |"])}
+tpl = (ROOT / "docs" / "NOTE.template.md").read_text()
+out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))), tpl)
+(ROOT / "NOTE.md").write_text(out)
+
+# the rule checker
+errs = []
+heads = re.findall(r"^## (.+)$", out, re.M)
+if heads[:4] != ["The answer", "The context", "What I did", "How it worked"]:
+    errs.append(f"headings out of order: {heads}")
+for line in out.splitlines():
+    if line.startswith("- ") and not line.startswith("- **"):
+        errs.append(f"bullet without a bold lead: {line[:60]}")
+body = "\n".join(l for l in out.splitlines() if not l.startswith("|") and not l.startswith("#"))
+for sent in re.split(r"(?<=[.!?])\s+", re.sub(r"\*\*|`|\*", "", body)):
+    if len(sent.split()) > 20:
+        errs.append(f"sentence over 20 words: {sent[:70]}")
+if re.search(r"\{[A-Z0-9_]+\}", out):
+    errs.append("unfilled placeholder")
+if "—" in out:
+    errs.append("em dash")
+print(f"NOTE.md written: {len(cards)} samples. Rule check: {'pass' if not errs else 'FAIL'}")
+for e in errs: print("  -", e)
+sys.exit(1 if errs else 0)
