@@ -2,7 +2,9 @@
   "run": "s03_sherpa5",
   "url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes",
   "status": "awaiting_approval",
-  "reason": "script_and_storyboard",
+  "reason": "money_facts",
   "resume_at": "08b_capture",
-  "note": "status written by the build session: this run reached the gate on code that crashed instead of pausing (fixed in c2934e5)"
+  "cost_usd": 0,
+  "stack": "premium",
+  "model_mode": "api"
 }
