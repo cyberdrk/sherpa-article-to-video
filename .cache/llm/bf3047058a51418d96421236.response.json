@@ -1,0 +1,10 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"Open a draft, and you're in the editor.","problem":""},
+{"n":2,"same":true,"quote":"Left: Sherpa chat","problem":""},
+{"n":3,"same":true,"quote":"Middle: your episode | Write and edit.","problem":""},
+{"n":4,"same":true,"quote":"Right: Storyboard, Notes, Feedback","problem":""},
+{"n":5,"same":true,"quote":"Read what it writes the way you'd read a co-writer's draft.","problem":""},
+{"n":6,"same":false,"quote":"\"Sherpa chat uses AI and can make mistakes.\"","problem":"The passage includes this quoted line in the Sherpa chat row of the table, but it does not say the chat itself displays it as a warning to the user. The statement adds that the chat gives the warning, which the source does not state."}
+]}
+```

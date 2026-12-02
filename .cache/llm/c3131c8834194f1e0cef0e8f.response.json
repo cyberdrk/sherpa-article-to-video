@@ -1,0 +1,6 @@
+{"verdicts":[
+{"n":1,"same":false,"quote":"Sherpa opens on a conversation.","problem":"The source describes what Sherpa opens on. It never says the reader has just opened it. The nearest line, 'The first time you sign in to Sherpa...', is about first sign-in, which is a different claim."},
+{"n":2,"same":false,"quote":"Type or say a story idea, and it helps you shape it into a series.","problem":"The source never asks where to start. It only says you can type or say a story idea. The statement is a question, and the source makes no matching assertion."},
+{"n":3,"same":false,"quote":"Your work lives in three places: Home, your series page, and the editor.","problem":"The source states where your work lives. It does not pose the question 'where is everything?', and 'everything' goes beyond the three places it names for your work."},
+{"n":4,"same":false,"quote":"Your work lives in three places: Home, your series page, and the editor.","problem":"The source never calls its description a 'short map'. It only describes the layout. The statement adds a framing that the source does not contain."}
+]}

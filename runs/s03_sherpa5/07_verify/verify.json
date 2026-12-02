@@ -6,39 +6,41 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 25,
-      "supported_share": 0.88,
+      "sentences": 30,
+      "supported_share": 0.9,
       "contradicts": 0,
       "escalated": [
         "Home holds the idea box, Contests and Your series.",
         "Its Drafts tab sits beside Published and Notes.",
-        "The chat warns: \"Sherpa chat uses AI and can make mistakes.\" Read it like a co-writer's draft."
+        "Recap: take the tour, check the FAQ, or contact Writer Support."
       ]
     },
     "reviewers": {
       "google": {
-        "objections": 0
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
       },
       "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
         "objections": 0
-      }
+      },
+      "completed": [
+        "anthropic_review"
+      ]
     },
     "registry": {
-      "flags": [
-        {
-          "conflict": "payout_timing",
-          "said": "by the 15th",
-          "note": "Other articles state this differently: by the 15th, within the first 15 business days"
-        }
-      ]
+      "flags": []
     }
   },
   "problems": [],
   "coverage": 1.0,
   "stats": {
-    "planned_runtime_s": 163,
-    "vo_words": 356,
-    "mean_sentence_words": 6.8,
+    "planned_runtime_s": 190,
+    "vo_words": 418,
+    "mean_sentence_words": 7.5,
     "scenes": 18,
     "chapters": 8
   }

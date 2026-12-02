@@ -1,0 +1,10 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"Open a draft, and you're in the editor.","problem":""},
+{"n":2,"same":true,"quote":"Left: Sherpa chat","problem":""},
+{"n":3,"same":true,"quote":"Middle: your episode | Write and edit.","problem":""},
+{"n":4,"same":true,"quote":"Right: Storyboard, Notes, Feedback","problem":""},
+{"n":5,"same":true,"quote":"\"Sherpa chat uses AI and can make mistakes.\"","problem":"The source gives the warning verbatim. 'So read carefully' is a mild paraphrase of the later advice to read what Sherpa writes like a co-writer's draft, and it does not change the meaning."},
+{"n":6,"same":true,"quote":"Read what it writes the way you'd read a co-writer's draft.","problem":""}
+]}
+```

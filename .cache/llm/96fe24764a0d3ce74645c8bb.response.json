@@ -1,0 +1,8 @@
+```json
+{"verdicts":[
+{"n":1,"same":false,"quote":"The menu beside it holds Help & Support, How to use Sherpa, and Show tutorial.","problem":"The source only says a menu sits beside Publish and what it holds. It never tells the reader to open that menu, so the statement adds an instruction."},
+{"n":2,"same":true,"quote":"Show tutorial walks you through the Storyboard, Notes, Feedback, chat, and editor in five short steps.","problem":""},
+{"n":3,"same":true,"quote":"Help is in the editor's menu: a guided tour, a how-to, and a form to reach Writer Support. ... The menu beside it holds Help & Support, How to use Sherpa, and Show tutorial.","problem":"The source never says outright that How to use Sherpa is the how-to, but the two lists line up and nothing contradicts that reading."},
+{"n":4,"same":true,"quote":"Help & Support in the editor's menu opens a form.","problem":""}
+]}
+```

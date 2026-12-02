@@ -1,0 +1,9 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"Open a draft, and you're in the editor.","problem":""},
+{"n":2,"same":true,"quote":"Left: Sherpa chat | Brainstorm ideas, settle your outline, or ask Sherpa to draft an episode.","problem":""},
+{"n":3,"same":true,"quote":"Middle: your episode | Write and edit.","problem":""},
+{"n":4,"same":true,"quote":"Right: Storyboard, Notes, Feedback","problem":""},
+{"n":5,"same":false,"quote":"\"Sherpa chat uses AI and can make mistakes.\" ... \"Trusting every suggestion. Sherpa can make mistakes. Read what it writes the way you'd read a co-writer's draft.\"","problem":"The quoted warning is in the source, but the 'read it like a co-writer's draft' advice comes from the separate 'Trusting every suggestion' tip, not from the chat's warning. The statement attributes it to the chat's warning, which changes who says what. The statement also says 'Read it' where the source says to read what Sherpa writes."}
+]}
+```

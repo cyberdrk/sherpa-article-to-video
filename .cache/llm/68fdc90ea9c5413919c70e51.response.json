@@ -1,0 +1,8 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"Sherpa opens on a conversation.","problem":""},
+{"n":2,"same":true,"quote":"Pick your language at the top right of Home","problem":"The source lists this as the first step, and the language selector note says to choose the language before you start a series. The word \"First\" matches that ordering."},
+{"n":3,"same":true,"quote":"You can type an idea, say it with voice chat, or drop in files you've already written, and build the series from there.","problem":""},
+{"n":4,"same":true,"quote":"Sherpa starts from an idea, so you don't need a finished plan before you begin.","problem":""}
+]}
+```

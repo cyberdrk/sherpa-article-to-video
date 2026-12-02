@@ -1,0 +1,5 @@
+<invoke name>None</invoke>
+</invoke>
+```json
+{"verdicts":[{"n":1,"same":true,"quote":"Open your first draft and write, or ask Sherpa in chat to help you plan the opening scene","problem":""},{"n":2,"same":true,"quote":"Open your first draft and write, or ask Sherpa in chat to help you plan the opening scene","problem":""},{"n":3,"same":true,"quote":"You can keep up to three draft episodes at a time. You publish them in order.","problem":""},{"n":4,"same":true,"quote":"Sherpa asks for at least 1,000 words per draft to give you better suggestions.","problem":""},{"n":5,"same":true,"quote":"Publish sends the episode live. It stays grey until the episode has a title.","problem":""}]}
+```
