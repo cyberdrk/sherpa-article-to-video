@@ -1,0 +1,30 @@
+```json
+{
+  "verdicts": [
+    {
+      "n": 1,
+      "same": true,
+      "quote": "Get to your story's promise fast.",
+      "problem": ""
+    },
+    {
+      "n": 2,
+      "same": false,
+      "quote": "If your series is about revenge, the betrayal belongs in the opening episodes, not Episode 15.",
+      "problem": "The source uses a conditional example (\"If your series is about revenge\"), not a directive to \"say\" it. The statement turns the condition into an instruction to state that the series is about revenge, which changes the meaning. It also drops the betrayal-placement advice that follows."
+    },
+    {
+      "n": 3,
+      "same": true,
+      "quote": "the betrayal belongs in the opening episodes, not Episode 15.",
+      "problem": "The source makes this claim only for a revenge series (\"If your series is about revenge\"). The statement omits that condition, but the wording of the claim itself matches the source."
+    },
+    {
+      "n": 4,
+      "same": false,
+      "quote": "Get to your story's promise fast.",
+      "problem": "The source never says \"strongest hook\" or gives a recap. It talks about getting to the story's promise fast and ending Episode 1 on something unresolved. \"Strongest hook early\" is a paraphrase that adds a new idea, and the source does not offer it as a summary."
+    }
+  ]
+}
+```

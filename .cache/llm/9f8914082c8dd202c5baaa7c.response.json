@@ -1,0 +1,30 @@
+```json
+{
+  "verdicts": [
+    {
+      "n": 1,
+      "same": true,
+      "quote": "How Pocket FM decides who hears your series, and what you can do about it",
+      "problem": ""
+    },
+    {
+      "n": 2,
+      "same": true,
+      "quote": "How Pocket FM decides who hears your series, and what you can do about it",
+      "problem": ""
+    },
+    {
+      "n": 3,
+      "same": true,
+      "quote": "Your series doesn't go out to everyone at once.",
+      "problem": ""
+    },
+    {
+      "n": 4,
+      "same": true,
+      "quote": "It goes to a small group, and that group's listening decides who hears it next.",
+      "problem": ""
+    }
+  ]
+}
+```

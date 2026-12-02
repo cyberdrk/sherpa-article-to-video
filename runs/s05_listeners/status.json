@@ -1,10 +1,10 @@
 {
   "run": "s05_listeners",
   "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story",
-  "status": "awaiting_approval",
-  "reason": "final_cut",
-  "resume_at": "13_library",
-  "cost_usd": 0.2007,
+  "status": "held",
+  "reason": "Scene(s) [8] still fail after 5 repairs: Local fact-checker objections.",
+  "resume_at": null,
+  "cost_usd": 0.8644,
   "stack": "premium",
   "model_mode": "api"
 }
