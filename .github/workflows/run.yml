@@ -6,6 +6,8 @@ on:
       stack: {description: "premium or lean", default: "premium"}
       run_id: {description: "optional run id", default: ""}
       until: {description: "optional: stop after this stage (e.g. 08_storyboard)", default: ""}
+      approvals: {description: "required or auto", default: "required"}
+      approve: {description: "optional JSON list of approvals to record before resuming", default: ""}
   push:
     paths: [requests/*.json]
 permissions: {contents: write, issues: write}
@@ -19,7 +21,6 @@ jobs:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
       VIDIQ_API_KEY: ${{ secrets.VIDIQ_API_KEY }}
-      RELAY_URL: ${{ secrets.RELAY_URL }}
       RELAY_SHARED_SECRET: ${{ secrets.RELAY_SHARED_SECRET }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -37,14 +38,19 @@ jobs:
           pip install kokoro soundfile faster-whisper || echo "optional voice and speech-to-text packages unavailable"
           pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main" || pip install transformers torch --index-url https://download.pytorch.org/whl/cpu || true
       - name: run
+        env:
+          IN_URL: ${{ github.event.inputs.url }}
+          IN_STACK: ${{ github.event.inputs.stack }}
+          IN_RUN_ID: ${{ github.event.inputs.run_id }}
+          IN_UNTIL: ${{ github.event.inputs.until }}
+          IN_APPROVALS: ${{ github.event.inputs.approvals }}
+          IN_APPROVE: ${{ github.event.inputs.approve }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          if [ -n "${{ github.event.inputs.url }}" ]; then
-            ARGS="${{ github.event.inputs.url }} --stack ${{ github.event.inputs.stack }}"
-            [ -n "${{ github.event.inputs.run_id }}" ] && ARGS="$ARGS --run-id ${{ github.event.inputs.run_id }}"
-            [ -n "${{ github.event.inputs.until }}" ] && ARGS="$ARGS --until ${{ github.event.inputs.until }}"
-            python -m agent run $ARGS || true
+          [ -f relay/url.txt ] && export RELAY_URL="$(cat relay/url.txt)"
+          if [ -n "$IN_URL" ]; then
+            python scripts/dispatch_run.py || true
           else
-            BEFORE="${{ github.event.before }}"
             if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE="HEAD~1"; fi
             for f in $(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- requests/); do
               echo "=== request $f"; python scripts/run_request.py "$f" || true

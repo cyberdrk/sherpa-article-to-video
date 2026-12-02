@@ -21,6 +21,10 @@ class EventLog:
         self._lock = threading.Lock()
         self.relay = os.environ.get("RELAY_URL")
         self.secret = os.environ.get("RELAY_SHARED_SECRET", "")
+        self._buf, self._last_flush = [], time.time()
+        if self.relay:
+            import atexit
+            atexit.register(self.flush)
 
     def emit(self, stage: str, type: str, say: str, detail: dict | None = None, cost_usd: float = 0.0) -> dict:
         if type not in TYPES:
@@ -36,8 +40,17 @@ class EventLog:
                 f.write(line + "\n")
         print(f"[{ev['elapsed_s']:>7.1f}s] {stage:<14} {type:<11} {say}", flush=True)
         if self.relay:
-            self._post(line)
+            self._buf.append(line)
+            if type in ("run_end", "hold", "approval_requested") or time.time() - self._last_flush > 10:
+                self.flush()
         return ev
+
+    def flush(self) -> None:
+        """Events go to the relay in batches (free-tier storage allows about 1,000 writes a day)."""
+        if not self._buf:
+            return
+        body, self._buf, self._last_flush = "\n".join(self._buf), [], time.time()
+        self._post(body)
 
     def _post(self, line: str) -> None:
         try:
