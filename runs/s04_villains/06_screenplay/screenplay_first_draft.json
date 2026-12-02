@@ -1,0 +1,360 @@
+{
+  "title": "How to write a villain listeners love to hate",
+  "chapters": [
+    {
+      "title": "Name it, see through it",
+      "scene": 2
+    },
+    {
+      "title": "Payback where people see",
+      "scene": 5
+    },
+    {
+      "title": "Close villain or ladder",
+      "scene": 8
+    },
+    {
+      "title": "Four questions first",
+      "scene": 11
+    },
+    {
+      "title": "Never just 'evil'",
+      "scene": 14
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "chapter": "",
+      "vo": "Your villain feels flat. How do you write a villain listeners love to hate? And keep them coming back for more?",
+      "on_screen": "Flat villain?\nMake listeners hate them, gladly",
+      "visual_note": "A grey paper cut-out villain stands still on an empty page. A cursor blinks beside it. The figure slowly takes on colour and a sharp shadow.",
+      "bgm": "Soft, low piano. Curious, unhurried.",
+      "sfx": "Single cursor blink tick",
+      "cites": [
+        "b01",
+        "b02"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 2,
+      "role": "step",
+      "chapter": "Name it, see through it",
+      "vo": "Listeners love to hate a villain when three things are true. They can say what the villain wants in one line. They see through the villain, while other characters don't. They trust payback is coming. The waiting keeps them tuned in.",
+      "on_screen": "Name the want · See through them\nTrust the payback",
+      "visual_note": "Three icons appear one by one: a one-line speech bubble, an eye seeing behind a mask, an hourglass. The hourglass keeps trickling.",
+      "bgm": "Piano continues, light pulse added.",
+      "sfx": "Soft click as each icon lands",
+      "cites": [
+        "b12",
+        "b13"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 3,
+      "role": "example",
+      "chapter": "Name it, see through it",
+      "vo": "Take Signed & Bound. Hazel's wedding is wrecked. Caroline rushes to defend her. She says, \"There must be some kind of misunderstanding.\" Every kind word makes Hazel look worse. So Hazel's own fiancé, Ryan, steps in to protect Caroline. We see the trick. Ryan doesn't.",
+      "on_screen": "Signed & Bound, Ep. 1\nKind words, cruel effect",
+      "visual_note": "Silhouettes in a wedding hall, guests in soft focus. Caroline's outline glows with a warm halo, but the listener sees a thin cold shadow behind it. Ryan's silhouette moves in front of Caroline. No father, no raised hand.",
+      "bgm": "Strings enter, slightly uneasy.",
+      "sfx": "Low murmur of wedding guests",
+      "cites": [
+        "b27",
+        "b28",
+        "b29"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 4,
+      "role": "recap",
+      "chapter": "Name it, see through it",
+      "vo": "So: a clear want, a gap only we see, and payback ahead.",
+      "on_screen": "Clear want + the gap\n+ payback ahead",
+      "visual_note": "The three icons from scene 2 line up in a row and lock together.",
+      "bgm": "Strings resolve to a calm chord.",
+      "sfx": "",
+      "cites": [
+        "b13"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 5,
+      "role": "step",
+      "chapter": "Payback where people see",
+      "vo": "Next, promise payback, and deliver it where people can see. A snob punished in private leaves listeners cheated. Bring an audience.",
+      "on_screen": "Payback needs\nwitnesses",
+      "visual_note": "A small stage spotlight switches on. Rows of empty seats fill with simple audience silhouettes.",
+      "bgm": "Light, playful plucked strings.",
+      "sfx": "Spotlight clunk",
+      "cites": [
+        "b06",
+        "b47"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 6,
+      "role": "example",
+      "chapter": "Payback where people see",
+      "vo": "In Insta Empire, rich Kevin dresses plainly. At his bank, a clerk, Ms. Gray, judges his clothes and blocks him from the VIP windows. So Kevin asks for two million dollars, in cash. The manager spots his black card. Ms. Gray must carry the two million to a private room. Kevin has her take out five hundred and put the rest back. She realizes she deserved it. Even a one-episode villain changes a little.",
+      "on_screen": "Insta Empire, Ep. 53\nSnubbed in public, paid back in public",
+      "visual_note": "Flat-illustration bank lobby. A clerk with a nametag holds a hand up at a man in plain clothes. A black card is set on the counter. The manager freezes. The clerk staggers with a heavy canvas bag while VIP customers turn to watch.",
+      "bgm": "Plucked strings build to a light, satisfied swell.",
+      "sfx": "Card tapped on counter; heavy bag thud",
+      "cites": [
+        "b07",
+        "b08",
+        "b09",
+        "b10"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 7,
+      "role": "recap",
+      "chapter": "Payback where people see",
+      "vo": "So: promise payback, then let a crowd watch it land.",
+      "on_screen": "Payback in front\nof a crowd",
+      "visual_note": "The spotlight from scene 5 returns, now with a full audience.",
+      "bgm": "Swell settles.",
+      "sfx": "",
+      "cites": [
+        "b06",
+        "b10"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 8,
+      "role": "step",
+      "chapter": "Close villain or ladder",
+      "vo": "Fit the villain to your lead. Female-lead romance usually keeps one villain close: a sister, a stepmother, an ex, a friend. She fights with reputation and family, and she lasts. Male-lead drama and fantasy usually climb a ladder. Small rivals fall fast for regular wins. Bigger ones stay for a bigger win later.",
+      "on_screen": "Female lead: one villain, close\nMale lead: a ladder",
+      "visual_note": "Split screen. Left: a family photo where one face stays in every frame as pages turn. Right: a ladder, with small figures dropping off low rungs and larger ones waiting higher up.",
+      "bgm": "Steady mid-tempo, two-part motif.",
+      "sfx": "Page turns on left; light pop as figures drop on right",
+      "cites": [
+        "b06",
+        "b20",
+        "b21"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 9,
+      "role": "example",
+      "chapter": "Close villain or ladder",
+      "vo": "Caroline turns up in more than half of Signed & Bound's first 200 episodes. In Rise of the Beastmaster, Albie lasts from Episode 7 to 34. Lydia isn't beaten until Episode 138. Niall Redfern stands in Jasper's way more than 180 episodes in.",
+      "on_screen": "Caroline: half of first 200 eps\nNiall: still there past 180",
+      "visual_note": "Two timelines. Top: Caroline's dot fills more than half of a bar marked 200. Bottom: name tags on a ladder: Albie from 7 to 34, Lydia ending at 138, Niall's tag still climbing past 180. Names and numbers only, no fight imagery.",
+      "bgm": "Motif continues, quieter.",
+      "sfx": "Soft tick as each number appears",
+      "cites": [
+        "b20",
+        "b21"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 10,
+      "role": "recap",
+      "chapter": "Close villain or ladder",
+      "vo": "Neither pattern is a rule, so if you borrow, choose on purpose.",
+      "on_screen": "Not rules.\nChoices.",
+      "visual_note": "The split screen merges. A hand moves the ladder onto the family photo side, deliberately.",
+      "bgm": "Resolve to calm chord.",
+      "sfx": "",
+      "cites": [
+        "b22"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 11,
+      "role": "step",
+      "chapter": "Four questions first",
+      "vo": "Before writing a villain, answer four questions. First, what do they want, and why? Keep asking why until it gets personal. Next, what does losing look like, and will they stop? A villain who won't accept defeat gives you a comeback. Then, when did it start? Finally, why do they keep going? Each answer to a ruined plan must fit their want.",
+      "on_screen": "Want & why · Losing · The start\nWhat keeps them going",
+      "visual_note": "A notebook page with four empty boxes. Each box fills with a short handwritten word as it is asked: Want, Loss, Start, Fuel.",
+      "bgm": "Gentle, thoughtful piano.",
+      "sfx": "Pencil scratch per box",
+      "cites": [
+        "b06",
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 12,
+      "role": "example",
+      "chapter": "Four questions first",
+      "vo": "In My Vampire System, a level 2 bully takes Quinn and Peter's credits. His excuse: \"complain to the guy who made me do this.\" He's scared of someone above him. One line gives him a reason, and shows the next rung of the ladder.",
+      "on_screen": "My Vampire System, Ep. 15\nA bully with a boss",
+      "visual_note": "School stairs. Wrist watches glow with levels. A bully blocks the stairs; above him, a larger shadow with no face looms on the wall. The ladder from chapter 3 appears with the shadow on the next rung.",
+      "bgm": "Piano with a low, tense note underneath.",
+      "sfx": "Watch beep",
+      "cites": [
+        "b35",
+        "b36",
+        "b37"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 13,
+      "role": "recap",
+      "chapter": "Four questions first",
+      "vo": "So: know the want, the loss, the start, the fuel.",
+      "on_screen": "Want · Loss · Start · Fuel",
+      "visual_note": "The four filled boxes from scene 11 snap into a neat checklist.",
+      "bgm": "Tension releases.",
+      "sfx": "",
+      "cites": [
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 14,
+      "role": "step",
+      "chapter": "Never just 'evil'",
+      "vo": "Last, evil is never a reason. Give every villain a reason listeners can understand. A villain who's sure she's right is scarier. Nothing anyone says will stop her. Test it: tell the story from your villain's side, in two or three sentences. There, they should be the hero.",
+      "on_screen": "Retell it from their side\nDo they come out the hero?",
+      "visual_note": "The word EVIL in a box gets crossed out and replaced by a speech bubble with a reason. A storybook flips around to show the villain on the cover, as its hero.",
+      "bgm": "Warm, slower strings.",
+      "sfx": "Book flip",
+      "cites": [
+        "b06",
+        "b17",
+        "b33"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 15,
+      "role": "example",
+      "chapter": "Never just 'evil'",
+      "vo": "In The Duke's Masked Bride, Kate wants the duke courting her sister, Alessandra. She plans to bury Alessandra's mother's wedding dress. In her head, Alessandra is the thief. The dress \"deserved to be buried.\" Kate thinks she's \"doing her a favor\".",
+      "on_screen": "The Duke's Masked Bride, Ep. 18\nCruelty she calls fairness",
+      "visual_note": "A closet opens on an old white wedding dress. Kate's silhouette lifts it out with a calm, satisfied posture. Her thought bubble shows a scale tipping in her favour. Dress only; no animal, no burial shown.",
+      "bgm": "Strings turn cool and quiet.",
+      "sfx": "Closet door creak",
+      "cites": [
+        "b31",
+        "b32",
+        "b33"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 16,
+      "role": "recap",
+      "chapter": "Never just 'evil'",
+      "vo": "So: give a real reason; let them be the hero.",
+      "on_screen": "A real reason.\nTheir own hero.",
+      "visual_note": "The flipped storybook from scene 14 closes, villain on the cover.",
+      "bgm": "Strings settle warm.",
+      "sfx": "",
+      "cites": [
+        "b06",
+        "b17"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 17,
+      "role": "end",
+      "chapter": "",
+      "vo": "Try it on your next villain. Write one line: what they want. Then three lines telling the story from their side.",
+      "on_screen": "One line: their want\nThree lines: their side",
+      "visual_note": "A blank page. One line is written at the top, then three lines below it. The cursor rests, ready.",
+      "bgm": "Opening piano theme returns, gentle close.",
+      "sfx": "Soft pen stroke",
+      "cites": [
+        "b48"
+      ],
+      "illustrative": false
+    }
+  ],
+  "cut_log": [
+    {
+      "what": "The full six-type list as its own chapter",
+      "why": "Time. Four of the types already appear inside the chapters as examples."
+    },
+    {
+      "what": "The Alpha's Bride: Elders, Elder Parker, Marcy",
+      "why": "Time. It is the least central type, and Parker and Marcy are not in the excerpt."
+    },
+    {
+      "what": "I'm Married to a Stranger: Jake and Keira",
+      "why": "Time. Chapter 1 already covers seeing a villain clearly."
+    },
+    {
+      "what": "Bradley in Insta Empire",
+      "why": "Repetition. Ms. Gray and Rise of the Beastmaster already show the ladder."
+    },
+    {
+      "what": "Kate near Episode 200 and Sophia in Twists of Love & Revenge",
+      "why": "Repetition. Caroline alone proves the close-villain pattern."
+    },
+    {
+      "what": "System villains as rewards (quest, bonus exp)",
+      "why": "Time. It only applies to system fantasy."
+    },
+    {
+      "what": "Villains are much talked about in comments",
+      "why": "Relevance. The article gives no data for it."
+    },
+    {
+      "what": "Pitfalls: same trick every time, the disappearing villain, too stupid to be a threat, backstory dump",
+      "why": "Time. These are side points. Chapter 4's fourth question covers the core of the first."
+    },
+    {
+      "what": "Caroline's one-second face flicker, and how her 'defense' reminds everyone there is something to misunderstand",
+      "why": "Word budget. The quote and Ryan protecting her carry the point."
+    },
+    {
+      "what": "When Hazel calls Caroline out, Hazel looks cruel",
+      "why": "Word budget. Folded into 'every kind word makes Hazel look worse'."
+    },
+    {
+      "what": "Kevin as 'the richest man in Chicago' and the 'only black card in Chicago' detail",
+      "why": "Word budget. Shortened to 'rich Kevin' and 'his black card'."
+    },
+    {
+      "what": "Ms. Gray's last line about being more polite in future",
+      "why": "Word budget. Summarised as 'changes a little'."
+    },
+    {
+      "what": "Lydia's betrayal and Niall killing Jasper's beast",
+      "why": "Violent detail. Only names and episode numbers are kept."
+    },
+    {
+      "what": "Kate killing the kitten, and the father about to slap Hazel",
+      "why": "Violence. The scenes are described without these details."
+    },
+    {
+      "what": "Kate's mask costing her (she must play nice)",
+      "why": "Time. The 'sure she's right' point stands without it."
+    },
+    {
+      "what": "The bully's own words about being beaten",
+      "why": "Kept non-violent. Narration says he is 'scared of someone above him' instead."
+    }
+  ],
+  "flags": [
+    "Scene 14 uses b17's 'two or three sentences' for the hero test. The end action uses b48's 'three lines'. Both are word for word from their blocks, but please confirm the slight difference is acceptable.",
+    "On-screen episode numbers (Ep. 1, Ep. 53, Ep. 15, Ep. 18) come from the excerpt captions in b28, b08, b36 and b32. Please confirm captions count as cited blocks for the numbers check.",
+    "Word count is about 568 if '&' and 'one-episode' each count as one word. Depending on how the checker counts, the total may shift by a few words. It stays within 472-579 either way.",
+    "Scene 3 says Caroline 'rushes to defend her' without explaining that Caroline is the daughter of the father's mistress. This keeps the father out of the scene. Please check that it still reads clearly.",
+    "Scene 9 says 'Lydia isn't beaten until Episode 138', using b21's wording. It is mild, but it comes from a block flagged sensitive.",
+    "b08, b10 and b37 carry a 'money' flag. The money figures (two million, five hundred, credits) are story details, not earnings claims. Please confirm no extra framing is needed.",
+    "The hook wording ('Your villain feels flat') is the writer's question from the plan and is not taken from the article."
+  ]
+}

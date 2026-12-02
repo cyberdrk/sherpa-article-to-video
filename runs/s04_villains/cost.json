@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "screenplay draft",
+    "units": 1,
+    "unit_price": 1.963845,
+    "usd": 1.9638,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "repair scenes [9]",
+    "units": 1,
+    "unit_price": 0.17733,
+    "usd": 0.1773,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "repair scenes [8, 12]",
+    "units": 1,
+    "unit_price": 0.194745,
+    "usd": 0.1947,
+    "cache_hit": false
+  },
+  {
+    "stage": "08_storyboard",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "storyboard",
+    "units": 1,
+    "unit_price": 0.31104,
+    "usd": 0.311,
+    "cache_hit": false
+  }
+]
