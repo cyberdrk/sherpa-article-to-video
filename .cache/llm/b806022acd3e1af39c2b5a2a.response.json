@@ -1,0 +1,11 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"\"Evil\" is never a reason.","problem":""},
+{"n":2,"same":true,"quote":"Give every villain one the listener can understand.","problem":""},
+{"n":3,"same":true,"quote":"A villain who's sure she's right is more frightening than one who knows she's cruel","problem":"The statement is a truncated version. It leaves out the comparison to a villain who knows she's cruel, but it does not change the meaning."},
+{"n":4,"same":true,"quote":"because nothing anyone says will stop her","problem":"In the source this is the reason the sure-she's-right villain is more frightening. The statement gives it without that link, but the claim itself is unchanged."},
+{"n":5,"same":true,"quote":"Then try one more test.","problem":""},
+{"n":6,"same":true,"quote":"Tell the story from your villain's side, in two or three sentences.","problem":""},
+{"n":7,"same":true,"quote":"In that version, they should be the hero.","problem":""}
+]}
+```

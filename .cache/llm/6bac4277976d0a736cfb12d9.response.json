@@ -1,0 +1,9 @@
+```json
+{"verdicts":[
+{"n":1,"same":true,"quote":"Kate is still causing her sister trouble near Episode 200 of The Duke's Masked Bride. ... Kate wants to marry the duke who's courting her sister Alessandra","problem":"The passage never says outright that the excerpt comes from this show. But the same character, Kate, appears in both places and has the same sister relationship, so the link is clear."},
+{"n":2,"same":true,"quote":"the duke who's courting her sister Alessandra","problem":""},
+{"n":3,"same":true,"quote":"She's about to bury the wedding dress Alessandra kept from her mother","problem":""},
+{"n":4,"same":true,"quote":"In Kate's own head, Alessandra is the thief and Kate is the one being wronged.","problem":""},
+{"n":5,"same":true,"quote":"\"deserved to be buried\", \"doing her a favor\" ... she thinks it's a kindness","problem":""}
+]}
+```

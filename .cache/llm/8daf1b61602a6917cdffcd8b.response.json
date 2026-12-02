@@ -1,0 +1,18 @@
+```json
+{
+  "verdicts": [
+    {
+      "n": 1,
+      "same": true,
+      "quote": "Villains and rivals listeners love to hate",
+      "problem": ""
+    },
+    {
+      "n": 2,
+      "same": true,
+      "quote": "How to write enemies who keep listeners coming back",
+      "problem": "Only the form changes, from the heading 'How to write...' to the question 'How do you write...?'. The content is the same: writing enemies who keep listeners coming back. Nothing is added or dropped."
+    }
+  ]
+}
+```

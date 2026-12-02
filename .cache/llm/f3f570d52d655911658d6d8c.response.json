@@ -1,0 +1,7 @@
+```json
+{"verdicts":[
+{"n":1,"same":false,"quote":"","problem":"The source never says a villain feels flat. This claim appears nowhere in the passage."},
+{"n":2,"same":false,"quote":"Villains and rivals listeners love to hate","problem":"The source is a title phrase about villains and rivals listeners love to hate, not a question. It also never says how to write such a villain. Its 'How to write' line is about enemies who keep listeners coming back. The statement drops 'rivals' and joins the two ideas into a question the source does not ask."},
+{"n":3,"same":false,"quote":"How to write enemies who keep listeners coming back","problem":"The source is about how to write enemies who keep listeners coming back, not a question about keeping them coming back. The statement adds 'for more' and has no explicit subject, since 'them' is not tied to the enemies or the listeners."}
+]}
+```

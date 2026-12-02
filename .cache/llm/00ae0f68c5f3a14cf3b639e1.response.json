@@ -1,0 +1,10 @@
+```json
+{"verdicts":[
+{"n":1,"same":false,"quote":"","problem":"The source never mentions 'Signed & Bound' or any title."},
+{"n":2,"same":true,"quote":"Hazel's wedding has just been wrecked by a stranger who claims to be her lover.","problem":""},
+{"n":3,"same":false,"quote":"Caroline Ellington's expression flickered for a second before she smoothed it into a look of soft concern.","problem":"The source does not say Caroline 'rushes'. Her face flickers first, then she smooths it over. It also puts her 'defense' in scare quotes and describes it as an attack ('The smiling enemy attacks by defending'), so a plain 'defend her' changes the meaning."},
+{"n":4,"same":true,"quote":"\"There must be some kind of misunderstanding.\" ... every kind word she says makes the lead look worse.","problem":""},
+{"n":5,"same":true,"quote":"it's Hazel who looks cruel, so Hazel's own fiancé steps in to protect Caroline. ... Ryan immediately stepped in front of her protectively","problem":""},
+{"n":6,"same":false,"quote":"","problem":"The source never says 'We see the trick'. It asks 'Did you catch the flicker?' and says only Hazel and the listener see the flicker. Nothing is said about 'we' seeing a trick."}
+]}
+```

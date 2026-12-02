@@ -6,29 +6,34 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 40,
-      "supported_share": 0.75,
+      "sentences": 50,
+      "supported_share": 0.86,
       "contradicts": 0,
       "escalated": [
-        "They can say what the villain wants in one line.",
-        "The waiting keeps them tuned in.",
-        "Gray, judges his clothes and blocks him from the VIP windows.",
-        "The manager spots his black card.",
+        "Every kind word she says makes Hazel look worse.",
+        "The branch manager sees his black card.",
         "Each answer to a ruined plan must fit their want.",
-        "In My Vampire System, three level 2 students block the stairs.",
         "One bully demands Quinn and Peter's credits.",
         "His excuse: \"complain to the guy who made me do this.\" He's scared of someone above him.",
-        "In The Duke's Masked Bride, Kate wants the duke courting her sister, Alessandra.",
-        "She plans to bury Alessandra's mother's wedding dress."
+        "It also shows the next rung of the ladder.",
+        "Kate is about to bury Alessandra's mother's wedding dress."
       ]
     },
     "reviewers": {
       "google": {
-        "objections": 0
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
       },
       "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
         "objections": 0
-      }
+      },
+      "completed": [
+        "anthropic_review"
+      ]
     },
     "registry": {
       "flags": []
@@ -37,8 +42,8 @@
   "problems": [],
   "coverage": 0.8,
   "stats": {
-    "planned_runtime_s": 261,
-    "vo_words": 586,
+    "planned_runtime_s": 294,
+    "vo_words": 662,
     "mean_sentence_words": 8.5,
     "scenes": 17,
     "chapters": 5
