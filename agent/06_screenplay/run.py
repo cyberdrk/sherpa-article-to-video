@@ -28,7 +28,7 @@ def run(ctx):
             "\n\nARTICLE BLOCKS:\n\n" + blocks_view(ir))
     if note:
         user += "\n\nA LATER STAGE SENT THIS BACK, FIX IT: " + json.dumps(note, ensure_ascii=False)
-    sp = llm.ask(ctx, "06_screenplay", "screenplay draft", system, user, max_tokens=12000)
+    sp = llm.ask(ctx, "06_screenplay", "screenplay draft", system, user, max_tokens=32000)
     if not sp.get("scenes"):
         raise StageFailed("The screenplay came back with no scenes.")
     words = sum(len(s.get("vo", "").split()) for s in sp["scenes"])
@@ -37,7 +37,7 @@ def run(ctx):
                      "Asking for a draft of the right length.", {"words": words, "band": [words_lo, words_hi]})
         user2 = user + (f"\n\nYOUR LAST DRAFT HAD {words} SPOKEN WORDS. Write {words_lo} to {words_hi} spoken words in total. "
                         "Use more of the article's own steps and examples to fill it; do not pad, repeat or invent.")
-        sp2 = llm.ask(ctx, "06_screenplay", "screenplay draft (length fix)", system, user2, max_tokens=14000)
+        sp2 = llm.ask(ctx, "06_screenplay", "screenplay draft (length fix)", system, user2, max_tokens=32000)
         if sp2.get("scenes"):
             sp = sp2
     ctx.write_json("06_screenplay", "screenplay_first_draft.json", sp) if not (ctx.run_dir / "06_screenplay" / "screenplay_first_draft.json").exists() else None

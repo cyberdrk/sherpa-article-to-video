@@ -141,8 +141,12 @@ def run(ctx):
     flags = []
     for c in reg:
         for v in c["variants"]:
-            nums = re.findall(r"\d[\d,]*", v.split("(")[0])
-            if nums and re.search(r"\D{0,25}".join(re.escape(n) for n in nums), vo_all):
+            phrase = v.split("(")[0]
+            nums = re.findall(r"\d[\d,]*", phrase)
+            words = [w for w in re.findall(r"[a-z]+", phrase.lower()) if w not in ("to", "of", "the", "and", "a", "at", "least")]
+            m = re.search(r"\D{0,25}".join(re.escape(n) for n in nums), vo_all) if nums else None
+            near = vo_all[max(0, m.start() - 40):m.end() + 40] if m else ""
+            if m and all(w in near for w in words):     # the variant's words too, so "Episode 15" is not "by the 15th"
                 flags.append({"conflict": c["id"], "said": v, "note": f"Other articles state this differently: {', '.join(c['variants'])}"})
                 break
     report["layers"]["registry"] = {"flags": flags}

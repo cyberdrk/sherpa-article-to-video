@@ -1,0 +1,8 @@
+{
+  "run": "s02_gold",
+  "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
+  "status": "awaiting_approval",
+  "reason": "script_and_storyboard",
+  "resume_at": "08b_capture",
+  "note": "status written by the build session: this run reached the gate on code that crashed instead of pausing (fixed in c2934e5)"
+}
