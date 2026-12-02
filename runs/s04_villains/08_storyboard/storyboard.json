@@ -11,12 +11,14 @@
       "visual_note": "A grey paper cut-out villain and a rival stand still on an empty page. A cursor blinks beside them. Both figures slowly take on colour and sharp shadows.",
       "bgm": "Soft, low piano. Curious, unhurried.",
       "sfx": "Single cursor blink tick",
-      "scene_type": "cold_open",
+      "scene_type": "kinetic_type",
       "image_prompt": "Cinematic digital painting of two paper cut-out figures, a villain and a rival, standing on a vast empty cream page under deep night shadows. They start grey and are slowly blooming into colour, with warm rim light carving sharp dusk-toned shadows behind them. A single soft glowing vertical sliver of light blinks beside them like a cursor. Painterly texture, no text, no logos.",
       "highlight": "Enemies",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 0.0,
+      "render_duration_s": 6.67
     },
     {
       "scene": 2,
@@ -34,7 +36,9 @@
       "highlight": "See through",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 6.67,
+      "render_duration_s": 18.15
     },
     {
       "scene": 3,
@@ -47,12 +51,14 @@
       "visual_note": "Silhouettes in a wedding hall, guests in soft focus. Caroline's face shows a brief cold flicker, then a soft, concerned look. Only Hazel's silhouette turns toward the flicker. Ryan's silhouette moves in front of Caroline. No father, no raised hand.",
       "bgm": "Strings enter, slightly uneasy.",
       "sfx": "Low murmur of wedding guests",
-      "scene_type": "excerpt_card",
+      "scene_type": "kinetic_type",
       "image_prompt": "Cinematic digital painting of a dusk-lit wedding hall seen through soft focus. Guests are blurred silhouettes. One elegant female silhouette half-turns with a flicker of cold shadow across an unseen face. Another silhouette in a bridal veil turns toward her alone. A male silhouette steps protectively in front of the first woman. Faces fully in shadow, no recognisable people. Warm rim light, uneasy painterly texture, no text, no logos.",
       "highlight": "kindness",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 24.82,
+      "render_duration_s": 31.39
     },
     {
       "scene": 4,
@@ -70,7 +76,9 @@
       "highlight": "the gap",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 56.21,
+      "render_duration_s": 5.79
     },
     {
       "scene": 5,
@@ -88,7 +96,9 @@
       "highlight": "witnesses",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 62.0,
+      "render_duration_s": 10.87
     },
     {
       "scene": 6,
@@ -101,12 +111,14 @@
       "visual_note": "Flat-illustration bank lobby. A man in plain clothes walks toward a VIP sign. A clerk with a nametag steps in front of him. A black card is set on the counter. The manager freezes. The clerk staggers with a heavy canvas bag while VIP customers turn to watch.",
       "bgm": "Plucked strings build to a light, satisfied swell.",
       "sfx": "Card tapped on counter; heavy bag thud",
-      "scene_type": "motion_shot",
+      "scene_type": "kinetic_type",
       "image_prompt": "Cinematic digital painting of a grand marble bank lobby at dusk. A man in plain clothes walks toward a gilded velvet-roped private counter. A clerk with a blank name badge staggers under a heavy canvas bag while well-dressed customers turn to watch, and a plain dark card rests on the polished counter. Figures stylised with faces in soft shadow, no recognisable people. Warm rim light, painterly texture, no text, no signs, no logos.",
       "highlight": "in public",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 72.87,
+      "render_duration_s": 32.99
     },
     {
       "scene": 7,
@@ -124,7 +136,9 @@
       "highlight": "crowd",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 105.86,
+      "render_duration_s": 4.75
     },
     {
       "scene": 8,
@@ -142,7 +156,9 @@
       "highlight": "close · ladder",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 110.61,
+      "render_duration_s": 27.11
     },
     {
       "scene": 9,
@@ -160,7 +176,9 @@
       "highlight": "past 180",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 137.72,
+      "render_duration_s": 20.03
     },
     {
       "scene": 10,
@@ -173,12 +191,14 @@
       "visual_note": "The split screen merges. A hand moves the ladder onto the family photo side, deliberately.",
       "bgm": "Resolve to calm chord.",
       "sfx": "",
-      "scene_type": "before_after",
+      "scene_type": "kinetic_type",
       "image_prompt": "Cinematic digital painting of a hand deliberately lifting a small wooden ladder and setting it down beside an old family photograph on a dark desk. Lamplight gives a warm rim glow, with dusk tones and painterly texture. No text, no logos.",
       "highlight": "Choices",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 157.75,
+      "render_duration_s": 8.59
     },
     {
       "scene": 11,
@@ -196,7 +216,9 @@
       "highlight": "Want & why",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 166.34,
+      "render_duration_s": 26.39
     },
     {
       "scene": 12,
@@ -209,12 +231,14 @@
       "visual_note": "School stairs. Wrist watches glow with power levels. A bully blocks the stairs; above him, a larger shadow with no face looms on the wall. The ladder from chapter 3 appears with the shadow on the next rung.",
       "bgm": "Piano with a low, tense note underneath.",
       "sfx": "Watch beep",
-      "scene_type": "excerpt_card",
+      "scene_type": "kinetic_type",
       "image_prompt": "Cinematic digital painting of a stone stairwell in a military academy at dusk. A stylised young figure blocks the stairs, his wrist device glowing with soft coloured light and no numbers. On the wall above him looms a larger faceless shadow. Tense mood, warm rim light, painterly texture, no recognisable people, no text, no logos.",
       "highlight": "a boss",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 192.73,
+      "render_duration_s": 19.63
     },
     {
       "scene": 13,
@@ -232,7 +256,9 @@
       "highlight": "Fuel",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 212.36,
+      "render_duration_s": 5.39
     },
     {
       "scene": 14,
@@ -250,7 +276,9 @@
       "highlight": "the hero",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 217.75,
+      "render_duration_s": 21.11
     },
     {
       "scene": 15,
@@ -263,12 +291,14 @@
       "visual_note": "A closet opens on an old white wedding dress. Kate's silhouette lifts it out with a calm, satisfied posture. Her thought bubble shows a scale tipping in her favour. Dress only; no animal, no burial shown.",
       "bgm": "Strings turn cool and quiet.",
       "sfx": "Closet door creak",
-      "scene_type": "excerpt_card",
+      "scene_type": "kinetic_type",
       "image_prompt": "Cinematic digital painting of a wardrobe door creaking open on an old white wedding dress. A female silhouette with her face in shadow lifts it out with calm, satisfied posture, and a faint brass scale glints nearby, tipped to one side. Cool, quiet dusk tones with warm rim light, painterly texture, no recognisable people, no animals, no text, no logos.",
       "highlight": "kindness",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 238.86,
+      "render_duration_s": 20.11
     },
     {
       "scene": 16,
@@ -286,7 +316,9 @@
       "highlight": "Hero",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 258.97,
+      "render_duration_s": 6.43
     },
     {
       "scene": 17,
@@ -304,7 +336,9 @@
       "highlight": "their want",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": "null"
+      "sherpa_page": "null",
+      "render_start_s": 265.4,
+      "render_duration_s": 9.19
     }
   ],
   "total_s": 293.9

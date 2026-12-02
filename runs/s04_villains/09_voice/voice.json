@@ -1,0 +1,93 @@
+{
+  "engine": "elevenlabs",
+  "speed": 0.924,
+  "lines": [
+    {
+      "scene": 1,
+      "file": "09_voice/scene_01.wav",
+      "seconds": 6.32
+    },
+    {
+      "scene": 2,
+      "file": "09_voice/scene_02.wav",
+      "seconds": 17.2
+    },
+    {
+      "scene": 3,
+      "file": "09_voice/scene_03.wav",
+      "seconds": 31.04
+    },
+    {
+      "scene": 4,
+      "file": "09_voice/scene_04.wav",
+      "seconds": 5.44
+    },
+    {
+      "scene": 5,
+      "file": "09_voice/scene_05.wav",
+      "seconds": 9.92
+    },
+    {
+      "scene": 6,
+      "file": "09_voice/scene_06.wav",
+      "seconds": 32.64
+    },
+    {
+      "scene": 7,
+      "file": "09_voice/scene_07.wav",
+      "seconds": 4.4
+    },
+    {
+      "scene": 8,
+      "file": "09_voice/scene_08.wav",
+      "seconds": 26.16
+    },
+    {
+      "scene": 9,
+      "file": "09_voice/scene_09.wav",
+      "seconds": 19.68
+    },
+    {
+      "scene": 10,
+      "file": "09_voice/scene_10.wav",
+      "seconds": 8.24
+    },
+    {
+      "scene": 11,
+      "file": "09_voice/scene_11.wav",
+      "seconds": 25.44
+    },
+    {
+      "scene": 12,
+      "file": "09_voice/scene_12.wav",
+      "seconds": 19.28
+    },
+    {
+      "scene": 13,
+      "file": "09_voice/scene_13.wav",
+      "seconds": 5.04
+    },
+    {
+      "scene": 14,
+      "file": "09_voice/scene_14.wav",
+      "seconds": 20.16
+    },
+    {
+      "scene": 15,
+      "file": "09_voice/scene_15.wav",
+      "seconds": 19.76
+    },
+    {
+      "scene": 16,
+      "file": "09_voice/scene_16.wav",
+      "seconds": 6.08
+    },
+    {
+      "scene": 17,
+      "file": "09_voice/scene_17.wav",
+      "seconds": 8.24
+    }
+  ],
+  "total_s": 271.0,
+  "measured_wpm": 149.9
+}

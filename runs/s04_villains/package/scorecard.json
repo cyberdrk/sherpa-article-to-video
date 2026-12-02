@@ -1,0 +1,71 @@
+{
+  "run": "s04_villains",
+  "url": "https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate",
+  "format": "explainer",
+  "runtime_s": 274.6,
+  "first_step_s": 6.67,
+  "chapters": 5,
+  "scenes": 17,
+  "gates": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 50,
+      "supported_share": 0.86,
+      "contradicts": 0,
+      "escalated": [
+        "Every kind word she says makes Hazel look worse.",
+        "The branch manager sees his black card.",
+        "Each answer to a ruined plan must fit their want.",
+        "One bully demands Quinn and Peter's credits.",
+        "His excuse: \"complain to the guy who made me do this.\" He's scared of someone above him.",
+        "It also shows the next rung of the ladder.",
+        "Kate is about to bury Alessandra's mother's wedding dress."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
+      },
+      "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
+        "objections": 0
+      },
+      "completed": [
+        "anthropic_review"
+      ]
+    },
+    "registry": {
+      "flags": []
+    }
+  },
+  "coverage": 0.8,
+  "stats": {
+    "planned_runtime_s": 294,
+    "vo_words": 662,
+    "mean_sentence_words": 8.5,
+    "scenes": 17,
+    "chapters": 5
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "measured_wpm": 149.9,
+    "speed": 0.924
+  },
+  "master": {
+    "lufs": -14.07,
+    "true_peak": -0.61,
+    "asr": "not run"
+  },
+  "repairs": 0,
+  "cost_usd": 0.2959,
+  "stack": "premium",
+  "model_mode": "api"
+}
