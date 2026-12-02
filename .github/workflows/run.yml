@@ -9,11 +9,10 @@ on:
   push:
     paths: [requests/*.json]
 permissions: {contents: write, issues: write}
-concurrency: {group: runs, cancel-in-progress: false}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -56,7 +55,7 @@ jobs:
         run: |
           git config user.name "run-bot"; git config user.email "actions@users.noreply.github.com"
           find runs -name 'cache' -prune -o -name '*.wav' -print | xargs -r rm -f
-          git add runs data/library.json .cache/llm 2>/dev/null || true
+          git add runs .cache/llm 2>/dev/null || true   # library.json is rebuilt from runs, so parallel runs never conflict on it
           git commit -m "Run outputs" || echo "nothing new"
           git stash --include-untracked || true
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

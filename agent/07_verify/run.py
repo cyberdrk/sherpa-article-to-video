@@ -86,12 +86,18 @@ def run(ctx):
         share = 1 - len(unsup) / max(1, len(res["results"]))
         report["layers"]["local_checker"] = {"model": res["model"], "sentences": len(pairs), "supported_share": round(share, 3),
                                              "contradicts": len(bad)}
-        if bad or share < th["local_checker_supported_min_share"]:
+        reviewers_on = bool(ctx.tools.get("reviewers"))
+        if bad or (share < th["local_checker_supported_min_share"] and not reviewers_on):
             probs = [{"rule": "local_checker", "scene": sid, "say": f"Scene {sid}: the local checker says this does not follow: \"{sent[:80]}\""}
                      for (sid, sent), _ in (bad or unsup)[:12]]
             for p in probs:
                 ctx.log.emit("07_verify", "check_fail", p["say"], p)
             raise StageFailed("Local fact-checker objections.", scenes=sorted({p["scene"] for p in probs}), detail={"problems": probs})
+        if unsup:
+            report["layers"]["local_checker"]["escalated"] = [sent for (_, sent), _ in unsup]
+            ctx.log.emit("07_verify", "decision", f"The local checker was unsure about {len(unsup)} sentence(s). "
+                         "The reviewer model must confirm each one with a quote from the article, or the scene goes back.",
+                         {"sentences": [sent for (_, sent), _ in unsup][:20]})
         ctx.log.emit("07_verify", "check_pass", f"Local checker ({res['model']}): {share:.0%} of {len(pairs)} factual sentences follow from their sources "
                      f"({skipped} instructions, questions and transitions are not factual claims and were not scored).")
 

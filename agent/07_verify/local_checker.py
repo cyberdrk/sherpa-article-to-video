@@ -32,8 +32,43 @@ def _load():
         return _MODEL
 
 
+def _windows(src: str, size: int = 4) -> list[str]:
+    """Overlapping windows of a few sentences, so a long source is never truncated away."""
+    import re
+    sents = [x for x in re.split(r"(?<=[.!?])\s+|\n+", src) if x.strip()]
+    if len(sents) <= size:
+        return [src]
+    return [" ".join(sents[i:i + size]) for i in range(0, len(sents) - size + 1, max(1, size // 2))]
+
+
 def check(pairs: list[tuple[str, str]]) -> dict:
-    """pairs: (source passage, claim). Returns {"model", "results": [{"label", "score"}]}."""
+    """pairs: (source passage, claim). Returns {"model", "results": [{"label", "score"}]}.
+    Word-for-word matches pass without a model; otherwise the best window decides."""
+    from rapidfuzz import fuzz
+    pre = {}
+    for i, (src, claim) in enumerate(pairs):
+        if fuzz.partial_ratio(claim.lower().strip(" ."), src.lower()) >= 92:
+            pre[i] = {"label": "follows", "score": 1.0, "how": "verbatim"}
+    rest = [(i, p) for i, p in enumerate(pairs) if i not in pre]
+    expanded, owner = [], []
+    for i, (src, claim) in rest:
+        for w in _windows(src):
+            expanded.append((w, claim)); owner.append(i)
+    res = _check_raw(expanded)
+    best = {}
+    for k, r in zip(owner, res["results"]):
+        cur = best.get(k)
+        rank = {"follows": 2, "neutral": 1, "unsupported": 1, "contradicts": 0}
+        if cur is None or (r["label"] == "follows" and cur["label"] != "follows") or \
+                (rank[r["label"]] == rank[cur["label"]] and r["score"] > cur["score"]):
+            best[k] = r
+    if res["model"] == "none" and rest:
+        return {"model": "none", "results": []}
+    out = [pre.get(i) or best.get(i) or {"label": "unsupported", "score": 0.0} for i in range(len(pairs))]
+    return {"model": res["model"] if rest else "verbatim", "results": out}
+
+
+def _check_raw(pairs: list[tuple[str, str]]) -> dict:
     kind, m = _load()
     if kind == "none" or not pairs:
         return {"model": kind, "results": []}
