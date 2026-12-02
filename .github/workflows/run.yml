@@ -25,6 +25,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - uses: actions/setup-node@v4
@@ -44,12 +45,18 @@ jobs:
             [ -n "${{ github.event.inputs.until }}" ] && ARGS="$ARGS --until ${{ github.event.inputs.until }}"
             python -m agent run $ARGS || true
           else
-            for f in $(git diff --name-only HEAD~1 HEAD -- requests/); do python scripts/run_request.py "$f" || true; done
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then BEFORE="HEAD~1"; fi
+            for f in $(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- requests/); do
+              echo "=== request $f"; python scripts/run_request.py "$f" || true
+            done
           fi
+          for s in runs/*/status.json; do [ -f "$s" ] && cat "$s"; done
       - name: commit run outputs
         run: |
           git config user.name "run-bot"; git config user.email "actions@users.noreply.github.com"
           find runs -name 'cache' -prune -o -name '*.wav' -print | xargs -r rm -f
           git add runs data/library.json .cache/llm 2>/dev/null || true
           git commit -m "Run outputs" || echo "nothing new"
-          git pull --rebase && git push
+          git stash --include-untracked || true
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
