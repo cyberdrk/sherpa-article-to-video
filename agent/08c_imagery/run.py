@@ -22,6 +22,32 @@ def gen_openai(prompt: str, n: int) -> list[bytes]:
     return [base64.b64decode(d["b64_json"]) for d in r.json()["data"]]
 
 
+def gen_google(prompt: str, n: int) -> list[bytes]:
+    """Fallback image model (Gemini image). One call per candidate."""
+    model = os.environ.get("GOOGLE_IMAGE_MODEL", "gemini-3-pro-image")
+    out = []
+    for _ in range(n):
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          params={"key": os.environ["GOOGLE_API_KEY"]}, timeout=300,
+                          json={"contents": [{"parts": [{"text": prompt + " Wide 3:2 frame."}]}],
+                                "generationConfig": {"responseModalities": ["IMAGE"]}})
+        r.raise_for_status()
+        for part in r.json()["candidates"][0]["content"]["parts"]:
+            data = (part.get("inlineData") or part.get("inline_data") or {}).get("data")
+            if data:
+                out.append(base64.b64decode(data))
+                break
+    return out
+
+
+def image_provider() -> tuple[str, object] | None:
+    if os.environ.get("OPENAI_API_KEY"):
+        return "openai:gpt-image-2", gen_openai
+    if os.environ.get("GOOGLE_API_KEY"):
+        return "google:" + os.environ.get("GOOGLE_IMAGE_MODEL", "gemini-3-pro-image"), gen_google
+    return None
+
+
 def critic_pick(ctx, scene, prompt, images: list[bytes]) -> tuple[int, dict]:
     """A vision model from another company scores each candidate; code enforces the thresholds."""
     th = ctx.thresholds
@@ -52,7 +78,10 @@ def run(ctx):
     d = ctx.stage_dir("08c_imagery")
     tools = ctx.tools
     n = tools.get("image_candidates", 0)
-    can = tools.get("image", "none") != "none" and os.environ.get("OPENAI_API_KEY")
+    prov = image_provider() if tools.get("image", "none") != "none" else None
+    can = prov is not None
+    if can and not tools["image"].startswith(prov[0].split(":")[0]):
+        ctx.log.emit("08c_imagery", "fallback", f"The planned image model has no key; using {prov[0]} instead.")
     if not can:
         ctx.log.emit("08c_imagery", "fallback", "No image model on this stack or no key: frames use designed backgrounds in the house palette.")
     made = 0
@@ -67,8 +96,8 @@ def run(ctx):
             ctx.log.emit("08c_imagery", "cache_hit", f"Scene {f['scene']}: reused the image made for an unchanged scene.")
             continue
         for attempt in range(1, 4):
-            imgs = gen_openai(prompt, n)
-            ctx.charge("08c_imagery", tools["image"], len(imgs), ctx.prices["image_each"], f"scene {f['scene']}")
+            imgs = prov[1](prompt, n)
+            ctx.charge("08c_imagery", prov[0], len(imgs), ctx.prices["image_each"], f"scene {f['scene']}")
             idx, rep = critic_pick(ctx, f, prompt, imgs)
             if idx >= 0:
                 p = cache_put(key, ".png", imgs[idx])
