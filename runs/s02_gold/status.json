@@ -1,10 +1,10 @@
 {
   "run": "s02_gold",
   "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
-  "status": "awaiting_approval",
-  "reason": "script_and_storyboard",
-  "resume_at": "08b_capture",
-  "cost_usd": 1.2579,
+  "status": "held",
+  "reason": "Scene(s) [3] still fail after 5 repairs: Local fact-checker objections.",
+  "resume_at": null,
+  "cost_usd": 1.8206,
   "stack": "premium",
   "model_mode": "api"
 }

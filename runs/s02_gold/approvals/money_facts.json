@@ -1,8 +1,8 @@
 {
   "gate": "money_facts",
   "approved": true,
-  "note": "Checked against the article: 50,000 words to apply, 80,000 optional, three attempts, seven fields, reply within 15 days, 8 to 12 minute episodes, and the line that standards may change and the contract governs.",
+  "note": "Money facts as the article states them: apply from 50,000 words, 50,000 is no guarantee, three attempts, editors aim to reply within 15 days.",
   "by": "dipti (delegated)",
-  "at": "2026-12-02T22:35:06Z",
-  "script_sha": "a9a4c6b6d4ab81c4"
+  "script_sha": "87dd68bce8b43aa4",
+  "at": "2026-12-02T23:13:36Z"
 }

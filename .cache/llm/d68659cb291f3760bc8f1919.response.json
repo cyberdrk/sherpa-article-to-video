@@ -1,0 +1,3 @@
+```json
+{"scenes": [{"id": 3, "role": "step", "chapter": "Check the form's top", "vo": "The form opens as Gold contract application. A badge shows which of three attempts this is. So it pays to get the first one right. A reminder asks you to \"Avoid AI-generated content\". Editors want to hear you, not a tool. Recap: first attempt, in your own words.", "on_screen": "Attempt 1/3\nWrite it yourself", "visual_note": "The top of the form on a phone. The title reads Gold contract application. The badge 1/3 APPLICATION ATTEMPT beside it is circled. Below, the last-saved line and the reminder text are softly highlighted.", "bgm": "Same bed, slightly quieter.", "sfx": "", "cites": ["b14", "b22", "b29", "b46", "b55"], "illustrative": false}]}
+```

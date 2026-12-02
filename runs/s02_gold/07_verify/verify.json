@@ -2,51 +2,14 @@
   "layers": {
     "provenance_and_code": {
       "checks": 15,
-      "problems": 0
-    },
-    "local_checker": {
-      "model": "nli-deberta-v3-base",
-      "sentences": 29,
-      "supported_share": 0.931,
-      "contradicts": 0,
-      "escalated": [
-        "Editors read the form alongside your published story.",
-        "It also tells you what's missing."
-      ]
-    },
-    "reviewers": {
-      "google": {
-        "status": "failed",
-        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
-      },
-      "openai": {
-        "status": "failed",
-        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
-      },
-      "anthropic_review (same company as writer)": {
-        "objections": 0
-      },
-      "completed": [
-        "anthropic_review"
-      ]
-    },
-    "registry": {
-      "flags": [
-        {
-          "conflict": "episode_audio_minutes",
-          "said": "8 to 12 minutes",
-          "note": "Other articles state this differently: 11 to 15 minutes, 8 to 12 minutes"
-        }
-      ]
+      "problems": 1
     }
   },
-  "problems": [],
-  "coverage": 1.0,
-  "stats": {
-    "planned_runtime_s": 192,
-    "vo_words": 427,
-    "mean_sentence_words": 7.8,
-    "scenes": 15,
-    "chapters": 6
-  }
+  "problems": [
+    {
+      "rule": "number_in_cited_block",
+      "scene": 2,
+      "say": "Scene 2 says 3, which does not appear in its cited blocks."
+    }
+  ]
 }

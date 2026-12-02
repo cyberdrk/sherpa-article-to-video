@@ -1,0 +1,146 @@
+```json
+{
+  "title": "How to apply for a Gold contract in Sherpa",
+  "chapters": [
+    {"title": "Select Apply for contract", "scene": 2},
+    {"title": "Check the form's top", "scene": 3},
+    {"title": "Fill all seven fields", "scene": 4},
+    {"title": "What editors look for", "scene": 6},
+    {"title": "Check, then Submit", "scene": 7},
+    {"title": "Submit, then keep publishing", "scene": 8}
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "chapter": "",
+      "vo": "Your story just reached 50,000 words. How do you apply for a Gold contract?",
+      "on_screen": "50,000 words.\nNow what?",
+      "visual_note": "A word counter on a dark writing screen ticks up and stops at 50,000. A cursor blinks after the last line.",
+      "bgm": "Soft, warm piano. Slow and calm.",
+      "sfx": "Gentle chime as the counter stops",
+      "cites": ["b01", "b02"],
+      "illustrative": false
+    },
+    {
+      "id": 2,
+      "role": "step",
+      "chapter": "Select Apply for contract",
+      "vo": "Open your story in Sherpa. If it's eligible, the card shows Apply for contract. Select it to open the form. Eligible means approved, ongoing, and not completed. It needs at least 50,000 words. And it can't be signed elsewhere. Reaching 50,000 words doesn't guarantee a contract. Recap: eligible stories show Apply for contract.",
+      "on_screen": "Eligible: approved, ongoing,\n50,000+ words, not signed elsewhere",
+      "visual_note": "A phone shows Sherpa with a story open. The contract card is highlighted and the Apply for contract button pulses. A finger taps it. Three checkmarks slide in beside the card: approved and ongoing, 50,000 words, not signed elsewhere.",
+      "bgm": "Piano continues with a light, steady pulse.",
+      "sfx": "Soft tap",
+      "cites": ["b02", "b13", "b27", "b47", "b49", "b54"],
+      "illustrative": false
+    },
+    {
+      "id": 3,
+      "role": "step",
+      "chapter": "Check the form's top",
+      "vo": "The form opens as Gold contract application. A badge shows which of three attempts this is. So it pays to get the first one right. Then comes a reminder: \"Avoid AI-generated content.\" \"Editors want to hear you, not a tool.\" Recap: first attempt, in your own words.",
+      "on_screen": "Attempt 1/3\nWrite it yourself",
+      "visual_note": "The top of the form on a phone. The title reads Gold contract application. The badge 1/3 APPLICATION ATTEMPT beside it is circled. Below, the last-saved line and the reminder text are softly highlighted.",
+      "bgm": "Same bed, slightly quieter.",
+      "sfx": "",
+      "cites": ["b14", "b22", "b29", "b46", "b55"],
+      "illustrative": false
+    },
+    {
+      "id": 4,
+      "role": "step",
+      "chapter": "Fill all seven fields",
+      "vo": "All seven fields are required. Email, story outline, main character, and wow factor. Then release frequency, estimated length, and other platforms. Answer honestly.",
+      "on_screen": "7 required fields,\neach marked *",
+      "visual_note": "The full form scrolls slowly. Each of the seven field labels lights up in turn with its asterisk. The Release Frequency dropdown opens to show \"Updates 1-3 days a week\". The Estimated length dropdown shows \"Less than 100 chapters\". The Yes/No toggle for other platforms comes last.",
+      "bgm": "Light pulse picks up a little.",
+      "sfx": "Soft click for each field",
+      "cites": ["b31", "b32", "b56"],
+      "illustrative": false
+    },
+    {
+      "id": 5,
+      "role": "example",
+      "chapter": "Fill all seven fields",
+      "vo": "Editors read this beside your published story. Think of it as a trailer. In one minute, an editor should know why listeners will love it. Recap: seven fields, short and specific.",
+      "on_screen": "Your form is\na one-minute trailer",
+      "visual_note": "Split screen: the filled form on the left, the published story's episode list on the right. A small one-minute timer runs down above the form while an editor icon scans it.",
+      "bgm": "Piano, warm.",
+      "sfx": "Light timer tick",
+      "cites": ["b08", "b24", "b33"],
+      "illustrative": false
+    },
+    {
+      "id": 6,
+      "role": "step",
+      "chapter": "What editors look for",
+      "vo": "Editors want a strong premise in a genre listeners enjoy. They want steady posting and listeners who return. Episodes generally run 8 to 12 minutes. The story must be yours to sign. You need a clean author track record. These standards may change over time. Recap: strong premise, steady posting, your own story.",
+      "on_screen": "Premise · Steady posting\n8 to 12 min episodes",
+      "visual_note": "A simple checklist card builds line by line: strong premise and genre, consistent posting, listeners coming back, episodes 8 to 12 minutes, story is yours, clean track record. A small footnote fades in: standards may change.",
+      "bgm": "Steady, thoughtful.",
+      "sfx": "Soft pen tick for each line",
+      "cites": ["b08", "b16", "b17", "b18"],
+      "illustrative": false
+    },
+    {
+      "id": 7,
+      "role": "step",
+      "chapter": "Check, then Submit",
+      "vo": "Reread your answers against your published story. Empty or short fields are flagged in red. When it looks right, select Submit. Or select Cancel to step away. Recap: reread, fix the red, submit.",
+      "on_screen": "Red means fix it\nbefore you submit",
+      "visual_note": "The form scrolls back up. One empty field turns red with a short message under it. It gets filled in and the red clears. A finger taps Submit. The Cancel button stays visible beside it.",
+      "bgm": "Calm, slightly lifting.",
+      "sfx": "Soft tap on Submit",
+      "cites": ["b35", "b55"],
+      "illustrative": false
+    },
+    {
+      "id": 8,
+      "role": "step",
+      "chapter": "Submit, then keep publishing",
+      "vo": "You'll see Application submitted. Select Continue writing to return to your story. Editors aim to reply within 15 days. Keep publishing while you wait. Steady writers get more weight. Every decision comes with an editor's note. If it's a yes, select Sign contract. If not, select Review feedback, then Reapply. Do this while you have attempts left. Recap: keep publishing, and read the note.",
+      "on_screen": "Reply within 15 days.\nKeep writing meanwhile.",
+      "visual_note": "Confirmation screen: Application submitted, with a Continue writing button tapped. The story card then shows Gold contract review in progress. A new episode publishes below it. The view splits: one card with Sign contract, one with Review feedback and Reapply.",
+      "bgm": "Warm and hopeful, building gently.",
+      "sfx": "Soft confirmation tone",
+      "cites": ["b08", "b37", "b39", "b40", "b42", "b44", "b46", "b57"],
+      "illustrative": false
+    },
+    {
+      "id": 9,
+      "role": "end",
+      "chapter": "",
+      "vo": "Open your story in Sherpa tonight. Check whether its card shows Apply for contract.",
+      "on_screen": "Sherpa → your story\n→ contract card",
+      "visual_note": "Back to the phone. Sherpa opens, the story card appears, and the Apply for contract button glows. Hold for two seconds.",
+      "bgm": "Piano resolves softly.",
+      "sfx": "",
+      "cites": ["b49"],
+      "illustrative": false
+    }
+  ],
+  "cut_log": [
+    {"what": "Third hook sentence (\"one screen at a time\")", "why": "Trim for the 09_voice overrun. The hook works with the question alone."},
+    {"what": "Timing line \"apply at 50,000, at 80,000 or later\"", "why": "Trim for the voice overrun. Eligibility and the no-guarantee line carry the step."},
+    {"what": "Last-saved line in chapter 2 (VO only)", "why": "Trim for the voice overrun. It stays visible in the visual."},
+    {"what": "Editor quote from b23 (\"If we have to read your whole show...\")", "why": "Trim for the voice overrun. The trailer line from b24 makes the same point."},
+    {"what": "Spoken field-by-field detail and dropdown examples", "why": "Trim for the voice overrun. They are shown on screen in the scene 4 visual."},
+    {"what": "\"The form is where you make the case for the rest\" (b18)", "why": "Trim for the voice overrun. Scene 5 already says editors read the form beside the story."},
+    {"what": "\"Only one application per story at a time\" and the Know more card", "why": "Trim for the voice overrun. These are secondary to the next action."},
+    {"what": "Exact field character limits", "why": "Time. The red-flag step covers fields that are too short."},
+    {"what": "Full walkthrough of the approved and declined cards", "why": "Time. Only the key buttons are named."},
+    {"what": "Gold as a three-step path, and the Platinum invitation", "why": "Relevance. Neither helps the writer apply tonight."},
+    {"what": "Gold benefits", "why": "Relevance. The article doesn't describe them."},
+    {"what": "100,000-word reminder and links to other articles", "why": "Relevance. They would add confusing numbers."},
+    {"what": "b09 and b10 fragments", "why": "Relevance. They have no context in this article."}
+  ],
+  "flags": [
+    "Estimated VO is about 329 words, down from the previous cut by roughly 37 words or more. Please re-time against the 176 s limit.",
+    "b16 is flagged as a disclaimer, but it says the standards \"may change over time\". It does not say \"your contract governs\". Scene 6 uses the article's own wording. Please confirm this satisfies the disclaimer rule.",
+    "b08 says \"We aim to reply within 15 days\". b39 says \"Reviews can take up to 15 days\". The VO uses the \"aim\" wording.",
+    "Dropdown examples (\"Updates 1-3 days a week\", \"Less than 100 chapters\") appear only in the visual, not in the VO or on-screen text. b32 frames them as \"for example\".",
+    "Scene 3 VO says \"three attempts\" instead of reading \"1/3\" aloud. The badge text appears on screen.",
+    "Each chapter recap is the last line of its chapter's final scene, not a separate recap scene."
+  ]
+}
+```
