@@ -2,8 +2,8 @@
   "run": "s02_gold",
   "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
   "format": "explainer",
-  "runtime_s": 166.3,
-  "first_step_s": 7.31,
+  "runtime_s": 192.8,
+  "first_step_s": 10.11,
   "chapters": 6,
   "scenes": 15,
   "gates": {
@@ -13,22 +13,29 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 26,
-      "supported_share": 0.885,
+      "sentences": 29,
+      "supported_share": 0.931,
       "contradicts": 0,
       "escalated": [
-        "Eligible means approved, ongoing, and not signed elsewhere.",
         "Editors read the form alongside your published story.",
-        "These standards may change over time, and your contract governs."
+        "It also tells you what's missing."
       ]
     },
     "reviewers": {
       "google": {
-        "objections": 0
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
       },
       "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
         "objections": 0
-      }
+      },
+      "completed": [
+        "anthropic_review"
+      ]
     },
     "registry": {
       "flags": [
@@ -42,24 +49,24 @@
   },
   "coverage": 1.0,
   "stats": {
-    "planned_runtime_s": 163,
-    "vo_words": 359,
-    "mean_sentence_words": 7.5,
+    "planned_runtime_s": 192,
+    "vo_words": 427,
+    "mean_sentence_words": 7.8,
     "scenes": 15,
     "chapters": 6
   },
   "voice": {
     "engine": "elevenlabs",
-    "measured_wpm": 137.3,
-    "speed": 0.962
+    "measured_wpm": 139.7,
+    "speed": 0.957
   },
   "master": {
-    "lufs": -14.1,
-    "true_peak": -0.9,
+    "lufs": -14.09,
+    "true_peak": -0.73,
     "asr": "not run"
   },
-  "repairs": 2,
-  "cost_usd": 0.1688,
+  "repairs": 0,
+  "cost_usd": 0.2015,
   "stack": "premium",
   "model_mode": "api"
 }
