@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report cards · Article to Video</title><link rel="stylesheet" href="style.css">
+<style>
+.tally{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:18px 0}
+.tc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.tc[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.tc .m{font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.tc b{display:block;margin:4px 0 8px;font-size:15px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--panel2)}.bar i{display:block;height:100%}
+.s-Pass{background:var(--green)}.s-Partial{background:var(--amber)}.s-Fail{background:var(--red)}.s-Not{background:var(--line)}
+.counts{font-size:12px;color:var(--muted);margin-top:6px}
+.mx{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.mx th{font-size:12px;color:var(--muted);font-weight:600}
+.pill2{display:inline-block;font:600 11px var(--mono);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.p-Pass{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}.p-Partial{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}
+.p-Fail{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red)}.p-Not{background:var(--panel2);color:var(--muted)}
+.cell{cursor:pointer}.cell small{display:block;color:var(--muted);margin-top:3px;font-size:12px;line-height:1.35}
+.sec-h td{padding-top:20px;font-weight:700;font-size:15px;border-bottom:2px solid var(--gold)}
+.proc{font-size:13px;color:var(--muted)}
+</style></head><body>
+<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>
+<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="report.html" style="color:var(--ink)">Report cards</a></nav><button id="theme">Light</button></header>
+<main>
+<h1>Report cards</h1>
+<p class="lede">Each sample is graded on its screenplay, storyboard and video. Every line shows the measured value, the target and where the target comes from. Nothing here is a matter of taste.</p>
+<ul>
+<li><b>Pass</b> meets the target. <b>Partial</b> works, but below the standard set. <b>Fail</b> misses it. <b>Not run</b> means the step was skipped.</li>
+<li><b>The commonest fail is pacing.</b> Each frame is one scene with no cuts inside it, so frames hold longer than the reference videos.</li>
+<li><b>The commonest partial is the reviewer.</b> Both outside reviewers were out of quota, so a same-company model reviewed.</li>
+</ul>
+<div class="tally" id="tally"></div>
+<p class="muted" style="font-size:13px">Click a sample to show only its column. Click any result to see its source. Built by <code>scripts/report_card.py</code> from the run files.</p>
+<div style="overflow-x:auto"><table class="mx" id="mx"></table></div>
+<div id="srcbox" class="card" style="display:none;margin-top:12px"></div>
+</main>
+<script src="config.js"></script><script src="theme.js"></script>
+<script>
+(function(){
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var cards=[],only=null;
+function cls(s){return s==='Not run'?'Not':s}
+function render(){
+ document.getElementById('tally').innerHTML=cards.map(function(c){var t=c.tally,n=t.Pass+t.Partial+t.Fail+t['Not run'];
+  return '<button class="tc" data-r="'+c.run+'" aria-pressed="'+(only===c.run)+'" id="'+c.run+'"><span class="m">'+esc(c.module)+'</span><b>'+esc(c.title)+'</b>'+
+  '<span class="bar">'+['Pass','Partial','Fail','Not run'].map(function(k){return '<i class="s-'+cls(k)+'" style="width:'+(100*t[k]/n)+'%"></i>'}).join('')+'</span>'+
+  '<div class="counts">'+t.Pass+' pass · '+t.Partial+' partial · '+t.Fail+' fail · '+t['Not run']+' not run</div></button>'}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('.tc'),function(b){b.onclick=function(){only=only===b.dataset.r?null:b.dataset.r;render()}});
+ var cs=only?cards.filter(function(c){return c.run===only}):cards;
+ var h='<tr><th>Check</th><th>Target</th>'+cs.map(function(c){return '<th>'+esc(c.module)+'</th>'}).join('')+'</tr>';
+ Object.keys(cards[0].sections).forEach(function(sec){
+  h+='<tr class="sec-h"><td colspan="'+(2+cs.length)+'">'+esc(sec)+'</td></tr>';
+  cards[0].sections[sec].forEach(function(row,i){
+   var same=cards.every(function(c){return c.sections[sec][i].target===row.target});
+   h+='<tr><td>'+esc(row.name)+'</td><td class="muted">'+(same?esc(row.target):'differs by module; shown in each cell')+'</td>'+cs.map(function(c){var r=c.sections[sec][i];
+    return '<td class="cell" data-r="'+c.run+'" data-s="'+esc(sec)+'" data-i="'+i+'"><span class="pill2 p-'+cls(r.status)+'">'+esc(r.status)+'</span><small>'+esc(r.value)+(same?'':'<br>Target: '+esc(r.target))+'</small></td>'}).join('')+'</tr>'})});
+ h+='<tr class="sec-h"><td colspan="'+(2+cs.length)+'">Process, not graded</td></tr>';
+ [['rewrite_rounds','Rewrite rounds'],['sent_back_by_a_person','Sent back by a person'],['holds','Holds'],['reviewer_objections','Reviewer objections'],['spent_usd','Spent, every attempt ($)']].forEach(function(k){
+  h+='<tr><td>'+k[1]+'</td><td class="muted">information</td>'+cs.map(function(c){var v=c.process[k[0]];return '<td class="proc">'+(k[0]==='spent_usd'?v.toFixed(2):v)+'</td>'}).join('')+'</tr>'});
+ h+='<tr><td>Watch</td><td></td>'+cs.map(function(c){var b='runs/'+c.run+'/package/';return '<td class="proc"><a href="'+b+'video.mp4">Video</a> · <a href="'+b+'screenplay.html">Screenplay</a> · <a href="'+b+'storyboard.html">Storyboard</a> · <a href="track.html?run='+c.run+'">Run</a></td>'}).join('')+'</tr>';
+ var mx=document.getElementById('mx');mx.innerHTML=h;
+ Array.prototype.forEach.call(mx.querySelectorAll('.cell'),function(td){td.onclick=function(){var c=cards.filter(function(x){return x.run===td.dataset.r})[0],r=c.sections[td.dataset.s][+td.dataset.i];
+  var b=document.getElementById('srcbox');b.style.display='block';b.innerHTML='<b>'+esc(c.module)+' · '+esc(r.name)+': '+esc(r.status)+'</b><p style="margin:6px 0 0">Measured: '+esc(r.value)+'. Target: '+esc(r.target)+'.</p><p class="muted" style="margin:4px 0 0">Source: <code>'+esc(r.source)+'</code></p>'}});
+}
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);only=cards.some(function(c){return c.run===h})?h:null;if(cards.length)render()});
+fetch('report_cards.json').then(function(r){return r.json()}).then(function(j){cards=j;var h=location.hash.slice(1);if(h&&cards.some(function(c){return c.run===h}))only=h;render()})
+ .catch(function(){document.getElementById('mx').innerHTML='<tr><td>Report cards are not built yet.</td></tr>'});
+})();
+</script></body></html>

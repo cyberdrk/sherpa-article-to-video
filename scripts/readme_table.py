@@ -26,7 +26,8 @@ for s in yaml.safe_load((ROOT / "config" / "samples.yaml").read_text()):
     rows.append(f"| {s['module']} | [{s['url'].split('/')[-1].replace('-', ' ')}]({s['url']}) | {c['format'].replace('_', ' ')} | {mm(c.get('runtime_s'))} | "
                 f"{mm(c.get('first_step_s'))} | {c.get('chapters')} | {rw} | {c.get('voice', {}).get('engine', '')} | ${spent:.2f} | "
                 f"[video]({SITE}/runs/{s['run']}/package/video.mp4) · [screenplay](runs/{s['run']}/package/screenplay.md) · "
-                f"[storyboard]({SITE}/runs/{s['run']}/package/storyboard.html) · [run]({SITE}/track.html?run={s['run']}) |")
+                f"[storyboard]({SITE}/runs/{s['run']}/package/storyboard.html) · [run]({SITE}/track.html?run={s['run']}) · "
+                f"[report card]({SITE}/report.html#{s['run']}) |")
 r = (ROOT / "README.md").read_text()
 r = re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->", "<!-- RESULTS -->\n" + "\n".join(rows) + "\n<!-- /RESULTS -->", r, flags=re.S)
 (ROOT / "README.md").write_text(r)

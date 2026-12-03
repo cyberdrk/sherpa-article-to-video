@@ -53,6 +53,7 @@
 {RESULTS_TABLE}
 
 - **The agent caught real problems.** {CATCH_1} {CATCH_2}
+- **Each sample has a report card.** It grades screenplay, storyboard and video against targets from the brief. The commonest fail is pacing: frames hold longer than the reference videos. See `reports/REPORT_CARDS.md`.
 - **The reviewer layer did real work.** It raised {REVIEW_OBJECTIONS} objections over all attempts. One example: Gold added "your contract governs", which the article never says. It was cut.
 - **I found and fixed my own bug overnight.** A reviewer that errored was logged as agreeing. Now it counts for nothing, and a test proves it.
 - **It found problems in the articles themselves.** Figures differ across articles: "97 of 100" appears four ways. These go to the content team, not into a fix.

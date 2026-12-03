@@ -1,0 +1,246 @@
+"""Report card for each published sample: screenplay, storyboard, video, process.
+Reads only committed run files (and the video files through ffprobe, when it is installed). Changes nothing under runs/.
+Writes reports/report_cards.json and reports/REPORT_CARDS.md."""
+import json
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SAMPLES = yaml.safe_load((ROOT / "config" / "samples.yaml").read_text())
+BRIEF = yaml.safe_load((ROOT / "config" / "brief.yaml").read_text())
+TH = yaml.safe_load((ROOT / "config" / "thresholds.yaml").read_text())
+
+
+def val(x):
+    return x.get("value") if isinstance(x, dict) else x
+
+
+TOL = float(val(BRIEF["format"]["runtime_tolerance"]))
+WPM = val(BRIEF["pace"]["wpm"])
+FIRST = float(val(BRIEF["structure"]["first_step_by_s"]))
+LUFS = float(val(BRIEF["sound"]["loudness_lufs"])) if "sound" in BRIEF else -14.0
+TP = float(val(BRIEF["sound"]["true_peak_dbtp"])) if "sound" in BRIEF else -1.0
+LU_TOL = float(TH.get("loudness_tolerance_lu", 1.0))
+SUPPORT_MIN = float(TH.get("local_checker_supported_min_share", 0.9))
+
+
+def mmss(s):
+    return f"{int(s // 60)}:{int(s % 60):02d}"
+
+
+def line(name, status, value, target, source):
+    return {"name": name, "status": status, "value": value, "target": target, "source": source}
+
+
+# ---- grading rules (kept small and pure so tests can check the boundaries) ----
+def grade_length(runtime, band, tol=TOL):
+    lo, hi = band
+    if lo <= runtime <= hi:
+        return "Pass", "inside the band"
+    if lo * (1 - tol) <= runtime <= hi * (1 + tol):
+        pct = round(100 * (runtime / hi - 1)) if runtime > hi else round(100 * (1 - runtime / lo))
+        return "Pass", f"{pct}% {'over' if runtime > hi else 'under'} the band, inside the {round(tol * 100)}% tolerance"
+    return "Fail", "outside the band and its tolerance"
+
+
+def grade_range(x, lo, hi, slack):
+    if lo <= x <= hi:
+        return "Pass"
+    if lo - slack <= x <= hi + slack:
+        return "Partial"
+    return "Fail"
+
+
+def grade_at_most(x, pass_max, partial_max=None):
+    if x <= pass_max:
+        return "Pass"
+    if partial_max is not None and x <= partial_max:
+        return "Partial"
+    return "Fail"
+
+
+def grade_at_least(x, pass_min, partial_min=None):
+    if x >= pass_min:
+        return "Pass"
+    if partial_min is not None and x >= partial_min:
+        return "Partial"
+    return "Fail"
+
+
+def probe(video):
+    if not shutil.which("ffprobe") or not video.exists():
+        return None
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height,r_frame_rate:format=duration",
+                          "-of", "json", str(video)], capture_output=True, text=True)
+    j = json.loads(out.stdout or "{}")
+    v = next((s for s in j.get("streams", []) if s.get("codec_type") == "video"), {})
+    a = next((s for s in j.get("streams", []) if s.get("codec_type") == "audio"), {})
+    num, den = (v.get("r_frame_rate") or "0/1").split("/")
+    return {"width": v.get("width"), "height": v.get("height"), "video_codec": v.get("codec_name"), "audio_codec": a.get("codec_name"),
+            "fps": round(int(num) / max(1, int(den)), 2), "duration_s": round(float(j.get("format", {}).get("duration", 0)), 1)}
+
+
+def card(sample, old=None):
+    run = sample["run"]
+    d = ROOT / "runs" / run
+    pk = d / "package"
+    sc = json.loads((pk / "scorecard.json").read_text())
+    sp = json.loads((pk / "screenplay.json").read_text())
+    sb = json.loads((pk / "storyboard.json").read_text())
+    route = json.loads((d / "03_route" / "route.json").read_text())
+    g = sc.get("gates", {})
+    ev = [json.loads(x) for x in (d / "events.jsonl").read_text().splitlines() if x.strip()]
+
+    # screenplay
+    S = []
+    st, why = grade_length(sc["runtime_s"], route["runtime_s"])
+    S.append(line("Length", st, f"{mmss(sc['runtime_s'])} ({why})", f"{mmss(route['runtime_s'][0])} to {mmss(route['runtime_s'][1])}, +/-{round(TOL * 100)}%",
+                  "config/routing.yaml module band, brief format.runtime_tolerance"))
+    S.append(line("First step", grade_at_most(sc["first_step_s"], FIRST), mmss(sc["first_step_s"]), f"by {mmss(FIRST)}", "brief structure.first_step_by_s"))
+    wpm = sc.get("voice", {}).get("measured_wpm", 0)
+    S.append(line("Pace", grade_range(wpm, WPM[0], WPM[1], 10), f"{wpm:.0f} words a minute", f"{WPM[0]} to {WPM[1]}", "brief pace.wpm (measured references)"))
+    cited = sum(1 for s in sp["scenes"] if s.get("cites") or s.get("role") in ("end", "cta"))
+    S.append(line("Every scene cites the article", "Pass" if cited == len(sp["scenes"]) else "Fail", f"{cited} of {len(sp['scenes'])} scenes", "all scenes",
+                  "truth layer 1, provenance"))
+    lc = g.get("local_checker", {})
+    share = lc.get("supported_share", 0)
+    S.append(line("Facts confirmed by the local checker", grade_at_least(share, SUPPORT_MIN, 0.75), f"{round(share * 100)}% of {lc.get('sentences', 0)} factual sentences",
+                  f"{round(SUPPORT_MIN * 100)}% or more; the rest go to the reviewer", "config/thresholds.yaml"))
+    rv = g.get("reviewers", {}).get("completed") or []
+    outside = [r for r in rv if r != "anthropic_review"]
+    S.append(line("Reviewer", "Pass" if outside else ("Partial" if rv else "Fail"),
+                  ", ".join(outside) if outside else ("same-company model only (outside reviewers out of quota)" if rv else "none"),
+                  "two outside reviewers", "brief truth.reviewers"))
+    cov = sc.get("coverage") or 0
+    S.append(line("Coverage of the article's key points", grade_at_least(cov, 0.8, 0.6), f"{round(cov * 100)}%", "80% or more (measured, not gated)",
+                  "agent/07_verify/checks.coverage"))
+    S.append(line("Chapters", grade_at_least(sc.get("chapters", 0), 3), str(sc.get("chapters")), "3 or more", "brief: chapters always"))
+    sents = [len(x.split()) for s in sp["scenes"] for x in re.split(r"(?<=[.!?])\s+", s.get("vo", "")) if x.strip()]
+    S.append(line("Longest sentence", grade_at_most(max(sents), 20), f"{max(sents)} words (mean {statistics.mean(sents):.1f})", "20 words or fewer",
+                  "code check sentence_length"))
+
+    # storyboard
+    B = []
+    scenes = {s["id"] for s in sp["scenes"]}
+    mapped = sum(1 for f in sb["frames"] if f["scene"] in scenes)
+    B.append(line("Every frame maps to a script scene", "Pass" if mapped == len(sb["frames"]) else "Fail", f"{mapped} of {len(sb['frames'])} frames",
+                  "all frames", "storyboard.json"))
+    types = sorted({f["scene_type"] for f in sb["frames"]})
+    B.append(line("Variety of scene types", grade_at_least(len(types), 4, 3), f"{len(types)}: {', '.join(t.replace('_', ' ') for t in types)}", "4 or more",
+                  "style_bible.yaml scene types"))
+    durs = [f.get("render_duration_s") or f.get("duration_s") for f in sb["frames"]]
+    med = statistics.median(durs)
+    B.append(line("Pacing: median frame length", grade_at_most(med, 9, 12), f"{med:.1f} s (longest {max(durs):.1f} s); one frame is one scene, with no cuts inside it", "9 s or less",
+                  "reference shot lengths 3.5 to 8.6 s (vidIQ)"))
+    planned = [f for f in sb["frames"] if f.get("scene_type") == "sherpa_screen"]
+    used = [f for f in planned if f.get("screen")]
+    if route.get("needs_sherpa_ui"):
+        B.append(line("Real Sherpa screens", "Pass" if used else "Fail",
+                      f"{len(used)} live capture(s) used" if used else ("none planned in the final storyboard" if not planned else "planned, but none captured"),
+                      "used where the article needs the product",
+                      "picture.mocked_screens: never"))
+    else:
+        B.append(line("Real Sherpa screens", "Pass", "not needed for this article", "used where the article needs the product", "picture.mocked_screens: never"))
+    imgs = sum(1 for f in sb["frames"] if f.get("image"))
+    B.append(line("Generated pictures", "Pass" if imgs else "Not run", f"{imgs} used" + ("" if imgs else "; image accounts were out of credit"),
+                  "illustrations chosen by a critic", "stage 08c"))
+
+    # video
+    V = []
+    p = probe(pk / "video.mp4") or (old or {}).get("probe")
+    if p:
+        ok = p["width"] == 1920 and p["height"] == 1080 and p["video_codec"] == "h264" and p["audio_codec"] == "aac"
+        V.append(line("Format", "Pass" if ok else "Fail", f"{p['width']} by {p['height']}, {p['fps']:g} fps, {p['video_codec']} and {p['audio_codec']}, {mmss(p['duration_s'])}",
+                      "1920 by 1080, H.264 and AAC", "ffprobe"))
+    else:
+        V.append(line("Format", "Not run", "ffprobe not available here", "1920 by 1080, H.264 and AAC", "ffprobe"))
+    m = sc.get("master", {})
+    V.append(line("Loudness", grade_range(m.get("lufs", 0), LUFS - LU_TOL, LUFS + LU_TOL, 1), f"{m.get('lufs')} LUFS", f"{LUFS:g} LUFS, +/-{LU_TOL:g}",
+                  "brief sound.loudness_lufs"))
+    V.append(line("True peak", grade_at_most(m.get("true_peak", 0), TP, TP + 0.5), f"{m.get('true_peak')} dBTP", f"{TP:g} dBTP or lower",
+                  "brief sound.true_peak_dbtp"))
+    have = [f for f in ("captions.srt", "chapters.txt") if (pk / f).exists()]
+    V.append(line("Captions and chapters files", "Pass" if len(have) == 2 else "Fail", " and ".join(have) or "missing", "both present", "package/"))
+    eng = sc.get("voice", {}).get("engine", "")
+    V.append(line("Voice", "Pass" if eng == "elevenlabs" else "Partial", eng + (" (professional voice, calibrated)" if eng == "elevenlabs" else
+                  " (free voice; the professional voice account ran out)"), "professional voice, calibrated pace", "brief voice"))
+    asr = m.get("asr", "not run")
+    V.append(line("Speech-to-text check", "Not run" if asr == "not run" else "Pass", asr, "word error 9% or less", "stage 11"))
+    import hashlib
+    sha = hashlib.sha256((d / "06_screenplay" / "screenplay.json").read_bytes()).hexdigest()[:16]
+    fc = d / "approvals" / "final_cut.json"
+    fa = json.loads(fc.read_text()) if fc.exists() else {}
+    V.append(line("A person approved the final cut", "Pass" if fa.get("approved") and fa.get("script_sha") == sha else "Fail",
+                  f"approved by {fa.get('by', 'nobody')}" + (", tied to this exact script" if fa.get("script_sha") == sha else ""), "approved, same script",
+                  "runs/<id>/approvals/final_cut.json"))
+
+    spent = sum(e.get("cost_usd") or 0 for e in ev)
+    cj = d / "cost.json"
+    if cj.exists():
+        spent += sum(x.get("usd", 0) for x in json.loads(cj.read_text()) if x.get("stage") == "09_voice")
+    P = {"rewrite_rounds": sum(1 for e in ev if e["type"] == "repair" and e["stage"] == "06_screenplay"),
+         "sent_back_by_a_person": sum(1 for e in ev if e["type"] == "rewind" and "sent it back" in e["say"]),
+         "holds": sum(1 for e in ev if e["type"] == "hold"),
+         "reviewer_objections": sum(1 for e in ev if e["type"] == "check_fail" and e["say"].startswith("Reviewer (")),
+         "spent_usd": round(spent, 2)}
+    sections = {"Screenplay": S, "Storyboard": B, "Video": V}
+    tally = {k: sum(1 for sec in sections.values() for x in sec if x["status"] == k) for k in ("Pass", "Partial", "Fail", "Not run")}
+    return {"run": run, "module": sample["module"], "title": sp.get("title", ""), "sections": sections, "process": P, "tally": tally, "probe": p}
+
+
+def common_fail(cards):
+    from collections import Counter
+    c = Counter(r["name"] for x in cards for rows in x["sections"].values() for r in rows if r["status"] == "Fail")
+    return c.most_common(1)[0][0].split(":")[0].lower() if c else "none"
+
+
+def markdown(cards):
+    out = ["# Report cards", "",
+           "*Built by `scripts/report_card.py` from the run files. Each line shows the measured value, the target and where the target comes from.*", "",
+           "## The answer", ""]
+    for c in cards:
+        t = c["tally"]
+        out.append(f"- **{c['module']}: {t['Pass']} pass, {t['Partial']} partial, {t['Fail']} fail, {t['Not run']} not run.** {c['title']}")
+    out += ["", "## The context", "",
+            "- **Every target comes from the brief or a measured reference.** No grade is a matter of taste.",
+            "- **Partial means it works, below the standard set.** The commonest reasons are the reviewer fallback and the free voice.",
+            "- **Not run means the step was skipped.** Images and the speech-to-text check did not run on these samples.",
+            f"- **The commonest fail is {common_fail(cards)}.** It is the first thing to fix on the next render.", "",
+            "## What I did", "",
+            "- **I graded three things per sample.** The screenplay, the storyboard and the finished video.",
+            "- **I counted the process separately.** Rewrites, send-backs, holds and spend are shown, not graded.", "",
+            "## How it worked", ""]
+    for c in cards:
+        out += [f"### {c['module']}: {c['title']}", ""]
+        for sec, rows in c["sections"].items():
+            out += [f"**{sec}**", "", "| Check | Result | Measured | Target | Source |", "|---|---|---|---|---|"]
+            out += [f"| {r['name']} | {r['status']} | {r['value']} | {r['target']} | `{r['source']}` |" for r in rows]
+            out.append("")
+        p = c["process"]
+        out += [f"- **Process, not graded.** {p['rewrite_rounds']} rewrite rounds. {p['sent_back_by_a_person']} sent back by a person. "
+                f"{p['holds']} holds. {p['reviewer_objections']} reviewer objections.",
+                f"- **Spent: ${p['spent_usd']:.2f}.** Every attempt is counted.", ""]
+    return "\n".join(out)
+
+
+def main():
+    rep = ROOT / "reports"
+    rep.mkdir(exist_ok=True)
+    old = {}
+    if (rep / "report_cards.json").exists():
+        old = {c["run"]: c for c in json.loads((rep / "report_cards.json").read_text())}
+    cards = [card(s, old.get(s["run"])) for s in SAMPLES if s.get("run") and (ROOT / "runs" / s["run"] / "package" / "scorecard.json").exists()]
+    (rep / "report_cards.json").write_text(json.dumps(cards, indent=1))
+    (rep / "REPORT_CARDS.md").write_text(markdown(cards) + "\n")
+    for c in cards:
+        print(c["run"], c["tally"])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

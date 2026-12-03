@@ -1,0 +1,907 @@
+[
+ {
+  "run": "s02_gold",
+  "module": "Earn",
+  "title": "How do I apply for a Gold contract?",
+  "sections": {
+   "Screenplay": [
+    {
+     "name": "Length",
+     "status": "Pass",
+     "value": "3:12 (9% over the band, inside the 15% tolerance)",
+     "target": "2:00 to 2:56, +/-15%",
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+    },
+    {
+     "name": "First step",
+     "status": "Pass",
+     "value": "0:10",
+     "target": "by 0:30",
+     "source": "brief structure.first_step_by_s"
+    },
+    {
+     "name": "Pace",
+     "status": "Pass",
+     "value": "140 words a minute",
+     "target": "135 to 145",
+     "source": "brief pace.wpm (measured references)"
+    },
+    {
+     "name": "Every scene cites the article",
+     "status": "Pass",
+     "value": "15 of 15 scenes",
+     "target": "all scenes",
+     "source": "truth layer 1, provenance"
+    },
+    {
+     "name": "Facts confirmed by the local checker",
+     "status": "Pass",
+     "value": "93% of 29 factual sentences",
+     "target": "90% or more; the rest go to the reviewer",
+     "source": "config/thresholds.yaml"
+    },
+    {
+     "name": "Reviewer",
+     "status": "Partial",
+     "value": "same-company model only (outside reviewers out of quota)",
+     "target": "two outside reviewers",
+     "source": "brief truth.reviewers"
+    },
+    {
+     "name": "Coverage of the article's key points",
+     "status": "Pass",
+     "value": "100%",
+     "target": "80% or more (measured, not gated)",
+     "source": "agent/07_verify/checks.coverage"
+    },
+    {
+     "name": "Chapters",
+     "status": "Pass",
+     "value": "6",
+     "target": "3 or more",
+     "source": "brief: chapters always"
+    },
+    {
+     "name": "Longest sentence",
+     "status": "Pass",
+     "value": "15 words (mean 7.8)",
+     "target": "20 words or fewer",
+     "source": "code check sentence_length"
+    }
+   ],
+   "Storyboard": [
+    {
+     "name": "Every frame maps to a script scene",
+     "status": "Pass",
+     "value": "15 of 15 frames",
+     "target": "all frames",
+     "source": "storyboard.json"
+    },
+    {
+     "name": "Variety of scene types",
+     "status": "Pass",
+     "value": "5: diagram, end card, kinetic type, sherpa screen, step card",
+     "target": "4 or more",
+     "source": "style_bible.yaml scene types"
+    },
+    {
+     "name": "Pacing: median frame length",
+     "status": "Partial",
+     "value": "9.7 s (longest 28.5 s); one frame is one scene, with no cuts inside it",
+     "target": "9 s or less",
+     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+    },
+    {
+     "name": "Real Sherpa screens",
+     "status": "Pass",
+     "value": "1 live capture(s) used",
+     "target": "used where the article needs the product",
+     "source": "picture.mocked_screens: never"
+    },
+    {
+     "name": "Generated pictures",
+     "status": "Not run",
+     "value": "0 used; image accounts were out of credit",
+     "target": "illustrations chosen by a critic",
+     "source": "stage 08c"
+    }
+   ],
+   "Video": [
+    {
+     "name": "Format",
+     "status": "Pass",
+     "value": "1920 by 1080, 30 fps, h264 and aac, 3:12",
+     "target": "1920 by 1080, H.264 and AAC",
+     "source": "ffprobe"
+    },
+    {
+     "name": "Loudness",
+     "status": "Pass",
+     "value": "-14.11 LUFS",
+     "target": "-14 LUFS, +/-1",
+     "source": "brief sound.loudness_lufs"
+    },
+    {
+     "name": "True peak",
+     "status": "Partial",
+     "value": "-0.54 dBTP",
+     "target": "-1 dBTP or lower",
+     "source": "brief sound.true_peak_dbtp"
+    },
+    {
+     "name": "Captions and chapters files",
+     "status": "Pass",
+     "value": "captions.srt and chapters.txt",
+     "target": "both present",
+     "source": "package/"
+    },
+    {
+     "name": "Voice",
+     "status": "Pass",
+     "value": "elevenlabs (professional voice, calibrated)",
+     "target": "professional voice, calibrated pace",
+     "source": "brief voice"
+    },
+    {
+     "name": "Speech-to-text check",
+     "status": "Not run",
+     "value": "not run",
+     "target": "word error 9% or less",
+     "source": "stage 11"
+    },
+    {
+     "name": "A person approved the final cut",
+     "status": "Pass",
+     "value": "approved by dipti (delegated), tied to this exact script",
+     "target": "approved, same script",
+     "source": "runs/<id>/approvals/final_cut.json"
+    }
+   ]
+  },
+  "process": {
+   "rewrite_rounds": 13,
+   "sent_back_by_a_person": 0,
+   "holds": 2,
+   "reviewer_objections": 17,
+   "spent_usd": 5.36
+  },
+  "tally": {
+   "Pass": 16,
+   "Partial": 3,
+   "Fail": 0,
+   "Not run": 2
+  },
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "video_codec": "h264",
+   "audio_codec": "aac",
+   "fps": 30.0,
+   "duration_s": 192.7
+  }
+ },
+ {
+  "run": "s01_cliffhangers",
+  "module": "Write your episodes",
+  "title": "How to End an Episode So Listeners Tap the Next One",
+  "sections": {
+   "Screenplay": [
+    {
+     "name": "Length",
+     "status": "Pass",
+     "value": "6:14 (inside the band)",
+     "target": "4:00 to 7:00, +/-15%",
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+    },
+    {
+     "name": "First step",
+     "status": "Pass",
+     "value": "0:18",
+     "target": "by 0:30",
+     "source": "brief structure.first_step_by_s"
+    },
+    {
+     "name": "Pace",
+     "status": "Partial",
+     "value": "154 words a minute",
+     "target": "135 to 145",
+     "source": "brief pace.wpm (measured references)"
+    },
+    {
+     "name": "Every scene cites the article",
+     "status": "Pass",
+     "value": "22 of 22 scenes",
+     "target": "all scenes",
+     "source": "truth layer 1, provenance"
+    },
+    {
+     "name": "Facts confirmed by the local checker",
+     "status": "Pass",
+     "value": "95% of 65 factual sentences",
+     "target": "90% or more; the rest go to the reviewer",
+     "source": "config/thresholds.yaml"
+    },
+    {
+     "name": "Reviewer",
+     "status": "Partial",
+     "value": "same-company model only (outside reviewers out of quota)",
+     "target": "two outside reviewers",
+     "source": "brief truth.reviewers"
+    },
+    {
+     "name": "Coverage of the article's key points",
+     "status": "Pass",
+     "value": "100%",
+     "target": "80% or more (measured, not gated)",
+     "source": "agent/07_verify/checks.coverage"
+    },
+    {
+     "name": "Chapters",
+     "status": "Pass",
+     "value": "6",
+     "target": "3 or more",
+     "source": "brief: chapters always"
+    },
+    {
+     "name": "Longest sentence",
+     "status": "Pass",
+     "value": "18 words (mean 7.9)",
+     "target": "20 words or fewer",
+     "source": "code check sentence_length"
+    }
+   ],
+   "Storyboard": [
+    {
+     "name": "Every frame maps to a script scene",
+     "status": "Pass",
+     "value": "22 of 22 frames",
+     "target": "all frames",
+     "source": "storyboard.json"
+    },
+    {
+     "name": "Variety of scene types",
+     "status": "Pass",
+     "value": "4: diagram, end card, kinetic type, step card",
+     "target": "4 or more",
+     "source": "style_bible.yaml scene types"
+    },
+    {
+     "name": "Pacing: median frame length",
+     "status": "Fail",
+     "value": "14.6 s (longest 37.3 s); one frame is one scene, with no cuts inside it",
+     "target": "9 s or less",
+     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+    },
+    {
+     "name": "Real Sherpa screens",
+     "status": "Pass",
+     "value": "not needed for this article",
+     "target": "used where the article needs the product",
+     "source": "picture.mocked_screens: never"
+    },
+    {
+     "name": "Generated pictures",
+     "status": "Not run",
+     "value": "0 used; image accounts were out of credit",
+     "target": "illustrations chosen by a critic",
+     "source": "stage 08c"
+    }
+   ],
+   "Video": [
+    {
+     "name": "Format",
+     "status": "Pass",
+     "value": "1920 by 1080, 30 fps, h264 and aac, 6:14",
+     "target": "1920 by 1080, H.264 and AAC",
+     "source": "ffprobe"
+    },
+    {
+     "name": "Loudness",
+     "status": "Pass",
+     "value": "-14.09 LUFS",
+     "target": "-14 LUFS, +/-1",
+     "source": "brief sound.loudness_lufs"
+    },
+    {
+     "name": "True peak",
+     "status": "Partial",
+     "value": "-0.63 dBTP",
+     "target": "-1 dBTP or lower",
+     "source": "brief sound.true_peak_dbtp"
+    },
+    {
+     "name": "Captions and chapters files",
+     "status": "Pass",
+     "value": "captions.srt and chapters.txt",
+     "target": "both present",
+     "source": "package/"
+    },
+    {
+     "name": "Voice",
+     "status": "Pass",
+     "value": "elevenlabs (professional voice, calibrated)",
+     "target": "professional voice, calibrated pace",
+     "source": "brief voice"
+    },
+    {
+     "name": "Speech-to-text check",
+     "status": "Not run",
+     "value": "not run",
+     "target": "word error 9% or less",
+     "source": "stage 11"
+    },
+    {
+     "name": "A person approved the final cut",
+     "status": "Pass",
+     "value": "approved by dipti (delegated), tied to this exact script",
+     "target": "approved, same script",
+     "source": "runs/<id>/approvals/final_cut.json"
+    }
+   ]
+  },
+  "process": {
+   "rewrite_rounds": 14,
+   "sent_back_by_a_person": 1,
+   "holds": 3,
+   "reviewer_objections": 39,
+   "spent_usd": 8.15
+  },
+  "tally": {
+   "Pass": 15,
+   "Partial": 3,
+   "Fail": 1,
+   "Not run": 2
+  },
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "video_codec": "h264",
+   "audio_codec": "aac",
+   "fps": 30.0,
+   "duration_s": 374.4
+  }
+ },
+ {
+  "run": "s03_sherpa5",
+  "module": "Getting started",
+  "title": "Just opened Sherpa? Where to start and where everything is",
+  "sections": {
+   "Screenplay": [
+    {
+     "name": "Length",
+     "status": "Pass",
+     "value": "3:07 (6% over the band, inside the 15% tolerance)",
+     "target": "2:00 to 2:56, +/-15%",
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+    },
+    {
+     "name": "First step",
+     "status": "Pass",
+     "value": "0:05",
+     "target": "by 0:30",
+     "source": "brief structure.first_step_by_s"
+    },
+    {
+     "name": "Pace",
+     "status": "Partial",
+     "value": "129 words a minute",
+     "target": "135 to 145",
+     "source": "brief pace.wpm (measured references)"
+    },
+    {
+     "name": "Every scene cites the article",
+     "status": "Pass",
+     "value": "18 of 18 scenes",
+     "target": "all scenes",
+     "source": "truth layer 1, provenance"
+    },
+    {
+     "name": "Facts confirmed by the local checker",
+     "status": "Partial",
+     "value": "82% of 28 factual sentences",
+     "target": "90% or more; the rest go to the reviewer",
+     "source": "config/thresholds.yaml"
+    },
+    {
+     "name": "Reviewer",
+     "status": "Partial",
+     "value": "same-company model only (outside reviewers out of quota)",
+     "target": "two outside reviewers",
+     "source": "brief truth.reviewers"
+    },
+    {
+     "name": "Coverage of the article's key points",
+     "status": "Pass",
+     "value": "80%",
+     "target": "80% or more (measured, not gated)",
+     "source": "agent/07_verify/checks.coverage"
+    },
+    {
+     "name": "Chapters",
+     "status": "Pass",
+     "value": "8",
+     "target": "3 or more",
+     "source": "brief: chapters always"
+    },
+    {
+     "name": "Longest sentence",
+     "status": "Pass",
+     "value": "15 words (mean 6.9)",
+     "target": "20 words or fewer",
+     "source": "code check sentence_length"
+    }
+   ],
+   "Storyboard": [
+    {
+     "name": "Every frame maps to a script scene",
+     "status": "Pass",
+     "value": "18 of 18 frames",
+     "target": "all frames",
+     "source": "storyboard.json"
+    },
+    {
+     "name": "Variety of scene types",
+     "status": "Pass",
+     "value": "6: before after, chart, diagram, end card, kinetic type, step card",
+     "target": "4 or more",
+     "source": "style_bible.yaml scene types"
+    },
+    {
+     "name": "Pacing: median frame length",
+     "status": "Pass",
+     "value": "8.1 s (longest 33.6 s); one frame is one scene, with no cuts inside it",
+     "target": "9 s or less",
+     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+    },
+    {
+     "name": "Real Sherpa screens",
+     "status": "Fail",
+     "value": "none planned in the final storyboard",
+     "target": "used where the article needs the product",
+     "source": "picture.mocked_screens: never"
+    },
+    {
+     "name": "Generated pictures",
+     "status": "Not run",
+     "value": "0 used; image accounts were out of credit",
+     "target": "illustrations chosen by a critic",
+     "source": "stage 08c"
+    }
+   ],
+   "Video": [
+    {
+     "name": "Format",
+     "status": "Pass",
+     "value": "1920 by 1080, 30 fps, h264 and aac, 3:07",
+     "target": "1920 by 1080, H.264 and AAC",
+     "source": "ffprobe"
+    },
+    {
+     "name": "Loudness",
+     "status": "Pass",
+     "value": "-14.03 LUFS",
+     "target": "-14 LUFS, +/-1",
+     "source": "brief sound.loudness_lufs"
+    },
+    {
+     "name": "True peak",
+     "status": "Partial",
+     "value": "-0.66 dBTP",
+     "target": "-1 dBTP or lower",
+     "source": "brief sound.true_peak_dbtp"
+    },
+    {
+     "name": "Captions and chapters files",
+     "status": "Pass",
+     "value": "captions.srt and chapters.txt",
+     "target": "both present",
+     "source": "package/"
+    },
+    {
+     "name": "Voice",
+     "status": "Partial",
+     "value": "kokoro (free voice; the professional voice account ran out)",
+     "target": "professional voice, calibrated pace",
+     "source": "brief voice"
+    },
+    {
+     "name": "Speech-to-text check",
+     "status": "Not run",
+     "value": "not run",
+     "target": "word error 9% or less",
+     "source": "stage 11"
+    },
+    {
+     "name": "A person approved the final cut",
+     "status": "Pass",
+     "value": "approved by dipti (delegated), tied to this exact script",
+     "target": "approved, same script",
+     "source": "runs/<id>/approvals/final_cut.json"
+    }
+   ]
+  },
+  "process": {
+   "rewrite_rounds": 8,
+   "sent_back_by_a_person": 1,
+   "holds": 1,
+   "reviewer_objections": 17,
+   "spent_usd": 5.31
+  },
+  "tally": {
+   "Pass": 13,
+   "Partial": 5,
+   "Fail": 1,
+   "Not run": 2
+  },
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "video_codec": "h264",
+   "audio_codec": "aac",
+   "fps": 30.0,
+   "duration_s": 187.2
+  }
+ },
+ {
+  "run": "s04_villains",
+  "module": "Build characters",
+  "title": "How to write a villain listeners love to hate",
+  "sections": {
+   "Screenplay": [
+    {
+     "name": "Length",
+     "status": "Pass",
+     "value": "4:33 (1% over the band, inside the 15% tolerance)",
+     "target": "3:45 to 4:30, +/-15%",
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+    },
+    {
+     "name": "First step",
+     "status": "Pass",
+     "value": "0:06",
+     "target": "by 0:30",
+     "source": "brief structure.first_step_by_s"
+    },
+    {
+     "name": "Pace",
+     "status": "Partial",
+     "value": "150 words a minute",
+     "target": "135 to 145",
+     "source": "brief pace.wpm (measured references)"
+    },
+    {
+     "name": "Every scene cites the article",
+     "status": "Pass",
+     "value": "17 of 17 scenes",
+     "target": "all scenes",
+     "source": "truth layer 1, provenance"
+    },
+    {
+     "name": "Facts confirmed by the local checker",
+     "status": "Partial",
+     "value": "86% of 50 factual sentences",
+     "target": "90% or more; the rest go to the reviewer",
+     "source": "config/thresholds.yaml"
+    },
+    {
+     "name": "Reviewer",
+     "status": "Partial",
+     "value": "same-company model only (outside reviewers out of quota)",
+     "target": "two outside reviewers",
+     "source": "brief truth.reviewers"
+    },
+    {
+     "name": "Coverage of the article's key points",
+     "status": "Pass",
+     "value": "80%",
+     "target": "80% or more (measured, not gated)",
+     "source": "agent/07_verify/checks.coverage"
+    },
+    {
+     "name": "Chapters",
+     "status": "Pass",
+     "value": "5",
+     "target": "3 or more",
+     "source": "brief: chapters always"
+    },
+    {
+     "name": "Longest sentence",
+     "status": "Pass",
+     "value": "17 words (mean 8.5)",
+     "target": "20 words or fewer",
+     "source": "code check sentence_length"
+    }
+   ],
+   "Storyboard": [
+    {
+     "name": "Every frame maps to a script scene",
+     "status": "Pass",
+     "value": "17 of 17 frames",
+     "target": "all frames",
+     "source": "storyboard.json"
+    },
+    {
+     "name": "Variety of scene types",
+     "status": "Pass",
+     "value": "5: chart, diagram, end card, kinetic type, step card",
+     "target": "4 or more",
+     "source": "style_bible.yaml scene types"
+    },
+    {
+     "name": "Pacing: median frame length",
+     "status": "Fail",
+     "value": "18.0 s (longest 33.1 s); one frame is one scene, with no cuts inside it",
+     "target": "9 s or less",
+     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+    },
+    {
+     "name": "Real Sherpa screens",
+     "status": "Pass",
+     "value": "not needed for this article",
+     "target": "used where the article needs the product",
+     "source": "picture.mocked_screens: never"
+    },
+    {
+     "name": "Generated pictures",
+     "status": "Not run",
+     "value": "0 used; image accounts were out of credit",
+     "target": "illustrations chosen by a critic",
+     "source": "stage 08c"
+    }
+   ],
+   "Video": [
+    {
+     "name": "Format",
+     "status": "Pass",
+     "value": "1920 by 1080, 30 fps, h264 and aac, 4:33",
+     "target": "1920 by 1080, H.264 and AAC",
+     "source": "ffprobe"
+    },
+    {
+     "name": "Loudness",
+     "status": "Pass",
+     "value": "-14.1 LUFS",
+     "target": "-14 LUFS, +/-1",
+     "source": "brief sound.loudness_lufs"
+    },
+    {
+     "name": "True peak",
+     "status": "Partial",
+     "value": "-0.51 dBTP",
+     "target": "-1 dBTP or lower",
+     "source": "brief sound.true_peak_dbtp"
+    },
+    {
+     "name": "Captions and chapters files",
+     "status": "Pass",
+     "value": "captions.srt and chapters.txt",
+     "target": "both present",
+     "source": "package/"
+    },
+    {
+     "name": "Voice",
+     "status": "Pass",
+     "value": "elevenlabs (professional voice, calibrated)",
+     "target": "professional voice, calibrated pace",
+     "source": "brief voice"
+    },
+    {
+     "name": "Speech-to-text check",
+     "status": "Not run",
+     "value": "not run",
+     "target": "word error 9% or less",
+     "source": "stage 11"
+    },
+    {
+     "name": "A person approved the final cut",
+     "status": "Pass",
+     "value": "approved by dipti (delegated), tied to this exact script",
+     "target": "approved, same script",
+     "source": "runs/<id>/approvals/final_cut.json"
+    }
+   ]
+  },
+  "process": {
+   "rewrite_rounds": 4,
+   "sent_back_by_a_person": 0,
+   "holds": 1,
+   "reviewer_objections": 15,
+   "spent_usd": 4.54
+  },
+  "tally": {
+   "Pass": 14,
+   "Partial": 4,
+   "Fail": 1,
+   "Not run": 2
+  },
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "video_codec": "h264",
+   "audio_codec": "aac",
+   "fps": 30.0,
+   "duration_s": 273.5
+  }
+ },
+ {
+  "run": "s05_listeners",
+  "module": "Grow your audience",
+  "title": "How Pocket FM Decides Who Hears Your Series",
+  "sections": {
+   "Screenplay": [
+    {
+     "name": "Length",
+     "status": "Pass",
+     "value": "3:50 (6% over the band, inside the 15% tolerance)",
+     "target": "2:30 to 3:37, +/-15%",
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+    },
+    {
+     "name": "First step",
+     "status": "Pass",
+     "value": "0:10",
+     "target": "by 0:30",
+     "source": "brief structure.first_step_by_s"
+    },
+    {
+     "name": "Pace",
+     "status": "Pass",
+     "value": "136 words a minute",
+     "target": "135 to 145",
+     "source": "brief pace.wpm (measured references)"
+    },
+    {
+     "name": "Every scene cites the article",
+     "status": "Pass",
+     "value": "13 of 13 scenes",
+     "target": "all scenes",
+     "source": "truth layer 1, provenance"
+    },
+    {
+     "name": "Facts confirmed by the local checker",
+     "status": "Partial",
+     "value": "88% of 33 factual sentences",
+     "target": "90% or more; the rest go to the reviewer",
+     "source": "config/thresholds.yaml"
+    },
+    {
+     "name": "Reviewer",
+     "status": "Partial",
+     "value": "same-company model only (outside reviewers out of quota)",
+     "target": "two outside reviewers",
+     "source": "brief truth.reviewers"
+    },
+    {
+     "name": "Coverage of the article's key points",
+     "status": "Pass",
+     "value": "100%",
+     "target": "80% or more (measured, not gated)",
+     "source": "agent/07_verify/checks.coverage"
+    },
+    {
+     "name": "Chapters",
+     "status": "Pass",
+     "value": "6",
+     "target": "3 or more",
+     "source": "brief: chapters always"
+    },
+    {
+     "name": "Longest sentence",
+     "status": "Pass",
+     "value": "17 words (mean 9.2)",
+     "target": "20 words or fewer",
+     "source": "code check sentence_length"
+    }
+   ],
+   "Storyboard": [
+    {
+     "name": "Every frame maps to a script scene",
+     "status": "Pass",
+     "value": "13 of 13 frames",
+     "target": "all frames",
+     "source": "storyboard.json"
+    },
+    {
+     "name": "Variety of scene types",
+     "status": "Partial",
+     "value": "3: end card, kinetic type, step card",
+     "target": "4 or more",
+     "source": "style_bible.yaml scene types"
+    },
+    {
+     "name": "Pacing: median frame length",
+     "status": "Fail",
+     "value": "15.3 s (longest 36.8 s); one frame is one scene, with no cuts inside it",
+     "target": "9 s or less",
+     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+    },
+    {
+     "name": "Real Sherpa screens",
+     "status": "Pass",
+     "value": "not needed for this article",
+     "target": "used where the article needs the product",
+     "source": "picture.mocked_screens: never"
+    },
+    {
+     "name": "Generated pictures",
+     "status": "Not run",
+     "value": "0 used; image accounts were out of credit",
+     "target": "illustrations chosen by a critic",
+     "source": "stage 08c"
+    }
+   ],
+   "Video": [
+    {
+     "name": "Format",
+     "status": "Pass",
+     "value": "1920 by 1080, 30 fps, h264 and aac, 3:50",
+     "target": "1920 by 1080, H.264 and AAC",
+     "source": "ffprobe"
+    },
+    {
+     "name": "Loudness",
+     "status": "Pass",
+     "value": "-14.03 LUFS",
+     "target": "-14 LUFS, +/-1",
+     "source": "brief sound.loudness_lufs"
+    },
+    {
+     "name": "True peak",
+     "status": "Partial",
+     "value": "-0.82 dBTP",
+     "target": "-1 dBTP or lower",
+     "source": "brief sound.true_peak_dbtp"
+    },
+    {
+     "name": "Captions and chapters files",
+     "status": "Pass",
+     "value": "captions.srt and chapters.txt",
+     "target": "both present",
+     "source": "package/"
+    },
+    {
+     "name": "Voice",
+     "status": "Partial",
+     "value": "kokoro (free voice; the professional voice account ran out)",
+     "target": "professional voice, calibrated pace",
+     "source": "brief voice"
+    },
+    {
+     "name": "Speech-to-text check",
+     "status": "Not run",
+     "value": "not run",
+     "target": "word error 9% or less",
+     "source": "stage 11"
+    },
+    {
+     "name": "A person approved the final cut",
+     "status": "Pass",
+     "value": "approved by dipti (delegated), tied to this exact script",
+     "target": "approved, same script",
+     "source": "runs/<id>/approvals/final_cut.json"
+    }
+   ]
+  },
+  "process": {
+   "rewrite_rounds": 12,
+   "sent_back_by_a_person": 1,
+   "holds": 3,
+   "reviewer_objections": 17,
+   "spent_usd": 4.95
+  },
+  "tally": {
+   "Pass": 13,
+   "Partial": 5,
+   "Fail": 1,
+   "Not run": 2
+  },
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "video_codec": "h264",
+   "audio_codec": "aac",
+   "fps": 30.0,
+   "duration_s": 230.7
+  }
+ }
+]

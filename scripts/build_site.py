@@ -21,7 +21,7 @@ def page(title, body):
 
 
 NAV = ('<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a>'
-       '<a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a></nav>')
+       '<a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="report.html">Report cards</a></nav>')
 
 
 def spent(run_dir):
@@ -144,6 +144,8 @@ def main():
         body = markdown.markdown(note.read_text(), extensions=["tables"])
         body = body.replace("<!-- COST_SLIDER -->", '<div class="card" id="cost"></div>')
         (SITE / "note.html").write_text(page("The note", body + '<p><a href="note.pdf">Download the PDF</a></p>'))
+    if (ROOT / "reports" / "report_cards.json").exists():
+        shutil.copy(ROOT / "reports" / "report_cards.json", SITE / "report_cards.json")
     if (ROOT / "docs" / "note.pdf").exists():
         shutil.copy(ROOT / "docs" / "note.pdf", SITE / "note.pdf")
     if (ROOT / "docs" / "img").exists():

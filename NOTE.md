@@ -59,6 +59,7 @@
 | Grow your audience | 3:50 | 0:10 | 6 | 12 | 1 | kokoro | $4.95 |
 
 - **The agent caught real problems.** It caught quotes that were not word for word in the article. It caught scripts that missed their length band, and replanned them. It flagged figures that other articles state differently.
+- **Each sample has a report card.** It grades screenplay, storyboard and video against targets from the brief. The commonest fail is pacing: frames hold longer than the reference videos. See `reports/REPORT_CARDS.md`.
 - **The reviewer layer did real work.** It raised 105 objections over all attempts. One example: Gold added "your contract governs", which the article never says. It was cut.
 - **I found and fixed my own bug overnight.** A reviewer that errored was logged as agreeing. Now it counts for nothing, and a test proves it.
 - **It found problems in the articles themselves.** Figures differ across articles: "97 of 100" appears four ways. These go to the content team, not into a fix.

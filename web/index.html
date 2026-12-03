@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sherpa article to video</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="logo">Article to Video<em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="#samples">Samples</a><a href="#run">Run it</a><a href="note.html">The note</a><a href="#cost-sec">Cost</a><a href="how.html">How it works</a></nav><button id="theme">Light</button></header>
+<header><div class="logo">Article to Video<em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="#samples">Samples</a><a href="#run">Run it</a><a href="note.html">The note</a><a href="#cost-sec">Cost</a><a href="how.html">How it works</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
 <main>
 <p class="muted mono">Take-home for Pocket FM · 3 December 2026</p>
 <h1>Paste a Sherpa academy article. Get a checked screenplay, storyboard and video.</h1>
@@ -32,7 +32,7 @@ fetch('samples.json').then(r=>r.json()).then(list=>{
  const g=document.getElementById('sample-grid');
  g.innerHTML=list.map(s=>`<div class="card"><div class="muted mono">${s.module}</div><h3 style="margin:6px 0">${s.title}</h3>
  <p class="muted" style="margin:0 0 4px">${s.runtime} long · first step at ${s.first_step} · ${s.chapters} chapters · voice: ${s.voice}</p><p class="muted" style="margin:0 0 10px;font-size:13px">${s.gates}</p>
- <p style="margin:0"><a href="${s.base}/video.mp4">Video</a> · <a href="${s.base}/screenplay.html">Screenplay</a> · <a href="${s.base}/storyboard.html">Storyboard</a> · <a href="track.html?run=${s.run}">Watch the run</a></p></div>`).join('')||'<p class="muted">No samples yet.</p>';
+ <p style="margin:0"><a href="${s.base}/video.mp4">Video</a> · <a href="${s.base}/screenplay.html">Screenplay</a> · <a href="${s.base}/storyboard.html">Storyboard</a> · <a href="track.html?run=${s.run}">Watch the run</a> · <a href="report.html#${s.run}">Report card</a></p></div>`).join('')||'<p class="muted">No samples yet.</p>';
 }).catch(()=>{document.getElementById('sample-grid').innerHTML='<p class="muted">Samples are being generated.</p>'});
 document.getElementById('go').onclick=async()=>{
  const url=document.getElementById('url').value.trim(), pass=document.getElementById('pass').value, msg=document.getElementById('runmsg');
