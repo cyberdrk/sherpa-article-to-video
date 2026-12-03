@@ -15,13 +15,54 @@ def srt_to_vtt(srt: str) -> str:
 def page(title, body):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><link rel="stylesheet" href="style.css"></head><body><header><div class="logo">'
-            f'<a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em>{title}</em></div><nav></nav>'
+            f'<a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em>Sherpa Academy · Pocket FM</em></div>{NAV}'
             f'<button id="theme">Light</button></header><main>{body}</main><script src="config.js"></script><script src="theme.js"></script>'
             f'<script src="cost.js"></script></body></html>')
 
 
+NAV = ('<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a>'
+       '<a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a></nav>')
+
+
+def spent(run_dir):
+    """Every charge across every attempt, from the event log (each charge is logged once)."""
+    f = run_dir / "events.jsonl"
+    return sum((json.loads(l).get("cost_usd") or 0.0) for l in f.read_text().splitlines() if l.strip()) if f.exists() else 0.0
+
+
 def fmt_t(s):
     return f"{int(s // 60)}:{int(s % 60):02d}" if s is not None else "n/a"
+
+
+def how_data(samples):
+    """Numbers for how.html, all counted from the sample runs' event logs."""
+    out = {"runs": {}, "totals": {}}
+    keys = ("repair", "rewind", "hold", "cache_hit", "fallback", "check_fail", "approval_requested")
+    for s in samples:
+        d = ROOT / "runs" / (s.get("run") or "-")
+        f = d / "events.jsonl"
+        if not f.exists():
+            continue
+        ev = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
+        r = {k: sum(1 for e in ev if e["type"] == k) for k in keys}
+        r["reviewer_objections"] = sum(1 for e in ev if e["type"] == "check_fail" and e["say"].startswith("Reviewer ("))
+        r["sent_back"] = sum(1 for e in ev if e["type"] == "rewind" and "sent it back" in e["say"])
+        r["spent"] = round(spent(d), 2)
+        by_stage = {}
+        for e in ev:
+            if e["type"] in ("repair", "rewind", "hold", "fallback", "check_fail"):
+                by_stage.setdefault(e["stage"], {}).setdefault(e["type"], 0)
+                by_stage[e["stage"]][e["type"]] += 1
+        r["by_stage"] = by_stage
+        out["runs"][s["run"]] = r
+        for k, v in r.items():
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                out["totals"][k] = round(out["totals"].get(k, 0) + v, 2)
+        for st, m in by_stage.items():
+            for k, v in m.items():
+                out["totals"].setdefault("by_stage", {}).setdefault(st, {}).setdefault(k, 0)
+                out["totals"]["by_stage"][st][k] += v
+    return out
 
 
 def main():
@@ -46,12 +87,14 @@ def main():
                 shutil.copy(f, out / "package" / f.name)
             if (pk / "screenplay.md").exists():
                 html = markdown.markdown((pk / "screenplay.md").read_text(), extensions=["tables"])
-                (out / "package" / "screenplay.html").write_text(html)
+                (out / "package" / "screenplay.html").write_text(page("Screenplay", html).replace('href="style.css"', 'href="../../../style.css"')
+                                                                  .replace('src="config.js"', 'src="../../../config.js"').replace('src="theme.js"', 'src="../../../theme.js"')
+                                                                  .replace('<script src="cost.js"></script>', '').replace('href="index.html', 'href="../../../index.html')
+                                                                  .replace('href="note.html"', 'href="../../../note.html"').replace('href="how.html"', 'href="../../../how.html"'))
             if (pk / "captions.srt").exists():
                 (out / "package" / "captions.vtt").write_text(srt_to_vtt((pk / "captions.srt").read_text()))
-            card = json.loads((pk / "scorecard.json").read_text()) if (pk / "scorecard.json").exists() else {}
-            if card.get("cost_usd") is not None:
-                costs.append((card.get("stack"), card["cost_usd"]))
+            if (pk / "scorecard.json").exists() and d.name in {s.get("run") for s in samples}:
+                costs.append(("premium", spent(d)))
     for s in samples:
         if not s.get("run"):
             continue
@@ -61,27 +104,30 @@ def main():
         c = json.loads((pk / "scorecard.json").read_text())
         sp = json.loads((pk / "screenplay.json").read_text())
         gates = c.get("gates", {})
-        n_layers = sum(1 for v in gates.values() if not (isinstance(v, dict) and str(v.get("status", "")).startswith("not run")))
+        rv = gates.get("reviewers", {}).get("completed") or []
+        who = "a same-company reviewer (both outside reviewers out of quota)" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
+        lc = gates.get("local_checker", {})
+        gate_txt = (f"{gates.get('provenance_and_code', {}).get('checks', 15)} code checks passed · local checker "
+                    f"{round(100 * lc.get('supported_share', 0))}% supported · reviewed by {who}")
         published.append({"module": s["module"], "title": sp.get("title", ""), "run": s["run"], "base": f"runs/{s['run']}/package",
                           "runtime": fmt_t(c.get("runtime_s")), "first_step": fmt_t(c.get("first_step_s")),
-                          "chapters": c.get("chapters"), "gates": f"{n_layers} truth layers run, all passed"})
+                          "chapters": c.get("chapters"), "gates": gate_txt, "voice": c.get("voice", {}).get("engine", "")})
     (SITE / "samples.json").write_text(json.dumps(published, indent=1))
     prem = [c for s, c in costs if s == "premium" and c > 0]
     summary = {"premium_per_video": round(sum(prem) / len(prem), 2) if prem else 45, "lean_per_video": 1.5,
                "per_language": 8, "per_vertical": 1.2, "rerender_changed_scene": 0.6,
-               "measured": f"{len(prem)} premium runs" if prem else ""}
+               "measured": f"{len(prem)} sample runs, every attempt counted" if prem else ""}
     (SITE / "cost_summary.json").write_text(json.dumps(summary, indent=1))
     note = ROOT / "NOTE.md"
     if note.exists():
         body = markdown.markdown(note.read_text(), extensions=["tables"])
         body = body.replace("<!-- COST_SLIDER -->", '<div class="card" id="cost"></div>')
         (SITE / "note.html").write_text(page("The note", body + '<p><a href="note.pdf">Download the PDF</a></p>'))
-    how = ROOT / "docs" / "how.md"
-    if how.exists():
-        (SITE / "how.html").write_text(page("How it works", markdown.markdown(how.read_text(), extensions=["tables"])))
-    for f in ("note.pdf",):
-        if (ROOT / f).exists():
-            shutil.copy(ROOT / f, SITE / f)
+    if (ROOT / "docs" / "note.pdf").exists():
+        shutil.copy(ROOT / "docs" / "note.pdf", SITE / "note.pdf")
+    if (ROOT / "docs" / "img").exists():
+        shutil.copytree(ROOT / "docs" / "img", SITE / "docs" / "img")
+    (SITE / "how_data.json").write_text(json.dumps(how_data(samples), indent=1))
     print(f"site built: {len(published)} samples, {len(runs)} runs")
 
 

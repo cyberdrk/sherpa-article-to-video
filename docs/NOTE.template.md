@@ -6,10 +6,10 @@
 
 - **I built an agent, not a video.** It turns any Sherpa academy article into a checked screenplay, storyboard and video.
 - **Five samples, five modules, any article on demand.** {SAMPLES_DONE} of 5 finished end to end. Paste any academy URL on the run page to make another.
-- **It invents nothing.** Every line cites the article. Five layers check every sentence. All {PLANTED} planted errors are caught.
+- **It invents nothing.** Every line cites the article. Five layers check every sentence. All {PLANTED} planted errors are caught. On these samples, four of the five layers ran as designed. Both outside reviewers hit quota limits, so a labelled same-company model reviewed instead.
 - **A person approves at the cheap point.** Screens, images, voice and render all wait for a yes on the screenplay and storyboard. Money videos get a second check on every figure.
 - **It teaches faster than today's video.** First step at {FIRST_STEP_MEDIAN} on average, against 3:24 in Pocket FM's cliffhanger video.
-- **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video in the logged runs. A fresh first run cost up to $7. A hand-made video is roughly $1,500 (my estimate). Even at $7, that is over 200 times cheaper. The cost is a slider below.
+- **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video, counting every attempt, repair and rewind. That is ${COST_TOTAL} for all five, from the event logs. Re-rendering an unchanged scene costs almost nothing, because assets are cached by content. A hand-made video is $500 to $1,500 (my estimate). The cost is a slider below.
 
 ![The pipeline](docs/img/pipeline.png)
 
@@ -25,7 +25,8 @@
 
 - **I put every decision in one file.** `config/brief.yaml` holds {N_SETTINGS} settings. Each has a source and an owner.
 - **I measured references instead of guessing.** Six videos, chosen with vidIQ data. Pace 135 to 145 words a minute. First step by 0:30. Chapters always.
-- **I let code check what code can check.** Quotes, numbers, dates and disclaimers: {N_CODE_GATES} code checks.
+- **I let code check what code can check.** {N_CODE_GATES} code checks stop a run if they fail. They cover citations, exact quotes, numbers, made-up figures, dates and disclaimers. They also cover repetition, banned words, on-screen text, sentence length and the opening. The rest are the first step, length, chapters and sensitive excerpts.
+- **Some things are measured, not gated.** Loudness and true peak, coverage of the article's key points, and the speech-to-text check are reported on the scorecard. They do not stop a run.
 - **I let other models check meaning.** One model writes. Two from other companies review. A local model checks each factual sentence.
 - **A failed check never counts as a pass.** If both outside reviewers fail, a different Claude model reviews. The scorecard labels it less independent. If none can run, the run stops.
 - **I never fake the product.** Real Sherpa screens, captured live. Public pages need no login.
@@ -34,7 +35,7 @@
 
 | Decision | Chosen | Rejected | Who decided | Where it lives |
 |---|---|---|---|---|
-| Who checks truth | Code, a local checker, two outside reviewers | The writer checking itself | Claude, measured | `truth.layers` |
+| Who checks truth | Code, a local checker, two outside reviewers. On these five runs both outside reviewers hit quota limits, so a labelled same-company model reviewed. | The writer checking itself | Claude, measured | `truth.layers` |
 | Human review | Three approval gates | No human, or reviewing every line | Balaji, Dipti | `approvals` |
 | Length | A soft band per module, ±15% | One length for all | Balaji, Dipti | `routing.yaml` |
 | Short articles | An image instead (out of scope) | Clubbing them together | Balaji | `format.short_articles` |
@@ -59,6 +60,16 @@
 - **We will know it worked at 30 days.** Writers publishing an episode within 7 days of watching, against matched articles without video. Article helpfulness must not fall.
 - **Three accounts ran dry overnight.** OpenAI and ElevenLabs ran out of credit. Google's image quota was used up. So a Claude model reviewed, and designed motion graphics replaced generated pictures. Two videos use a free voice. All switch back on with credit, with no code change.
 - **What it does not do yet.** No signed-in Sherpa screens. English only. Verticals are designed, not run. Reference shot lengths are model estimates. No real viewer data yet.
+- **Known gaps I left alone, so nothing had to be re-rendered.**
+- **The renderer is newer than the videos.** Later fixes, such as no repeated "Step 1" label, are in the code but not in the five videos.
+- **The Sherpa logo sits on a dark box.** The captured file has no transparency. Capturing it with transparency fixes it on the next render.
+- **Recaps are uneven.** Videos carry from 1 to 8 recap lines, labelled "So:" in some and "Recap:" in others. The next fix is one rule for both.
+- **The local checker ran its fallback model.** The stack names a MiniCheck-class checker; every run used `nli-deberta-v3-base`, as the scorecards show.
+- **One threshold is unused.** `name_word_error_max` in `config/thresholds.yaml` is not read by any code.
+- **One report is stale.** Gold's `flags.md` mentions "your contract governs", a line the final script no longer has.
+- **The local checker's 90% floor is a backstop.** With a reviewer on, each unsure sentence goes to the reviewer instead. On these runs that reviewer was the same-company fallback.
+- **Length bands are soft.** A run passes up to 15% over its module's band.
+- **The repository is large, about 480 MB.** Videos and early snapshots are committed. I did not rewrite history on the day of review.
 
 <!-- COST_SLIDER -->
 

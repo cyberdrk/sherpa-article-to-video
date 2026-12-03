@@ -1,6 +1,7 @@
 # The five samples (one per module). run: the run id whose package is published.
-- {module: "Write your episodes", url: "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers", run: "s01_cliffhangers"}
+# Order is display order: Gold first (the money article, real product screens, both approval gates).
 - {module: "Earn", url: "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract", run: "s02_gold"}
+- {module: "Write your episodes", url: "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers", run: "s01_cliffhangers"}
 - {module: "Getting started", url: "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes", run: "s03_sherpa5"}
 - {module: "Build characters", url: "https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate", run: "s04_villains"}
 - {module: "Grow your audience", url: "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story", run: "s05_listeners"}

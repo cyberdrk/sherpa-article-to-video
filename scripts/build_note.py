@@ -9,13 +9,8 @@ cards, events, spent = [], [], {}
 
 
 def total_spend(evs):
-    """Everything this sample cost, across every attempt: the sum of each run segment's final cost."""
-    tot, seg = 0.0, 0.0
-    for e in evs:
-        if e["type"] == "run_start":
-            tot += seg; seg = 0.0
-        seg = max(seg, e.get("cost_usd") or 0.0)
-    return round(tot + seg, 2)
+    """Everything this sample cost, across every attempt: each charge is logged once, on its own event."""
+    return round(sum(e.get("cost_usd") or 0.0 for e in evs), 2)
 
 
 for s in samples:
@@ -41,7 +36,7 @@ except Exception:
 firsts = [c["first_step_s"] for c in cards if c.get("first_step_s") is not None]
 costs = [c["spent"] for c in cards if c.get("spent")]
 cpv = round(statistics.mean(costs), 2) if costs else 45
-rows = ["| Module | Runtime | First step | Chapters | Rewrite rounds | Sent back by a person | Voice | Spent (logged) |", "|---|---|---|---|---|---|---|---|"]
+rows = ["| Module | Runtime | First step | Chapters | Rewrite rounds | Sent back by a person | Voice | Spent, all attempts |", "|---|---|---|---|---|---|---|---|"]
 for c in cards:
     rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('chapters')} | {c['rewrites']} | {c['sendbacks']} | {c.get('voice', {}).get('engine', '')} | ${c['spent']:.2f} |")
 said = " ".join(e["say"] for e in events if e["type"] in ("check_fail", "rewind", "decision"))
@@ -56,12 +51,11 @@ rev_obj = sum(1 for e in events if e["type"] == "check_fail" and e["say"].starts
 rev_down = sum(1 for e in events if e["type"] == "fallback" and "could not run" in e["say"])
 fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": gate_share,
         "FIRST_STEP_MEDIAN": mmss(statistics.median(firsts)) if firsts else "n/a",
-        "COST_PER_VIDEO": f"{cpv:.0f}", "MULTIPLE": round(1500 / cpv) if cpv else "n/a",
+        "COST_PER_VIDEO": f"{cpv:.2f}", "COST_TOTAL": f"{sum(costs):.2f}", "MULTIPLE": round(1500 / cpv) if cpv else "n/a",
         "N_SETTINGS": n_settings, "N_CODE_GATES": 15, "RESULTS_TABLE": "\n".join(rows),
         "CATCH_1": catch[0], "CATCH_2": catch[1], "REVIEW_OBJECTIONS": rev_obj,
-        "COST_ROWS": "\n".join([f"| Lean | $1.50 | $81 | $81,000 | 1000 |",
-                                f"| Premium, logged runs | ${cpv:.2f} | ${cpv * 54:,.0f} | $81,000 | {round(1500 / cpv) if cpv else 'n/a'} |",
-                                f"| Premium, fresh first run | $7.00 | $378 | $81,000 | 214 |"])}
+        "COST_ROWS": "\n".join([f"| Lean, estimate (one model, free voice) | $1.50 | $81 | $81,000 | 1000 |",
+                                f"| Premium, measured on these five | ${cpv:.2f} | ${cpv * 54:,.0f} | $81,000 | {round(1500 / cpv) if cpv else 'n/a'} |"])}
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()
 out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))), tpl)
 (ROOT / "NOTE.md").write_text(out)

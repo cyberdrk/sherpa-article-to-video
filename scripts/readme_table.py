@@ -3,19 +3,16 @@ import json, re
 from pathlib import Path
 import yaml
 ROOT = Path(__file__).resolve().parent.parent
-rows = ["| Module | Article | Format | Runtime | First step | Chapters | Rewrite rounds | Voice | Spent (logged) | Watch |", "|---|---|---|---|---|---|---|---|---|---|"]
+SITE = "https://cyberdrk.github.io/sherpa-article-to-video"
+rows = ["| Module | Article | Format | Runtime | First step | Chapters | Rewrite rounds | Voice | Spent, all attempts | Watch |", "|---|---|---|---|---|---|---|---|---|---|"]
 
 
 def logged(run):
     """Spend across every logged attempt, and rewrite rounds, from the run's event log."""
     f = ROOT / "runs" / run / "events.jsonl"
     evs = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
-    tot = seg = 0.0
-    for e in evs:
-        if e["type"] == "run_start":
-            tot += seg; seg = 0.0
-        seg = max(seg, e.get("cost_usd") or 0.0)
-    return tot + seg, sum(1 for e in evs if e["type"] == "repair" and e["stage"] == "06_screenplay")
+    tot = sum(e.get("cost_usd") or 0.0 for e in evs)
+    return tot, sum(1 for e in evs if e["type"] == "repair" and e["stage"] == "06_screenplay")
 mm = lambda x: f"{int(x // 60)}:{int(x % 60):02d}" if x is not None else "n/a"
 for s in yaml.safe_load((ROOT / "config" / "samples.yaml").read_text()):
     pk = ROOT / "runs" / (s.get("run") or "-") / "package"
@@ -25,7 +22,8 @@ for s in yaml.safe_load((ROOT / "config" / "samples.yaml").read_text()):
     spent, rw = logged(s["run"])
     rows.append(f"| {s['module']} | [{s['url'].split('/')[-1].replace('-', ' ')}]({s['url']}) | {c['format'].replace('_', ' ')} | {mm(c.get('runtime_s'))} | "
                 f"{mm(c.get('first_step_s'))} | {c.get('chapters')} | {rw} | {c.get('voice', {}).get('engine', '')} | ${spent:.2f} | "
-                f"[video](runs/{s['run']}/package/video.mp4) · [screenplay](runs/{s['run']}/package/screenplay.md) · [run](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run={s['run']}) |")
+                f"[video]({SITE}/runs/{s['run']}/package/video.mp4) · [screenplay](runs/{s['run']}/package/screenplay.md) · "
+                f"[storyboard]({SITE}/runs/{s['run']}/package/storyboard.html) · [run]({SITE}/track.html?run={s['run']}) |")
 r = (ROOT / "README.md").read_text()
 r = re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->", "<!-- RESULTS -->\n" + "\n".join(rows) + "\n<!-- /RESULTS -->", r, flags=re.S)
 (ROOT / "README.md").write_text(r)

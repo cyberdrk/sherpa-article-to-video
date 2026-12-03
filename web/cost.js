@@ -3,7 +3,7 @@
 var el=document.getElementById('cost'); if(!el) return;
 fetch('cost_summary.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(cs){
  var P={premium:cs.premium_per_video||45,lean:cs.lean_per_video||1.5,perLang:cs.per_language||8,perVertical:cs.per_vertical||1.2,rerender:cs.rerender_changed_scene||0.6};
- var S=[["n","Articles",5,600,1,57],["lang","Languages",1,6,1,1],["vert","Vertical cutdowns per video",0,6,1,0],["hand","Hand-made cost per video ($)",100,5000,50,1500]];
+ var S=[["n","Videos (54 cover the academy)",5,600,1,54],["lang","Languages",1,6,1,1],["vert","Vertical cutdowns per video",0,6,1,0],["hand","Hand-made cost per video ($)",100,5000,50,1500]];
  var V={stack:"premium"},h='<div style="display:flex;gap:8px;margin-bottom:12px"><button data-s="premium" class="btn primary">Premium</button><button data-s="lean" class="btn">Lean</button></div>';
  S.forEach(function(s){V[s[0]]=s[5];h+='<label style="display:block;margin:0 0 10px">'+s[1]+' <b id="o_'+s[0]+'" style="float:right" class="mono"></b><input type="range" style="width:100%" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+s[5]+'" data-k="'+s[0]+'"></label>'});
  h+='<div id="cost_out" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:10px"></div><p class="muted" id="cost_note" style="font-size:13px"></p>';
