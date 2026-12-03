@@ -101,8 +101,8 @@
  },
  {
   "check": "cloudflare account",
-  "ok": false,
-  "note": "token sees 0 account(s); saved ID is 32 hex characters; matches one: no; KV list: HTTP 401 Authentication error; Workers list: HTTP 401 Authentication error"
+  "ok": true,
+  "note": "token sees 1 account(s); saved ID is 32 hex characters; matches one: yes; KV list: ok; Workers list: ok"
  },
  {
   "check": "relay github token",

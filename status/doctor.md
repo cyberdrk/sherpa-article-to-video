@@ -23,7 +23,7 @@
 | github pages | yes | HTTP 200 build_type=workflow |
 | workflow permissions | NO | HTTP 403  |
 | cloudflare token | yes | HTTP 200 |
-| cloudflare account | NO | token sees 0 account(s); saved ID is 32 hex characters; matches one: no; KV list: HTTP 401 Authentication error; Workers list: HTTP 401 Authentication error |
+| cloudflare account | yes | token sees 1 account(s); saved ID is 32 hex characters; matches one: yes; KV list: ok; Workers list: ok |
 | relay github token | yes | HTTP 200 |
 | image openai | NO | openai:gpt-image-2: HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. |
 | image google | yes | google:gemini-3-pro-image: ok (1 image); google:gemini-3.1-flash-image: ok (1 image); google:gemini-2.5-flash-image: ok (1 image) |
