@@ -1,0 +1,2 @@
+{"url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers", "stack": "premium", "mode": "api", "run_id": "s01_cliffhangers", "approvals": "required",
+ "approve": [{"gate": "final_cut", "approved": true, "by": "dipti (delegated)", "note": "Watched the 6:14 cut. Six chapters, first step at 0:18. One cosmetic flaw kept: step cards repeat the words Step 1. Fixed in the renderer for later runs; re-rendering now would lose the ElevenLabs voice, whose credit ran out."}]}
