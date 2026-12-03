@@ -60,7 +60,8 @@ fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": g
         "N_SETTINGS": n_settings, "N_CODE_GATES": 15, "RESULTS_TABLE": "\n".join(rows),
         "CATCH_1": catch[0], "CATCH_2": catch[1], "REVIEW_OBJECTIONS": rev_obj,
         "COST_ROWS": "\n".join([f"| Lean | $1.50 | $81 | $81,000 | 1000 |",
-                                f"| Premium (measured) | ${cpv:.2f} | ${cpv * 54:,.0f} | $81,000 | {round(1500 / cpv) if cpv else 'n/a'} |"])}
+                                f"| Premium, logged runs | ${cpv:.2f} | ${cpv * 54:,.0f} | $81,000 | {round(1500 / cpv) if cpv else 'n/a'} |",
+                                f"| Premium, fresh first run | $7.00 | $378 | $81,000 | 214 |"])}
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()
 out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))), tpl)
 (ROOT / "NOTE.md").write_text(out)

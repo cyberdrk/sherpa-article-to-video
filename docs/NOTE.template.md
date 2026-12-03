@@ -7,7 +7,7 @@
 - **I built an agent, not a video.** It turns any Sherpa academy article into a checked screenplay, storyboard and video.
 - **Five samples, five modules, any article on demand.** {SAMPLES_DONE} of 5 finished end to end. Paste any academy URL on the run page to make another.
 - **It invents nothing.** Every line cites the article. Five layers check every sentence. All {PLANTED} planted errors are caught.
-- **A person approves at the cheap point.** Nothing expensive runs until the screenplay and storyboard are approved. That protects about {GATE_SHARE}% of the cost per video.
+- **A person approves at the cheap point.** Screens, images, voice and render all wait for a yes on the screenplay and storyboard. Money videos get a second check on every figure.
 - **It teaches faster than today's video.** First step at {FIRST_STEP_MEDIAN} on average, against 3:24 in Pocket FM's cliffhanger video.
 - **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video in the logged runs. A fresh first run cost up to $7. A hand-made video is roughly $1,500 (my estimate). Even at $7, that is over 200 times cheaper. The cost is a slider below.
 
@@ -57,7 +57,7 @@
 - **It found problems in the articles themselves.** Figures differ across articles: "97 of 100" appears four ways. These go to the content team, not into a fix.
 - **It changed course when told.** I sent Cliffhangers back as too long. It replanned and came back shorter.
 - **We will know it worked at 30 days.** Writers publishing an episode within 7 days of watching, against matched articles without video. Article helpfulness must not fall.
-- **Two accounts ran dry overnight.** OpenAI had no credit, and Google's image quota was used up. So these samples use a Claude reviewer, and designed motion graphics instead of generated pictures. Both switch back on with credit, no code change.
+- **Three accounts ran dry overnight.** OpenAI and ElevenLabs ran out of credit. Google's image quota was used up. So a Claude model reviewed, and designed motion graphics replaced generated pictures. Two videos use a free voice. All switch back on with credit, with no code change.
 - **What it does not do yet.** No signed-in Sherpa screens. English only. Verticals are designed, not run. Reference shot lengths are model estimates. No real viewer data yet.
 
 <!-- COST_SLIDER -->
