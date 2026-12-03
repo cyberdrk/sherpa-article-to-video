@@ -64,4 +64,10 @@ jobs:
           git add runs .cache/llm data/brand 2>/dev/null || true   # library.json is rebuilt from runs, so parallel runs never conflict on it
           git commit -m "Run outputs" || echo "nothing new"
           git stash --include-untracked || true
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          # parallel runs touch different run folders; on any clash keep this run's own files
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase -X theirs; then git push && break
+            else git rm -r -q --cached runs/*/10_render/video_raw.mp4 runs/*/11_master/video.mp4 2>/dev/null || true
+                 GIT_EDITOR=true git rebase --continue && git push && break || git rebase --abort || true; fi
+            sleep $((RANDOM % 10 + 5))
+          done
