@@ -52,6 +52,20 @@ NAV = ('<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Ru
        '<a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav>')
 
 
+def screenplay_md(sp, sb):
+    """Same table as stage 12 (agent/12_package), used to preview a paused run's script before it is packaged."""
+    by = {f["scene"]: f for f in sb.get("frames", [])}
+    rows = ["| # | Time | What we hear (VO) | What we see | Sound | Cites |", "|---|---|---|---|---|---|"]
+    for s in sp["scenes"]:
+        f = by.get(s["id"], {})
+        t = f.get("render_start_s", f.get("start_s", 0)) or 0
+        see = f"**{(f.get('scene_type') or '').replace('_', ' ')}**: {s.get('visual_note', '')}<br>On screen: *{s.get('on_screen', '')}*"
+        rows.append(f"| {s['id']} | {int(t // 60)}:{int(t % 60):02d} | {s.get('vo', '')} | {see} | {s.get('bgm', '')} {s.get('sfx', '')} | {', '.join(s.get('cites', []))} |")
+    chap = "\n".join(f"- {c['title']}" for c in sp.get("chapters", []))
+    cuts = "\n".join(f"- {c.get('what')}: {c.get('why')}" for c in sp.get("cut_log", []))
+    return f"# {sp.get('title', '')}\n\n## Chapters\n{chap}\n\n## Screenplay\n\n" + "\n".join(rows) + f"\n\n## What was cut, and why\n{cuts or '- nothing'}\n"
+
+
 def spent(run_dir):
     """Model calls across every attempt (event log) plus the voice charges of the final recording (cost.json)."""
     f = run_dir / "events.jsonl"
@@ -131,6 +145,20 @@ def main():
         for f in ("events.jsonl", "status.json", "cost.json"):
             if (d / f).exists():
                 shutil.copy(d / f, out / f)
+        spj, sbj = d / "06_screenplay" / "screenplay.json", d / "08_storyboard" / "storyboard.json"
+        if not pk.exists() and spj.exists():
+            # paused for approval: publish a preview of the script and storyboard so the approver can read them
+            sp = json.loads(spj.read_text())
+            sb = json.loads(sbj.read_text()) if sbj.exists() else {"frames": []}
+            html = markdown.markdown(screenplay_md(sp, sb), extensions=["tables"])
+            html = '<p class="kicker">Preview: waiting for approval</p>' + html
+            (out / "package" / "screenplay.html").write_text(page(f"Screenplay preview: {sp.get('title', d.name)} · Article to Video", html)
+                                                              .replace('href="style.css"', 'href="../../../style.css"').replace('src="config.js"', 'src="../../../config.js"')
+                                                              .replace('src="theme.js"', 'src="../../../theme.js"').replace('src="nav.js"', 'src="../../../nav.js"')
+                                                              .replace('src="tour.js"', 'src="../../../tour.js"').replace('<script src="cost.js"></script>', '')
+                                                              .replace('href="index.html', 'href="../../../index.html'))
+            if (d / "08_storyboard" / "storyboard.html").exists():
+                shutil.copy(d / "08_storyboard" / "storyboard.html", out / "package" / "storyboard.html")
         if pk.exists():
             for f in pk.iterdir():
                 shutil.copy(f, out / "package" / f.name)
