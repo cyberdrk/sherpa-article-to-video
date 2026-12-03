@@ -18,7 +18,7 @@
       "camera": "slow push",
       "sherpa_page": "null",
       "render_start_s": 0.0,
-      "render_duration_s": 6.59
+      "render_duration_s": 6.51
     },
     {
       "scene": 2,
@@ -37,7 +37,7 @@
       "transition": "cut",
       "camera": "static",
       "sherpa_page": "null",
-      "render_start_s": 6.59,
+      "render_start_s": 6.51,
       "render_duration_s": 17.99
     },
     {
@@ -57,8 +57,8 @@
       "transition": "crossfade",
       "camera": "drift left",
       "sherpa_page": "null",
-      "render_start_s": 24.58,
-      "render_duration_s": 31.71
+      "render_start_s": 24.5,
+      "render_duration_s": 30.99
     },
     {
       "scene": 4,
@@ -77,8 +77,8 @@
       "transition": "crossfade",
       "camera": "static",
       "sherpa_page": "null",
-      "render_start_s": 56.29,
-      "render_duration_s": 5.95
+      "render_start_s": 55.49,
+      "render_duration_s": 5.87
     },
     {
       "scene": 5,
@@ -97,8 +97,8 @@
       "transition": "cut",
       "camera": "slow push",
       "sherpa_page": "null",
-      "render_start_s": 62.24,
-      "render_duration_s": 11.19
+      "render_start_s": 61.36,
+      "render_duration_s": 10.95
     },
     {
       "scene": 6,
@@ -117,8 +117,8 @@
       "transition": "crossfade",
       "camera": "drift left",
       "sherpa_page": "null",
-      "render_start_s": 73.43,
-      "render_duration_s": 32.91
+      "render_start_s": 72.31,
+      "render_duration_s": 33.07
     },
     {
       "scene": 7,
@@ -137,8 +137,8 @@
       "transition": "crossfade",
       "camera": "static",
       "sherpa_page": "null",
-      "render_start_s": 106.34,
-      "render_duration_s": 4.67
+      "render_start_s": 105.38,
+      "render_duration_s": 4.59
     },
     {
       "scene": 8,
@@ -157,8 +157,8 @@
       "transition": "cut",
       "camera": "static",
       "sherpa_page": "null",
-      "render_start_s": 111.01,
-      "render_duration_s": 26.95
+      "render_start_s": 109.97,
+      "render_duration_s": 26.55
     },
     {
       "scene": 9,
@@ -177,8 +177,8 @@
       "transition": "crossfade",
       "camera": "static",
       "sherpa_page": "null",
-      "render_start_s": 137.96,
-      "render_duration_s": 20.27
+      "render_start_s": 136.52,
+      "render_duration_s": 20.43
     },
     {
       "scene": 10,
@@ -197,8 +197,8 @@
       "transition": "crossfade",
       "camera": "slow push",
       "sherpa_page": "null",
-      "render_start_s": 158.23,
-      "render_duration_s": 8.83
+      "render_start_s": 156.95,
+      "render_duration_s": 8.67
     },
     {
       "scene": 11,
@@ -217,7 +217,7 @@
       "transition": "cut",
       "camera": "slow push",
       "sherpa_page": "null",
-      "render_start_s": 167.06,
+      "render_start_s": 165.62,
       "render_duration_s": 26.71
     },
     {
@@ -237,8 +237,8 @@
       "transition": "crossfade",
       "camera": "drift left",
       "sherpa_page": "null",
-      "render_start_s": 193.77,
-      "render_duration_s": 19.47
+      "render_start_s": 192.33,
+      "render_duration_s": 19.55
     },
     {
       "scene": 13,
@@ -257,7 +257,7 @@
       "transition": "crossfade",
       "camera": "static",
       "sherpa_page": "null",
-      "render_start_s": 213.24,
+      "render_start_s": 211.88,
       "render_duration_s": 5.31
     },
     {
@@ -277,8 +277,8 @@
       "transition": "cut",
       "camera": "slow push",
       "sherpa_page": "null",
-      "render_start_s": 218.55,
-      "render_duration_s": 20.79
+      "render_start_s": 217.19,
+      "render_duration_s": 21.03
     },
     {
       "scene": 15,
@@ -297,8 +297,8 @@
       "transition": "crossfade",
       "camera": "drift left",
       "sherpa_page": "null",
-      "render_start_s": 239.34,
-      "render_duration_s": 20.03
+      "render_start_s": 238.22,
+      "render_duration_s": 19.79
     },
     {
       "scene": 16,
@@ -317,8 +317,8 @@
       "transition": "crossfade",
       "camera": "static",
       "sherpa_page": "null",
-      "render_start_s": 259.37,
-      "render_duration_s": 6.43
+      "render_start_s": 258.01,
+      "render_duration_s": 6.27
     },
     {
       "scene": 17,
@@ -337,8 +337,8 @@
       "transition": "crossfade",
       "camera": "slow push",
       "sherpa_page": "null",
-      "render_start_s": 265.8,
-      "render_duration_s": 8.95
+      "render_start_s": 264.28,
+      "render_duration_s": 9.11
     }
   ],
   "total_s": 293.9

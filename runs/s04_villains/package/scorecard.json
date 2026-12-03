@@ -2,8 +2,8 @@
   "run": "s04_villains",
   "url": "https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate",
   "format": "explainer",
-  "runtime_s": 274.8,
-  "first_step_s": 6.59,
+  "runtime_s": 273.4,
+  "first_step_s": 6.51,
   "chapters": 5,
   "scenes": 17,
   "gates": {
@@ -56,12 +56,12 @@
   },
   "voice": {
     "engine": "elevenlabs",
-    "measured_wpm": 149.8,
-    "speed": 0.951
+    "measured_wpm": 150.5,
+    "speed": 0.953
   },
   "master": {
-    "lufs": -14.07,
-    "true_peak": -0.61,
+    "lufs": -14.1,
+    "true_peak": -0.51,
     "asr": "not run"
   },
   "repairs": 0,

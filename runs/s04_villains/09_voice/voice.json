@@ -1,11 +1,11 @@
 {
   "engine": "elevenlabs",
-  "speed": 0.951,
+  "speed": 0.953,
   "lines": [
     {
       "scene": 1,
       "file": "09_voice/scene_01.wav",
-      "seconds": 6.24
+      "seconds": 6.16
     },
     {
       "scene": 2,
@@ -15,42 +15,42 @@
     {
       "scene": 3,
       "file": "09_voice/scene_03.wav",
-      "seconds": 31.36
+      "seconds": 30.64
     },
     {
       "scene": 4,
       "file": "09_voice/scene_04.wav",
-      "seconds": 5.6
+      "seconds": 5.52
     },
     {
       "scene": 5,
       "file": "09_voice/scene_05.wav",
-      "seconds": 10.24
+      "seconds": 10.0
     },
     {
       "scene": 6,
       "file": "09_voice/scene_06.wav",
-      "seconds": 32.56
+      "seconds": 32.72
     },
     {
       "scene": 7,
       "file": "09_voice/scene_07.wav",
-      "seconds": 4.32
+      "seconds": 4.24
     },
     {
       "scene": 8,
       "file": "09_voice/scene_08.wav",
-      "seconds": 26.0
+      "seconds": 25.6
     },
     {
       "scene": 9,
       "file": "09_voice/scene_09.wav",
-      "seconds": 19.92
+      "seconds": 20.08
     },
     {
       "scene": 10,
       "file": "09_voice/scene_10.wav",
-      "seconds": 8.48
+      "seconds": 8.32
     },
     {
       "scene": 11,
@@ -60,7 +60,7 @@
     {
       "scene": 12,
       "file": "09_voice/scene_12.wav",
-      "seconds": 19.12
+      "seconds": 19.2
     },
     {
       "scene": 13,
@@ -70,24 +70,24 @@
     {
       "scene": 14,
       "file": "09_voice/scene_14.wav",
-      "seconds": 19.84
+      "seconds": 20.08
     },
     {
       "scene": 15,
       "file": "09_voice/scene_15.wav",
-      "seconds": 19.68
+      "seconds": 19.44
     },
     {
       "scene": 16,
       "file": "09_voice/scene_16.wav",
-      "seconds": 6.08
+      "seconds": 5.92
     },
     {
       "scene": 17,
       "file": "09_voice/scene_17.wav",
-      "seconds": 8.0
+      "seconds": 8.16
     }
   ],
-  "total_s": 271.2,
-  "measured_wpm": 149.8
+  "total_s": 269.8,
+  "measured_wpm": 150.5
 }
