@@ -1,215 +1,215 @@
 1
-00:00:00,150 --> 00:00:03,403
+00:00:00,150 --> 00:00:03,457
 How do I apply for a Gold contract? Once
 
 2
-00:00:03,403 --> 00:00:06,657
+00:00:03,457 --> 00:00:06,763
 your story reaches 50,000 words, open it in Sherpa.
 
 3
-00:00:06,657 --> 00:00:09,910
+00:00:06,763 --> 00:00:10,070
 Then select Apply for contract.
 
 4
-00:00:10,260 --> 00:00:14,346
+00:00:10,420 --> 00:00:14,403
 Open your story in Sherpa. When it's eligible, the
 
 5
-00:00:14,346 --> 00:00:18,431
+00:00:14,403 --> 00:00:18,386
 contract card shows Apply for contract. Your story must
 
 6
-00:00:18,431 --> 00:00:22,517
+00:00:18,386 --> 00:00:22,369
 be approved and still ongoing. It needs at least
 
 7
-00:00:22,517 --> 00:00:26,603
+00:00:22,369 --> 00:00:26,351
 50,000 words. And it can't be signed with another
 
 8
-00:00:26,603 --> 00:00:30,689
+00:00:26,351 --> 00:00:30,334
 platform. Completed stories can't apply. You can apply at
 
 9
-00:00:30,689 --> 00:00:34,774
+00:00:30,334 --> 00:00:34,317
 50,000 words, at 80,000, or later. Apply whenever you
 
 10
-00:00:34,774 --> 00:00:38,860
+00:00:34,317 --> 00:00:38,300
 feel ready. Reaching 50,000 words doesn't guarantee a contract.
 
 11
-00:00:39,210 --> 00:00:42,490
+00:00:38,650 --> 00:00:42,130
 So: in Sherpa, an eligible story shows Apply for
 
 12
-00:00:42,490 --> 00:00:45,770
+00:00:42,130 --> 00:00:45,610
 contract, which opens the application.
 
 13
-00:00:46,120 --> 00:00:49,072
+00:00:45,960 --> 00:00:48,896
 The form opens as Gold contract application. A badge
 
 14
-00:00:49,072 --> 00:00:52,024
+00:00:48,896 --> 00:00:51,832
 shows which of your three attempts this is. So
 
 15
-00:00:52,024 --> 00:00:54,976
+00:00:51,832 --> 00:00:54,768
 get the first one right. A reminder asks you
 
 16
-00:00:54,976 --> 00:00:57,928
+00:00:54,768 --> 00:00:57,704
 to write it yourself. Editors want to hear you,
 
 17
-00:00:57,928 --> 00:01:00,880
+00:00:57,704 --> 00:01:00,640
 not a tool.
 
 18
-00:01:01,230 --> 00:01:05,150
+00:01:00,990 --> 00:01:04,910
 So: mind your attempts, and use your own voice.
 
 19
-00:01:05,500 --> 00:01:08,633
+00:01:05,260 --> 00:01:08,367
 Next, fill in all seven required fields. Editors read
 
 20
-00:01:08,633 --> 00:01:11,767
+00:01:08,367 --> 00:01:11,473
 the form alongside your published story. So make the
 
 21
-00:01:11,767 --> 00:01:14,900
+00:01:11,473 --> 00:01:14,580
 form count.
 
 22
-00:01:15,250 --> 00:01:18,050
+00:01:14,930 --> 00:01:17,682
 Think of your application as a trailer. In one
 
 23
-00:01:18,050 --> 00:01:20,850
+00:01:17,682 --> 00:01:20,434
 minute, a busy editor should know why listeners will
 
 24
-00:01:20,850 --> 00:01:23,650
+00:01:20,434 --> 00:01:23,186
 love your story. Editors shouldn't have to read your
 
 25
-00:01:23,650 --> 00:01:26,450
+00:01:23,186 --> 00:01:25,938
 whole show to understand it. Short, specific answers work
 
 26
-00:01:26,450 --> 00:01:29,250
+00:01:25,938 --> 00:01:28,690
 best.
 
 27
-00:01:29,600 --> 00:01:32,560
+00:01:29,040 --> 00:01:32,000
 So: all seven fields are required, and short, specific
 
 28
-00:01:32,560 --> 00:01:35,520
+00:01:32,000 --> 00:01:34,960
 answers work best.
 
 29
-00:01:35,870 --> 00:01:39,355
+00:01:35,310 --> 00:01:38,825
 Here's what editors look for. Your story needs at
 
 30
-00:01:39,355 --> 00:01:42,840
+00:01:38,825 --> 00:01:42,340
 least 50,000 words. It needs listeners who keep coming
 
 31
-00:01:42,840 --> 00:01:46,325
+00:01:42,340 --> 00:01:45,855
 back. They want a strong premise in a genre
 
 32
-00:01:46,325 --> 00:01:49,810
+00:01:45,855 --> 00:01:49,370
 Pocket FM listeners enjoy. They want a consistent posting
 
 33
-00:01:49,810 --> 00:01:53,295
+00:01:49,370 --> 00:01:52,885
 cadence. Episodes generally run 8 to 12 minutes. The
 
 34
-00:01:53,295 --> 00:01:56,780
+00:01:52,885 --> 00:01:56,400
 story must be yours to sign. It hasn't been
 
 35
-00:01:56,780 --> 00:02:00,265
+00:01:56,400 --> 00:01:59,915
 contracted elsewhere, and it isn't copied or plagiarized. Your
 
 36
-00:02:00,265 --> 00:02:03,750
+00:01:59,915 --> 00:02:03,430
 author track record should be clean.
 
 37
-00:02:04,100 --> 00:02:08,500
+00:02:03,780 --> 00:02:08,060
 So: word count, returning listeners, premise, posting, episode length,
 
 38
-00:02:08,500 --> 00:02:12,900
+00:02:08,060 --> 00:02:12,340
 ownership, and a clean record.
 
 39
-00:02:13,250 --> 00:02:16,202
+00:02:12,690 --> 00:02:15,658
 Read your answers once more. Check they match the
 
 40
-00:02:16,202 --> 00:02:19,154
+00:02:15,658 --> 00:02:18,626
 story you've published. If a required field is empty
 
 41
-00:02:19,154 --> 00:02:22,106
+00:02:18,626 --> 00:02:21,594
 or too short, the form flags it in red.
 
 42
-00:02:22,106 --> 00:02:25,058
+00:02:21,594 --> 00:02:24,562
 It also tells you what's missing. When everything looks
 
 43
-00:02:25,058 --> 00:02:28,010
+00:02:24,562 --> 00:02:27,530
 right, select Submit.
 
 44
-00:02:28,360 --> 00:02:31,600
+00:02:27,880 --> 00:02:31,120
 So: reread, match your story, then Submit, or select
 
 45
-00:02:31,600 --> 00:02:34,840
+00:02:31,120 --> 00:02:34,360
 Cancel to step away.
 
 46
-00:02:35,190 --> 00:02:39,530
+00:02:34,710 --> 00:02:39,103
 You'll see Application submitted. Select Continue writing. Your story
 
 47
-00:02:39,530 --> 00:02:43,870
+00:02:39,103 --> 00:02:43,497
 shows Gold contract review in progress. Editors aim to
 
 48
-00:02:43,870 --> 00:02:48,210
+00:02:43,497 --> 00:02:47,890
 reply within 15 days. Keep publishing while you wait.
 
 49
-00:02:48,210 --> 00:02:52,550
+00:02:47,890 --> 00:02:52,283
 Every decision comes with an editor's note. If it's
 
 50
-00:02:52,550 --> 00:02:56,890
+00:02:52,283 --> 00:02:56,677
 a yes, select Sign contract. If not, select Review
 
 51
-00:02:56,890 --> 00:03:01,230
+00:02:56,677 --> 00:03:01,070
 feedback. Revise, then select Reapply while attempts remain.
 
 52
-00:03:01,580 --> 00:03:05,580
+00:03:01,420 --> 00:03:05,340
 So: submit, keep publishing, and read your note.
 
 53
-00:03:05,930 --> 00:03:09,270
+00:03:05,690 --> 00:03:09,070
 Tonight, open your story in Sherpa. Does the contract
 
 54
-00:03:09,270 --> 00:03:12,610
+00:03:09,070 --> 00:03:12,450
 card show Apply for contract?

@@ -2,8 +2,8 @@
   "run": "s02_gold",
   "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
   "format": "explainer",
-  "runtime_s": 192.8,
-  "first_step_s": 10.11,
+  "runtime_s": 192.7,
+  "first_step_s": 10.27,
   "chapters": 6,
   "scenes": 15,
   "gates": {
@@ -57,12 +57,12 @@
   },
   "voice": {
     "engine": "elevenlabs",
-    "measured_wpm": 139.7,
-    "speed": 0.957
+    "measured_wpm": 139.8,
+    "speed": 0.956
   },
   "master": {
-    "lufs": -14.09,
-    "true_peak": -0.73,
+    "lufs": -14.11,
+    "true_peak": -0.54,
     "asr": "not run"
   },
   "repairs": 0,

@@ -18,7 +18,7 @@
       "camera": "slow push",
       "sherpa_page": null,
       "render_start_s": 0.0,
-      "render_duration_s": 10.11
+      "render_duration_s": 10.27
     },
     {
       "scene": 2,
@@ -37,8 +37,8 @@
       "transition": "cut",
       "camera": "static",
       "sherpa_page": null,
-      "render_start_s": 10.11,
-      "render_duration_s": 28.95
+      "render_start_s": 10.27,
+      "render_duration_s": 28.23
     },
     {
       "scene": 3,
@@ -59,8 +59,8 @@
       "sherpa_page": "series",
       "screen": "08b_capture/scene_3_series.png",
       "screen_date": "2026-12-03",
-      "render_start_s": 39.06,
-      "render_duration_s": 6.91
+      "render_start_s": 38.5,
+      "render_duration_s": 7.31
     },
     {
       "scene": 4,
@@ -79,8 +79,8 @@
       "transition": "crossfade",
       "camera": "drift left",
       "sherpa_page": null,
-      "render_start_s": 45.97,
-      "render_duration_s": 15.11
+      "render_start_s": 45.81,
+      "render_duration_s": 15.03
     },
     {
       "scene": 5,
@@ -99,7 +99,7 @@
       "transition": "cut",
       "camera": "static",
       "sherpa_page": null,
-      "render_start_s": 61.08,
+      "render_start_s": 60.84,
       "render_duration_s": 4.27
     },
     {
@@ -119,8 +119,8 @@
       "transition": "crossfade",
       "camera": "drift left",
       "sherpa_page": null,
-      "render_start_s": 65.35,
-      "render_duration_s": 9.75
+      "render_start_s": 65.11,
+      "render_duration_s": 9.67
     },
     {
       "scene": 7,
@@ -139,8 +139,8 @@
       "transition": "cut",
       "camera": "slow push",
       "sherpa_page": null,
-      "render_start_s": 75.1,
-      "render_duration_s": 14.35
+      "render_start_s": 74.78,
+      "render_duration_s": 14.11
     },
     {
       "scene": 8,
@@ -159,7 +159,7 @@
       "transition": "cut",
       "camera": "static",
       "sherpa_page": null,
-      "render_start_s": 89.45,
+      "render_start_s": 88.89,
       "render_duration_s": 6.27
     },
     {
@@ -179,8 +179,8 @@
       "transition": "crossfade",
       "camera": "slow push",
       "sherpa_page": null,
-      "render_start_s": 95.72,
-      "render_duration_s": 28.23
+      "render_start_s": 95.16,
+      "render_duration_s": 28.47
     },
     {
       "scene": 10,
@@ -199,8 +199,8 @@
       "transition": "cut",
       "camera": "static",
       "sherpa_page": null,
-      "render_start_s": 123.95,
-      "render_duration_s": 9.15
+      "render_start_s": 123.63,
+      "render_duration_s": 8.91
     },
     {
       "scene": 11,
@@ -219,8 +219,8 @@
       "transition": "crossfade",
       "camera": "drift left",
       "sherpa_page": null,
-      "render_start_s": 133.1,
-      "render_duration_s": 15.11
+      "render_start_s": 132.54,
+      "render_duration_s": 15.19
     },
     {
       "scene": 12,
@@ -239,7 +239,7 @@
       "transition": "cut",
       "camera": "static",
       "sherpa_page": null,
-      "render_start_s": 148.21,
+      "render_start_s": 147.73,
       "render_duration_s": 6.83
     },
     {
@@ -259,8 +259,8 @@
       "transition": "crossfade",
       "camera": "slow push",
       "sherpa_page": null,
-      "render_start_s": 155.04,
-      "render_duration_s": 26.39
+      "render_start_s": 154.56,
+      "render_duration_s": 26.71
     },
     {
       "scene": 14,
@@ -279,8 +279,8 @@
       "transition": "cut",
       "camera": "slow push",
       "sherpa_page": null,
-      "render_start_s": 181.43,
-      "render_duration_s": 4.35
+      "render_start_s": 181.27,
+      "render_duration_s": 4.27
     },
     {
       "scene": 15,
@@ -299,8 +299,8 @@
       "transition": "crossfade",
       "camera": "static",
       "sherpa_page": null,
-      "render_start_s": 185.78,
-      "render_duration_s": 7.03
+      "render_start_s": 185.54,
+      "render_duration_s": 7.11
     }
   ],
   "total_s": 192.0
