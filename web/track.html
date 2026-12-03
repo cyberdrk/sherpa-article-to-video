@@ -23,7 +23,7 @@
 .pill.here{outline:2px solid var(--gold);outline-offset:1px}
 .hidden{display:none}
 </style></head><body>
-<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav>
+<header><div class="logo"><a href="index.html">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav>
 <span id="livectl" class="hidden"><button id="play">Play</button><button id="step">Next decision</button><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select><label class="muted"><input type="checkbox" id="tourOn" checked> Tour</label></span><button id="theme">Light</button></header>
 <main>
 <h1 id="title" style="font-size:28px">Loading run…</h1>
@@ -37,7 +37,7 @@
   <div class="feed hidden" id="feed"></div><div class="tour" id="tour"><b id="tour-say"></b><p class="muted" id="tour-why" style="margin:6px 0 0"></p></div></section>
  <section class="card"><div class="tabs"><button data-t="screenplay">Screenplay</button><button data-t="storyboard">Storyboard</button><button data-t="checks">Checks</button><button data-t="cost">Cost</button><button data-t="video">Video</button></div><div class="panel" id="panel"><p class="muted">Pick a tab.</p></div></section>
 </div></main>
-<script src="config.js"></script><script src="theme.js"></script><script src="tour.js"></script>
+<script src="config.js"></script><script src="theme.js"></script><script src="nav.js"></script><script src="tour.js"></script>
 <script>
 const STAGES=["01_fetch","02_structure","03_route","04_extract","05_plan","06_screenplay","07_verify","08_storyboard","08b_capture","08c_imagery","09_voice","10_render","11_master","12_package","13_library"];
 const NAMES={"01_fetch":"Fetch","02_structure":"Structure","03_route":"Route","04_extract":"Extract","05_plan":"Plan","06_screenplay":"Screenplay","07_verify":"Verify","08_storyboard":"Storyboard","08b_capture":"Sherpa screens","08c_imagery":"Imagery","09_voice":"Voice","10_render":"Render","11_master":"Master","12_package":"Package","13_library":"Library"};
@@ -132,7 +132,7 @@ function showStep(k){if(!steps.length)return;cur=Math.max(0,Math.min(steps.lengt
   ${s.kind==='ask'?approvalCard(s.ev):''}
   <div class="gbar"><i style="width:${Math.round(100*(cur+1)/steps.length)}%"></i></div>
   <div class="gnav"><button class="btn" id="gprev" ${cur===0?'disabled':''}>← Previous</button><button class="btn primary" id="gnext" ${cur===steps.length-1?'disabled':''}>Next →</button>
-  <select id="gjump" aria-label="Jump to a step">${steps.map((x,i)=>`<option value="${i}" ${i===cur?'selected':''}>${i+1}. ${esc((x.kind==='attempt'?'— ':'')+x.title)}</option>`).join('')}</select>
+  <select id="gjump" aria-label="Jump to a step">${steps.map((x,i)=>`<option value="${i}" ${i===cur?'selected':''}>${i+1}. ${esc((x.kind==='attempt'?'▸ ':'')+x.title)}</option>`).join('')}</select>
   <span class="muted" style="font-size:13px">Arrow keys work too.</span></div>`;
  document.getElementById('gprev').onclick=()=>showStep(cur-1);document.getElementById('gnext').onclick=()=>showStep(cur+1);
  document.getElementById('gjump').onchange=e=>showStep(+e.target.value);
@@ -147,7 +147,7 @@ async function tab(t){const p=document.getElementById('panel');try{
  if(t==='screenplay'){p.innerHTML=await (await fetch(base+'/package/screenplay.html')).text()}
  if(t==='storyboard'){p.innerHTML='<iframe src="'+base+'/package/storyboard.html" style="width:100%;height:60vh;border:0"></iframe>'}
  if(t==='checks'){const s=await (await fetch(base+'/package/scorecard.json')).json();const g=s.gates||{},lc=g.local_checker||{},rv=g.reviewers||{},rg=(g.registry||{}).flags||[];
-  const done=(rv.completed||[]).map(x=>x==='anthropic_review'?'a same-company model (outside reviewers out of quota)':x).join(', ')||'none';
+  const done=(rv.completed||[]).map(x=>x==='anthropic_review'?'a same-provider model (outside reviewers out of quota)':x).join(', ')||'none';
   p.innerHTML='<ul>'+
    '<li><b>Code checks:</b> '+((g.provenance_and_code||{}).checks||15)+' run, '+((g.provenance_and_code||{}).problems||0)+' problems left.</li>'+
    '<li><b>Local checker:</b> '+Math.round(100*(lc.supported_share||0))+'% of '+(lc.sentences||0)+' factual sentences confirmed. The rest went to the reviewer.</li>'+
@@ -162,7 +162,7 @@ async function tab(t){const p=document.getElementById('panel');try{
  }catch(e){p.innerHTML='<p class="muted">Not available for this run yet.</p>'}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 (async()=>{notes=await (await fetch('tour_notes.json')).json();
- try{const st=await (await fetch(base+'/status.json')).json();document.getElementById('title').textContent=(st.url||'').split('/').pop().replace(/-/g,' ');document.getElementById('sub').innerHTML='<a href="'+st.url+'">'+st.url+'</a> · '+st.stack+' stack · '+st.model_mode+' mode';}catch(e){document.getElementById('title').textContent=RUN}
+ try{const st=await (await fetch(base+'/status.json')).json();const slugT=(st.url||'').split('/').pop().replace(/-/g,' ');document.getElementById('title').textContent=slugT.charAt(0).toUpperCase()+slugT.slice(1);fetch(base+'/package/screenplay.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.title){document.getElementById('title').textContent=j.title;document.title=j.title+' · Watch a run'}}).catch(()=>{});document.getElementById('sub').innerHTML='<a href="'+st.url+'">'+st.url+'</a> · '+st.stack+' stack · '+st.model_mode+' mode';}catch(e){document.getElementById('title').textContent=RUN}
  if(LIVE&&A2V.RELAY_URL){document.getElementById('livectl').classList.remove('hidden');document.getElementById('guide').classList.add('hidden');document.getElementById('feed').classList.remove('hidden');document.getElementById('showall').parentNode.classList.add('hidden');poll()}
  else{playing=false;await loadReplay();buildSteps();const st=+(q.get('step')||1);showStep(st-1)}})();
 </script></body></html>

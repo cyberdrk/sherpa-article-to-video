@@ -15,9 +15,37 @@ def srt_to_vtt(srt: str) -> str:
 def page(title, body):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><link rel="stylesheet" href="style.css"></head><body><header><div class="logo">'
-            f'<a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>{NAV}'
+            f'<a href="index.html">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>{NAV}'
             f'<button id="theme">Light</button></header><main>{body}</main><script src="config.js"></script><script src="theme.js"></script>'
-            f'<script src="cost.js"></script><script src="tour.js"></script></body></html>')
+            f'<script src="nav.js"></script><script src="cost.js"></script><script src="tour.js"></script></body></html>')
+
+
+def _slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", s).lower()).strip("-")[:48] or "section"
+
+
+def note_html(md_text, web=True):
+    """The note as HTML: a title block, then one numbered panel per ## section (shared by the site and the PDF)."""
+    html = markdown.markdown(md_text, extensions=["tables"])
+    parts = re.split(r"<h2>(.*?)</h2>", html)
+    head, secs = parts[0], list(zip(parts[1::2], parts[2::2]))
+    h1 = re.search(r"<h1>(.*?)</h1>", head)
+    title = h1.group(1) if h1 else "The note"
+    meta = re.sub(r"<h1>.*?</h1>", "", head, flags=re.S).strip()
+    meta = re.sub(r"^<p>(.*)</p>$", r"\1", meta, flags=re.S)
+    pdf = '<a class="pdfbtn" href="note.pdf" download>&#8595; Download the PDF</a>' if web else ""
+    out = (f'<div class="notehead"><div><div class="kicker">Prepared for Pocket FM · 3 December 2026</div>'
+           f'<h1>{title}</h1><p class="notemeta">{meta}</p></div>{pdf}</div>')
+    for i, (h, body) in enumerate(secs, 1):
+        body = re.sub(r"<h3>(.*?)</h3>", lambda m: f'<h3 id="{_slug(m.group(1))}">{m.group(1)}</h3>', body)
+        out += (f'<section class="nsec" id="{_slug(h)}"><div class="nhead"><span class="nnum">{i}</span><h2>{h}</h2></div>'
+                f'<div class="nbody">{body}</div></section>')
+    if web:
+        out = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', out)
+        out = out.replace("<!-- COST_SLIDER -->", '<div class="card" id="cost"></div>')
+    else:
+        out = out.replace("<!-- COST_SLIDER -->", "")
+    return out
 
 
 NAV = ('<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a>'
@@ -108,8 +136,10 @@ def main():
                 shutil.copy(f, out / "package" / f.name)
             if (pk / "screenplay.md").exists():
                 html = markdown.markdown((pk / "screenplay.md").read_text(), extensions=["tables"])
-                (out / "package" / "screenplay.html").write_text(page("Screenplay", html).replace('href="style.css"', 'href="../../../style.css"')
+                spt = json.loads((pk / "screenplay.json").read_text()).get("title", d.name) if (pk / "screenplay.json").exists() else d.name
+                (out / "package" / "screenplay.html").write_text(page(f"Screenplay: {spt} · Article to Video", html).replace('href="style.css"', 'href="../../../style.css"')
                                                                   .replace('src="config.js"', 'src="../../../config.js"').replace('src="theme.js"', 'src="../../../theme.js"')
+                                                                  .replace('src="nav.js"', 'src="../../../nav.js"').replace('src="tour.js"', 'src="../../../tour.js"')
                                                                   .replace('<script src="cost.js"></script>', '').replace('href="index.html', 'href="../../../index.html')
                                                                   .replace('href="note.html"', 'href="../../../note.html"').replace('href="how.html"', 'href="../../../how.html"'))
             if (pk / "captions.srt").exists():
@@ -126,13 +156,13 @@ def main():
         sp = json.loads((pk / "screenplay.json").read_text())
         gates = c.get("gates", {})
         rv = gates.get("reviewers", {}).get("completed") or []
-        who = "a same-company model, because the outside reviewers were out of quota" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
+        who = "a same-provider model, because the outside reviewers were out of quota" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
         lc = gates.get("local_checker", {})
         gate_txt = (f"{gates.get('provenance_and_code', {}).get('checks', 15)} code checks passed. "
                     f"Local checker: {round(100 * lc.get('supported_share', 0))}% of factual sentences confirmed. Reviewed by {who}.")
         published.append({"module": s["module"], "title": sp.get("title", ""), "run": s["run"], "base": f"runs/{s['run']}/package",
                           "runtime": fmt_t(c.get("runtime_s")), "first_step": fmt_t(c.get("first_step_s")),
-                          "chapters": c.get("chapters"), "gates": gate_txt, "voice": c.get("voice", {}).get("engine", "")})
+                          "chapters": c.get("chapters"), "gates": gate_txt, "voice": {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}.get(c.get("voice", {}).get("engine", ""), c.get("voice", {}).get("engine", ""))})
     (SITE / "samples.json").write_text(json.dumps(published, indent=1))
     prem = [c for s, c in costs if s == "premium" and c > 0]
     summary = {"premium_per_video": round(sum(prem) / len(prem), 2) if prem else 45, "lean_per_video": 1.5,
@@ -141,9 +171,8 @@ def main():
     (SITE / "cost_summary.json").write_text(json.dumps(summary, indent=1))
     note = ROOT / "NOTE.md"
     if note.exists():
-        body = markdown.markdown(note.read_text(), extensions=["tables"])
-        body = body.replace("<!-- COST_SLIDER -->", '<div class="card" id="cost"></div>')
-        (SITE / "note.html").write_text(page("The note", body + '<p><a href="note.pdf">Download the PDF</a></p>'))
+        body = note_html(note.read_text(), web=True)
+        (SITE / "note.html").write_text(page("The note · Article to Video", body + '<p class="muted" style="margin-top:20px"><a href="note.pdf" download>Download the note as a PDF</a></p>'))
     if (ROOT / "reports" / "report_cards.json").exists():
         shutil.copy(ROOT / "reports" / "report_cards.json", SITE / "report_cards.json")
     if (ROOT / "docs" / "note.pdf").exists():

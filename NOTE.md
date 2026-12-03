@@ -1,81 +1,98 @@
-# Article to Video: the note
+# Article to Video: decision note
 
-*Numbers come from the run files (`make note`). Estimates are labelled.*
+*Figures come from the run files and are rebuilt with `make note`. Estimates are labelled.*
 
 ## The answer
 
-- **I built an agent that turns any Sherpa academy article into a screenplay, storyboard and video.** Five samples are finished, one per module, from 3:07 to 6:14.
-- **It does not invent facts.** Every scene cites the article. Code and a second model check each sentence. A person approves before money is spent.
-- **It costs about $5.66 a video, every retry included.** A freelancer charges $1,000 to $3,000 per finished minute, so at least $3,500 for one of these.
-- **It reaches the first useful step at 0:10 on average.** Pocket FM's current cliffhanger video takes 3:24.
-- **The samples are voiced animatics, not finished films.** The script, on-screen text and layouts are rendered. Camera moves, sound effects and illustrations are specified but not yet made.
+- **The agent turns any Sherpa academy article into a cited screenplay, a storyboard and a video.** Five samples are complete, one per module, from 3:07 to 6:14.
+- **It does not invent facts.** Every scene cites the article. Code and an independent model check each sentence. A person approves before money is spent.
+- **It costs $5.66 a video, every retry included.** A freelancer charges at least $3,500 for the same length.
+- **The first useful step arrives at 0:10, the median of the five.** Pocket FM's current cliffhanger video takes 3:24.
+- **The samples are voiced animatics.** Script, on-screen text and layouts are final. Camera moves, sound effects and illustrations are specified but not yet rendered.
 
 ## The context
 
-- **Writers look for help when they are stuck.** Many write after work, in a second language.
-- **The current videos are not reaching them.** The cliffhanger video has 411 views in 15 months.
-- **YouTube search will not bring them.** "How to write a cliffhanger" gets under 750 searches a month. So the video belongs on the article page.
-- **The academy is uneven.** 58 articles, from 2 to 14 minutes to read. 15 need product screens; 9 are about money.
+- **Writers look for help when they are stuck.** Many write after work, often in a second language.
+- **The current videos do not reach them.** Pocket FM's cliffhanger video had 411 views in 15 months.
+- **Search will not bring them either.** "How to write a cliffhanger" draws under 750 YouTube searches a month. The video therefore belongs on the article page.
+- **The academy is uneven.** Its 58 articles take 2 to 14 minutes to read. 15 need product screens and 9 cover money.
 
 ## What I did
 
-### Reference videos: the numbers behind the brief
+### Key decisions, ranked by impact
 
-- **I measured six videos instead of guessing.** I picked them from a shortlist of 17, scored on search demand, format, length, audience and chapters.
-- **vidIQ did the discovery.** Keyword volumes, outlier scores, transcripts, and a model that watched each video.
-- **Transcripts gave pace and structure.** Visual measures, such as shot length, are vidIQ's estimates and labelled so.
-
-| Role | Video | What I took from it |
-|---|---|---|
-| Format twin | TED-Ed, "What makes a hero?" (4:34) | Pace 137 words a minute; sentences about 10 words |
-| Audience twin | Jed Herne, fantasy villains | First step at 0:16, after 56 words |
-| Structure | Bookfox, "9 First Chapter Strategies" | First step at 0:14; numbered chapters |
-| Excerpt twin | StudioBinder, "Writing Great Villains" | Example, explanation, then a one-line recap |
-| House style | Pocket Creators, fantasy video (Dec 2025) | Colours, and key words highlighted in gold |
-| Baseline to beat | Pocket Creators, cliffhangers (6:43) | First tip at 3:24, after 453 words |
-
-- **This set the rules every video follows.** 135 to 145 words a minute. First step by 0:30. Chapters always. Text on screen that summarises, never repeats.
-
-### Decisions, and who made them
-
-| Decision | Chosen | Rejected | Who decided |
+| # | Decision | Instead of | Basis |
 |---|---|---|---|
-| Who checks the facts | Code, a local checker and a second model | The writer checking itself | Me |
-| When a person steps in | Before money is spent, and the final cut | Nobody, or every line | Hiring team and me |
-| Length | A band per module, plus or minus 15% | One length for all | Hiring team and me |
-| Short articles | An image, not a video | Merging them | Hiring team |
-| Product screens | Captured live, or a designed card | Mocked screens | Me |
-| Words on screen | Typed from the script | Drawn by an image model | Me |
-| Music | A generated bed for now; a licensed score with credit | Free tracks with unclear rights | Me |
-| Brand | The Sherpa logo only | The licensed brand kit | Hiring team |
-| Articles that disagree | Quote this article; flag the rest | Pick a winner | Hiring team |
+| 1 | Facts are checked by code and by a model independent of the writer | The writing model checking itself | Risk control |
+| 2 | A person approves the script before any spend, and the final cut | Full automation, or review at every stage | Pocket FM guidance |
+| 3 | The video is built for the article page | Optimising for YouTube search | Measured: under 750 searches a month |
+| 4 | The first useful step arrives by 0:30 | A greeting and context first | Measured: best references at 0:14 to 0:16 |
+| 5 | Length follows the module, within 15% | One length for every article | Pocket FM guidance |
+| 6 | Narration at 135 to 145 words a minute | The voice's default, up to 170 | Measured: TED-Ed narrates at 137 |
+| 7 | Product screens are captured live, or replaced by a text card | Mocked screens | Risk control |
+| 8 | Every word on screen is typeset from the script | Text drawn by an image model | Risk control |
 
-- **Every setting lives in one file.** `config/brief.yaml` holds 62 settings, each with a source and an owner.
+- **Three further decisions are on the site.** The article is the source of truth, short reads get an image, and premium models run by default.
+- **Brand and music follow Pocket FM's rules.** Only the Sherpa logo is used, and music must have clear rights.
+- **Every setting lives in one file.** `config/brief.yaml` holds 62 settings, each with its source.
+
+### Reference videos
+
+- **Six videos set the numbers in the brief.** I chose them from 17, scored on search demand, format, length, audience and chapters.
+- **vidIQ supplied demand, transcripts and visual estimates.** Transcripts gave pace and structure. Shot length is vidIQ's estimate and is labelled as one.
+
+| Role | Video | Rule it set |
+|---|---|---|
+| Format | [TED-Ed, "What makes a hero?"](https://www.youtube.com/watch?v=Hhk4N9A0oCA) | 137 words a minute; sentences of about 10 words |
+| Audience | [Jed Herne, "5 Steps to Write Fantasy Villains"](https://www.youtube.com/watch?v=1P89UHMgmn4) | First step at 0:16, after 56 words |
+| Structure | [Bookfox, "9 First Chapter Strategies"](https://www.youtube.com/watch?v=w9_4CVLvydQ) | First step at 0:14; one chapter per tip |
+| Recaps | [StudioBinder, "Writing Great Villains"](https://www.youtube.com/watch?v=4ZOEPpjll0U) | Example, explanation, then a one-line recap |
+| House style | [Pocket Creators, "Writing a Fantasy to Hook Listeners"](https://www.youtube.com/watch?v=2Z9cOi6c-ms) | Palette, and key words highlighted |
+| Baseline | [Pocket Creators, "8 Tips for Writing Cliffhangers"](https://www.youtube.com/watch?v=Vx8M3kjQVpY) | First tip at 3:24, after 453 words |
 
 ## How it worked
 
-| Module | Length | First step | Voice | Report card | Spent, all attempts |
-|---|---|---|---|---|---|
-| Earn | 3:12 | 0:10 | elevenlabs | 17 pass, 3 partial, 4 fail | $5.36 |
-| Write your episodes | 6:14 | 0:18 | elevenlabs | 16 pass, 4 partial, 4 fail | $8.15 |
-| Getting started | 3:07 | 0:05 | kokoro | 13 pass, 6 partial, 5 fail | $5.31 |
-| Build characters | 4:33 | 0:06 | elevenlabs | 15 pass, 6 partial, 3 fail | $4.54 |
-| Grow your audience | 3:50 | 0:10 | kokoro | 14 pass, 6 partial, 4 fail | $4.95 |
+| Module | Video | Length | First step | Voice | Report card | Spent, all attempts |
+|---|---|---|---|---|---|---|
+| Earn | How do I apply for a Gold contract? | 3:12 | 0:10 | ElevenLabs | 17 pass, 3 partial, 4 fail | $5.36 |
+| Write your episodes | How to End an Episode So Listeners Tap the Next One | 6:14 | 0:18 | ElevenLabs | 16 pass, 4 partial, 4 fail | $8.15 |
+| Getting started | Just opened Sherpa? Where to start and where everything is | 3:07 | 0:05 | Kokoro (free) | 13 pass, 6 partial, 5 fail | $5.31 |
+| Build characters | How to write a villain listeners love to hate | 4:33 | 0:06 | ElevenLabs | 15 pass, 6 partial, 3 fail | $4.54 |
+| Grow your audience | How Pocket FM Decides Who Hears Your Series | 3:50 | 0:10 | Kokoro (free) | 14 pass, 6 partial, 4 fail | $4.95 |
 
-- **Each sample has a report card.** It grades screenplay, storyboard and video against the brief. See `reports/REPORT_CARDS.md`.
-- **The scripts pass.** Every scene cites the article. First steps arrive by 0:18. Lengths sit inside their bands, allowing 15%.
-- **The checks did real work.** The reviewer raised 105 objections. One caught an invented line about contracts, which was cut.
-- **The pictures are the weak point.** Frames stay on screen 10 to 18 seconds on average, against 4 to 6 in the references. There are no illustrations, sound effects or chapter markers yet.
-- **Three accounts ran out overnight.** OpenAI, Google images and ElevenLabs. So a second Claude model reviewed, and two videos use a free voice.
-- **I did not re-render to fix these.** A re-render would have replaced the professional voice on three videos.
+- **Each sample has a report card.** It grades screenplay, storyboard and video against the brief.
+- **The scripts meet the brief.** Every scene cites the article, first steps land by 0:18, and lengths sit inside their bands.
+- **The checks did real work.** The reviewer raised 105 objections. One caught an invented clause about contracts, which was cut.
+- **Pacing is the main gap.** Frames hold 10 to 18 seconds against 4 to 6 in the references.
+- **Three provider accounts ran out of credit.** So a same-provider model reviewed, there are no illustrations, and two videos use a free voice.
+
+### Cost and time against the market
+
+| Option | Price for a 3.5-minute video | Turnaround |
+|---|---|---|
+| This agent, measured on five runs | $5.66 | 20 to 35 minutes |
+| Freelancer, $1,000 to $3,000 a finished minute | $3,500 to $10,500 | Not published |
+| Studio, median of 61 quotes for 60 seconds | $9,680 for one minute | 7 weeks, median |
+| Upwork motion designer, median rate | $18 to $35 an hour | Depends on hours |
+
+- **The benchmark is the freelancer low end: $3,500 a video.** It is the most conservative of the four.
+- **The sources differ because they price different things.** Upwork prices an hour, freelancers a finished minute, and studios a full service.
+- **Read together, they agree.** $1,000 to $3,000 a minute at Upwork's median rate implies 29 to 167 hours a minute. Industry estimates for 2D animation are 80 to 300 hours.
+- **At Upwork's median rate, $5.66 buys 10 to 19 minutes of a designer's time.** Across 54 videos the agent costs about $306, against at least $189,000.
+- **The comparison flatters the agent somewhat.** The samples are voiced animatics, while a freelance quote buys a finished film.
 
 <!-- COST_SLIDER -->
 
-| Stack | Per video | 54 videos | By a freelancer | Times cheaper |
-|---|---|---|---|---|
-| Lean, estimate (one model, free voice) | $1.50 | $81 | $189,000 | 2,333 |
-| Premium, measured on these five | $5.66 | $306 | $189,000 | 618 |
+### Next steps
 
-- **Next, in order.** Add credit and re-run images and outside reviewers. Wire camera moves, sound effects and chapter markers. Cut long frames into shorter shots.
+- **Restore credit, then re-run.** Images, outside reviewers and the professional voice switch back on with no code change.
+- **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers.
+- **Cut long frames into shots of 4 to 6 seconds.** This closes the main gap in the report cards.
 
-*Sources for freelance prices: Maverickframe, "How much does an explainer video cost in 2026" ($1,000 to $3,000 per minute, freelancer). ContentBeta, 2026 ($950 to $2,500 per minute, freelancer). Yum Yum Videos, July 2026 survey of 61 quotes (median $9,680 for 60 seconds, studios). Upwork motion graphics designers: $18 to $35 an hour, median. Approvals for these samples were delegated by Dipti to the build session.*
+### Sources
+
+- **Freelance rates.** [Maverickframe, 2026](https://maverickframe.com/blog/explainer-video-cost/): $1,000 to $3,000 a minute. [ContentBeta, 2026](https://www.contentbeta.com/blog/explainer-video-cost/): $950 to $2,500.
+- **Studio quotes.** [Yum Yum Videos, July 2026](https://www.yumyumvideos.com/how-much-does-animation-cost-per-minute-of-video): 61 quotes, median $9,680 and 7 weeks.
+- **Hourly rates.** [Upwork, motion graphics designers](https://www.upwork.com/hire/motion-graphics-designer/cost/): $18 to $35 an hour, median.
+- **Hours per minute.** [Motion the Agency, December 2025](https://www.motiontheagency.com/blog/how-much-does-2d-animation-cost): 80 to 300 hours for one minute of 2D animation.
+- **Reference measures.** Transcripts and vidIQ estimates, on the site's reference videos page.

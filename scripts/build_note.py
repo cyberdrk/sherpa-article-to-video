@@ -1,4 +1,4 @@
-"""Fill NOTE.md from the run files, then check it against Balaji's writing rules. Fails if a rule is broken."""
+"""Fill NOTE.md from the run files, then check it against the writing rules. Fails if a rule is broken."""
 import json, re, statistics, sys
 from pathlib import Path
 import yaml
@@ -43,11 +43,15 @@ cpv = round(statistics.mean(costs), 2) if costs else 45
 RC = {}
 if (ROOT / "reports" / "report_cards.json").exists():
     RC = {c["run"]: c["tally"] for c in json.loads((ROOT / "reports" / "report_cards.json").read_text())}
-rows = ["| Module | Length | First step | Voice | Report card | Spent, all attempts |", "|---|---|---|---|---|---|"]
+VOICE = {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}
+rows = ["| Module | Video | Length | First step | Voice | Report card | Spent, all attempts |", "|---|---|---|---|---|---|---|"]
 for c in cards:
     t = RC.get(c.get("run"), {})
     rc = f"{t.get('Pass', 0)} pass, {t.get('Partial', 0)} partial, {t.get('Fail', 0)} fail" if t else "n/a"
-    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('voice', {}).get('engine', '')} | {rc} | ${c['spent']:.2f} |")
+    eng = c.get('voice', {}).get('engine', '')
+    sp = ROOT / "runs" / c.get("run", "-") / "package" / "screenplay.json"
+    title = json.loads(sp.read_text()).get("title", "") if sp.exists() else ""
+    rows.append(f"| {c['module']} | {title} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {VOICE.get(eng, eng)} | {rc} | ${c['spent']:.2f} |")
 said = " ".join(e["say"] for e in events if e["type"] in ("check_fail", "rewind", "decision"))
 found = []
 if "word for word" in said: found.append("It caught quotes that were not word for word in the article.")
@@ -63,6 +67,7 @@ fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": g
         "COST_PER_VIDEO": f"{cpv:.2f}", "COST_TOTAL": f"{sum(costs):.2f}", "MULTIPLE": round(1500 / cpv) if cpv else "n/a",
         "N_SETTINGS": n_settings, "N_CODE_GATES": 15, "RESULTS_TABLE": "\n".join(rows),
         "CATCH_1": catch[0], "CATCH_2": catch[1], "REVIEW_OBJECTIONS": rev_obj,
+        "UPWORK_MIN_LO": round(cpv / 35 * 60), "UPWORK_MIN_HI": round(cpv / 18 * 60), "COST_54": f"{cpv * 54:,.0f}",
         "COST_ROWS": "\n".join([f"| Lean, estimate (one model, free voice) | $1.50 | $81 | $189,000 | 2,333 |",
                                 f"| Premium, measured on these five | ${cpv:.2f} | ${cpv * 54:,.0f} | $189,000 | {round(3500 / cpv):,} |"])}
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()

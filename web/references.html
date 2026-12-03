@@ -4,30 +4,32 @@
 .sec{margin-top:44px}.sub{color:var(--muted);max-width:780px;margin:0 0 14px}
 table.t{width:100%;border-collapse:collapse;font-size:14.5px}table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
 table.t th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.role{font:600 11px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+.role{font:600 11px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+table.t td a{font-weight:600}.br span a{color:inherit}.yt{font:600 11px var(--mono);color:var(--muted);margin-left:4px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 .chart h3{margin:0 0 4px;font-size:17px}.chart p{margin:0 0 12px;color:var(--muted);font-size:13px}
 .br{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:13.5px}
 .br .tr{background:var(--panel2);border-radius:5px;height:14px;overflow:hidden}.br .tr i{display:block;height:100%;background:var(--blue)}
-.br.ours .tr i{background:var(--gold)}.br.base .tr i{background:var(--red)}.br b{font-family:var(--mono);text-align:right;font-weight:600}
+.br.ours .tr i{background:var(--accent-fill)}.br.base .tr i{background:var(--red)}.br b{font-family:var(--mono);text-align:right;font-weight:600}
 .tag{display:inline-block;font:600 10.5px var(--mono);padding:2px 7px;border-radius:999px;background:var(--panel2);color:var(--muted);margin-left:6px}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.steps .card{position:relative;padding-top:34px}.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:10px;left:14px;font:700 15px var(--mono);color:var(--gold)}
+.steps .card{position:relative;padding-top:34px}.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:10px;left:14px;font:700 15px var(--mono);color:var(--accent)}
 .steps h3{margin:0 0 6px;font-size:16px}.steps p{margin:0;font-size:14px;color:var(--muted)}
 </style></head><body>
-<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>
-<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html" style="color:var(--ink)">References</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
+<header><div class="logo"><a href="index.html">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>
+<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
 <main>
-<h1>Reference videos: the numbers behind the brief</h1>
-<p class="lede">I did not guess how a good explainer should sound. I measured six videos, and their numbers became rules every video follows.</p>
+<p class="kicker">Reference videos</p>
+<h1>The numbers behind the brief</h1>
+<p class="lede">Six reference videos, chosen and measured with vidIQ, set the rules every video follows.</p>
 <ul>
 <li><b>Pace: 135 to 145 words a minute.</b> TED-Ed speaks at 137. Pocket FM's own video at 132.</li>
 <li><b>First useful step by 0:30.</b> The best writing teachers get there in 14 to 16 seconds. Pocket FM's video takes 3:24.</li>
 <li><b>Chapters always, with a one-line recap.</b> Taken from StudioBinder's structure.</li>
-<li><b>Text on screen summarises, never repeats.</b> All four videos measured for this do it.</li>
+<li><b>Text on screen summarises, never repeats.</b> All four videos measured for this do so.</li>
 </ul>
 
-<section class="sec" id="how"><h2>How I chose them</h2>
+<section class="sec" id="how"><h2 data-nav="Method">How I chose them</h2>
 <div class="steps">
 <div class="card"><h3>Start from demand</h3><p>vidIQ keyword research showed what writers search for. Broad searches are large; craft searches are small.</p></div>
 <div class="card"><h3>Shortlist 17 videos</h3><p>Scored on search demand, format, length, audience and chapters.</p></div>
@@ -35,45 +37,46 @@ table.t th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spa
 <div class="card"><h3>Measure, then label</h3><p>Transcripts give pace and structure. Shot length and on-screen text are vidIQ's model estimates, labelled as such.</p></div>
 </div></section>
 
-<section class="sec" id="picks"><h2>The six picks</h2>
+<section class="sec" id="picks"><h2 data-nav="The six picks">The six picks</h2>
+<p class="sub">Each title opens the video on YouTube.</p>
 <table class="t"><tr><th>Role</th><th>Video</th><th>Why this one</th><th>What I took</th><th>What I did not copy</th></tr>
-<tr><td class="role">Format twin</td><td>TED-Ed, "What makes a hero?" (4:34)</td><td>Faceless, narrated, about story craft</td><td>137 words a minute; sentences about 10 words</td><td>Hand-drawn animation, which this build cannot make</td></tr>
-<tr><td class="role">Audience twin</td><td>Jed Herne, fantasy villains</td><td>Teaches genre writers a numbered method</td><td>First step at 0:16, after 56 words</td><td>The talking head</td></tr>
-<tr><td class="role">Structure</td><td>Bookfox, "9 First Chapter Strategies"</td><td>A numbered list that YouTube serves writers today</td><td>First step at 0:14; one chapter per tip</td><td>The 26-second course pitch mid-video</td></tr>
-<tr><td class="role">Excerpt model</td><td>StudioBinder, "Writing Great Villains"</td><td>Shows an example, explains it, then recaps</td><td>A one-line recap at the end of each chapter</td><td>"Like and subscribe" endings</td></tr>
-<tr><td class="role">House style</td><td>Pocket Creators, fantasy video (Dec 2025)</td><td>Pocket FM's own visual language</td><td>Deep reds, purples and blues; key words in gold</td><td>Nothing; it is the style to match</td></tr>
-<tr><td class="role">Baseline to beat</td><td>Pocket Creators, cliffhangers (6:43)</td><td>The current video on the same topic</td><td>What to avoid: a greeting, money talk, and 453 words before the first tip</td><td>Everything else</td></tr>
+<tr><td class="role">Format twin</td><td><a href="https://www.youtube.com/watch?v=Hhk4N9A0oCA" target="_blank" rel="noopener">TED-Ed, "What makes a hero?"</a> <span class="yt">4:34</span></td><td>Faceless, narrated, about story craft</td><td>137 words a minute; sentences about 10 words</td><td>Hand-drawn animation, which this build cannot make</td></tr>
+<tr><td class="role">Audience twin</td><td><a href="https://www.youtube.com/watch?v=1P89UHMgmn4" target="_blank" rel="noopener">Jed Herne, "5 Steps to Write Insanely Good Fantasy Villains"</a> <span class="yt">13:19</span></td><td>Teaches genre writers a numbered method</td><td>First step at 0:16, after 56 words</td><td>The talking head</td></tr>
+<tr><td class="role">Structure</td><td><a href="https://www.youtube.com/watch?v=w9_4CVLvydQ" target="_blank" rel="noopener">Bookfox, "9 First Chapter Strategies"</a> <span class="yt">9:07</span></td><td>A numbered list that YouTube serves writers today</td><td>First step at 0:14; one chapter per tip</td><td>The 26-second course pitch mid-video</td></tr>
+<tr><td class="role">Excerpt model</td><td><a href="https://www.youtube.com/watch?v=4ZOEPpjll0U" target="_blank" rel="noopener">StudioBinder, "Writing Great Villains"</a> <span class="yt">16:48</span></td><td>Shows an example, explains it, then recaps</td><td>A one-line recap at the end of each chapter</td><td>"Like and subscribe" endings</td></tr>
+<tr><td class="role">House style</td><td><a href="https://www.youtube.com/watch?v=2Z9cOi6c-ms" target="_blank" rel="noopener">Pocket Creators, "Writing a Fantasy to Hook Listeners"</a> <span class="yt">3:24, Dec 2025</span></td><td>Pocket FM's own visual language</td><td>Deep reds, purples and blues; key words highlighted</td><td>Nothing; it is the style to match</td></tr>
+<tr><td class="role">Baseline to beat</td><td><a href="https://www.youtube.com/watch?v=Vx8M3kjQVpY" target="_blank" rel="noopener">Pocket Creators, "8 Tips for Writing Cliffhangers"</a> <span class="yt">6:43</span></td><td>The current video on the same topic</td><td>What to avoid: a greeting, money talk, and 453 words before the first tip</td><td>Everything else</td></tr>
 </table>
-<p class="muted" style="font-size:13px">Rejected: a popular character-art channel, because its audience is young artists, not genre writers.</p></section>
+<p class="muted" style="font-size:13px">Rejected: a popular character-art channel (DeeTheDot), because its audience is young artists, not genre-fiction writers.</p></section>
 
-<section class="sec" id="numbers"><h2>What the numbers show</h2>
-<p class="sub">Blue bars are references. Red is Pocket FM's current video. Gold is the five samples from this build.</p>
+<section class="sec" id="numbers"><h2 data-nav="How the samples compare">What the numbers show</h2>
+<p class="sub">Blue bars are references. Orange is Pocket FM's current video. Pink is the five samples from this build.</p>
 <div class="charts">
 <div class="card chart"><h3>Time to the first useful step</h3><p>Seconds. Lower is better. Measured from transcripts.</p>
 <div class="br ours"><span>This build (average)</span><span class="tr"><i style="width:5%"></i></span><b>0:10</b></div>
-<div class="br"><span>Bookfox</span><span class="tr"><i style="width:7%"></i></span><b>0:14</b></div>
-<div class="br"><span>Jed Herne</span><span class="tr"><i style="width:8%"></i></span><b>0:16</b></div>
-<div class="br"><span>StudioBinder</span><span class="tr"><i style="width:49%"></i></span><b>1:41</b></div>
-<div class="br base"><span>Pocket FM today</span><span class="tr"><i style="width:100%"></i></span><b>3:24</b></div></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=w9_4CVLvydQ" target="_blank" rel="noopener">Bookfox</a></span><span class="tr"><i style="width:7%"></i></span><b>0:14</b></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=1P89UHMgmn4" target="_blank" rel="noopener">Jed Herne</a></span><span class="tr"><i style="width:8%"></i></span><b>0:16</b></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=4ZOEPpjll0U" target="_blank" rel="noopener">StudioBinder</a></span><span class="tr"><i style="width:49%"></i></span><b>1:41</b></div>
+<div class="br base"><span><a href="https://www.youtube.com/watch?v=Vx8M3kjQVpY" target="_blank" rel="noopener">Pocket FM today</a></span><span class="tr"><i style="width:100%"></i></span><b>3:24</b></div></div>
 <div class="card chart"><h3>Words a minute</h3><p>Target 135 to 145. Measured from transcripts; StudioBinder is an estimate.</p>
-<div class="br base"><span>Pocket FM today</span><span class="tr"><i style="width:59%"></i></span><b>132</b></div>
-<div class="br"><span>TED-Ed</span><span class="tr"><i style="width:61%"></i></span><b>137</b></div>
+<div class="br base"><span><a href="https://www.youtube.com/watch?v=Vx8M3kjQVpY" target="_blank" rel="noopener">Pocket FM today</a></span><span class="tr"><i style="width:59%"></i></span><b>132</b></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=Hhk4N9A0oCA" target="_blank" rel="noopener">TED-Ed</a></span><span class="tr"><i style="width:61%"></i></span><b>137</b></div>
 <div class="br ours"><span>This build (range)</span><span class="tr"><i style="width:65%"></i></span><b>129–154</b></div>
-<div class="br"><span>StudioBinder</span><span class="tr"><i style="width:74%"></i></span><b>~165</b></div>
-<div class="br"><span>Bookfox (talking head)</span><span class="tr"><i style="width:100%"></i></span><b>224</b></div></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=4ZOEPpjll0U" target="_blank" rel="noopener">StudioBinder</a></span><span class="tr"><i style="width:74%"></i></span><b>~165</b></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=w9_4CVLvydQ" target="_blank" rel="noopener">Bookfox</a> (talking head)</span><span class="tr"><i style="width:100%"></i></span><b>224</b></div></div>
 <div class="card chart"><h3>Average time on one shot</h3><p>Seconds. Target 4 to 6. vidIQ estimates for references.</p>
-<div class="br"><span>StudioBinder</span><span class="tr"><i style="width:20%"></i></span><b>~3.5</b></div>
-<div class="br"><span>Pocket fantasy (Dec 2025)</span><span class="tr"><i style="width:20%"></i></span><b>~3.5</b></div>
-<div class="br base"><span>Pocket FM cliffhangers</span><span class="tr"><i style="width:31%"></i></span><b>~5.5</b></div>
-<div class="br"><span>TED-Ed</span><span class="tr"><i style="width:49%"></i></span><b>~8.6</b></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=4ZOEPpjll0U" target="_blank" rel="noopener">StudioBinder</a></span><span class="tr"><i style="width:20%"></i></span><b>~3.5</b></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=2Z9cOi6c-ms" target="_blank" rel="noopener">Pocket fantasy</a> (Dec 2025)</span><span class="tr"><i style="width:20%"></i></span><b>~3.5</b></div>
+<div class="br base"><span><a href="https://www.youtube.com/watch?v=Vx8M3kjQVpY" target="_blank" rel="noopener">Pocket FM cliffhangers</a></span><span class="tr"><i style="width:31%"></i></span><b>~5.5</b></div>
+<div class="br"><span><a href="https://www.youtube.com/watch?v=Hhk4N9A0oCA" target="_blank" rel="noopener">TED-Ed</a></span><span class="tr"><i style="width:49%"></i></span><b>~8.6</b></div>
 <div class="br ours"><span>This build (range)</span><span class="tr"><i style="width:100%"></i></span><b>10–18</b></div>
 <p style="margin-top:10px">This is where the build falls short. Each frame is one scene, with no cuts inside it.</p></div>
 </div></section>
 
-<section class="sec" id="vidiq"><h2>How I used vidIQ</h2>
+<section class="sec" id="vidiq"><h2 data-nav="How vidIQ was used">How I used vidIQ</h2>
 <table class="t"><tr><th>vidIQ tool</th><th>What it gave</th><th>What it changed</th></tr>
 <tr><td>Keyword research</td><td>"How to write a cliffhanger": under 750 searches a month. "Writing tips": about 231,000.</td><td>The video belongs on the article page, not in YouTube search. YouTube titles lead with the broad phrase.</td></tr>
-<tr><td>Outlier score</td><td>Pocket Creators' best video reaches about 1,300 views. The cliffhanger video has 411.</td><td>YouTube is not where writers watch these today.</td></tr>
+<tr><td>Outlier score and video stats</td><td>The cliffhanger video had 411 views in 15 months. Its outlier score was 2.59, so even that is above the channel's norm.</td><td>YouTube is not where writers watch these today.</td></tr>
 <tr><td>Transcripts</td><td>Pace, words before the first step, chapters, recaps, mid-video pitches.</td><td>The pace, first-step and recap rules.</td></tr>
 <tr><td>Video watch (model estimate)</td><td>Shot counts, share of time with text on screen, music, sound effects, openings and endings.</td><td>Shot length 4 to 6 seconds. Text on screen 60 to 80% of the time. Music under the voice throughout.</td></tr>
 </table>
@@ -83,11 +86,11 @@ table.t th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spa
 <li><b>References are a library, not a live search.</b> They are chosen once and refreshed monthly. A YouTube outage cannot break a run.</li>
 </ul></section>
 
-<section class="sec" id="search"><h2>Search demand, from vidIQ</h2>
+<section class="sec" id="search"><h2 data-nav="Search demand">Search demand, from vidIQ</h2>
 <table class="t"><tr><th>Search</th><th>Monthly YouTube searches</th></tr>
 <tr><td>how to write a cliffhanger</td><td>under 750</td></tr><tr><td>how to write a villain</td><td>about 15,600</td></tr>
 <tr><td>character development</td><td>about 59,000</td></tr><tr><td>writing advice</td><td>about 69,000</td></tr>
 <tr><td>writing tips</td><td>about 231,000</td></tr><tr><td>storytelling techniques</td><td>about 235,000</td></tr></table></section>
 </main>
-<script src="config.js"></script><script src="theme.js"></script><script src="tour.js"></script>
+<script src="config.js"></script><script src="theme.js"></script><script src="nav.js"></script><script src="tour.js"></script>
 </body></html>

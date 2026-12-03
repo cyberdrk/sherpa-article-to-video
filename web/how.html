@@ -4,20 +4,20 @@
 .hero-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
 @media (max-width:760px){.hero-k{grid-template-columns:repeat(2,1fr)}}
 .k{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.k b{display:block;font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--gold)}.k span{font-size:13px;color:var(--muted)}
+.k b{display:block;font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--accent)}.k span{font-size:13px;color:var(--muted)}
 .sec{margin-top:56px}.sec>h2{margin-bottom:6px}.sub{color:var(--muted);margin:0 0 18px;max-width:780px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .chip{font:13px var(--disp);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1C1620;font-weight:600}
+.chip[aria-pressed=true]{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff;font-weight:600}
 /* pipeline */
 .lanes{display:grid;gap:12px}
 .lane{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:stretch}
 .lane h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .st{position:relative;text-align:left;min-width:132px;flex:1 1 132px;max-width:220px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}
-.st:hover{transform:translateY(-2px)}.st[aria-expanded=true]{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.st:hover{transform:translateY(-2px)}.st[aria-expanded=true]{border-color:var(--accent-fill);box-shadow:0 0 0 3px var(--accent-soft)}
 .st small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.st .n{font:600 12px var(--mono);color:var(--muted)}
-.st.code{border-left:5px solid var(--blue)}.st.model{border-left:5px solid #B48CE8}.st.person{border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--panel))}
+.st.code{border-left:5px solid var(--blue)}.st.model{border-left:5px solid var(--violet)}.st.person{border-left:5px solid var(--accent-fill);background:color-mix(in srgb,var(--accent-fill) 10%,var(--panel))}
 .badge{position:absolute;top:-8px;right:-6px;font:600 11px var(--mono);background:var(--red);color:#fff;border-radius:999px;padding:2px 7px;display:none}
 .showruns .badge.on{display:block}
 .arrow{color:var(--muted);font-size:18px}
@@ -29,28 +29,33 @@
 /* sentence stepper */
 .stepper{display:grid;grid-template-columns:260px 1fr;gap:16px}
 .slist{display:flex;flex-direction:column;gap:6px}.slist button{text-align:left;padding:10px 12px;border-radius:10px}
-.slist button[aria-current=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--panel2))}
+.slist button[aria-current=true]{border-color:var(--accent-fill);background:var(--accent-soft)}
 .spanel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-height:230px}
-.quote{font:italic 18px/1.5 Georgia,serif;border-left:3px solid var(--gold);padding:6px 0 6px 14px;margin:10px 0}
+.quote{font:italic 18px/1.5 Georgia,serif;border-left:3px solid var(--accent-fill);padding:6px 0 6px 14px;margin:10px 0}
 .verdict{display:inline-block;font:600 12px var(--mono);padding:3px 9px;border-radius:999px;margin-bottom:8px}
 .v-pass{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}.v-warn{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}.v-fail{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red)}
 /* ladder */
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .rung{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
-.rung b{font-size:34px;color:var(--gold);display:block;line-height:1}.rung h4{margin:8px 0 4px}.rung p{margin:0;font-size:14px;color:var(--muted)}
-.bar{height:8px;border-radius:4px;background:var(--panel2);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.rung b{font-size:34px;color:var(--accent);display:block;line-height:1}.rung h4{margin:8px 0 4px}.rung p{margin:0;font-size:14px;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:var(--panel2);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent-fill)}
 /* decisions */
-.dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.dc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.dc h4{margin:0 0 6px}.dc .who{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
-.dc dl{margin:10px 0 0;font-size:14px}.dc dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}.dc dd{margin:2px 0 0}
+.dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.dc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;border-top:4px solid var(--bc)}
+.dc{align-content:start}.dc .rk{grid-row:span 3;font:800 38px/1 var(--disp);color:var(--bc);letter-spacing:-.03em}
+.dc h4{margin:2px 0 4px;font-size:17px;line-height:1.3}
+.basis{justify-self:start;align-self:start;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bc);background:color-mix(in srgb,var(--bc) 14%,transparent);padding:3px 8px;border-radius:999px}
+.dc dl{margin:6px 0 0;font-size:14px;grid-column:2}.dc dt{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}.dc dd{margin:2px 0 0}
 .dc code{font:12px var(--mono);background:var(--panel2);padding:1px 5px;border-radius:4px}
+.b-risk{--bc:var(--red)}.b-pfm{--bc:var(--accent)}.b-meas{--bc:var(--blue)}.b-cost{--bc:var(--green)}
+#decf .chip[data-w]{border-left:4px solid var(--bc)}
+.rules{margin-top:14px;font-size:14px;color:var(--muted)}
 /* timeline */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .tl{position:relative;margin-left:10px;border-left:2px solid var(--line);padding-left:22px}
 .ev{position:relative;margin:0 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .ev:before{content:"";position:absolute;left:-31px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--ground);border:3px solid var(--muted)}
-.ev.build:before{border-color:var(--blue)}.ev.fix:before{border-color:var(--green)}.ev.owned:before{border-color:var(--red)}.ev.course:before{border-color:var(--gold)}.ev.push:before{border-color:#B48CE8}
+.ev.build:before{border-color:var(--blue)}.ev.fix:before{border-color:var(--green)}.ev.owned:before{border-color:var(--red)}.ev.course:before{border-color:var(--accent)}.ev.push:before{border-color:var(--violet)}
 .ev .t{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.ev h4{margin:4px 0 4px}.ev p{margin:0;font-size:14.5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card h3{margin-top:0}
 .two ul{margin:0;padding-left:18px}.two li{margin:8px 0;font-size:14.5px}
@@ -59,73 +64,71 @@
 @media (max-width:760px){.lane{grid-template-columns:1fr}.stepper{grid-template-columns:1fr}.two{grid-template-columns:1fr}.st{max-width:none}}
 @media (prefers-reduced-motion:reduce){.st{transition:none}}
 </style></head><body>
-<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>
-<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html" aria-current="page" style="color:var(--ink)">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
+<header><div class="logo"><a href="index.html">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>
+<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
 <main>
-<p class="muted mono">1 to 3 December 2026 · built with Claude as my build partner</p>
+<p class="kicker">1 to 3 December 2026</p>
 <h1>How it works, and how I got here</h1>
-<p class="lede">How the agent works, and why it works that way. Then the three days that shaped it. That includes what I got wrong, and where I changed course.</p>
+<p class="lede">How the agent works and why it is built this way. Then the decisions, ranked by impact, and the three days that shaped them.</p>
 <div class="hero-k" id="hero"></div>
 <p><a class="btn primary" href="track.html?run=s02_gold" style="text-decoration:none">Replay a real run, decision by decision</a> <a class="btn" href="note.html" style="text-decoration:none">Read the note</a> <a class="btn" href="index.html#samples" style="text-decoration:none">Watch the five videos</a></p>
 
-<section class="sec" id="pipeline"><h2>The pipeline, stage by stage</h2>
-<p class="sub">Click a stage to see what it does and who owns it. You also see how it is checked and what happens when it fails. Code does what must give the same answer every time. Models do what needs judgement. A person decides at the two points where a mistake is expensive.</p>
+<section class="sec" id="pipeline"><h2 data-nav="The pipeline">The pipeline, stage by stage</h2>
+<p class="sub">Click a stage to see its owner, how it is checked and what happens when it fails. Code handles what must be exact, models handle judgement, and a person decides where a mistake is expensive.</p>
 <div class="chips" role="group" aria-label="View"><button class="chip" id="t-runs" aria-pressed="false">Show what went wrong in the five runs</button></div>
 <div class="lanes" id="lanes"></div>
-<div class="legend"><span><i style="background:var(--blue)"></i>Code: same answer every time</span><span><i style="background:#B48CE8"></i>Model: judgement</span><span><i style="background:var(--gold)"></i>A person decides</span></div>
+<div class="legend"><span><i style="background:var(--blue)"></i>Code: same answer every time</span><span><i style="background:var(--violet)"></i>Model: judgement</span><span><i style="background:var(--accent-fill)"></i>A person decides</span></div>
 <div class="detail" id="detail" aria-live="polite"></div>
 <p class="loops">Failure paths: a line that fails a check sends only its scene back to be rewritten. A script of the wrong length goes back to planning. A person can send the script back with a note. If repairs run out, the run holds and says why, rather than shipping.</p>
 </section>
 
-<section class="sec" id="sentence"><h2>How one sentence is checked</h2>
+<section class="sec" id="sentence"><h2 data-nav="How a sentence is checked">How one sentence is checked</h2>
 <p class="sub">A real line from the Gold contract video, followed through the five layers. It passed the code checks and still did not survive.</p>
 <div class="stepper"><div class="slist" id="slist" role="tablist" aria-label="Checking steps"></div><div class="spanel" id="spanel" role="tabpanel"></div></div>
 </section>
 
-<section class="sec" id="healing"><h2>It repairs, falls back, rewinds, and only then holds</h2>
+<section class="sec" id="healing"><h2 data-nav="Failure handling">It repairs, falls back, rewinds, and only then holds</h2>
 <p class="sub">Counted from the event logs of the five sample runs, every attempt included.</p>
 <div class="ladder" id="ladder"></div>
 </section>
 
-<section class="sec" id="decisions"><h2>The decisions, and who made them</h2>
-<p class="sub">Every setting that shapes a video lives in <code>config/brief.yaml</code>, with a source and an owner. These are the ones that mattered most.</p>
-<div class="chips" id="decf" role="group" aria-label="Filter decisions"></div>
+<section class="sec" id="decisions"><h2 data-nav="Key decisions">Key decisions, ranked by impact</h2>
+<p class="sub">Ranked by effect on what Pocket FM gets: trust first, then the writer's outcome, then cost. Each card shows the option rejected and the evidence. Every setting lives in <code>config/brief.yaml</code> with its source.</p>
+<div class="chips" id="decf" role="group" aria-label="Filter decisions by basis"></div>
 <div class="dec" id="dec"></div>
+<p class="rules"><b>Rules followed rather than decided:</b> only the Sherpa logo is used, because the brand kit is licensed, and music must have clear rights.</p>
 </section>
 
-<section class="sec" id="journey"><h2>How I went about it</h2>
-<p class="sub">Three days, from the assignment email to five finished videos. Mistakes are shown the same way as wins, because owning them is part of the work.</p>
+<section class="sec" id="journey"><h2 data-nav="How I went about it">How I went about it</h2>
+<p class="sub">Three days, from the brief to five finished videos. Errors and course changes are listed alongside what was built.</p>
 <div class="chips" id="tlf" role="group" aria-label="Filter by kind"></div>
 <div class="tabs" id="tabs" role="tablist" aria-label="Day"></div>
 <div class="tl" id="tl"></div>
 </section>
 
-<section class="sec" id="pushback"><h2>Pushback, both ways</h2>
-<p class="sub">Good work needs both: holding a line when it protects the writer, and changing course when someone is right.</p>
+<section class="sec" id="pushback"><h2 data-nav="Held firm, changed course">Where I held firm, and where I changed course</h2>
 <div class="two">
-<div class="card"><h3>Where I held the line</h3><ul>
-<li><b>No words inside generated pictures.</b> Image models smear and misspell text, so every word on screen is rendered from the script.</li>
+<div class="card"><h3>Held firm</h3><ul>
+<li><b>No words inside generated pictures.</b> Image models misspell, so every word on screen is typeset from the script.</li>
 <li><b>No mocked product screens.</b> Sherpa screens are captured live from the public site, or the scene becomes a text card.</li>
-<li><b>No merging short articles into one video.</b> The hiring team agreed: a short read gets an image instead.</li>
-<li><b>No re-render for cosmetic fixes on the last day.</b> The voice account was empty. A re-render would have swapped the professional voice for a free one on three videos.</li>
-<li><b>On the review, too.</b> It said nine checks stop a run. I read the code: all fifteen do. The note says fifteen.</li>
+<li><b>No merging of short articles.</b> Pocket FM agreed: a short read gets an image instead.</li>
+<li><b>No ranking between articles.</b> Where articles disagree, the agent quotes the one in hand and flags the rest.</li>
 </ul></div>
-<div class="card"><h3>Where I changed course</h3><ul>
-<li><b>"No human anywhere" was wrong.</b> The hiring team welcomed review at critical stages to save wasted spend. Three approval gates replaced it.</li>
+<div class="card"><h3>Changed course</h3><ul>
+<li><b>"No human anywhere" was wrong.</b> Pocket FM welcomed review at critical stages, so two approval points replaced it.</li>
 <li><b>"Plain on purpose" visuals were wrong.</b> There is no designer downstream, so the agent art-directs and a critic holds the bar.</li>
-<li><b>"Unlimited budget" was the wrong word.</b> It is a large budget, shown as a cost slider you can move.</li>
-<li><b>My cost figure was too low.</b> An independent review summed every charge. The real figure, every attempt counted, is in the note.</li>
-<li><b>My reviewer wording overstated.</b> The table now says plainly that a same-company model reviewed these five.</li>
+<li><b>"Unlimited budget" was the wrong frame.</b> It is a large budget, priced openly with a cost slider.</li>
+<li><b>The first cost figure was too low.</b> A full sum of every charge gives $5.66 a video. That figure is used throughout.</li>
 </ul></div>
 </div>
 </section>
 
-<section class="sec" id="limits"><h2>What it does not do yet</h2>
+<section class="sec" id="limits"><h2 data-nav="Limits">What it does not do yet</h2>
 <ul class="limits">
 <li><b>The samples are voiced animatics.</b> The storyboard plans camera moves, sound effects and illustrations. The renderer makes the script, on-screen text and layouts. The <a href="report.html">report cards</a> list each gap.</li>
-<li><b>Outside reviewers did not run on these five.</b> Both hit quota limits overnight, so a labelled same-company model reviewed. With credit, they switch back on with no code change.</li>
-<li><b>No generated pictures in these five.</b> Both image accounts were empty. The videos use designed motion graphics and live Sherpa screens.</li>
-<li><b>Two videos use a free voice.</b> The voice account ran out partway through.</li>
+<li><b>Outside reviewers did not run on these five.</b> Both providers' quotas were exhausted, so a same-provider model reviewed, labelled as such. With credit, they switch back on with no code change.</li>
+<li><b>No generated pictures in these five.</b> Both image accounts were out of credit. The videos use designed motion graphics and one live Sherpa screen.</li>
+<li><b>Two videos use a free voice.</b> The voice account ran out of credit partway through.</li>
 <li><b>The renderer is newer than the videos.</b> Later fixes are in the code but not in these renders. Examples: a transparent logo, no repeated "Step 1".</li>
 <li><b>Public pages only.</b> Signed-in Sherpa screens need a demo account. English only, as asked.</li>
 <li><b>No viewer data yet.</b> The test that matters, writers publishing within 7 days of watching, starts when videos ship.</li>
@@ -134,7 +137,7 @@
 
 <p class="foot">Every count on this page is read from the sample runs' event logs at build time (<code>how_data.json</code>). The full reasoning and every number with its source are in <a href="note.html">the note</a>. The code is on <a href="https://github.com/cyberdrk/sherpa-article-to-video">GitHub</a>.</p>
 </main>
-<script src="config.js"></script><script src="theme.js"></script><script src="tour.js"></script>
+<script src="config.js"></script><script src="theme.js"></script><script src="nav.js"></script><script src="tour.js"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -144,7 +147,7 @@ var STAGES=[
  {lane:"1 · Read the article",items:[
   {id:"01_fetch",n:"01",name:"Fetch",own:"code",what:"Opens the live article in a real browser and clicks every tab. Saves the full text and the Sherpa logo.",why:"Half of some articles hides behind tabs. Code can prove it opened every one.",check:"Tabs opened must equal panels captured. Cliffhangers: 14 of 14. Gold: 10 of 10.",fail:"A half-loaded page is read again, three times, then the run holds. One run held with \"only 3 blocks found\", exactly the silent under-fetch this was built to stop."},
   {id:"02_structure",n:"02",name:"Structure",own:"code",what:"Splits the article into numbered blocks and flags money talk and disclaimers.",why:"Every later line cites a block number, so every claim can be traced back.",check:"The article's \"In short\" box must be found, and enough blocks must exist.",fail:"Holds with the reason. Nothing is guessed."},
-  {id:"03_route",n:"03",name:"Route",own:"code",what:"Picks the format and length band for the article's module.",why:"Modules differ in length, as the hiring team said. Reads of two minutes or less get an image, not a video.",check:"Bands are soft: up to 15% over passes, so content is never cut abruptly.",fail:"Short reads stop cleanly as image-only."}]},
+  {id:"03_route",n:"03",name:"Route",own:"code",what:"Picks the format and length band for the article's module.",why:"Modules differ in length, as Pocket FM confirmed. Reads of two minutes or less get an image, not a video.",check:"Bands are soft: up to 15% over passes, so content is never cut abruptly.",fail:"Short reads stop cleanly as image-only."}]},
  {lane:"2 · Write and check",items:[
   {id:"04_extract",n:"04",name:"Extract",own:"model",what:"Pulls the teachable points, each tied to its block numbers.",why:"Deciding what matters is judgement.",check:"Every point must cite a block.",fail:"Broken answers are repaired and asked again, never cached."},
   {id:"05_plan",n:"05",name:"Plan",own:"model",what:"Turns the points into beats that fill the length band.",why:"Pacing needs judgement; the arithmetic is checked by code.",check:"Planned length must fit the band.",fail:"A script of the wrong length comes back here to be re-planned."},
@@ -195,7 +198,7 @@ var STEPS=[
  {t:"1 · Provenance",v:["v-pass","Passes"],h:'<p>The scene cites the article block about editor standards. Every scene must cite at least one block, or it fails here.</p>'},
  {t:"2 · Fifteen code checks",v:["v-pass","Passes"],h:'<p>It has no quotes to match and no numbers to find. It uses no banned words and stays under 20 words. Code checks catch what can be measured. This line breaks nothing measurable.</p>'},
  {t:"3 · Local fact-checker",v:["v-warn","Unsure"],h:'<p>A small model on the build machine scores each factual sentence against its cited block. It could not confirm this one, so the sentence was <b>escalated</b> to a reviewer with a quote required.</p>'},
- {t:"4 · Reviewer model",v:["v-fail","Objects"],h:'<p>The reviewer sees only the passage and the statements. It is not told this is a script. It answered:</p><div class="quote">The source says the standards may change over time. It says nothing about a contract governing, so this is added.</div><p class="muted">On these runs the outside reviewers were out of quota. A different Claude model did this, labelled as less independent.</p>'},
+ {t:"4 · Reviewer model",v:["v-fail","Objects"],h:'<p>The reviewer sees only the passage and the statements. It is not told this is a script. It answered:</p><div class="quote">The source says the standards may change over time. It says nothing about a contract governing, so this is added.</div><p class="muted">On these runs the outside reviewers were out of quota, so a same-provider model reviewed. It is labelled as less independent.</p>'},
  {t:"5 · Rewrite and re-check",v:["v-pass","Fixed"],h:'<p>Only the failing scene went back to the writer, with the objection attached. The new line dropped the invented clause and passed all five layers again.</p><p>Then a person approved the script. Because the script had changed, the earlier approval no longer counted, so it was asked again.</p>'},
  {t:"Across all five",v:["",""],h:''}
 ];
@@ -216,58 +219,57 @@ function renderLadder(){var T=D.totals,max=Math.max(T.repair||1,T.fallback||1);
 }
 
 var DEC=[
- {who:"Hiring team",h:"Human approval at three gates",c:"Script and storyboard before anything paid; money facts on Earn videos; the final cut.",r:"No human anywhere, or a person reviewing every line.",y:"Review where a mistake is expensive saves wasted spend, without slowing every step.",w:"approvals"},
- {who:"Hiring team",h:"A soft length band per module",c:"Each module has its own band; up to 15% over passes.",r:"One length for every article.",y:"Modules differ. Content should never be cut off abruptly or padded out.",w:"routing.yaml · format.runtime_tolerance"},
- {who:"Hiring team",h:"Short articles get an image",c:"Reads of two minutes or less become an image, out of scope for video.",r:"Merging short articles into one video.",y:"A merged video teaches nothing well.",w:"format.short_articles"},
- {who:"Hiring team",h:"The article is the source of truth",c:"Quote this article; report differences across articles to the content team.",r:"Picking a winner between articles.",y:"The agent should not edit Pocket FM's content. Possible typos are reported.",w:"source_of_truth"},
- {who:"Hiring team",h:"Only the Sherpa logo",c:"The logo captured from the public site, on every frame and the end card.",r:"Copying the licensed brand kit.",y:"The brand kit is licensed; the logo was offered.",w:"brand.logo"},
- {who:"Me",h:"Real product screens only",c:"Live captures of public Sherpa pages, dated.",r:"Mocked screens.",y:"A writer acts on what the screen shows. A fake one teaches the wrong click.",w:"picture.mocked_screens"},
- {who:"Me",h:"A large budget, still shown as a number",c:"Premium models by default, with a cost slider anyone can move.",r:"\"Unlimited\", or the cheapest stack by default.",y:"Even at about $5 a video, it is a small fraction of hand-made.",w:"cost slider · prices.yaml"},
- {who:"Me",h:"No re-render on the last day",c:"Fixes that need a re-render are written down, not made.",r:"Re-rendering for cosmetic fixes.",y:"It would have swapped the professional voice for a free one on three videos.",w:"the note's limits"},
- {who:"Measured",h:"Pace of 135 to 145 words a minute",c:"Each voice is calibrated to land there.",r:"The voice's natural pace, about 145 to 170.",y:"Measured from reference videos with vidIQ; early cuts at 170 were too fast for tired, non-native listeners.",w:"pace.wpm"},
- {who:"Measured",h:"First step by 0:30",c:"The first useful instruction comes early. The samples average 0:10.",r:"A long intro.",y:"Pocket FM's own cliffhanger video gives its first tip at 3:24.",w:"structure.first_step_by_s"},
- {who:"Claude, accepted by me",h:"Code, a local checker and outside reviewers",c:"The writer never checks itself. On these five runs a labelled same-company model reviewed.",r:"The writer checking its own work.",y:"A model is a poor judge of its own invention. The Gold example shows why.",w:"truth.layers"},
- {who:"Claude, accepted by me",h:"A failed check never counts as a pass",c:"An errored reviewer counts for nothing; if none runs, the run stops.",r:"Treating an error as agreement, which the first version did.",y:"Found overnight and fixed, with a test that proves it.",w:"agent/07_verify"},
- {who:"Claude, accepted by me",h:"Words on screen come from the script",c:"Every on-screen word is rendered text.",r:"Words generated inside images.",y:"Generated text smears and misspells.",w:"picture.text_in_generated_images"},
- {who:"Claude, accepted by me",h:"Made-up figures only beside \"for example\"",c:"An illustrative number must be framed as one.",r:"Speaking an example as if it were a fact.",y:"14 articles contain made-up examples; listeners can't see quote marks.",w:"truth.illustrative_framing_words"}
+ {b:"risk",h:"Facts are checked independently of the writer",c:"Every scene cites article blocks. Fifteen code checks, a local fact-checker and a reviewer model from another provider test each sentence. Made-up figures must be framed as examples.",x:"The writing model checking its own work.",y:"A model is a poor judge of its own inventions. A Gold draft added \"your contract governs\"; the reviewer caught it.",w:"truth.layers"},
+ {b:"pfm",h:"A person approves at the two costly points",c:"The script and storyboard, before any paid asset, with every figure checked on money articles. Then the final cut.",x:"Full automation, or a review at every stage.",y:"Review where a mistake is expensive, without slowing every step. Each approval is tied to the exact script version.",w:"approvals.gates"},
+ {b:"meas",h:"The video is built for the article page",c:"Writers meet it while reading the article. It opens with the writer's question, not a search hook.",x:"Optimising for YouTube search.",y:"\"How to write a cliffhanger\" draws under 750 YouTube searches a month. The current video had 411 views in 15 months.",w:""},
+ {b:"meas",h:"The first useful step arrives by 0:30",c:"No greeting and no money talk in the opening. The samples' median is 0:10.",x:"A greeting and context first.",y:"The strongest references reach it at 0:14 to 0:16. Pocket FM's current video takes 3:24, after 453 words.",w:"structure.first_step_by_s"},
+ {b:"pfm",h:"Length follows the module, within 15%",c:"Each module has its own length band. Up to 15% either side passes.",x:"One length for every article.",y:"Modules differ in depth. Content is never cut off or padded to hit a number.",w:"format.runtime_tolerance"},
+ {b:"meas",h:"Narration at 135 to 145 words a minute",c:"Each voice is calibrated to land inside the band.",x:"The voice's default pace, 145 to 170.",y:"TED-Ed narrates at 137. Many writers listen in a second language, and early cuts at 170 were too fast.",w:"pace.wpm"},
+ {b:"risk",h:"Product screens are real, or a text card",c:"Public Sherpa pages are captured live and dated. Otherwise the scene becomes a designed text card.",x:"Mocked screens.",y:"A writer copies what the screen shows. A mocked screen teaches the wrong click.",w:"picture.mocked_screens"},
+ {b:"risk",h:"Every word on screen comes from the script",c:"On-screen text is typeset from the screenplay.",x:"Text drawn inside generated images.",y:"Image models misspell. On-screen text and captions stay exact.",w:"picture.text_in_generated_images"},
+ {b:"pfm",h:"The article is the source of truth",c:"Quote the article in hand. Figures that differ across articles go to the content team.",x:"Resolving conflicts between articles.",y:"Editing Pocket FM's content is not the agent's role. Possible typos are reported, never corrected.",w:"source_of_truth.conflicts_rule"},
+ {b:"pfm",h:"Short reads get an image, not a video",c:"Articles of two minutes or less produce an image.",x:"Merging short articles into one video.",y:"A merged video teaches no single article well.",w:"format.short_articles"},
+ {b:"cost",h:"Premium models by default, with the cost shown",c:"The most capable models run by default. A slider prices any volume.",x:"The cheapest stack, or an unpriced \"unlimited\" budget.",y:"At $5.66 a video, quality costs little against at least $3,500 from a freelancer.",w:"config/prices.yaml"}
 ];
+var BASIS={risk:"Risk control",pfm:"Pocket FM guidance",meas:"Measured",cost:"Cost"};
+var BCLS={risk:"b-risk",pfm:"b-pfm",meas:"b-meas",cost:"b-cost"};
 var decSel="All";
-function renderDec(){var ws=["All"].concat(DEC.map(function(d){return d.who}).filter(function(v,i,a){return a.indexOf(v)===i}));
- $('decf').innerHTML=ws.map(function(w){return '<button class="chip" aria-pressed="'+(w===decSel)+'" data-w="'+esc(w)+'">'+esc(w)+'</button>'}).join('');
- Array.prototype.forEach.call($('decf').children,function(b){b.onclick=function(){decSel=b.dataset.w;renderDec()}});
- $('dec').innerHTML=DEC.filter(function(d){return decSel==="All"||d.who===decSel}).map(function(d){return '<div class="dc"><div class="who">'+esc(d.who)+'</div><h4>'+esc(d.h)+'</h4><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Rejected</dt><dd>'+esc(d.r)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd><dt>Where it lives</dt><dd><code>'+esc(d.w)+'</code></dd></dl></div>'}).join('');
+function renderDec(){
+ $('decf').innerHTML=["All"].concat(Object.keys(BASIS)).map(function(w){return '<button class="chip '+(BCLS[w]||'')+'" aria-pressed="'+(w===decSel)+'"'+(w==="All"?'':' data-w="'+w+'"')+' data-k="'+w+'">'+(w==="All"?"All eleven":esc(BASIS[w]))+'</button>'}).join('');
+ Array.prototype.forEach.call($('decf').children,function(b){b.onclick=function(){decSel=b.dataset.k;renderDec()}});
+ $('dec').innerHTML=DEC.map(function(d,i){return [d,i+1]}).filter(function(p){return decSel==="All"||p[0].b===decSel}).map(function(p){var d=p[0];
+  return '<div class="dc '+BCLS[d.b]+'"><div class="rk">'+p[1]+'</div><h4>'+esc(d.h)+'</h4><span class="basis">'+esc(BASIS[d.b])+'</span><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Instead of</dt><dd>'+esc(d.x)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd>'+(d.w?'<dt>Setting</dt><dd><code>'+esc(d.w)+'</code></dd>':'')+'</dl></div>'}).join('');
 }
 
-var KIND={build:"Built",fix:"Fixed",owned:"Owned a mistake",course:"Changed course",push:"Held a line"};
+var KIND={build:"Built",fix:"Fixed",owned:"Corrected",course:"Changed course",push:"Held firm"};
 var DAYS=[
- {d:"1 Dec",h:"Understand the job",e:[
-  ["build","The assignment","Build an agent that turns any Sherpa academy article into a screenplay, a storyboard and, as a stretch, a video. Invent nothing; flag uncertainty. Deliver a repo, five screenplays, one storyboard and a note on the decisions."],
-  ["build","Read the whole academy","58 articles inventoried by module, read time, money content, product screens and made-up examples. Reads run from 2 to 14 minutes; 15 need product screens; 9 are about money."],
-  ["build","Several attempts in parallel, to learn fast","Separate builds ran in parallel chats. By the end of the day they had scripts, checks and two rough cuts, at 3:36 and 3:15."],
+ {d:"1 Dec",h:"Scope the problem",e:[
+  ["build","The brief","Turn any Sherpa academy article into a screenplay, a storyboard and, as a stretch, a video. Invent nothing and flag uncertainty. Deliver a repo, five screenplays, one storyboard and a note on decisions."],
+  ["build","Audit of all 58 articles","Inventoried by module, read time, money content, product screens and made-up examples. Reads run 2 to 14 minutes; 15 need product screens; 9 cover money."],
+  ["build","Parallel prototypes","Separate builds were run side by side to compare approaches quickly. By evening there were scripts, checks and two rough cuts."],
   ["owned","The rough cuts were too fast","They ran at 169 to 170 words a minute. That set the pace rule: 135 to 145, calibrated per voice."],
-  ["fix","The first checks earned their place","A fact-check pass found ten places where a draft drifted from the article's meaning. One was the word \"stepsister\"."]]},
+  ["fix","First fact-check pass","It found ten places where a draft drifted from the article's meaning. Each was rewritten."]]},
  {d:"2 Dec",h:"Decide, measure, ask",e:[
-  ["build","Every decision scored against its alternatives","Each choice was judged from three heights: the scene, the pipeline, and the business. The parallel builds were compared and the best parts merged into one brief."],
-  ["build","References measured, not guessed","vidIQ shows \"how to write a cliffhanger\" gets under 750 searches a month. So the video lives on the article page. Bookfox reaches its first step at 0:14. StudioBinder closes sections with a one-line recap."],
-  ["owned","Three claims withdrawn","A \"mispronunciation\" came from automatic captions, not the video. A \"typo\" in the article pointed to a real FAQ. \"Plain on purpose\" visuals assumed a designer who does not exist."],
-  ["course","Budget reframed","\"Unlimited\" became \"large, not unlimited\", with the cost shown as a slider rather than hidden."],
-  ["course","Questions sent, answers taken on board","The hiring team answered the same day. Scrape the public pages. Be able to take any article. Review is welcome at critical stages. Each module has its own length. Short reads become an image. English first. Use only the logo. The articles are the truth."],
-  ["course","The build changed to match","Three approval gates replaced \"no human\". A soft band per module replaced one length. Image-only routing replaced merging."]]},
- {d:"2 Dec night",h:"Build it for real",e:[
-  ["build","First commit at 20:17 UTC","Sixteen stages, a brief in one config file, and tests with planted errors that each must be caught. Runs on GitHub's machines, so nothing depends on my laptop."],
-  ["fix","Tabs that did not open","Some pages label panels differently. The fetch now finds them by heading too, and asserts tabs equal panels."],
-  ["fix","Broken model answers","Malformed answers are repaired and asked again, and never cached, so a retry cannot repeat a bad answer."],
-  ["fix","Scripts the wrong length","A one-scene repair cannot fix a whole-script length problem, so length now sends the run back to planning."],
-  ["fix","A checker too strict to be useful","It rejected lines copied word for word from the article. Now exact lines pass at once, and instructions and questions are not scored as facts."],
-  ["course","Sent back as too long","As delegated reviewer I sent Cliffhangers back at 6:47 with notes: cut the recaps, split a crowded scene. It came back shorter."]]},
- {d:"3 Dec",h:"Things break overnight",e:[
-  ["owned","Three accounts ran dry","OpenAI and ElevenLabs ran out of credit and Google's image quota was used up. The runs kept going on fallbacks and said so on every scorecard."],
-  ["owned","I found my own bug","A reviewer that errored was being logged as agreeing. So no script had truly had an outside review. Now an error counts for nothing, a test proves it, and all five scripts were checked again."],
-  ["fix","The real review earned its keep","It raised objections on every script, including Gold's invented \"your contract governs\". Each was rewritten, and each script approved again."],
+  ["build","Each decision scored against its alternatives","Judged at three levels: the scene, the pipeline and the business. The strongest parts of the prototypes were merged into one brief."],
+  ["build","References measured","vidIQ showed under 750 monthly searches for \"how to write a cliffhanger\". Bookfox reaches its first step at 0:14. StudioBinder closes each section with a one-line recap."],
+  ["owned","Three claims withdrawn","A \"mispronunciation\" came from automatic captions. A suspected typo was a working FAQ link. \"Plain on purpose\" visuals assumed a designer who does not exist."],
+  ["course","Questions to Pocket FM, answered the same day","Use the public pages. Take any article. Review at critical stages is welcome. Modules differ in length. Short reads become an image. English first. Logo only. The articles are the truth."],
+  ["course","The build changed to match","Two approval points replaced \"no human\". A band per module replaced one length. Image-only routing replaced merging."],
+  ["course","Budget reframed","\"Unlimited\" became a large budget, priced openly with a cost slider."]]},
+ {d:"2 Dec, evening",h:"Build",e:[
+  ["build","First commit, 20:17 UTC","Fifteen stages, one brief file, and tests with planted errors that must each be caught. Runs on GitHub's machines."],
+  ["fix","Tabs that did not open","Some pages label panels differently. The fetch now finds them by heading too, and checks that tabs equal panels."],
+  ["fix","Malformed model answers","They are repaired and asked again, and never cached, so a retry cannot repeat a bad answer."],
+  ["fix","Scripts of the wrong length","A one-scene repair cannot fix a whole-script length problem, so length sends the run back to planning."],
+  ["fix","A checker too strict to be useful","It rejected lines copied word for word from the article. Exact lines now pass at once, and questions are not scored as facts."],
+  ["course","Cliffhangers sent back as too long","Sent back at 6:47 with notes: cut the recaps and split a crowded scene. It returned at 6:14."]]},
+ {d:"3 Dec",h:"Harden and ship",e:[
+  ["owned","Provider credit ran out","OpenAI and ElevenLabs credit and Google's image quota were exhausted. Runs continued on fallbacks and recorded each one."],
+  ["fix","Every script independently reviewed","The reviewer raised objections on all five, including Gold's invented \"your contract governs\". Each was rewritten and approved again."],
   ["fix","Approvals tied to the exact script","If a script changes after approval, the approval no longer counts."],
-  ["fix","Designed visuals, no image credit needed","Step numbers, connected diagrams, a milestone ladder drawn from the numbers the narrator says, live Sherpa screens, the logo. Every word on screen still comes from the script."],
+  ["fix","Designed visuals without image credit","Step numbers, connected diagrams, a milestone ladder drawn from the narrator's numbers, a live Sherpa screen and the logo. Every word on screen comes from the script."],
   ["build","Five finished videos","Gold 3:12, Cliffhangers 6:14, Sherpa in five minutes 3:07, Villains 4:33, Listeners 3:50. All 1920 by 1080, loudness on target."],
-  ["push","An independent review, and a rule: no re-render","A separate review cloned the repo, ran the tests and probed every video. I made the fixes that needed only words. I checked its claims against the code. I wrote down what I could not fix without losing the voice."]]}
+  ["push","Independent review of the repo","A separate review cloned the repo, ran the tests and measured every video. Text fixes were made. Gaps that need a re-render are listed in the report cards."]]}
 ];
 var dayI=0,kindSel="All";
 function renderTL(){

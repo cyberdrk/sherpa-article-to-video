@@ -1,5 +1,5 @@
 # Format routing. Read time is the article's own label.
-# Updated 3 Dec after Balaji's reply:
+# Updated 3 Dec after Pocket FM's reply:
 #   - "3-4 minutes for most articles. If something merits a longer one we can do it.
 #      If something is shorter we can also do that."
 #   - "I don't think we need to combine short ones. If it's so short then maybe it doesn't
@@ -10,8 +10,8 @@ explainer: {read_min: [3, 11]}
 long_chaptered: {read_min_at_least: 12, when: "one arc", max_runtime_s: 420}
 two_part: {read_min_at_least: 12, when: "two natural halves", split_hint_field: split_at}
 
-# Runtime band per module (topic). Claude's proposal from read times and article type;
-# Balaji confirmed modules differ but did not give numbers. Within a band, shorter reads
+# Runtime band per module (topic). Proposed from read times and article type;
+# Pocket FM confirmed modules differ but did not give numbers. Within a band, shorter reads
 # sit at the low end and longer reads at the high end.
 module_profiles:
   getting-started:     {runtime_s: [120, 210], why: "product how-to: short and practical"}

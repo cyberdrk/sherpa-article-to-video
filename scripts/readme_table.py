@@ -4,7 +4,8 @@ from pathlib import Path
 import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cyberdrk.github.io/sherpa-article-to-video"
-rows = ["| Module | Article | Format | Runtime | First step | Chapters | Rewrite rounds | Voice | Spent, all attempts | Watch |", "|---|---|---|---|---|---|---|---|---|---|"]
+rows = ["| Module | Video (links to the article) | Format | Runtime | First step | Chapters | Rewrite rounds | Voice | Spent, all attempts | Watch |", "|---|---|---|---|---|---|---|---|---|---|"]
+VOICE = {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}
 
 
 def logged(run):
@@ -23,8 +24,10 @@ for s in yaml.safe_load((ROOT / "config" / "samples.yaml").read_text()):
         rows.append(f"| {s['module']} | {s['url'].split('/')[-1]} | running | | | | | | | |"); continue
     c = json.loads((pk / "scorecard.json").read_text())
     spent, rw = logged(s["run"])
-    rows.append(f"| {s['module']} | [{s['url'].split('/')[-1].replace('-', ' ')}]({s['url']}) | {c['format'].replace('_', ' ')} | {mm(c.get('runtime_s'))} | "
-                f"{mm(c.get('first_step_s'))} | {c.get('chapters')} | {rw} | {c.get('voice', {}).get('engine', '')} | ${spent:.2f} | "
+    title = json.loads((pk / "screenplay.json").read_text()).get("title") or s['url'].split('/')[-1].replace('-', ' ')
+    eng = c.get('voice', {}).get('engine', '')
+    rows.append(f"| {s['module']} | [{title}]({s['url']}) | {c['format'].replace('_', ' ')} | {mm(c.get('runtime_s'))} | "
+                f"{mm(c.get('first_step_s'))} | {c.get('chapters')} | {rw} | {VOICE.get(eng, eng)} | ${spent:.2f} | "
                 f"[video]({SITE}/runs/{s['run']}/package/video.mp4) · [screenplay](runs/{s['run']}/package/screenplay.md) · "
                 f"[storyboard]({SITE}/runs/{s['run']}/package/storyboard.html) · [run]({SITE}/track.html?run={s['run']}) · "
                 f"[report card]({SITE}/report.html#{s['run']}) |")

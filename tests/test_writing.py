@@ -1,4 +1,4 @@
-"""The README and the note follow the writing rules (order, bold-led bullets, short sentences, no em dashes)."""
+"""The README, the note and the site text follow the writing rules (order, bold-led bullets, short sentences, no em dashes, no banned phrases)."""
 import subprocess, sys
 from pathlib import Path
 

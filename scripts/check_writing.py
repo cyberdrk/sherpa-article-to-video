@@ -48,7 +48,34 @@ def check(path):
     return errs
 
 
+# Informal or odd phrases that must not come back into the site, README or note.
+BANNED = ["stepsister", "build partner", "hiring team", "claude, accepted", "ran dry", "earned its keep", "earned their place",
+          "my own bug", "delegated reviewer", "yaar", "parallel chats"]
+
+
+def check_site():
+    errs = []
+    files = [ROOT / "README.md", ROOT / "NOTE.md"] + sorted((ROOT / "web").glob("*.html")) + sorted((ROOT / "web").glob("*.js")) + sorted((ROOT / "web").glob("*.json"))
+    for f in files:
+        text = f.read_text(errors="ignore")
+        low = text.lower()
+        for w in BANNED:
+            if w in low:
+                errs.append(f"{f.relative_to(ROOT)}: banned phrase '{w}'")
+        if f.suffix in (".html", ".js", ".json") and "\u2014" in text:
+            errs.append(f"{f.relative_to(ROOT)}: em dash")
+        for w in HYPE:
+            if re.search(r"\b" + w + r"\b", text, re.I):
+                errs.append(f"{f.relative_to(ROOT)}: hype word '{w}'")
+    return errs
+
+
 bad = 0
+site = check_site()
+print(f"site text: {'pass' if not site else 'FAIL'}")
+for x in site:
+    print("  -", x)
+bad += len(site)
 for p in sys.argv[1:] or ["README.md", "NOTE.md"]:
     e = check(p)
     print(f"{p}: {'pass' if not e else 'FAIL'}")

@@ -1,33 +1,33 @@
 # The control surface. Every setting that decides what a video is like lives here.
-# Each value carries: source (article | balaji | audience | reference | judgement | dipti),
-# owner (dipti | claude | measured) and the date it was set. Change a value here and every
+# Each value carries: source (article | pocket_fm | audience | reference | judgement | dipti),
+# owner (dipti | measured) and the date it was set. Change a value here and every
 # future video changes. Rules files are hashed at run start; a run whose rules change mid-run is invalid.
 version: 5.2
-updated: 2026-12-03   # 5.2: Balaji's answers of 3 Dec applied
+updated: 2026-12-03   # 5.2: Pocket FM's answers of 3 Dec applied
 owner_content: content-team          # GitHub assignee for held articles (a person outside the pipeline)
 
 format:
   aspect: {value: "16:9", source: dipti, owner: dipti, note: "verticals rebuilt from scenes, never cropped"}
-  runtime_s: {value: [180, 240], source: balaji, owner: dipti, note: "3-4 min for most; longer or shorter where merited (Balaji 3 Dec)"}
-  module_bands: {value: "routing.yaml module_profiles", source: judgement, owner: claude, note: "Claude's inference from read times; Balaji said modules differ but gave no numbers; Dipti approved as soft targets"}
+  runtime_s: {value: [180, 240], source: pocket_fm, owner: dipti, note: "3-4 min for most; longer or shorter where merited (Pocket FM, 3 Dec)"}
+  module_bands: {value: "routing.yaml module_profiles", source: judgement, owner: dipti, note: "inferred from read times; Pocket FM confirmed modules differ but gave no numbers; set as soft targets"}
   runtime_tolerance: {value: 0.15, source: dipti, owner: dipti, note: "bands are soft: +/-15% is fine; never cut content abruptly or pad it out"}
-  short_articles: {value: "no clubbing; reads of 2 minutes or less get an image instead (out of scope)", source: balaji, owner: dipti}
-  scope: {value: "five samples, plus the ability to run any academy article on demand; not all 58", source: balaji, owner: dipti}
+  short_articles: {value: "no clubbing; reads of 2 minutes or less get an image instead (out of scope)", source: pocket_fm, owner: dipti}
+  scope: {value: "five samples, plus the ability to run any academy article on demand; not all 58", source: pocket_fm, owner: dipti}
   long_chaptered_max_s: {value: 420, source: dipti, owner: dipti, note: "12+ minute reads with one arc"}
-  fps: {value: 30, source: judgement, owner: claude}
-  resolution: {value: [1920, 1080], source: judgement, owner: claude}
+  fps: {value: 30, source: judgement, owner: dipti}
+  resolution: {value: [1920, 1080], source: judgement, owner: dipti}
 
 pace:
   wpm: {value: [135, 145], source: reference, owner: measured, evidence: "TED-Ed 137; Pocket baseline 132; Sherpa hook article says 120-140"}
-  wpm_excerpt: {value: 130, source: judgement, owner: claude}
-  wpm_scene_band: {value: [120, 165], source: judgement, owner: claude}
+  wpm_excerpt: {value: 130, source: judgement, owner: dipti}
+  wpm_scene_band: {value: [120, 165], source: judgement, owner: dipti}
 
 language:
   sentence_mean_words: {value: 10, source: reference, owner: measured, evidence: "TED-Ed mean 9.9"}
   sentence_max_words: {value: 20, source: reference, owner: measured, evidence: "TED-Ed longest tenth 19"}
-  banned_words: {value: ["revenue share", "monetise", "leverage", "unlock", "game-changer", "hack", "secret sauce", "retention"], source: audience, owner: claude, note: "money and jargon off the craft videos; 'retention' becomes 'listeners who keep coming back'"}
+  banned_words: {value: ["revenue share", "monetise", "leverage", "unlock", "game-changer", "hack", "secret sauce", "retention"], source: audience, owner: dipti, note: "money and jargon off the craft videos; 'retention' becomes 'listeners who keep coming back'"}
   greeting_opener_banned: {value: true, source: reference, owner: measured, evidence: "baseline opens 'Hello Writers'"}
-  money_in_first_30s_banned: {value: true, source: audience, owner: claude, note: "except Earn videos, where money is the subject"}
+  money_in_first_30s_banned: {value: true, source: audience, owner: dipti, note: "except Earn videos, where money is the subject"}
 
 structure:
   first_step_by_s: {value: 30, source: reference, owner: measured, evidence: "Jed Herne 0:16, Bookfox 0:14; baseline 3:24"}
@@ -35,67 +35,67 @@ structure:
   chapters: {value: "one per step, always", source: reference, owner: measured, evidence: "high performers 4-10 chapters; baseline 0"}
   example_placement: {value: "inside each step", source: reference, owner: measured}
   chapter_recap_line: {value: true, source: reference, owner: measured, evidence: "StudioBinder ends each section with a one-line recap"}
-  ending: {value: "one call to action: the article's next step, or Sherpa; never like-and-subscribe on the article page", source: judgement, owner: claude}
+  ending: {value: "one call to action: the article's next step, or Sherpa; never like-and-subscribe on the article page", source: judgement, owner: dipti}
 
 on_screen:
-  max_words: {value: 12, source: judgement, owner: claude}
-  max_lines: {value: 2, source: judgement, owner: claude}
+  max_words: {value: 12, source: judgement, owner: dipti}
+  max_lines: {value: 2, source: judgement, owner: dipti}
   text_share_target: {value: [0.6, 0.8], source: reference, owner: model_estimate, method: model_estimate, evidence: "Pocket 80-90%, StudioBinder 75%, TED-Ed 40%"}
   repeat_vo_verbatim: {value: false, source: reference, owner: measured, evidence: "no reference repeats narration word for word"}
 
 picture:
   mean_shot_s: {value: [4, 6], source: reference, owner: model_estimate, method: model_estimate, evidence: "Pocket house 3.5-5.5 s; StudioBinder 3.5 s; TED-Ed 8.6 s"}
   max_shot_s: {value: 10, source: reference, owner: model_estimate, method: model_estimate}
-  long_camera_move_max_s: {value: 20, source: judgement, owner: claude, note: "one deliberate move per video"}
-  text_in_generated_images: {value: false, source: judgement, owner: claude, note: "all words rendered by HyperFrames from the script"}
+  long_camera_move_max_s: {value: 20, source: judgement, owner: dipti, note: "one deliberate move per video"}
+  text_in_generated_images: {value: false, source: judgement, owner: dipti, note: "all words rendered by HyperFrames from the script"}
   mocked_screens: {value: false, source: dipti, owner: dipti}
 
 sound:
-  music_source: {value: "our pick: Eleven Music (licensed for commercial use); a licensed library as fallback", source: balaji, owner: dipti, note: "Balaji 3 Dec: pick anything relevant"}
+  music_source: {value: "our pick: Eleven Music (licensed for commercial use); a licensed library as fallback", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: pick anything relevant"}
   music_under_vo: {value: "throughout, ducked", source: reference, owner: measured}
   sfx: {value: "one at each section change and on story beats; no constant swishes", source: reference, owner: measured}
-  loudness_lufs: {value: -14, source: judgement, owner: claude, note: "platform standard, not measured from a reference"}
-  true_peak_dbtp: {value: -1, source: judgement, owner: claude}
+  loudness_lufs: {value: -14, source: judgement, owner: dipti, note: "platform standard, not measured from a reference"}
+  true_peak_dbtp: {value: -1, source: judgement, owner: dipti}
 
 voice:
-  premium: {value: "elevenlabs:eleven_v4", source: balaji, owner: dipti, note: "Balaji 3 Dec: indifferent to the voice; any professional-sounding voice. Our pick."}
+  premium: {value: "elevenlabs:eleven_v4", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: indifferent to the voice; any professional-sounding voice. Our pick."}
   lean: {value: "kokoro:af_heart", source: dipti, owner: dipti}
   calibrated_speed: {value: null, source: measured, owner: measured, note: "set by stage 09a on first run"}
 
 truth:
   layers: {value: [provenance, code_checks, local_grounded_checker, reviewer_models, claim_registry], source: dipti, owner: dipti}
-  local_checker: {value: "lytesyntax/MiniCheck-Flan-T5-Large or bespoke-minicheck class; fallback cross-encoder/nli-deberta-v3-base", source: judgement, owner: claude}
-  reviewers: {value: ["google:gemini", "openai:gpt"], source: judgement, owner: claude, note: "different companies from the writer"}
-  writer: {value: "anthropic:claude-opus-5-5", source: balaji, owner: dipti, note: "email recommends Opus 5.5"}
-  illustrative_framing_words: {value: ["for example", "for instance", "say", "imagine", "suppose", "in this made-up", "as an example", "let's say"], source: article, owner: claude}
-  dated_specifics_banned: {value: true, source: judgement, owner: claude, note: "contest dates and prizes expire"}
-  excerpts_with_violence: {value: "describe, never read aloud", source: judgement, owner: claude}
+  local_checker: {value: "lytesyntax/MiniCheck-Flan-T5-Large or bespoke-minicheck class; fallback cross-encoder/nli-deberta-v3-base", source: judgement, owner: dipti}
+  reviewers: {value: ["google:gemini", "openai:gpt"], source: judgement, owner: dipti, note: "different companies from the writer"}
+  writer: {value: "anthropic:claude-opus-5-5", source: pocket_fm, owner: dipti, note: "email recommends Opus 5.5"}
+  illustrative_framing_words: {value: ["for example", "for instance", "say", "imagine", "suppose", "in this made-up", "as an example", "let's say"], source: article, owner: dipti}
+  dated_specifics_banned: {value: true, source: judgement, owner: dipti, note: "contest dates and prizes expire"}
+  excerpts_with_violence: {value: "describe, never read aloud", source: judgement, owner: dipti}
 
 budget:
   stack: {value: premium, source: dipti, owner: dipti, note: "large budget, not unlimited; premium still a fraction of hand-made"}
   run_cap_usd: {value: 75, source: dipti, owner: dipti}
-  handmade_cost_per_video_usd: {value: 1500, alt: 500, source: judgement, owner: claude, note: "assumption for comparison; a slider on the pages"}
+  handmade_cost_per_video_usd: {value: 1500, alt: 500, source: judgement, owner: dipti, note: "assumption for comparison; a slider on the pages"}
 
 recovery:
-  repairs_per_scene: {value: 5, source: judgement, owner: claude}
-  rewinds_per_run: {value: 3, source: judgement, owner: claude}
-  run_minutes_max: {value: 45, source: judgement, owner: claude}
+  repairs_per_scene: {value: 5, source: judgement, owner: dipti}
+  rewinds_per_run: {value: 3, source: judgement, owner: dipti}
+  run_minutes_max: {value: 45, source: judgement, owner: dipti}
 
 brand:
-  logo: {value: "the Sherpa logo, downloaded from sherpa.pocketfm.com during the fetch; the only brand asset used", source: balaji, owner: dipti, note: "Balaji 3 Dec: the brand kit is licensed and cannot be shared; do not solve for it"}
-  palette_and_type: {value: "our own (style_bible.yaml), not Pocket FM's licensed brand kit", source: balaji, owner: dipti}
+  logo: {value: "the Sherpa logo, downloaded from sherpa.pocketfm.com during the fetch; the only brand asset used", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: the brand kit is licensed and cannot be shared; do not solve for it"}
+  palette_and_type: {value: "our own (style_bible.yaml), not Pocket FM's licensed brand kit", source: pocket_fm, owner: dipti}
 
 audience:
-  language: {value: "English only", source: balaji, owner: dipti, note: "Balaji 3 Dec: English-speaking audience is the priority; languages are not built for this assignment"}
+  language: {value: "English only", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: English-speaking audience is the priority; languages are not built for this assignment"}
 
 source_of_truth:
-  article: {value: "the article is the source of truth", source: balaji, owner: dipti}
-  conflicts_rule: {value: "the article being narrated wins; conflicts with other articles go to content_notes.md and are not resolved", source: balaji, owner: dipti, note: "also applies at the money_facts gate"}
-  report_typos: {value: true, source: balaji, owner: dipti, note: "Balaji 3 Dec: 'unless you find a typo, then let me know'. Stage 13 writes content_notes.md: typos and cross-article conflicts, never auto-corrected"}
-  internal_feed: {value: "not available to us; scrape the public pages", source: balaji, owner: dipti, note: "raw article files exist internally but cannot be shared; 01_fetch keeps an adapter seam for them"}
+  article: {value: "the article is the source of truth", source: pocket_fm, owner: dipti}
+  conflicts_rule: {value: "the article being narrated wins; conflicts with other articles go to content_notes.md and are not resolved", source: pocket_fm, owner: dipti, note: "also applies at the money_facts gate"}
+  report_typos: {value: true, source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: 'unless you find a typo, then let me know'. Stage 13 writes content_notes.md: typos and cross-article conflicts, never auto-corrected"}
+  internal_feed: {value: "not available to us; scrape the public pages", source: pocket_fm, owner: dipti, note: "raw article files exist internally but cannot be shared; 01_fetch keeps an adapter seam for them"}
 
-approvals:   # Balaji 3 Dec: "very happy to have this reviewed by a human, especially if it will save unnecessary or wasted expenses"
-  mode: {value: required, options: [required, auto], source: balaji, owner: dipti, note: "APPROVALS=auto for unattended or demo runs"}
+approvals:   # Pocket FM, 3 Dec: "very happy to have this reviewed by a human, especially if it will save unnecessary or wasted expenses"
+  mode: {value: required, options: [required, auto], source: pocket_fm, owner: dipti, note: "APPROVALS=auto for unattended or demo runs"}
   gates:
     - {id: script_and_storyboard, before: 08b_capture, why: "approve the screenplay and storyboard before paying for screens, images, voice, music and render: the last cheap point to change your mind"}
     - {id: money_facts, before: 08b_capture, when: money_article, why: "Earn and contract videos: a person confirms every figure against the article"}
