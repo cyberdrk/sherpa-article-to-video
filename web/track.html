@@ -22,6 +22,11 @@
 .gbar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:12px 0 0}.gbar i{display:block;height:100%;background:var(--gold)}
 .pill.here{outline:2px solid var(--gold);outline-offset:1px}
 .hidden{display:none}
+.calls{width:100%;border-collapse:collapse;font-size:13px}.calls th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:6px 5px;border-bottom:1px solid var(--line)}
+.calls td{padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top}.calls tr.call{cursor:pointer}.calls tr.call:hover td{background:var(--accent-soft)}
+.calls .ok{color:var(--green)}.calls .re{color:var(--muted)}.calls .bad{color:var(--red)}
+.calls pre{white-space:pre-wrap;font:12px/1.45 var(--mono);background:var(--panel2);border-radius:8px;padding:8px 10px;margin:6px 0}
+.csum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.csum span{background:var(--panel2);border-radius:999px;padding:4px 10px;font-size:12.5px}
 </style></head><body>
 <header><div class="logo"><a href="index.html">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav>
 <span id="livectl" class="hidden"><button id="play">Play</button><button id="step">Next decision</button><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select><label class="muted"><input type="checkbox" id="tourOn" checked> Tour</label></span><button id="theme">Light</button></header>
@@ -35,7 +40,7 @@
  <section><div class="guide" id="guide" aria-live="polite"><p class="muted">Loading the run…</p></div>
   <p style="margin:10px 0;display:flex;gap:18px;flex-wrap:wrap"><label class="muted"><input type="checkbox" id="keyonly" checked> Key moments only</label><label class="muted"><input type="checkbox" id="showall"> Show every event up to this step</label></p>
   <div class="feed hidden" id="feed"></div><div class="tour" id="tour"><b id="tour-say"></b><p class="muted" id="tour-why" style="margin:6px 0 0"></p></div></section>
- <section class="card"><div class="tabs"><button data-t="screenplay">Screenplay</button><button data-t="storyboard">Storyboard</button><button data-t="checks">Checks</button><button data-t="cost">Cost</button><button data-t="video">Video</button></div><div class="panel" id="panel"><p class="muted">Pick a tab.</p></div></section>
+ <section class="card"><div class="tabs"><button data-t="screenplay">Screenplay</button><button data-t="storyboard">Storyboard</button><button data-t="checks">Checks</button><button data-t="cost">Cost</button><button data-t="calls">Model calls</button><button data-t="video">Video</button></div><div class="panel" id="panel"><p class="muted">Pick a tab.</p></div></section>
 </div></main>
 <script src="config.js"></script><script src="theme.js"></script><script src="nav.js"></script><script src="tour.js"></script>
 <script>
@@ -52,7 +57,11 @@ function apply(e){if(e.type==='run_start'){state={};document.getElementById('st-
  const cost=all.slice(0,shown).reduce((a,x)=>a+(x.cost_usd||0),0);document.getElementById('st-cost').textContent='Cost $'+cost.toFixed(2);
  if(e.type==='run_end')document.getElementById('st-status').textContent='Done';if(e.type==='hold')document.getElementById('st-status').textContent='Held';}
 function redraw(){const f=document.getElementById('feed');const list=all.slice(0,shown).filter(e=>!filter||e.stage===filter);f.innerHTML=list.map(card).join('');f.scrollTop=f.scrollHeight;rail()}
-function approvalCard(e){const g=(e.detail||{}).gate||'';const answered=all.some(x=>x.seq>e.seq&&x.type==='decision'&&(x.detail||{}).gate===g);
+const APK=g=>'a2v-approved:'+RUN+':'+g;
+function sentAt(g){try{return JSON.parse(localStorage.getItem(APK(g))||'null')}catch(e){return null}}
+function hhmm(ts){const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function approvalCard(e){const g=(e.detail||{}).gate||'';const resumed=all.some(x=>x.seq>e.seq);const sent=sentAt(g);const answered=resumed||all.some(x=>x.seq>e.seq&&x.type==='decision'&&(x.detail||{}).gate===g);
+ if(!answered&&sent)return `<div class="ev approval" style="border-left-color:var(--green)"><div class="meta"><span class="tag">${sent.ok?'approved':'sent back'}</span>${esc(g)} · ${hhmm(sent.t)}</div><div class="say">${sent.ok?'Approved':'Sent back'} at ${hhmm(sent.t)}. GitHub is starting the next part of the run.</div><p class="muted" style="margin:6px 0 0">New steps appear below in about 3 minutes. There is no need to approve again. Waiting: <b id="rs-t">0:00</b></p></div>`;
  return `<div class="ev approval" style="border-left-color:var(--gold)"><div class="meta"><span class="tag">waiting for you</span>${esc(g)}</div><div class="say">${esc(e.say)}</div>
  <p class="muted" style="margin:6px 0">Nothing expensive has been made yet. Read the screenplay and storyboard in the side panel, then approve or send it back with a note.</p>
  ${answered?'<p><b>Answered.</b></p>':(LIVE&&A2V.RELAY_URL?`<div><input id="ap-pass" type="password" placeholder="passcode" aria-label="Passcode"> <input id="ap-note" placeholder="note (needed to send back)" aria-label="Note" style="width:50%">
@@ -61,7 +70,8 @@ async function decide(gate,ok){const pass=document.getElementById('ap-pass').val
  if(!ok&&!note.trim()){msg.textContent='Add a note saying what to change.';return}
  let url='';try{url=(await (await fetch(base+'/status.json')).json()).url}catch(e){}
  url=url||new URLSearchParams(location.search).get('url')||'';
- msg.textContent='Sending…';try{const r=await fetch(A2V.RELAY_URL+'/approve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({run_id:RUN,url,gate,approved:ok,note,passcode:pass})});const j=await r.json();msg.textContent=r.ok?(ok?'Approved. The run is resuming.':'Sent back. The run will rewrite the screenplay.'):('Could not send: '+(j.error||r.status));if(r.ok)setTimeout(poll,4000)}catch(err){msg.textContent='Could not send: '+err.message}}
+ document.querySelectorAll('.approval button').forEach(b=>b.disabled=true);msg.textContent='Sending…';try{const r=await fetch(A2V.RELAY_URL+'/approve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({run_id:RUN,url,gate,approved:ok,note,passcode:pass})});const j=await r.json();if(r.ok){try{localStorage.setItem(APK(gate),JSON.stringify({t:Date.now(),ok}))}catch(e){}redraw()}else{msg.textContent='Could not send: '+(j.error||r.status);document.querySelectorAll('.approval button').forEach(b=>b.disabled=false)}}catch(err){msg.textContent='Could not send: '+err.message;document.querySelectorAll('.approval button').forEach(b=>b.disabled=false)}}
+setInterval(()=>{const el=document.getElementById('rs-t');if(!el)return;const last=all[all.length-1];const s=sentAt(((last||{}).detail||{}).gate||'');if(!s)return;const k=Math.round((Date.now()-s.t)/1000);el.textContent=Math.floor(k/60)+':'+String(k%60).padStart(2,'0')},1000);
 function stepOne(){if(shown>=all.length)return false;const e=all[shown++];apply(e);redraw();
  if(document.getElementById('tourOn').checked&&notes[e.type]&&['check_fail','repair','rewind','fallback','hold','decision','cache_hit'].includes(e.type)){const t=document.getElementById('tour');t.style.display='block';document.getElementById('tour-say').textContent=e.say;document.getElementById('tour-why').textContent=notes[e.type];return 'pause'}return true}
 function tick(){if(!playing)return;const r=stepOne();if(r==='pause'){setTimeout(tick,2600/ +document.getElementById('speed').value*2)}else if(r){setTimeout(tick,600/ +document.getElementById('speed').value)}else if(!LIVE){playing=false;document.getElementById('play').textContent='Replay'}}
@@ -144,8 +154,55 @@ document.getElementById('showall').onchange=e=>{document.getElementById('feed').
 async function loadReplay(){const t=await (await fetch(base+'/events.jsonl')).text();all=t.trim().split('\n').map((l,i)=>Object.assign(JSON.parse(l),{_i:i})).sort((a,b)=>(a.ts<b.ts?-1:a.ts>b.ts?1:a._i-b._i));let n=0;all.forEach(e=>{if(e.type==='run_start'){n++;e.say='Attempt '+n+'. '+e.say}})}
 const T0=Date.now();
 function waiting(){if(all.length)return;const s=Math.round((Date.now()-T0)/1000);document.getElementById('feed').innerHTML='<div class="ev decision"><div class="meta"><span class="tag">starting</span>'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</div><div class="say">GitHub is preparing a machine and installing the tools.</div><p class="muted" style="margin:6px 0 0">This takes about 3 minutes. The first step appears here on its own; there is no need to refresh.</p></div>'}
-async function poll(){waiting();try{const r=await fetch(A2V.RELAY_URL+'/events/'+RUN+'?after='+(all.length?all[all.length-1].seq:0));const j=await r.json();j.events.forEach(e=>all.push(JSON.parse(e)));while(stepOne()!==false){} }catch(e){} if(!all.length||all[all.length-1].type!=='run_end'&&all[all.length-1].type!=='hold')setTimeout(poll,all.length&&all[all.length-1].type==='approval_requested'?5000:2000)}
-async function tab(t){const p=document.getElementById('panel');try{
+async function poll(){waiting();try{const r=await fetch(A2V.RELAY_URL+'/events/'+RUN+'?after='+(all.length?all[all.length-1].seq:0));const j=await r.json();const before=all.length;j.events.forEach(e=>all.push(JSON.parse(e)));while(stepOne()!==false){}if(all.length>before&&curTab==='calls')renderCalls(document.getElementById('panel')) }catch(e){} if(!all.length||all[all.length-1].type!=='run_end'&&all[all.length-1].type!=='hold')setTimeout(poll,all.length&&all[all.length-1].type==='approval_requested'?5000:2000)}
+let curTab='';
+let API={models:{}};fetch('api.json').then(r=>r.json()).then(j=>API=j).catch(()=>{});
+const GH='https://github.com/'+((window.A2V&&A2V.REPO)||'cyberdrk/sherpa-article-to-video')+'/blob/main/';
+const ROLE=[[/^fact ledger/,'prompts/04_extract.v1.md','ARTICLE BLOCKS: every numbered block of the article',8000],
+ [/^beat plan/,'prompts/05_plan.v1.md','FORMAT (the length band), IN SHORT POINTS, FACT LEDGER',4000],
+ [/^screenplay draft/,'prompts/06_screenplay.v1.md','PLAN, FORMAT, ARTICLE BLOCKS',32000],
+ [/^repair scenes/,'prompts/06_screenplay.v1.md + prompts/06_repair.v1.md','SCREENPLAY, PROBLEMS (the objections), BLOCKS CITED BY THESE SCENES',6000],
+ [/^review scene/,'agent/07_verify/run.py (REVIEW_SYSTEM)','CONTEXT (title and headings), SOURCE PASSAGE, STATEMENTS, and the JSON shape to return',2000],
+ [/^storyboard/,'prompts/08_storyboard.v1.md','SCREENPLAY',6000]];
+const EP={anthropic:'https://api.anthropic.com/v1/messages',anthropic_review:'https://api.anthropic.com/v1/messages',openai:'https://api.openai.com/v1/chat/completions',google:'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'};
+const PNAME={anthropic:'Anthropic',anthropic_review:'Anthropic (reviewer)',openai:'OpenAI',google:'Google',elevenlabs:'ElevenLabs'};
+function modelOf(pv){return (API.models||{})[pv]||pv}
+function calls(){const out=[];all.forEach(e=>{const d=e.detail||{};let m;
+ if(e.type==='artifact'&&d.provider){const role=e.say.split(':')[0];const s=(e.say.match(/in (\d+) s/)||[])[1];out.push({e,role,pv:d.provider,res:'ok',tin:d.tokens_in,tout:d.tokens_out,usd:e.cost_usd||0,secs:s?+s:null,key:d.key})}
+ else if(e.type==='cache_hit'&&d.provider){out.push({e,role:e.say.replace(/^Reused an earlier answer for /,'').replace(/\.$/,''),pv:d.provider,res:'re',usd:0,key:d.key})}
+ else if(e.type==='repair'&&/not valid JSON/.test(e.say)){const role=e.say.split(':')[0];const pv=(role.match(/\((\w+)\)$/)||[])[1]||'anthropic';out.push({e,role,pv,res:'bad',why:'Answer was not valid JSON; asked again'})}
+ else if(e.type==='fallback'&&(m=e.say.match(/^Reviewer (\w+) could not run \((.*)\)/))){out.push({e,role:'reviewer, whole script',pv:m[1],res:'bad',why:m[2]})}
+ else if(e.stage==='08c_imagery'&&(m=e.say.match(/^Scene (\d+): (\w+):([\w.-]+) failed \((\w+)\)/))){out.push({e,role:'illustration, scene '+m[1],pv:m[2],model:m[3],res:'bad',why:m[4]+' (account out of credit)'})}
+ else if(e.stage==='09_voice'&&e.type==='artifact'&&(m=e.say.match(/^Recorded (\d+) lines with (\w+)/))){out.push({e,role:'voice, '+m[1]+' lines',pv:m[2],res:'ok',usd:e.cost_usd||0,local:m[2]==='kokoro'})}
+ });return out}
+function callDetail(c){const r=ROLE.find(x=>x[0].test(c.role));const mdl=c.model||modelOf(c.pv);
+ if(c.local)return '<p class="muted">Kokoro runs on the GitHub machine itself, so there is no outside API call.</p>';
+ if(c.pv==='elevenlabs')return '<pre>POST https://api.elevenlabs.io/v1/text-to-speech/{voice}\nxi-api-key: •••• (GitHub secret, never logged)\n\n{"text": "<one line of the voiceover>", "model_id": "'+esc(mdl)+'"}</pre>';
+ const url=(EP[c.pv]||'').replace('{model}',mdl);const sys=r?r[1]:'(see the stage code)';const usr=r?r[2]:'(see the stage code)';const mt=r?r[3]:'';
+ const auth=c.pv==='google'?'?key=•••• (GitHub secret, never logged)':'';const hdr=c.pv==='openai'?'authorization: Bearer ••••':c.pv==='google'?'':'x-api-key: ••••\nanthropic-version: 2023-06-01';
+ const body=c.pv==='openai'?{model:mdl,max_completion_tokens:mt,messages:[{role:'system',content:'<'+sys+'>'},{role:'user',content:'<'+usr+'>'}]}
+  :c.pv==='google'?{systemInstruction:{parts:[{text:'<'+sys+'>'}]},contents:[{role:'user',parts:[{text:'<'+usr+'>'}]}],generationConfig:{maxOutputTokens:mt}}
+  :{model:mdl,max_tokens:mt,system:'<'+sys+'>',messages:[{role:'user',content:'<'+usr+'>'}]};
+ const files=(r?r[1]:'').split(' + ').filter(f=>/^(prompts|agent)\//.test(f)).map(f=>{const path=f.split(' ')[0];return '<a href="'+GH+path+'" target="_blank" rel="noopener">'+esc(path)+'</a>'}).join(', ');
+ let h='<b>Request</b><pre>POST '+esc(url)+auth+(hdr?'\n'+esc(hdr):'')+'\n\n'+esc(JSON.stringify(body,null,1))+'</pre>';
+ h+='<p class="muted" style="font-size:12px;margin:0 0 6px">The system prompt is '+(files||esc(sys))+'. The user message is built by the stage code; it carries article text, which this public site does not republish.</p>';
+ h+='<b>Response</b><pre>'+(c.res==='ok'?'200 OK · '+Math.round(c.tin||0)+' tokens in, '+Math.round(c.tout||0)+' out · '+(c.secs!=null?c.secs+' s · ':'')+'$'+(c.usd||0).toFixed(4):c.res==='re'?'Not sent: the same request was answered earlier, so the saved answer was reused at $0.':'Failed: '+esc(c.why||''))+'</pre>';
+ if(c.key)h+='<p style="font-size:12px;margin:0"><a href="'+GH+'.cache/llm/'+c.key+'.response.json" target="_blank" rel="noopener">Open the saved answer</a> (cache key '+esc(c.key)+')</p>';
+ return h}
+function renderCalls(p){const cs=calls();if(!cs.length){p.innerHTML='<p class="muted">No model calls yet.</p>';return}
+ const live=cs.filter(c=>c.res==='ok'&&!c.local).length,re=cs.filter(c=>c.res==='re').length,bad=cs.filter(c=>c.res==='bad').length;
+ const tin=cs.reduce((a,c)=>a+(c.tin||0),0),tout=cs.reduce((a,c)=>a+(c.tout||0),0),usd=cs.reduce((a,c)=>a+(c.usd||0),0);
+ const byp={};cs.forEach(c=>{byp[c.pv]=(byp[c.pv]||0)+1});
+ let h='<p style="margin:0 0 8px">Every call this run made to a model, in order. Click a row to see the request and the response. API keys are never shown or logged.</p>';
+ h+='<div class="csum"><span><b>'+live+'</b> sent</span><span><b>'+re+'</b> reused at $0</span><span><b>'+bad+'</b> failed or re-asked</span><span>'+Math.round(tin).toLocaleString()+' tokens in, '+Math.round(tout).toLocaleString()+' out</span><span>$'+usd.toFixed(2)+' for these calls</span></div>';
+ h+='<p class="muted" style="font-size:12px;margin:0 0 8px">By provider: '+Object.keys(byp).map(k=>esc(PNAME[k]||k)+' '+byp[k]).join(' · ')+'</p>';
+ h+='<table class="calls"><tr><th>#</th><th>Time</th><th>Stage</th><th>Call</th><th>Model</th><th>Result</th></tr>';
+ cs.forEach((c,i)=>{const res=c.res==='ok'?'<span class="ok">'+(c.secs!=null?c.secs+' s · ':'')+'$'+(c.usd||0).toFixed(3)+'</span>':c.res==='re'?'<span class="re">reused</span>':'<span class="bad">failed</span>';
+  h+='<tr class="call" data-i="'+i+'"><td>'+(i+1)+'</td><td>'+Math.floor(c.e.elapsed_s/60)+':'+String(Math.floor(c.e.elapsed_s%60)).padStart(2,'0')+'</td><td>'+esc(NAMES[c.e.stage]||c.e.stage)+'</td><td>'+esc(c.role)+'</td><td>'+esc(PNAME[c.pv]||c.pv)+'<br><span class="muted" style="font-size:11.5px">'+esc(c.model||modelOf(c.pv))+'</span></td><td>'+res+'</td></tr><tr class="cd hidden" data-d="'+i+'"><td></td><td colspan="5">'+callDetail(c)+'</td></tr>'});
+ p.innerHTML=h+'</table>';
+ p.querySelectorAll('tr.call').forEach(r=>r.onclick=()=>p.querySelector('tr[data-d="'+r.dataset.i+'"]').classList.toggle('hidden'))}
+async function tab(t){curTab=t;const p=document.getElementById('panel');try{
+ if(t==='calls'){renderCalls(p);return}
  if(t==='screenplay'){p.innerHTML=await (await fetch(base+'/package/screenplay.html')).text()}
  if(t==='storyboard'){p.innerHTML='<iframe src="'+base+'/package/storyboard.html" style="width:100%;height:60vh;border:0"></iframe>'}
  if(t==='checks'){const s=await (await fetch(base+'/package/scorecard.json')).json();const g=s.gates||{},lc=g.local_checker||{},rv=g.reviewers||{},rg=(g.registry||{}).flags||[];
@@ -166,5 +223,6 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset
 (async()=>{notes=await (await fetch('tour_notes.json')).json();
  try{const st=await (await fetch(base+'/status.json')).json();const slugT=(st.url||'').split('/').pop().replace(/-/g,' ');document.getElementById('title').textContent=slugT.charAt(0).toUpperCase()+slugT.slice(1);fetch(base+'/package/screenplay.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.title){document.getElementById('title').textContent=j.title;document.title=j.title+' · Watch a run'}}).catch(()=>{});document.getElementById('sub').innerHTML='<a href="'+st.url+'">'+st.url+'</a> · '+st.stack+' stack · '+st.model_mode+' mode';}catch(e){if(!LIVE)document.getElementById('title').textContent=RUN}
  if(LIVE&&A2V.RELAY_URL){const ls=(RUN||'').replace(/^live_\d+_/,'').replace(/_/g,' ');document.getElementById('title').textContent='Live run: '+ls;document.getElementById('intro').textContent='A live run on GitHub. Each step appears as it happens, with what the agent did and why. It pauses twice for a person to approve.';document.getElementById('livectl').classList.remove('hidden');document.getElementById('guide').classList.add('hidden');document.getElementById('feed').classList.remove('hidden');document.getElementById('showall').parentNode.classList.add('hidden');poll()}
- else{playing=false;await loadReplay();buildSteps();const st=+(q.get('step')||1);showStep(st-1)}})();
+ else{playing=false;await loadReplay();buildSteps();const st=+(q.get('step')||1);showStep(st-1)}
+ if(q.get('tab'))setTimeout(()=>tab(q.get('tab')),400)})();
 </script></body></html>

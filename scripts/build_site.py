@@ -116,6 +116,11 @@ def how_data(samples):
             if e["type"] in ("repair", "rewind", "hold", "fallback", "check_fail"):
                 by_stage.setdefault(e["stage"], {}).setdefault(e["type"], 0)
                 by_stage[e["stage"]][e["type"]] += 1
+            prov = (e.get("detail") or {}).get("provider")
+            if prov and e["type"] in ("artifact", "cache_hit"):
+                k = "calls" if e["type"] == "artifact" else "reused"
+                by_stage.setdefault(e["stage"], {}).setdefault(k, 0)
+                by_stage[e["stage"]][k] += 1
         r["by_stage"] = by_stage
         out["runs"][s["run"]] = r
         for k, v in r.items():
@@ -208,6 +213,8 @@ def main():
     if (ROOT / "docs" / "img").exists():
         shutil.copytree(ROOT / "docs" / "img", SITE / "docs" / "img")
     (SITE / "how_data.json").write_text(json.dumps(how_data(samples), indent=1))
+    models = yaml.safe_load((ROOT / "config" / "models.yaml").read_text())
+    (SITE / "api.json").write_text(json.dumps({"models": {k: v for k, v in models.items() if isinstance(v, str)}}, indent=1))
     print(f"site built: {len(published)} samples, {len(runs)} runs")
 
 

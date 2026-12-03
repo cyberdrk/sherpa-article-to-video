@@ -162,8 +162,10 @@ function open(id,btn){
  var L={repair:['scene rewrite','scene rewrites'],rewind:['rewind','rewinds'],fallback:['fallback','fallbacks'],check_fail:['failed check','failed checks'],hold:['hold','holds']};
  ['repair','rewind','fallback','check_fail','hold'].forEach(function(k){if(b[k])runs.push(b[k]+' '+L[k][b[k]===1?0:1])});
  if(id==='gate1')runs.push(D.totals.sent_back+' scripts sent back by a person');
+ var calls=(b.calls||0),reused=(b.reused||0);
+ var callTxt=calls||reused?'<div><b>Model calls in the five runs</b>'+calls+' sent, '+reused+' reused from earlier answers at $0. <a href="track.html?run=s02_gold&amp;tab=calls">See every request and response in the Gold run</a>.</div>':'';
  d.innerHTML='<div class="muted mono">'+esc(s.n)+' · owner: '+esc(s.sub||s.own)+'</div><h3>'+esc(s.name)+'</h3><p style="margin:6px 0 0">'+esc(s.what)+'</p>'+
-  '<div class="dgrid"><div><b>Why this owner</b>'+esc(s.why)+'</div><div><b>How it is checked</b>'+esc(s.check)+'</div><div><b>When it fails</b>'+esc(s.fail)+'</div><div><b>In the five runs</b>'+(runs.length?esc(runs.join(' · ')):'Ran clean.')+'</div></div>';
+  '<div class="dgrid"><div><b>Why this owner</b>'+esc(s.why)+'</div><div><b>How it is checked</b>'+esc(s.check)+'</div><div><b>When it fails</b>'+esc(s.fail)+'</div><div><b>In the five runs</b>'+(runs.length?esc(runs.join(' · ')):'Ran clean.')+'</div>'+callTxt+'</div>';
  d.className='detail open';
 }
 $('t-runs').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);$('lanes').classList.toggle('showruns',on)};

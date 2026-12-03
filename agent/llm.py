@@ -136,7 +136,8 @@ def ask(ctx, stage: str, role: str, system: str, user: str, provider: str = "ant
     shared.mkdir(parents=True, exist_ok=True)
     (shared / f"{key}.response.json").write_text(text, encoding="utf-8")
     ctx.log.emit(stage, "artifact", f"{role}: answer from {provider} in {time.time() - t0:.0f} s.",
-                 {"provider": provider, "tokens_in": tin, "tokens_out": tout}, cost_usd=usd)
+                 {"provider": provider, "model": _model(provider), "key": key, "max_tokens": max_tokens,
+                  "tokens_in": tin, "tokens_out": tout}, cost_usd=usd)
     return _parse(text, want_json)
 
 
