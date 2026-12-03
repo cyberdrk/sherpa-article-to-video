@@ -41,7 +41,7 @@ flowchart LR
 1. **Provenance:** every scene cites the article blocks it came from.
 2. **Code checks:** quotes word for word, every number in its cited block, made-up figures only beside "for example", no dated contest details, disclaimers carried. 16 planted errors in `tests/` must all be caught.
 3. **A local fact-checker** scores each factual sentence against its source. Word-for-word lines pass at once.
-4. **Two reviewer models** from other companies see one passage and its statements, and must quote the support.
+4. **Two reviewer models** from other companies (Google, OpenAI) see one passage and its factual statements, and must quote the support. A reviewer that errors counts for nothing. If both fail, a different Claude model reviews, labelled "same company as writer". If none runs, the run stops.
 5. **A claim registry** flags figures that other articles state differently. The video quotes its own article.
 
 ## Run it
@@ -49,7 +49,7 @@ flowchart LR
 - **On the web:** paste a Sherpa academy URL on the [run page](https://cyberdrk.github.io/sherpa-article-to-video/). It asks for the demo passcode, sent separately.
 - **On GitHub:** Actions → *Run on an article* → paste the URL.
 - **On your machine:** `make setup`, copy `.env.example` to `.env`, then `make run URL=<article>`. With only one model key, add `STACK=lean`.
-- **Approve a gate:** `python -m agent approve <run_id> script_and_storyboard` (or `--reject "what to change"`), then run again with `--run-id <run_id>`.
+- **Approve a gate:** `python -m agent approve <run_id> script_and_storyboard` (or `--reject "what to change"`), then run again with `--run-id <run_id>`. An approval is tied to the exact script: if the script changes, it is asked again.
 
 ## Where to look first
 
@@ -65,6 +65,7 @@ flowchart LR
 - **Vertical cutdowns.** Designed, not run.
 - **Frame-counted reference shots.** Shot lengths are model estimates; YouTube blocks GitHub's machines.
 - **Real viewer data.** It does not exist until videos ship.
+- **Generated pictures in these samples.** The OpenAI and Google image accounts ran out of credit during the build, so the samples use designed motion graphics and live Sherpa screens. Add credit and re-run from `08c_imagery`; no code change.
 
 ## Notes
 
