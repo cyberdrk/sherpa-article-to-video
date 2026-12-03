@@ -1,0 +1,8 @@
+{
+  "gate": "final_cut",
+  "approved": true,
+  "note": "Watched the 6:14 cut. Six chapters, first step at 0:18. One cosmetic flaw kept: step cards repeat the words Step 1. Fixed in the renderer for later runs; re-rendering now would lose the ElevenLabs voice, whose credit ran out.",
+  "by": "dipti (delegated)",
+  "script_sha": "bfc4ea48c0f7f538",
+  "at": "2026-12-03T03:09:24Z"
+}

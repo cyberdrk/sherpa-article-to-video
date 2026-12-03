@@ -63,5 +63,6 @@
   "repairs": 0,
   "cost_usd": 0.4078,
   "stack": "premium",
-  "model_mode": "api"
+  "model_mode": "api",
+  "edit_distance": 0.526
 }
