@@ -1,191 +1,199 @@
 1
-00:00:00,150 --> 00:00:03,110
-You just opened Sherpa. Where do you start? And
+00:00:00,150 --> 00:00:02,610
+I just opened Sherpa. Where do I start? And
 
 2
-00:00:03,110 --> 00:00:06,070
-where is everything? Here's a short map.
+00:00:02,610 --> 00:00:05,070
+where is everything?
 
 3
-00:00:06,420 --> 00:00:09,690
-Sherpa opens on a conversation, not a form. First,
+00:00:05,420 --> 00:00:08,320
+Pick your language at the top right of Home.
 
 4
-00:00:09,690 --> 00:00:12,960
-pick your language at the top right of Home.
+00:00:08,320 --> 00:00:11,220
+Then type your story idea in the idea box.
 
 5
-00:00:12,960 --> 00:00:16,230
-Then type your idea, say it, or drop in
+00:00:11,220 --> 00:00:14,120
+Or say it, or drop in files. You don't
 
 6
-00:00:16,230 --> 00:00:19,500
-files. No finished plan needed.
+00:00:14,120 --> 00:00:17,020
+need a finished plan.
 
 7
-00:00:19,850 --> 00:00:23,210
-Recap: language, then idea.
+00:00:17,370 --> 00:00:20,890
+Language first, then one line of idea.
 
 8
-00:00:23,560 --> 00:00:27,090
-Next, add your series details. A title up to
+00:00:21,240 --> 00:00:25,345
+Next, add your series details. A title of up
 
 9
-00:00:27,090 --> 00:00:30,620
-25 characters, a description, genre and subgenre. Confirm the
+00:00:25,345 --> 00:00:29,450
+to 25 characters, a description, genre and subgenre. Confirm
 
 10
-00:00:30,620 --> 00:00:34,150
-work is yours, with no sexual content unsuitable for
+00:00:29,450 --> 00:00:33,555
+it's your own work, with no sexual content unsuitable
 
 11
-00:00:34,150 --> 00:00:37,680
-readers under 18.
+00:00:33,555 --> 00:00:37,660
+for readers under 18.
 
 12
-00:00:38,030 --> 00:00:41,790
-Recap: details, then two confirmations.
+00:00:38,010 --> 00:00:41,490
+Details in, two confirmations made.
 
 13
-00:00:42,140 --> 00:00:45,556
-Your work lives in three places. Home holds the
+00:00:41,840 --> 00:00:45,497
+Your work lives in three places. Home holds ideas,
 
 14
-00:00:45,556 --> 00:00:48,972
-idea box, Contests and Your series. Your series page
+00:00:45,497 --> 00:00:49,155
+Contests and Your series. Your series page shows words,
 
 15
-00:00:48,972 --> 00:00:52,388
-shows words, listeners and earnings. Its Drafts tab sits
+00:00:49,155 --> 00:00:52,812
+listeners, earnings and episodes. The third place is the
 
 16
-00:00:52,388 --> 00:00:55,804
-beside Published and Notes. The third place is the
-
-17
-00:00:55,804 --> 00:00:59,220
+00:00:52,812 --> 00:00:56,470
 editor.
 
+17
+00:00:56,820 --> 00:00:59,650
+Home, series page, editor.
+
 18
-00:00:59,570 --> 00:01:03,490
-Recap: Home, series page, editor.
+00:01:00,000 --> 00:01:03,680
+In the editor, chat sits left, your episode middle.
 
 19
-00:01:03,840 --> 00:01:07,144
-Open a draft to reach the editor. Chat is
+00:01:03,680 --> 00:01:07,360
+Storyboard, Notes and Feedback sit right. Sherpa chat uses
 
 20
-00:01:07,144 --> 00:01:10,448
-on the left. Your episode is in the middle.
+00:01:07,360 --> 00:01:11,040
+AI and can make mistakes. Read it the way
 
 21
-00:01:10,448 --> 00:01:13,752
-Storyboard, Notes and Feedback are on the right. The
+00:01:11,040 --> 00:01:14,720
+you'd read a co-writer's draft.
 
 22
-00:01:13,752 --> 00:01:17,056
-chat warns: "Sherpa chat uses AI and can make
+00:01:15,070 --> 00:01:20,450
+Chat left, episode middle. Storyboard, Notes and Feedback right.
 
 23
-00:01:17,056 --> 00:01:20,360
-mistakes." Read it like a co-writer's draft.
+00:01:20,800 --> 00:01:24,955
+Next, the Storyboard. Sherpa calls it "your story's foundation".
 
 24
-00:01:20,710 --> 00:01:24,550
-Recap: chat, episode, tools.
+00:01:24,955 --> 00:01:29,110
+Check your lead, your conflict and your setting. Fix
 
 25
-00:01:24,900 --> 00:01:28,807
-Start with the Storyboard, "your story's foundation". Check your
+00:01:29,110 --> 00:01:33,265
+anything it got wrong. Chat and feedback lean on
 
 26
-00:01:28,807 --> 00:01:32,713
-lead, your conflict and your setting. Fix anything wrong.
+00:01:33,265 --> 00:01:37,420
+it. If it's wrong, the suggestions will be too.
 
 27
-00:01:32,713 --> 00:01:36,620
-If it's wrong, the suggestions will be too.
+00:01:37,770 --> 00:01:41,220
+Storyboard first, suggestions second.
 
 28
-00:01:36,970 --> 00:01:40,010
-Recap: fix the Storyboard first.
+00:01:41,570 --> 00:01:45,066
+Open your first draft and write, or ask Sherpa
 
 29
-00:01:40,360 --> 00:01:43,568
-Then open your first draft and write. Or ask
+00:01:45,066 --> 00:01:48,562
+to help plan the opening scene. Keep up to
 
 30
-00:01:43,568 --> 00:01:46,776
-chat to plan the opening scene. Keep up to
-
-31
-00:01:46,776 --> 00:01:49,984
+00:01:48,562 --> 00:01:52,058
 three drafts; they publish in order. Sherpa asks for
 
+31
+00:01:52,058 --> 00:01:55,554
+at least 1,000 words per draft. Publish stays grey
+
 32
-00:01:49,984 --> 00:01:53,192
-at least 1,000 words each. Publish stays grey until
+00:01:55,554 --> 00:01:59,050
+until there's a title.
 
 33
-00:01:53,192 --> 00:01:56,400
-the episode has a title.
+00:01:59,400 --> 00:02:02,250
+Write, keep order, add a title.
 
 34
-00:01:56,750 --> 00:02:00,590
-Recap: three drafts, in order, titled.
+00:02:02,600 --> 00:02:06,753
+Tap Track progress. You'll see a ladder of milestones.
 
 35
-00:02:00,940 --> 00:02:04,720
-Track progress on your series page shows a ladder
+00:02:06,753 --> 00:02:10,905
+First rung: publish your first episode. 10,000 words brings
 
 36
-00:02:04,720 --> 00:02:08,500
-of published words. At 10,000 words, you get more
+00:02:10,905 --> 00:02:15,058
+more covers. 30,000 words brings 150 free coins. After
 
 37
-00:02:08,500 --> 00:02:12,280
-covers. At 30,000, 150 free coins. After 50,000, 300
+00:02:15,058 --> 00:02:19,210
+50,000, you get 300 coins every 20,000 words. From
 
 38
-00:02:12,280 --> 00:02:16,060
-coins every 20,000 words. You can apply for a
+00:02:19,210 --> 00:02:23,363
+50,000, you can already apply for a Gold contract.
 
 39
-00:02:16,060 --> 00:02:19,840
-Gold contract from 50,000. At 100,000 you only get
+00:02:23,363 --> 00:02:27,515
+At 100,000, you get a reminder to apply. It's
 
 40
-00:02:19,840 --> 00:02:23,620
-a reminder.
+00:02:27,515 --> 00:02:31,668
+a reminder, not another review threshold. The ladder measures
 
 41
-00:02:23,970 --> 00:02:26,930
-Recap: apply from 50,000.
+00:02:31,668 --> 00:02:35,820
+your series in published words.
 
 42
-00:02:27,280 --> 00:02:30,510
-Stuck? Open the menu beside Publish. Show tutorial is
+00:02:36,170 --> 00:02:39,150
+Published words move you up the ladder.
 
 43
-00:02:30,510 --> 00:02:33,740
-a tour in five short steps. How to use
+00:02:39,500 --> 00:02:43,000
+Stuck? Open the menu next to Publish. Show tutorial
 
 44
-00:02:33,740 --> 00:02:36,970
-Sherpa is the how-to. Help & Support opens a
+00:02:43,000 --> 00:02:46,500
+is a tour in five short steps. How to
 
 45
-00:02:36,970 --> 00:02:40,200
-form to Writer Support.
+00:02:46,500 --> 00:02:50,000
+use Sherpa is the how-to. Help & Support opens
 
 46
-00:02:40,550 --> 00:02:44,230
-Recap: tour, how-to, or form.
+00:02:50,000 --> 00:02:53,500
+a form to Writer Support.
 
 47
-00:02:44,580 --> 00:02:48,480
-Tonight, open your Storyboard. Check your lead, conflict and
+00:02:53,850 --> 00:02:56,450
+Tour, how-to, or a form.
 
 48
-00:02:48,480 --> 00:02:52,380
-setting. Fix what Sherpa got wrong.
+00:02:56,800 --> 00:03:00,177
+Tonight, open your Storyboard. Check that Sherpa has your
+
+49
+00:03:00,177 --> 00:03:03,553
+lead, your conflict and your setting right. Fix anything
+
+50
+00:03:03,553 --> 00:03:06,930
+it got wrong.

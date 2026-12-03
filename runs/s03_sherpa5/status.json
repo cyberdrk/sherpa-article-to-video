@@ -1,9 +1,9 @@
 {
   "run": "s03_sherpa5",
   "url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes",
-  "status": "held",
-  "reason": "09_voice failed: HTTPError: 401 Client Error: Unauthorized for url: https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM",
-  "resume_at": null,
+  "status": "awaiting_approval",
+  "reason": "final_cut",
+  "resume_at": "13_library",
   "cost_usd": 0,
   "stack": "premium",
   "model_mode": "api"

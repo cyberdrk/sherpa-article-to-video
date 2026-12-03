@@ -2,8 +2,8 @@
   "run": "s03_sherpa5",
   "url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes",
   "format": "explainer",
-  "runtime_s": 172.6,
-  "first_step_s": 6.27,
+  "runtime_s": 187.1,
+  "first_step_s": 5.27,
   "chapters": 8,
   "scenes": 18,
   "gates": {
@@ -13,53 +13,57 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 25,
-      "supported_share": 0.88,
+      "sentences": 28,
+      "supported_share": 0.821,
       "contradicts": 0,
       "escalated": [
-        "Home holds the idea box, Contests and Your series.",
-        "Its Drafts tab sits beside Published and Notes.",
-        "The chat warns: \"Sherpa chat uses AI and can make mistakes.\" Read it like a co-writer's draft."
+        "Language first, then one line of idea.",
+        "Home holds ideas, Contests and Your series.",
+        "10,000 words brings more covers.",
+        "30,000 words brings 150 free coins.",
+        "Published words move you up the ladder."
       ]
     },
     "reviewers": {
       "google": {
-        "objections": 0
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
       },
       "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
         "objections": 0
-      }
+      },
+      "completed": [
+        "anthropic_review"
+      ]
     },
     "registry": {
-      "flags": [
-        {
-          "conflict": "payout_timing",
-          "said": "by the 15th",
-          "note": "Other articles state this differently: by the 15th, within the first 15 business days"
-        }
-      ]
+      "flags": []
     }
   },
-  "coverage": 1.0,
+  "coverage": 0.8,
   "stats": {
-    "planned_runtime_s": 163,
-    "vo_words": 356,
-    "mean_sentence_words": 6.8,
+    "planned_runtime_s": 173,
+    "vo_words": 378,
+    "mean_sentence_words": 6.9,
     "scenes": 18,
     "chapters": 8
   },
   "voice": {
-    "engine": "elevenlabs",
-    "measured_wpm": 132.8,
-    "speed": 0.942
+    "engine": "kokoro",
+    "measured_wpm": 129.3,
+    "speed": 0.813
   },
   "master": {
-    "lufs": -14.13,
-    "true_peak": -0.77,
+    "lufs": -14.02,
+    "true_peak": -0.91,
     "asr": "not run"
   },
   "repairs": 0,
-  "cost_usd": 0.1624,
+  "cost_usd": 0,
   "stack": "premium",
   "model_mode": "api"
 }
