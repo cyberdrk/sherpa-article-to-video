@@ -37,8 +37,11 @@ def parts(text):
 LIST_COMMA = re.compile(r",\s+(?![^()]*\))")        # a list comma has a space after it; "50,000" never splits
 
 
+STEP_LABEL = re.compile(r"^(step|chapter|part)\s*\d+$", re.I)
+
+
 def items(text):
-    ps = parts(text)
+    ps = [p for p in parts(text) if not STEP_LABEL.match(p.strip())]     # the card already says "Step N"
     if len(ps) == 1 and len(LIST_COMMA.findall(ps[0])) >= 2:      # "a, b, c" lists become separate items
         ps = [x.strip() for x in LIST_COMMA.split(ps[0]) if x.strip()]
     return ps[:7]
@@ -81,9 +84,10 @@ def scene_html(f, i, start, dur, assets, step_no=None, chapter="", logo=None, to
         bg = plain
         body = (f'<div class="screen"><div class="bar"><i></i><i></i><i></i><span>sherpa.pocketfm.com</span></div>'
                 f'<img src="{assets["screen"]}"></div><div class="lower">{os_}</div>')
-    elif st == "diagram" and not img and (len(items(f.get("on_screen"))) >= 2 or len(items(prev.get("on_screen"))) >= 2):
+    elif st == "diagram" and not img and (len(items(f.get("on_screen"))) >= 2 and re.search(r"·|→|\|", f.get("on_screen") or "")
+                                          or len(items(prev.get("on_screen"))) >= 2):
         bg = plain
-        own = items(f.get("on_screen"))
+        own = items(f.get("on_screen")) if re.search(r"·|→|\|", f.get("on_screen") or "") else []   # a line break alone is not a list
         its, title = (own, "") if len(own) >= 2 else (items(prev.get("on_screen")), os_)   # the parts just named, drawn as a map
         nodes = '<div class="arrow">&rarr;</div>'.join(f'<div class="node"><b>{n + 1}</b>{hi(x, f.get("highlight"))}</div>'
                                                        for n, x in enumerate(its))
