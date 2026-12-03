@@ -2,7 +2,7 @@
 
 **An agent that turns any Sherpa academy article into a checked screenplay, storyboard and finished explainer video, without inventing a fact.**
 
-[▶ Run it on an article](https://cyberdrk.github.io/sherpa-article-to-video/) · [📄 The note](NOTE.md) · [🔍 Watch a run step by step](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s02_gold)
+[▶ Run it on an article](https://cyberdrk.github.io/sherpa-article-to-video/) · [📄 The note](NOTE.md) ([PDF](docs/note.pdf)) · [🔍 Watch a run step by step](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s02_gold)
 
 ## Results
 
