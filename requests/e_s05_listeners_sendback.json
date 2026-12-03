@@ -1,0 +1,2 @@
+{"url": "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story", "stack": "premium", "mode": "api", "run_id": "s05_listeners", "approvals": "required", "from_stage": "08b_capture",
+ "approve": [{"gate": "script_and_storyboard", "approved": false, "by": "dipti (delegated)", "note": "Scene 8 only, keep the rest. Use the article words: the first place they can stop is between Episode 1 and Episode 2, and that is where the biggest drop is. Cite the block that holds that sentence, so the number 2 is in the cited source."}]}
