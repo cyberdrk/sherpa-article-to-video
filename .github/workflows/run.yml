@@ -10,7 +10,7 @@ on:
       approve: {description: "optional JSON list of approvals to record before resuming", default: ""}
   push:
     paths: [requests/*.json]
-permissions: {contents: write, issues: write}
+permissions: {contents: write, issues: write, actions: write}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -71,3 +71,7 @@ jobs:
                  GIT_EDITOR=true git rebase --continue && git push && break || git rebase --abort || true; fi
             sleep $((RANDOM % 10 + 5))
           done
+      - name: rebuild the site so the run's files appear (pushes by this job do not trigger it)
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run pages.yml --ref main || echo "site rebuild not started"
