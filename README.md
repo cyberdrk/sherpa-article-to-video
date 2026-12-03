@@ -61,7 +61,7 @@ flowchart LR
 ## What it does not do yet
 
 - **Signed-in Sherpa screens.** Public pages only; the editor needs a demo account.
-- **Languages.** English first, as Balaji asked.
+- **Languages.** English first.
 - **Vertical cutdowns.** Designed, not run.
 - **Frame-counted reference shots.** Shot lengths are model estimates; YouTube blocks GitHub's machines.
 - **Real viewer data.** It does not exist until videos ship.
@@ -70,4 +70,4 @@ flowchart LR
 ## Notes
 
 - **No article text is committed.** Articles are fetched live; the text belongs to Pocket FM.
-- **The Sherpa logo** is used on end cards, as Balaji asked. All other design is our own.
+- **The Sherpa logo** is used on end cards. All other design is our own.
