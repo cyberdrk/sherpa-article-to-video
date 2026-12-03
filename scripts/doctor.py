@@ -106,6 +106,21 @@ def cloudflare():
     return r.ok and r.json().get("success"), f"HTTP {r.status_code}"
 
 
+def cloudflare_account():
+    """Does the token see the saved account, and may it use Workers KV there? Reports yes/no only, never the ID."""
+    if not (present("CLOUDFLARE_API_TOKEN") and present("CLOUDFLARE_ACCOUNT_ID")): return False, "token or account ID missing"
+    h = {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"}
+    acc = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
+    r = requests.get("https://api.cloudflare.com/client/v4/accounts", headers=h, timeout=60)
+    ids = [a.get("id") for a in (r.json().get("result") or [])] if r.ok else []
+    shape = "32 hex characters" if len(acc) == 32 and all(c in "0123456789abcdef" for c in acc.lower()) else f"not 32 hex characters (length {len(acc)})"
+    k = requests.get(f"https://api.cloudflare.com/client/v4/accounts/{acc}/storage/kv/namespaces", headers=h, timeout=60)
+    w = requests.get(f"https://api.cloudflare.com/client/v4/accounts/{acc}/workers/scripts", headers=h, timeout=60)
+    err = lambda x: "ok" if x.ok else f"HTTP {x.status_code} {((x.json().get('errors') or [{}])[0]).get('message', '')[:60]}"
+    return k.ok and w.ok, (f"token sees {len(ids)} account(s); saved ID is {shape}; matches one: {'yes' if acc in ids else 'no'}; "
+                           f"KV list: {err(k)}; Workers list: {err(w)}")
+
+
 def relay_token():
     if not present("RELAY_GITHUB_TOKEN"): return False, "no token"
     r = gh(f"/repos/{REPO}/actions/workflows", os.environ["RELAY_GITHUB_TOKEN"])
@@ -134,7 +149,7 @@ def image_probe(provider):
 for name, fn in [("anthropic writer", anthropic), ("openai reviewer", openai_text), ("openai models", openai_models),
                  ("google models", google), ("elevenlabs", eleven), ("sherpa reachable", sherpa),
                  ("youtube reachable", youtube), ("github pages", pages), ("workflow permissions", perms),
-                 ("cloudflare token", cloudflare), ("relay github token", relay_token),
+                 ("cloudflare token", cloudflare), ("cloudflare account", cloudflare_account), ("relay github token", relay_token),
                  ("image openai", image_probe("openai")), ("image google", image_probe("google"))]:
     check(name, fn)
 
