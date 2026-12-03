@@ -2,9 +2,9 @@
   "run": "s01_cliffhangers",
   "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers",
   "status": "awaiting_approval",
-  "reason": "script_and_storyboard",
-  "resume_at": "08b_capture",
-  "cost_usd": 1.4537,
+  "reason": "final_cut",
+  "resume_at": "13_library",
+  "cost_usd": 0.4078,
   "stack": "premium",
   "model_mode": "api"
 }
