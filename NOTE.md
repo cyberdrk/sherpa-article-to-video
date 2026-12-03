@@ -12,7 +12,9 @@
 
 ## The context
 
-- **Writers look for help when they are stuck.** Many write after work, often in a second language.
+- **For many Sherpa writers, writing is an after-work hustle.** They look for help at the end of the day, tired.
+- **They lack the time and bandwidth to read an article.** A video is easier to take in, so they would rather watch.
+- **The video supplements the article; it does not replace it.** It sits on the article page and points back to it.
 - **The current videos do not reach them.** Pocket FM's cliffhanger video had 411 views in 15 months.
 - **Search will not bring them either.** "How to write a cliffhanger" draws under 750 YouTube searches a month. The video therefore belongs on the article page.
 - **The academy is uneven.** Its 58 articles take 2 to 14 minutes to read. 15 need product screens and 9 cover money.

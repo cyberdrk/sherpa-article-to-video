@@ -157,9 +157,6 @@ def main():
     N = note_sections()
     content = json.loads((ROOT / "web" / "how_content.json").read_text())
     context = md(N["The context"])
-    extra = ('<li><strong>After a day\'s work, they need something simple to take in.</strong> So the format is a short video.</li>'
-             '<li><strong>The video supplements the article; it does not replace it.</strong> It sits on the article page and points back to it.</li>')
-    context = context.replace("</li>", "</li>" + extra, 1)
     how_worked = N["How it worked"].split("### ")[0]
     cost = N["Cost and time against the market"].replace("<!-- COST_SLIDER -->", "")
     refs_table = "\n".join(l for l in N["Reference videos"].splitlines() if l.startswith("|"))

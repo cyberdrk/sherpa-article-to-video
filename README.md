@@ -25,7 +25,10 @@
 
 ## The context
 
-- **Writers look for help when they are stuck.** Pocket FM's cliffhanger video gives its first tip at 3:24 and had 411 views in 15 months.
+- **For many Sherpa writers, writing is an after-work hustle.** They look for help at the end of the day, tired.
+- **They lack the time and bandwidth to read an article.** A video is easier to take in, so they would rather watch.
+- **The video supplements the article; it does not replace it.** It sits on the article page and points back to it.
+- **The current videos do not reach them.** Pocket FM's cliffhanger video gives its first tip at 3:24 and had 411 views in 15 months.
 - **The academy has 58 articles.** Reads run 2 to 14 minutes, so each module gets its own video length.
 
 ## What I did
