@@ -42,14 +42,19 @@ STEP_LABEL = re.compile(r"^(step|chapter|part)\s*\d+$", re.I)
 
 def items(text):
     ps = [p for p in parts(text) if not STEP_LABEL.match(p.strip())]     # the card already says "Step N"
-    if len(ps) == 1 and len(LIST_COMMA.findall(ps[0])) >= 2:      # "a, b, c" lists become separate items
+    if len(ps) == 1 and _plain_list(ps[0]):      # "a, b, c" lists become separate items
         ps = [x.strip() for x in LIST_COMMA.split(ps[0]) if x.strip()]
     return ps[:7]
 
 
+def _plain_list(t):
+    """A list, not a sentence: two or more list commas and no sentence break inside."""
+    return len(LIST_COMMA.findall(t)) >= 2 and not re.search(r"[.?!:;]\s", t.strip())
+
+
 def is_list(text):
-    ps = parts(text)
-    return len(ps) == 1 and len(LIST_COMMA.findall(ps[0])) >= 2
+    ps = [p for p in parts(text) if not STEP_LABEL.match(p.strip())]
+    return len(ps) == 1 and _plain_list(ps[0])
 
 
 def orbs():
