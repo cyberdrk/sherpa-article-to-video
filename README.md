@@ -7,13 +7,13 @@
 ## Results
 
 <!-- RESULTS -->
-| Module | Article | Format | Runtime | First step | Chapters | Repairs | Cost | Watch |
-|---|---|---|---|---|---|---|---|---|
-| Write your episodes | cliffhangers | running | | | | | | |
-| Earn | how-to-apply-for-a-gold-contract | running | | | | | | |
-| Getting started | sherpa-in-five-minutes | running | | | | | | |
-| Build characters | villains-and-rivals-listeners-love-to-hate | running | | | | | | |
-| Grow your audience | how-listeners-find-your-story | running | | | | | | |
+| Module | Article | Format | Runtime | First step | Chapters | Rewrite rounds | Voice | Spent (logged) | Watch |
+|---|---|---|---|---|---|---|---|---|---|
+| Write your episodes | [cliffhangers](https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers) | long chaptered | 6:14 | 0:18 | 6 | 14 | elevenlabs | $3.12 | [video](runs/s01_cliffhangers/package/video.mp4) · [screenplay](runs/s01_cliffhangers/package/screenplay.md) · [run](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s01_cliffhangers) |
+| Earn | [how to apply for a gold contract](https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract) | explainer | 3:12 | 0:10 | 6 | 13 | elevenlabs | $2.24 | [video](runs/s02_gold/package/video.mp4) · [screenplay](runs/s02_gold/package/screenplay.md) · [run](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s02_gold) |
+| Getting started | [sherpa in five minutes](https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes) | explainer | 3:07 | 0:05 | 8 | 8 | kokoro | $2.41 | [video](runs/s03_sherpa5/package/video.mp4) · [screenplay](runs/s03_sherpa5/package/screenplay.md) · [run](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s03_sherpa5) |
+| Build characters | [villains and rivals listeners love to hate](https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate) | explainer | 4:33 | 0:06 | 5 | 4 | elevenlabs | $2.58 | [video](runs/s04_villains/package/video.mp4) · [screenplay](runs/s04_villains/package/screenplay.md) · [run](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s04_villains) |
+| Grow your audience | [how listeners find your story](https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story) | explainer | 3:50 | 0:10 | 6 | 12 | kokoro | $2.16 | [video](runs/s05_listeners/package/video.mp4) · [screenplay](runs/s05_listeners/package/screenplay.md) · [run](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s05_listeners) |
 <!-- /RESULTS -->
 
 - **Every number above comes from a run file.** Nothing is typed by hand.

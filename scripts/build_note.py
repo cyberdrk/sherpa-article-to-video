@@ -24,7 +24,10 @@ for s in samples:
     events += evs
     pk = ROOT / "runs" / (s.get("run") or "-") / "package" / "scorecard.json"
     if pk.exists():
-        c = json.loads(pk.read_text()); c["module"] = s["module"]; c["spent"] = total_spend(evs); cards.append(c)
+        c = json.loads(pk.read_text()); c["module"] = s["module"]; c["spent"] = total_spend(evs)
+        c["rewrites"] = sum(1 for e in evs if e["type"] == "repair" and e["stage"] == "06_screenplay")
+        c["sendbacks"] = sum(1 for e in evs if e["type"] == "rewind" and "sent it back" in e["say"])
+        cards.append(c)
 
 def mmss(x): return f"{int(x // 60)}:{int(x % 60):02d}" if x is not None else "n/a"
 
@@ -38,9 +41,9 @@ except Exception:
 firsts = [c["first_step_s"] for c in cards if c.get("first_step_s") is not None]
 costs = [c["spent"] for c in cards if c.get("spent")]
 cpv = round(statistics.mean(costs), 2) if costs else 45
-rows = ["| Module | Runtime | First step | Chapters | Scenes rewritten | Spent, all attempts |", "|---|---|---|---|---|---|"]
+rows = ["| Module | Runtime | First step | Chapters | Rewrite rounds | Sent back by a person | Voice | Spent (logged) |", "|---|---|---|---|---|---|---|---|"]
 for c in cards:
-    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('chapters')} | {c.get('repairs', 0)} | ${c['spent']:.2f} |")
+    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('chapters')} | {c['rewrites']} | {c['sendbacks']} | {c.get('voice', {}).get('engine', '')} | ${c['spent']:.2f} |")
 said = " ".join(e["say"] for e in events if e["type"] in ("check_fail", "rewind", "decision"))
 found = []
 if "word for word" in said: found.append("It caught quotes that were not word for word in the article.")
