@@ -64,8 +64,10 @@ export default {
       return json({ok: true, n: list.length});
     }
     if (m && req.method === "GET") {
-      const after = +(u.searchParams.get("after") || 0);
       const list = JSON.parse((await env.KV.get("ev:" + m[1])) || "[]");
+      // "from" is a position in the list. Step numbers restart when a run resumes after an approval, so they cannot be used to page.
+      if (u.searchParams.has("from")) return json({events: list.slice(Math.max(0, +u.searchParams.get("from") || 0)), total: list.length});
+      const after = +(u.searchParams.get("after") || 0);
       return json({events: list.filter(l => { try { return JSON.parse(l).seq > after; } catch (e) { return false; } })});
     }
     return json({service: "article-to-video relay", ok: true});
