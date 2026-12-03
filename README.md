@@ -17,7 +17,7 @@
 <!-- /RESULTS -->
 
 - **Every number above comes from a run file.** Nothing is typed by hand.
-- **Approvals:** each sample passed a human gate before anything paid was made. For these samples, Dipti delegated approval to the build session, which sent one back with notes.
+- **Approvals:** each sample passed a human gate before anything paid was made. For these samples, Dipti delegated approval to the build session, which sent three scripts back with notes. Each approval is recorded with a timestamp and the hash of the script it was given on.
 
 ## How it works
 
