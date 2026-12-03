@@ -1,0 +1,2 @@
+{"url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers", "stack": "premium", "mode": "api", "run_id": "s01_cliffhangers", "approvals": "required",
+ "approve": [{"gate": "script_and_storyboard", "approved": true, "by": "dipti (delegated)", "note": "About 6.5 minutes. Longer is merited here: a 12-minute read with four steps and five ending types, each with its own show example. Recap scenes are cut back as asked. Show names not in the cited passage were removed."}]}
