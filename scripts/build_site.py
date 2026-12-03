@@ -15,7 +15,7 @@ def srt_to_vtt(srt: str) -> str:
 def page(title, body):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><link rel="stylesheet" href="style.css"></head><body><header><div class="logo">'
-            f'<a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em>Sherpa Academy · Pocket FM</em></div>{NAV}'
+            f'<a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>{NAV}'
             f'<button id="theme">Light</button></header><main>{body}</main><script src="config.js"></script><script src="theme.js"></script>'
             f'<script src="cost.js"></script></body></html>')
 
@@ -25,9 +25,15 @@ NAV = ('<nav><a href="index.html#samples">Samples</a><a href="index.html#run">Ru
 
 
 def spent(run_dir):
-    """Every charge across every attempt, from the event log (each charge is logged once)."""
+    """Model calls across every attempt (event log) plus the voice charges of the final recording (cost.json)."""
     f = run_dir / "events.jsonl"
-    return sum((json.loads(l).get("cost_usd") or 0.0) for l in f.read_text().splitlines() if l.strip()) if f.exists() else 0.0
+    models = sum((json.loads(l).get("cost_usd") or 0.0) for l in f.read_text().splitlines() if l.strip()) if f.exists() else 0.0
+    return models + voice_spent(run_dir)
+
+
+def voice_spent(run_dir):
+    c = run_dir / "cost.json"
+    return sum(x.get("usd", 0) for x in json.loads(c.read_text()) if x.get("stage") == "09_voice") if c.exists() else 0.0
 
 
 def fmt_t(s):
@@ -48,6 +54,21 @@ def how_data(samples):
         r["reviewer_objections"] = sum(1 for e in ev if e["type"] == "check_fail" and e["say"].startswith("Reviewer ("))
         r["sent_back"] = sum(1 for e in ev if e["type"] == "rewind" and "sent it back" in e["say"])
         r["spent"] = round(spent(d), 2)
+        r["voice_spent"] = round(voice_spent(d), 2)
+        sbs, sbp = {}, {}
+        for e in ev:
+            c = e.get("cost_usd") or 0
+            if c:
+                sbs[e["stage"]] = sbs.get(e["stage"], 0) + c
+                pv = (e.get("detail") or {}).get("provider", "other")
+                sbp[pv] = sbp.get(pv, 0) + c
+        if r["voice_spent"]:
+            sbs["09_voice"] = sbs.get("09_voice", 0) + r["voice_spent"]
+            sbp["elevenlabs"] = sbp.get("elevenlabs", 0) + r["voice_spent"]
+        for name, m in (("spend_by_stage", sbs), ("spend_by_provider", sbp)):
+            for k, v in m.items():
+                out["totals"].setdefault(name, {}).setdefault(k, 0)
+                out["totals"][name][k] = round(out["totals"][name][k] + v, 2)
         by_stage = {}
         for e in ev:
             if e["type"] in ("repair", "rewind", "hold", "fallback", "check_fail"):
@@ -105,10 +126,10 @@ def main():
         sp = json.loads((pk / "screenplay.json").read_text())
         gates = c.get("gates", {})
         rv = gates.get("reviewers", {}).get("completed") or []
-        who = "a same-company reviewer (both outside reviewers out of quota)" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
+        who = "a same-company model, because the outside reviewers were out of quota" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
         lc = gates.get("local_checker", {})
-        gate_txt = (f"{gates.get('provenance_and_code', {}).get('checks', 15)} code checks passed · local checker "
-                    f"{round(100 * lc.get('supported_share', 0))}% supported · reviewed by {who}")
+        gate_txt = (f"{gates.get('provenance_and_code', {}).get('checks', 15)} code checks passed. "
+                    f"Local checker: {round(100 * lc.get('supported_share', 0))}% of factual sentences confirmed. Reviewed by {who}.")
         published.append({"module": s["module"], "title": sp.get("title", ""), "run": s["run"], "base": f"runs/{s['run']}/package",
                           "runtime": fmt_t(c.get("runtime_s")), "first_step": fmt_t(c.get("first_step_s")),
                           "chapters": c.get("chapters"), "gates": gate_txt, "voice": c.get("voice", {}).get("engine", "")})

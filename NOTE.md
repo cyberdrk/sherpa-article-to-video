@@ -9,7 +9,7 @@
 - **It invents nothing.** Every line cites the article. Five layers check every sentence. All 16 planted errors are caught. On these samples, four of the five layers ran as designed. Both outside reviewers hit quota limits, so a labelled same-company model reviewed instead.
 - **A person approves at the cheap point.** Screens, images, voice and render all wait for a yes on the screenplay and storyboard. Money videos get a second check on every figure.
 - **It teaches faster than today's video.** First step at 0:10 on average, against 3:24 in Pocket FM's cliffhanger video.
-- **It costs a fraction of hand-made.** About $5.48 per video, counting every attempt, repair and rewind. That is $27.41 for all five, from the event logs. Re-rendering an unchanged scene costs almost nothing, because assets are cached by content. A hand-made video is $500 to $1,500 (my estimate). The cost is a slider below.
+- **It costs a fraction of hand-made.** About $5.66 per video, counting every attempt, repair and rewind. That is $28.31 for all five: model calls from the event logs, plus the voice. Voice for earlier, replaced recordings was not logged. Re-rendering an unchanged scene costs almost nothing, because assets are cached by content. A hand-made video is $500 to $1,500 (my estimate). The cost is a slider below.
 
 ![The pipeline](docs/img/pipeline.png)
 
@@ -52,10 +52,10 @@
 
 | Module | Runtime | First step | Chapters | Rewrite rounds | Sent back by a person | Voice | Spent, all attempts |
 |---|---|---|---|---|---|---|---|
-| Earn | 3:12 | 0:10 | 6 | 13 | 0 | elevenlabs | $5.16 |
-| Write your episodes | 6:14 | 0:18 | 6 | 14 | 1 | elevenlabs | $7.75 |
+| Earn | 3:12 | 0:10 | 6 | 13 | 0 | elevenlabs | $5.36 |
+| Write your episodes | 6:14 | 0:18 | 6 | 14 | 1 | elevenlabs | $8.15 |
 | Getting started | 3:07 | 0:05 | 8 | 8 | 1 | kokoro | $5.31 |
-| Build characters | 4:33 | 0:06 | 5 | 4 | 0 | elevenlabs | $4.24 |
+| Build characters | 4:33 | 0:06 | 5 | 4 | 0 | elevenlabs | $4.54 |
 | Grow your audience | 3:50 | 0:10 | 6 | 12 | 1 | kokoro | $4.95 |
 
 - **The agent caught real problems.** It caught quotes that were not word for word in the article. It caught scripts that missed their length band, and replanned them. It flagged figures that other articles state differently.
@@ -82,6 +82,6 @@
 | Stack | Per video | 54 videos | Hand-made at $1,500 | Times cheaper |
 |---|---|---|---|---|
 | Lean, estimate (one model, free voice) | $1.50 | $81 | $81,000 | 1000 |
-| Premium, measured on these five | $5.48 | $296 | $81,000 | 274 |
+| Premium, measured on these five | $5.66 | $306 | $81,000 | 265 |
 
 *Assumptions: no human review beyond the gates; English first; the article is the source of truth. Approvals for these samples were given by Dipti and delegated to Claude for the overnight build.*

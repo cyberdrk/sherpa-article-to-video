@@ -13,6 +13,6 @@ test:
 samples:
 	. .venv/bin/activate && python scripts/run_samples.py
 note:
-	. .venv/bin/activate && python scripts/build_note.py
+	. .venv/bin/activate && python scripts/build_note.py && python scripts/check_writing.py
 readme-table:
 	. .venv/bin/activate && python scripts/readme_table.py

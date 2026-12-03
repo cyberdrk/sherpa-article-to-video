@@ -9,7 +9,7 @@
 - **It invents nothing.** Every line cites the article. Five layers check every sentence. All {PLANTED} planted errors are caught. On these samples, four of the five layers ran as designed. Both outside reviewers hit quota limits, so a labelled same-company model reviewed instead.
 - **A person approves at the cheap point.** Screens, images, voice and render all wait for a yes on the screenplay and storyboard. Money videos get a second check on every figure.
 - **It teaches faster than today's video.** First step at {FIRST_STEP_MEDIAN} on average, against 3:24 in Pocket FM's cliffhanger video.
-- **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video, counting every attempt, repair and rewind. That is ${COST_TOTAL} for all five, from the event logs. Re-rendering an unchanged scene costs almost nothing, because assets are cached by content. A hand-made video is $500 to $1,500 (my estimate). The cost is a slider below.
+- **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video, counting every attempt, repair and rewind. That is ${COST_TOTAL} for all five: model calls from the event logs, plus the voice. Voice for earlier, replaced recordings was not logged. Re-rendering an unchanged scene costs almost nothing, because assets are cached by content. A hand-made video is $500 to $1,500 (my estimate). The cost is a slider below.
 
 ![The pipeline](docs/img/pipeline.png)
 

@@ -11,16 +11,30 @@
 .tour{position:sticky;bottom:12px;background:var(--panel2);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-top:10px;display:none}
 .tabs button{margin-right:6px}.panel{max-height:62vh;overflow:auto;margin-top:10px}
 .stat{display:inline-block;margin-right:16px}
+.guide{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.guide .gmeta{font:600 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.guide h2{margin:6px 0 8px;font-size:24px}.guide .why{color:var(--muted);margin:0 0 12px}
+.guide ul{margin:0;padding-left:18px}.guide li{margin:5px 0}
+.guide .kind{display:inline-block;font:600 11px var(--mono);padding:3px 9px;border-radius:999px;margin-right:6px;background:var(--panel2)}
+.guide .k-fail{background:color-mix(in srgb,var(--red) 20%,transparent);color:var(--red)}.guide .k-fix{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.guide .k-ok{background:color-mix(in srgb,var(--green) 20%,transparent);color:var(--green)}.guide .k-person{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}
+.gnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}.gnav select{font:inherit;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;max-width:100%}
+.gbar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:12px 0 0}.gbar i{display:block;height:100%;background:var(--gold)}
+.pill.here{outline:2px solid var(--gold);outline-offset:1px}
+.hidden{display:none}
 </style></head><body>
-<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em>run tracker</em></div><nav></nav>
-<button id="play">Play</button><button id="step">Next decision</button><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select><label class="muted"><input type="checkbox" id="tourOn" checked> Tour</label><button id="theme">Light</button></header>
+<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a></nav>
+<span id="livectl" class="hidden"><button id="play">Play</button><button id="step">Next decision</button><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select><label class="muted"><input type="checkbox" id="tourOn" checked> Tour</label></span><button id="theme">Light</button></header>
 <main>
 <h1 id="title" style="font-size:28px">Loading run…</h1>
+<p class="muted" id="intro" style="max-width:760px">A real run, replayed step by step. Each step says what the agent did, why, and what it wrote down. Use Next and Previous, or the arrow keys. The stage rail shows where the run is.</p>
 <p class="muted" id="sub"></p>
 <p><span class="stat" id="st-elapsed"></span><span class="stat" id="st-cost"></span><span class="stat" id="st-status"></span></p>
 <div class="rail" id="rail"></div>
 <div class="wrap">
- <section><div class="feed" id="feed" aria-live="polite"></div><div class="tour" id="tour"><b id="tour-say"></b><p class="muted" id="tour-why" style="margin:6px 0 0"></p></div></section>
+ <section><div class="guide" id="guide" aria-live="polite"><p class="muted">Loading the run…</p></div>
+  <p style="margin:10px 0;display:flex;gap:18px;flex-wrap:wrap"><label class="muted"><input type="checkbox" id="keyonly" checked> Key moments only</label><label class="muted"><input type="checkbox" id="showall"> Show every event up to this step</label></p>
+  <div class="feed hidden" id="feed"></div><div class="tour" id="tour"><b id="tour-say"></b><p class="muted" id="tour-why" style="margin:6px 0 0"></p></div></section>
  <section class="card"><div class="tabs"><button data-t="screenplay">Screenplay</button><button data-t="storyboard">Storyboard</button><button data-t="checks">Checks</button><button data-t="cost">Cost</button><button data-t="video">Video</button></div><div class="panel" id="panel"><p class="muted">Pick a tab.</p></div></section>
 </div></main>
 <script src="config.js"></script><script src="theme.js"></script>
@@ -33,7 +47,7 @@ const esc=s=>(s||'').toString().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>'
 function rail(){document.getElementById('rail').innerHTML=STAGES.map(s=>{const st=state[s]||'waiting';const icon={waiting:'○',running:'◐',passed:'✓',repaired:'↺',held:'■'}[st];return `<span class="pill ${st}" data-s="${s}">${icon} ${s.slice(0,3)} ${NAMES[s]} · ${st}</span>`}).join('');
  document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{filter=filter===p.dataset.s?null:p.dataset.s;redraw()})}
 function card(e){if(e.type==='approval_requested')return approvalCard(e);return `<div class="ev ${e.type}"><div class="meta"><span class="tag">${e.type.replace('_',' ')}</span>${e.stage} · ${Math.floor(e.elapsed_s/60)}:${String(Math.floor(e.elapsed_s%60)).padStart(2,'0')}</div><div class="say">${esc(e.say)}</div>${Object.keys(e.detail||{}).length?`<details><summary class="muted">Details</summary><pre>${esc(JSON.stringify(e.detail,null,1)).slice(0,4000)}</pre></details>`:''}</div>`}
-function apply(e){if(e.type==='stage_start')state[e.stage]='running';if(e.type==='stage_end'&&state[e.stage]!=='repaired')state[e.stage]='passed';if(e.type==='repair'){state['07_verify']='repaired';state['06_screenplay']='repaired'}if(e.type==='hold')Object.keys(state).forEach(k=>{if(state[k]==='running')state[k]='held'});
+function apply(e){if(e.type==='run_start'){state={};document.getElementById('st-status').textContent=''}if(e.type==='stage_start')state[e.stage]='running';if(e.type==='stage_end'&&state[e.stage]!=='repaired')state[e.stage]='passed';if(e.type==='repair'){state['07_verify']='repaired';state['06_screenplay']='repaired'}if(e.type==='hold')Object.keys(state).forEach(k=>{if(state[k]==='running')state[k]='held'});
  document.getElementById('st-elapsed').textContent='Elapsed '+Math.floor(e.elapsed_s/60)+'m '+Math.floor(e.elapsed_s%60)+'s';
  const cost=all.slice(0,shown).reduce((a,x)=>a+(x.cost_usd||0),0);document.getElementById('st-cost').textContent='Cost $'+cost.toFixed(2);
  if(e.type==='run_end')document.getElementById('st-status').textContent='Done';if(e.type==='hold')document.getElementById('st-status').textContent='Held';}
@@ -53,6 +67,80 @@ function stepOne(){if(shown>=all.length)return false;const e=all[shown++];apply(
 function tick(){if(!playing)return;const r=stepOne();if(r==='pause'){setTimeout(tick,2600/ +document.getElementById('speed').value*2)}else if(r){setTimeout(tick,600/ +document.getElementById('speed').value)}else if(!LIVE){playing=false;document.getElementById('play').textContent='Replay'}}
 document.getElementById('play').onclick=()=>{if(shown>=all.length&&!LIVE){shown=0;state={}}playing=!playing;document.getElementById('play').textContent=playing?'Pause':'Play';tick()};
 document.getElementById('step').onclick=()=>{playing=false;document.getElementById('play').textContent='Play';while(shown<all.length){const e=all[shown];stepOne();if(['decision','check_fail','repair','rewind','fallback','hold','approval_requested'].includes(e.type))break}};
+
+const INFO={"01_fetch":["Reading the article","A real browser opens the article, clicks every tab and saves the full text. Code checks that every tab was opened."],
+"02_structure":["Numbering the article","The text is split into numbered blocks. Every later line must cite a block number, so every claim can be traced."],
+"03_route":["Choosing format and length","Code picks the format and the length band for this article's module. Short reads get an image instead of a video."],
+"04_extract":["Listing what to teach","A model lists the steps, examples and facts worth teaching, each tied to its block numbers."],
+"05_plan":["Planning the video","A model turns the list into chapters that fit the length band. Every cut is written down with a reason."],
+"06_screenplay":["Writing the screenplay","A model writes the voiceover, on-screen words, visual notes, music and sound for each scene, citing its blocks."],
+"07_verify":["Checking every line","Code checks quotes, numbers and rules. A local checker scores each factual sentence. A reviewer model confirms what the checker is unsure of."],
+"08_storyboard":["Drawing the storyboard","A model picks a scene type and timing for every line: step card, diagram, live screen, quote."],
+"08b_capture":["Capturing real Sherpa screens","Code captures live pages of the Sherpa site. Screens are never mocked."],
+"08c_imagery":["Making pictures","An image model makes illustrations and a critic picks the best. If no image model works, a designed card is used."],
+"09_voice":["Recording the voice","Each line is recorded at about 140 words a minute. If the main voice fails, a free voice records instead."],
+"10_render":["Rendering the video","Every scene is built as a web page and rendered to video. Every word on screen comes from the script."],
+"11_master":["Finishing the sound","Loudness is set to the streaming standard. Captions and chapters are written."],
+"12_package":["Packing the results","Video, captions, screenplay, storyboard and scorecard go into one folder."],
+"13_library":["Notes for the content team","Possible typos and figures that differ across articles are written up. The article itself is never changed."],
+"orchestrator":["Run control","The part that starts, pauses, resumes and stops the run."]};
+const NOISE=e=>e.type==='cache_hit'||e.type==='stage_start'||e.type==='stage_end'||(e.type==='artifact'&&/answer from \w+ in \d+ s/.test(e.say));
+let steps=[], cur=0;
+function buildSteps(){steps=[];let att=0,i=0;const N=all.length;
+ const push=(o)=>steps.push(Object.assign({att},o));
+ while(i<N){const e=all[i];
+  if(e.type==='run_start'){att++;const items=[e.say];let j=i+1;while(j<N&&all[j].stage==='orchestrator'&&all[j].type==='decision'){items.push(all[j].say);j++}
+   push({kind:'attempt',tag:'Attempt',cls:'',title:'Attempt '+att+' begins',why:att===1?'One pass of the pipeline, from the article to the finished video.':'A new attempt resumes the run: after an approval, after a fix to the agent, or after a hold. Work already done is reused.',items,i0:i,i1:j-1,stage:'orchestrator'});i=j;continue}
+  if(e.type==='check_fail'){let j=i;const items=[];while(j<N&&all[j].type==='check_fail'){items.push(all[j].say);j++}
+   let fix=null;if(j<N&&(all[j].type==='repair'||all[j].type==='rewind')){fix=all[j].say;j++}
+   push({kind:'fail',tag:'Checks failed',cls:'k-fail',title:'The checks found '+items.length+' problem'+(items.length>1?'s':''),why:'The run cannot move on until each one is fixed. The checks never loosen. Only the scenes with problems are rewritten.',items,after:fix,i0:i,i1:j-1,stage:e.stage});i=j;continue}
+  if((e.type==='rewind'||e.type==='repair')&&e.stage!=='08c_imagery'){push({kind:'fix',tag:'Going back',cls:'k-fix',title:'Going back to fix it',why:'A later stage found a problem that started earlier. The run went back to that stage instead of patching over it.',items:[e.say],i0:i,i1:i,stage:e.stage});i++;continue}
+  if(e.type==='hold'){push({kind:'hold',tag:'Stopped',cls:'k-fail',title:'The run stopped and said why',why:'The agent could not fix this within its limits. It stops rather than ship something it could not check.',items:[e.say],i0:i,i1:i,stage:e.stage});i++;continue}
+  if(e.type==='approval_requested'){push({kind:'ask',tag:'A person decides',cls:'k-person',title:'Waiting for a person',why:'Nothing costly has been made yet. A person reads the screenplay and storyboard, then approves or sends it back with a note.',items:[e.say],i0:i,i1:i,stage:'orchestrator',ev:e});i++;continue}
+  if(e.type==='decision'&&/^Approved by/.test(e.say)){let j=i;const items=[];while(j<N&&all[j].type==='decision'&&/^Approved by/.test(all[j].say)){items.push(all[j].say);j++}
+   push({kind:'ok',tag:'Approved',cls:'k-person',title:'A person approved',why:'The approval is tied to this exact script. If the script changes, it is asked again.',items,i0:i,i1:j-1,stage:e.stage});i=j;continue}
+  if(e.type==='run_end'){push({kind:'done',tag:'Done',cls:'k-ok',title:'The run finished',why:'The video, captions, screenplay, storyboard and scorecard are in the side panel.',items:[e.say],i0:i,i1:i,stage:'orchestrator'});i++;continue}
+  // a stage block: everything else for this stage until something above interrupts
+  const sg=e.stage;let j=i;const items=[];let fb=0;
+  while(j<N&&all[j].stage===sg&&!['run_start','check_fail','hold','approval_requested','run_end'].includes(all[j].type)&&!((all[j].type==='rewind'||all[j].type==='repair')&&sg!=='08c_imagery')&&!(all[j].type==='decision'&&/^Approved by/.test(all[j].say))){
+   const x=all[j];if(!NOISE(x)){if(x.type==='fallback'||x.type==='rewind')fb++;items.push((x.type==='fallback'||x.type==='rewind'?'Fallback: ':x.type==='check_pass'?'Passed: ':'')+x.say)}j++}
+  if(items.length&&sg==='orchestrator'){const at=[...steps].reverse().find(x=>x.kind==='attempt');if(at){at.items=at.items.concat(items)}if(steps.length)steps[steps.length-1].i1=j-1;i=Math.max(j,i+1);continue}
+  if(items.length){const inf=INFO[sg]||[sg,''];const last=steps[steps.length-1];
+   if(last&&last.kind==='stage'&&last.stage===sg&&last.att===att){last.items=last.items.concat(items);last.i1=j-1;if(fb)last.cls='k-fix'}
+   else push({kind:'stage',tag:(sg.split('_')[0]||'')+' · '+(NAMES[sg]||sg),cls:fb?'k-fix':'k-ok',title:inf[0],why:inf[1],items,i0:i,i1:j-1,stage:sg})}
+  else if(steps.length){steps[steps.length-1].i1=j-1}
+  i=Math.max(j,i+1)}
+ // merge a failed-check step with an immediately repeated one for the same stage (one repair loop = one step)
+ steps.forEach(x=>{if(x.kind==='stage'){const ev=all.slice(x.i0,x.i1+1);x.hasDecision=ev.some(e=>e.type==='decision'||e.type==='fallback')}});
+ const out=[];steps.forEach(s=>{const l=out[out.length-1];if(l&&s.kind==='fail'&&l.kind==='fail'&&l.stage===s.stage&&l.att===s.att){l.items=l.items.concat(['Then:'].concat(s.items));l.after=s.after||l.after;l.i1=s.i1;l.rounds=(l.rounds||1)+1;l.title='The checks found problems in '+l.rounds+' rounds'}else out.push(s)});steps=out;
+ const seen={};steps.forEach(x=>{if(x.kind!=='stage'){x.key=true;return}
+  const first=!seen[x.stage];seen[x.stage]=1;
+  x.key=first||(x.att>1&&!['01_fetch','02_structure','03_route'].includes(x.stage)&&x.hasDecision)});
+ ALLSTEPS=steps;applyFilter();
+}
+let ALLSTEPS=[];
+function applyFilter(){const k=document.getElementById('keyonly');steps=(k&&k.checked)?ALLSTEPS.filter(x=>x.key):ALLSTEPS}
+function showStep(k){if(!steps.length)return;cur=Math.max(0,Math.min(steps.length-1,k));const s=steps[cur];
+ state={};shown=s.i1+1;all.slice(0,shown).forEach(apply);rail();
+ document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('here',p.dataset.s===s.stage));
+ const MAX=8,more=s.items.length-MAX;
+ document.getElementById('guide').innerHTML=`<div class="gmeta">Step ${cur+1} of ${steps.length} · attempt ${s.att}</div>
+  <h2><span class="kind ${s.cls}">${esc(s.tag)}</span>${esc(s.title)}</h2><p class="why">${esc(s.why)}</p>
+  <div class="muted" style="font-size:13px;margin-bottom:6px">What the agent wrote down:</div>
+  <ul>${s.items.slice(0,MAX).map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>${more>0?`<details style="margin-top:6px"><summary class="muted">${more} more</summary><ul>${s.items.slice(MAX).map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></details>`:''}
+  ${s.after?`<p style="margin:10px 0 0"><b>What happened next:</b> ${esc(s.after)}</p>`:''}
+  ${s.kind==='ask'?approvalCard(s.ev):''}
+  <div class="gbar"><i style="width:${Math.round(100*(cur+1)/steps.length)}%"></i></div>
+  <div class="gnav"><button class="btn" id="gprev" ${cur===0?'disabled':''}>← Previous</button><button class="btn primary" id="gnext" ${cur===steps.length-1?'disabled':''}>Next →</button>
+  <select id="gjump" aria-label="Jump to a step">${steps.map((x,i)=>`<option value="${i}" ${i===cur?'selected':''}>${i+1}. ${esc((x.kind==='attempt'?'— ':'')+x.title)}</option>`).join('')}</select>
+  <span class="muted" style="font-size:13px">Arrow keys work too.</span></div>`;
+ document.getElementById('gprev').onclick=()=>showStep(cur-1);document.getElementById('gnext').onclick=()=>showStep(cur+1);
+ document.getElementById('gjump').onchange=e=>showStep(+e.target.value);
+ if(document.getElementById('showall').checked)redraw();
+ try{history.replaceState(null,'','?run='+encodeURIComponent(RUN)+'&step='+(cur+1))}catch(e){}}
+document.addEventListener('keydown',e=>{if(LIVE||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')showStep(cur+1);if(e.key==='ArrowLeft')showStep(cur-1)});
+document.getElementById('keyonly').onchange=()=>{const at=steps[cur]?steps[cur].i1:0;applyFilter();let k=steps.findIndex(x=>x.i1>=at);showStep(k<0?steps.length-1:k)};
+document.getElementById('showall').onchange=e=>{document.getElementById('feed').classList.toggle('hidden',!e.target.checked);if(e.target.checked)redraw()};
 async function loadReplay(){const t=await (await fetch(base+'/events.jsonl')).text();all=t.trim().split('\n').map((l,i)=>Object.assign(JSON.parse(l),{_i:i})).sort((a,b)=>(a.ts<b.ts?-1:a.ts>b.ts?1:a._i-b._i));let n=0;all.forEach(e=>{if(e.type==='run_start'){n++;e.say='Attempt '+n+'. '+e.say}})}
 async function poll(){try{const r=await fetch(A2V.RELAY_URL+'/events/'+RUN+'?after='+(all.length?all[all.length-1].seq:0));const j=await r.json();j.events.forEach(e=>all.push(JSON.parse(e)));while(stepOne()===true){} }catch(e){} if(!all.length||all[all.length-1].type!=='run_end'&&all[all.length-1].type!=='hold')setTimeout(poll,all.length&&all[all.length-1].type==='approval_requested'?5000:2000)}
 async function tab(t){const p=document.getElementById('panel');try{
@@ -65,5 +153,6 @@ async function tab(t){const p=document.getElementById('panel');try{
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 (async()=>{notes=await (await fetch('tour_notes.json')).json();
  try{const st=await (await fetch(base+'/status.json')).json();document.getElementById('title').textContent=(st.url||'').split('/').pop().replace(/-/g,' ');document.getElementById('sub').innerHTML='<a href="'+st.url+'">'+st.url+'</a> · '+st.stack+' stack · '+st.model_mode+' mode';}catch(e){document.getElementById('title').textContent=RUN}
- if(LIVE&&A2V.RELAY_URL){poll()}else{await loadReplay();rail();document.getElementById('play').textContent='Pause';tick()}})();
+ if(LIVE&&A2V.RELAY_URL){document.getElementById('livectl').classList.remove('hidden');document.getElementById('guide').classList.add('hidden');document.getElementById('feed').classList.remove('hidden');document.getElementById('showall').parentNode.classList.add('hidden');poll()}
+ else{playing=false;await loadReplay();buildSteps();const st=+(q.get('step')||1);showStep(st-1)}})();
 </script></body></html>

@@ -12,6 +12,9 @@ def logged(run):
     f = ROOT / "runs" / run / "events.jsonl"
     evs = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
     tot = sum(e.get("cost_usd") or 0.0 for e in evs)
+    c = ROOT / "runs" / run / "cost.json"
+    if c.exists():
+        tot += sum(x.get("usd", 0) for x in json.loads(c.read_text()) if x.get("stage") == "09_voice")
     return tot, sum(1 for e in evs if e["type"] == "repair" and e["stage"] == "06_screenplay")
 mm = lambda x: f"{int(x // 60)}:{int(x % 60):02d}" if x is not None else "n/a"
 for s in yaml.safe_load((ROOT / "config" / "samples.yaml").read_text()):

@@ -8,9 +8,13 @@ samples = yaml.safe_load((ROOT / "config" / "samples.yaml").read_text())
 cards, events, spent = [], [], {}
 
 
-def total_spend(evs):
-    """Everything this sample cost, across every attempt: each charge is logged once, on its own event."""
-    return round(sum(e.get("cost_usd") or 0.0 for e in evs), 2)
+def total_spend(evs, run=None):
+    """Model calls across every attempt (event log) plus the final recording's voice charges (cost.json)."""
+    voice = 0.0
+    c = ROOT / "runs" / (run or "-") / "cost.json"
+    if c.exists():
+        voice = sum(x.get("usd", 0) for x in json.loads(c.read_text()) if x.get("stage") == "09_voice")
+    return round(sum(e.get("cost_usd") or 0.0 for e in evs) + voice, 2)
 
 
 for s in samples:
@@ -19,7 +23,7 @@ for s in samples:
     events += evs
     pk = ROOT / "runs" / (s.get("run") or "-") / "package" / "scorecard.json"
     if pk.exists():
-        c = json.loads(pk.read_text()); c["module"] = s["module"]; c["spent"] = total_spend(evs)
+        c = json.loads(pk.read_text()); c["module"] = s["module"]; c["spent"] = total_spend(evs, s["run"])
         c["rewrites"] = sum(1 for e in evs if e["type"] == "repair" and e["stage"] == "06_screenplay")
         c["sendbacks"] = sum(1 for e in evs if e["type"] == "rewind" and "sent it back" in e["say"])
         cards.append(c)

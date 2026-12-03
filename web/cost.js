@@ -1,19 +1,40 @@
-// Cost slider. Defaults come from cost_summary.json (measured from sample runs where available).
+// Cost section. Measured numbers come from cost_summary.json and how_data.json, built from the run files.
+// Everything else is labelled as an estimate.
 (function(){
 var el=document.getElementById('cost'); if(!el) return;
-fetch('cost_summary.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(cs){
- var P={premium:cs.premium_per_video||45,lean:cs.lean_per_video||1.5,perLang:cs.per_language||8,perVertical:cs.per_vertical||1.2,rerender:cs.rerender_changed_scene||0.6};
- var S=[["n","Videos (54 cover the academy)",5,600,1,54],["lang","Languages",1,6,1,1],["vert","Vertical cutdowns per video",0,6,1,0],["hand","Hand-made cost per video ($)",100,5000,50,1500]];
- var V={stack:"premium"},h='<div style="display:flex;gap:8px;margin-bottom:12px"><button data-s="premium" class="btn primary">Premium</button><button data-s="lean" class="btn">Lean</button></div>';
- S.forEach(function(s){V[s[0]]=s[5];h+='<label style="display:block;margin:0 0 10px">'+s[1]+' <b id="o_'+s[0]+'" style="float:right" class="mono"></b><input type="range" style="width:100%" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+s[5]+'" data-k="'+s[0]+'"></label>'});
- h+='<div id="cost_out" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:10px"></div><p class="muted" id="cost_note" style="font-size:13px"></p>';
+function m(x){return x<10?'$'+x.toFixed(2):x<1e4?'$'+Math.round(x).toLocaleString():'$'+(x/1000).toFixed(1)+'k'}
+var NAMES={"04_extract":"Fact list (04)","05_plan":"Plan (05)","06_screenplay":"Screenplay, including rewrites (06)","07_verify":"Reviewer checks (07)","08_storyboard":"Storyboard (08)","09_voice":"Voice (09)","08c_imagery":"Images (08c)","10_render":"Render (10)"};
+var PROV={"anthropic":"Claude, writing","anthropic_review":"Claude, reviewing","elevenlabs":"ElevenLabs voice","openai":"OpenAI","google":"Google"};
+Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch(function(){return {}}),
+             fetch('how_data.json').then(function(r){return r.json()}).catch(function(){return {totals:{}}})]).then(function(a){
+ var cs=a[0], T=(a[1]||{}).totals||{};
+ var P={premium:cs.premium_per_video||0, lean:cs.lean_per_video||1.5, perLang:cs.per_language||8, perVertical:cs.per_vertical||1.2};
+ var S=[["n","Videos (54 cover the academy)",5,600,1,54],["lang","Languages (each extra one is an estimate)",1,6,1,1],
+        ["vert","Vertical cutdowns per video (estimate)",0,6,1,0],["hand","Hand-made cost per video (my estimate: $500 to $1,500)",100,5000,50,1500]];
+ var V={stack:"premium"};
+ var h='<div class="chips" role="group" aria-label="Stack" style="display:flex;gap:8px;margin-bottom:12px">'+
+   '<button type="button" data-s="premium" class="btn primary" aria-pressed="true">Premium: measured</button>'+
+   '<button type="button" data-s="lean" class="btn" aria-pressed="false">Lean: estimate</button></div>';
+ S.forEach(function(s){V[s[0]]=s[5];h+='<label style="display:block;margin:0 0 10px">'+s[1]+' <b id="o_'+s[0]+'" style="float:right" class="mono"></b><input type="range" style="width:100%" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+s[5]+'" data-k="'+s[0]+'" aria-label="'+s[1]+'"></label>'});
+ h+='<div id="cost_out" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:10px"></div><p class="muted" id="cost_note" style="font-size:13px"></p>';
+ // where the money went
+ var st=T.spend_by_stage||{}, tot=T.spent||0, keys=Object.keys(st).sort(function(x,y){return st[y]-st[x]});
+ if(keys.length){
+  h+='<h3 style="margin:26px 0 6px">Where the money went in the five runs</h3><p class="muted" style="margin:0 0 10px">'+m(tot)+' in total, every attempt counted. Read from the event logs and cost files.</p>';
+  h+=keys.map(function(k){var v=st[k];return '<div style="display:grid;grid-template-columns:minmax(150px,260px) 1fr 70px;gap:10px;align-items:center;margin:6px 0">'+
+    '<span>'+(NAMES[k]||k)+'</span><span style="background:var(--panel2);border-radius:5px;height:12px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(1,Math.round(100*v/tot))+'%;background:var(--gold)"></i></span><span class="mono" style="text-align:right">'+m(v)+'</span></div>'}).join('');
+  var pv=T.spend_by_provider||{};
+  h+='<p class="muted" style="font-size:13px;margin-top:10px">By provider: '+Object.keys(pv).sort(function(x,y){return pv[y]-pv[x]}).map(function(k){return (PROV[k]||k)+' '+m(pv[k])}).join(' · ')+
+     '. Images, music and the outside reviewers cost $0 here because those accounts were out of credit. Rewrites are most of the screenplay figure.</p>';
+ }
  el.innerHTML=h;
- function m(x){return x<10?'$'+x.toFixed(2):x<1e4?'$'+Math.round(x).toLocaleString():'$'+(x/1000).toFixed(1)+'k'}
- function calc(){S.forEach(function(s){document.getElementById('o_'+s[0]).textContent=s[0]==='hand'?'$'+V[s[0]]:V[s[0]]});
-  var base=V.stack==='premium'?P.premium:P.lean, per=base+(V.lang-1)*(V.stack==='premium'?P.perLang:0.3)+V.vert*V.lang*P.perVertical, tot=per*V.n, hand=V.hand*V.n*V.lang*(1+0.25*V.vert);
-  var tiles=[[m(per),'per article, all versions'],[m(tot),'for '+V.n+' articles'],[m(hand),'hand-made equivalent'],[(tot>0?Math.round(hand/tot):0)+'x','cheaper than hand-made'],[m(P.rerender),'to re-render one changed scene']];
+ function calc(){S.forEach(function(s){var v=V[s[0]];document.getElementById('o_'+s[0]).textContent=s[0]==='hand'?'$'+v.toLocaleString():v});
+  var base=V.stack==='premium'?P.premium:P.lean, per=base+(V.lang-1)*(V.stack==='premium'?P.perLang:0.3)+V.vert*V.lang*P.perVertical,
+      all=per*V.n, hand=V.hand*V.n*V.lang*(1+0.25*V.vert);
+  var tiles=[[m(per),'per video'],[m(all),'for '+V.n+' videos'],[m(hand),'made by hand, same '+V.n],[(all>0?Math.round(hand/all):0)+' times','cheaper than by hand']];
   document.getElementById('cost_out').innerHTML=tiles.map(function(t){return '<div class="card"><div style="font-size:24px;font-weight:700">'+t[0]+'</div><div class="muted" style="font-size:12px">'+t[1]+'</div></div>'}).join('');
-  document.getElementById('cost_note').textContent=(cs.measured?'Per-video cost measured from the sample runs ('+cs.measured+'). ':'Estimates from published prices; replaced by measured costs once runs exist. ')+'The hand-made figure is an assumption you can move.';}
+  document.getElementById('cost_note').textContent=(V.stack==='premium'?'Premium is measured: '+m(P.premium)+' per video across the five sample runs, every attempt counted. ':'Lean is an estimate: one model, the free voice, no images. ')+
+   'Extra languages and vertical cutdowns are estimates. The hand-made figure is my estimate; move it.';}
  el.addEventListener('input',function(e){var k=e.target.dataset.k;if(k){V[k]=+e.target.value;calc()}});
- el.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){V.stack=b.dataset.s;el.querySelectorAll('[data-s]').forEach(function(x){x.className='btn'+(x===b?' primary':'')});calc()}});
+ el.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){V.stack=b.dataset.s;el.querySelectorAll('[data-s]').forEach(function(x){var on=x===b;x.className='btn'+(on?' primary':'');x.setAttribute('aria-pressed',on)});calc()}});
  calc();});})();

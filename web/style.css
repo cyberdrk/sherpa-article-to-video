@@ -18,3 +18,16 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 
 main img{max-width:100%;height:auto;border-radius:12px}
 main table{display:block;overflow-x:auto;max-width:100%}
+header .logo em a{color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}header .logo em a:hover{color:var(--gold)}
+
+/* price builder */
+.wb{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px;align-items:start}@media(max-width:900px){.wb{grid-template-columns:1fr}}
+.slots{display:flex;flex-direction:column;gap:10px}.slot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.slot.over{border-color:var(--gold)}
+.sh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}.sn{font:600 12px var(--mono);color:var(--muted)}.sh .st{font-weight:700}.sw{color:var(--muted);font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}.opt{font:13px var(--disp);text-align:left;padding:7px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.opt.on{background:var(--gold);border-color:var(--gold);color:#1C1620;font-weight:600}.opt .px{display:block;font:11px var(--mono);opacity:.8;margin-top:2px}
+.read{position:sticky;top:76px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.big div{background:var(--panel2);border-radius:10px;padding:10px}.big b{display:block;font-size:22px}.big span{font-size:12px;color:var(--muted)}
+.meter{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.mt{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}.mt i{display:block;height:100%;background:var(--gold)}.mv{font-family:var(--mono);text-align:right}
+.flags{margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}.flags div{padding:8px 10px;border-radius:8px;border-left:3px solid}
+.flags .r{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}.flags .w{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}.flags .g{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}
