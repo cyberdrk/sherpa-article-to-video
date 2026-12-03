@@ -1,0 +1,191 @@
+```json
+{
+  "title": "How Pocket FM Decides Who Hears Your Series",
+  "chapters": [
+    {"title": "A small group first", "scene": 2},
+    {"title": "Listeners earn the next circle", "scene": 4},
+    {"title": "Your labels pick listeners", "scene": 6},
+    {"title": "Early episodes decide", "scene": 8},
+    {"title": "Keep episodes coming", "scene": 10},
+    {"title": "The 50,000-word milestone", "scene": 11}
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "chapter": "",
+      "vo": "You've published your episodes. You're waiting for listeners. How does Pocket FM decide who hears your series? And what can you do about it?",
+      "on_screen": "Who hears your series, and why?",
+      "visual_note": "Close-up of a phone on a desk at night. A series page is open, and the play counter sits still. A cursor blinks in an unfinished episode draft beside it.",
+      "bgm": "Soft, low piano. Calm and unhurried.",
+      "sfx": "Faint phone notification chime",
+      "cites": ["b01", "b02"],
+      "illustrative": false
+    },
+    {
+      "id": 2,
+      "role": "step",
+      "chapter": "A small group first",
+      "vo": "Your series doesn't go out to everyone at once. The system reads your title, description, genre and story. Then it picks listeners likely to enjoy it. A small group of them hears it first.",
+      "on_screen": "Read the series → pick listeners → small group",
+      "visual_note": "Simple animation. A series card is scanned by a soft light labelled title, description, genre, story. A crowd of grey listener dots appears, and a small cluster lights up.",
+      "bgm": "Piano continues. A light pulse enters.",
+      "sfx": "Gentle scan sweep",
+      "cites": ["b06", "b08", "b11"],
+      "illustrative": false
+    },
+    {
+      "id": 3,
+      "role": "example",
+      "chapter": "A small group first",
+      "vo": "Say you publish Episode 1 tonight. By tomorrow, a few dozen people have pressed play. They decide whether anyone else gets to hear it. Recap: a small group hears you first.",
+      "on_screen": "A few strangers decide what happens next",
+      "visual_note": "A moon in a window changes to morning light. Small play icons pop up around the lit cluster of dots. A large question mark hovers over the crowd beyond them.",
+      "bgm": "Same bed, slightly warmer.",
+      "sfx": "Soft taps as play icons appear",
+      "cites": ["b07", "b08"],
+      "illustrative": true
+    },
+    {
+      "id": 4,
+      "role": "step",
+      "chapter": "Listeners earn the next circle",
+      "vo": "The system waits for at least 30 to 40 listeners. Then it watches who presses play on the next episode, and who stops. If they keep going, it widens the circle. 30 to 40 becomes 100, then 300, then 1,000, and so on.",
+      "on_screen": "30 to 40 → 100 → 300 → 1,000",
+      "visual_note": "The lit cluster grows into concentric rings. Each ring fades in with its number: 30 to 40, 100, 300, 1,000. Some dots move forward to the next episode icon, and a few dim out.",
+      "bgm": "Pulse builds gently with each ring.",
+      "sfx": "Soft whoosh as each ring widens",
+      "cites": ["b06", "b11"],
+      "illustrative": false
+    },
+    {
+      "id": 5,
+      "role": "recap",
+      "chapter": "Listeners earn the next circle",
+      "vo": "Nothing in that loop counts your followers elsewhere. It asks one thing: did the people who heard it want more? Recap: each circle of listeners earns you the next one.",
+      "on_screen": "Only one test: wanting more",
+      "visual_note": "A follower counter from another app slides in, gets crossed out and fades away. The rings stay. One ring glows, then hands its light to the next ring.",
+      "bgm": "Pulse settles back to piano.",
+      "sfx": "",
+      "cites": ["b12"],
+      "illustrative": false
+    },
+    {
+      "id": 6,
+      "role": "step",
+      "chapter": "Your labels pick listeners",
+      "vo": "Your title, cover, description and genre tell the system who to show your series to. Your genre is the shelf your series sits on. Choose the genre your first episodes actually deliver.",
+      "on_screen": "Four labels choose your first listeners",
+      "visual_note": "Four tags float above a series card: title, cover, description, genre. The genre tag drops the card onto a labelled bookshelf. A small square cover appears as it would on a phone screen.",
+      "bgm": "Light, curious plucked strings join the piano.",
+      "sfx": "Soft click as the card lands on the shelf",
+      "cites": ["b14", "b15"],
+      "illustrative": false
+    },
+    {
+      "id": 7,
+      "role": "example",
+      "chapter": "Your labels pick listeners",
+      "vo": "A bigger genre reaches more people, but the wrong people. A fantasy fan presses play on a contract-marriage romance. They stop after one episode. To the system, that looks like your story failed. Recap: honest labels bring the right first group.",
+      "on_screen": "Wrong genre: wrong listeners, early exits",
+      "visual_note": "A listener dot wearing a tiny wizard hat taps play on a romance card with two rings on the cover. After one episode bar it walks away. A system meter beside it dips.",
+      "bgm": "Strings pause briefly, then resume.",
+      "sfx": "Soft descending tone as the meter dips",
+      "cites": ["b16", "b29"],
+      "illustrative": false
+    },
+    {
+      "id": 8,
+      "role": "step",
+      "chapter": "Early episodes decide",
+      "vo": "Next, the system's main question is whether listeners continue. The first place they can stop is between Episode 1 and Episode 2. In every one of Pocket FM's biggest shows, that's where the biggest drop is.",
+      "on_screen": "Biggest drop: Episode 1 to Episode 2",
+      "visual_note": "A row of episode bars appears, labelled Episode 1, Episode 2 and onwards. Listener dots flow along the row, and the largest gap opens between the first two bars. No numbers are shown on the bars.",
+      "bgm": "Piano with a slower, focused rhythm.",
+      "sfx": "Low soft thud at the gap",
+      "cites": ["b18"],
+      "illustrative": false
+    },
+    {
+      "id": 9,
+      "role": "example",
+      "chapter": "Early episodes decide",
+      "vo": "So get to your story's promise fast. If your series is about revenge, the betrayal belongs in the opening episodes, not Episode 15. Keep the first ten episodes tight. Past Episode 10, most episodes keep at least 97 of every 100 listeners. Recap: your hook belongs early.",
+      "on_screen": "Put the promise up front",
+      "visual_note": "A dagger icon marked 'betrayal' slides from Episode 15 back to the opening bars. The first ten bars are highlighted. Past Episode 10, the flow of dots stays almost full, with a small label: at least 97 of every 100.",
+      "bgm": "Rhythm lifts slightly.",
+      "sfx": "Quick slide whoosh as the dagger moves",
+      "cites": ["b19", "b21"],
+      "illustrative": false
+    },
+    {
+      "id": 10,
+      "role": "step",
+      "chapter": "Keep episodes coming",
+      "vo": "Visibility also depends on new episodes arriving. A series that stops updating gives listeners nothing to come back for. Steady publishing improves your chances, but guarantees nothing. You can't request a feature. Recap: steady episodes keep you in view.",
+      "on_screen": "Steady updates help. Nothing is guaranteed.",
+      "visual_note": "New episode cards drop onto the series page at a steady pace, and listener dots return to each one. Then the cards stop, and the dots drift away. A 'Request feature' button appears greyed out.",
+      "bgm": "Even, steady piano pulse.",
+      "sfx": "Soft drop sound for each new episode card",
+      "cites": ["b24", "b25", "b29"],
+      "illustrative": false
+    },
+    {
+      "id": 11,
+      "role": "step",
+      "chapter": "The 50,000-word milestone",
+      "vo": "By 50,000 words, the system has seen enough of your story and listeners. It can start finding your audience properly. It's also when you can apply for a Gold contract. Don't judge your numbers before then. Recap: give it 50,000 words.",
+      "on_screen": "50,000 words: real audience search, Gold application",
+      "visual_note": "A word-count progress bar fills up and reaches a flag marked 50,000. The listener rings brighten and spread wider. A simple gold badge outline appears beside the flag.",
+      "bgm": "Warm swell, still gentle.",
+      "sfx": "Soft chime at the flag",
+      "cites": ["b06", "b27"],
+      "illustrative": false
+    },
+    {
+      "id": 12,
+      "role": "summary",
+      "chapter": "",
+      "vo": "A small group hears you first. Their listening earns the next circle. Your labels choose that group. Your early episodes keep it. New episodes keep you in view.",
+      "on_screen": "Right labels. Strong start. Steady episodes.",
+      "visual_note": "A quick montage of earlier visuals: the small lit cluster, widening rings, the genre shelf, the episode row, and new cards dropping in.",
+      "bgm": "Main theme returns softly.",
+      "sfx": "",
+      "cites": ["b06"],
+      "illustrative": false
+    },
+    {
+      "id": 13,
+      "role": "end",
+      "chapter": "",
+      "vo": "Tonight, check one thing. Does your genre match what your first episodes actually deliver? Not what happens later in the story.",
+      "on_screen": "Check: does your genre match your first episodes?",
+      "visual_note": "Back at the desk at night. The writer's settings page shows the genre field next to the Episode 1 draft. A checkmark appears when the two line up.",
+      "bgm": "Piano resolves and fades out.",
+      "sfx": "Soft tick for the checkmark",
+      "cites": ["b15", "b29"],
+      "illustrative": false
+    }
+  ],
+  "cut_log": [
+    {"what": "Range of about 45 to 80 of every 100 Episode 1 listeners going on to Episode 2", "why": "It applies only to shows that earned more than a million dollars, and the article doesn't say it is typical. Scene 8 uses the article's plain wording from b18 instead."},
+    {"what": "Romance with a magic twist in Episode 40", "why": "It repeats the fantasy-fan point in scene 7."},
+    {"what": "Genre-signalling title words (\"System\", \"Alpha\", \"Billionaire\")", "why": "Scene 6 already covers labels matching the genre, and runtime is tight."},
+    {"what": "'If nothing happens until Episode 5' example", "why": "It repeats the revenge-betrayal example in scene 9."},
+    {"what": "25,000-word content-guidelines review", "why": "The article gives no detail on it, and it isn't part of the discovery loop."},
+    {"what": "Changing your title again and again", "why": "It is a secondary warning, and there wasn't time for it."},
+    {"what": "First cover built from the description; description advice (who, wants, obstacle)", "why": "It isn't needed to explain how the first group is chosen. Time."},
+    {"what": "'How long you've been writing' from b12", "why": "Trimmed to stay within the word limit. The followers point carries the idea."},
+    {"what": "'End Episode 1 on something a listener has to resolve'", "why": "Time. Scene 9's 'promise fast' point covers the early-hook idea."},
+    {"what": "Series goes live with the first chapter", "why": "Scene 3's 'publish Episode 1 tonight' already implies it."}
+  ],
+  "flags": [
+    "Scene 8 was rewritten per the script_and_storyboard return. It now follows b18's wording, cites only b18, and the numbers 1 and 2 come from that block.",
+    "Scene 8 says \"Pocket FM's biggest shows\" where b18 says \"our biggest shows\". This changes who is speaking, not the meaning. Please confirm this is acceptable.",
+    "Scene 3 is marked illustrative because b07 is a hypothetical ('Say you publish…'), although b07 isn't flagged. The voiceover keeps the 'Say' framing.",
+    "Scene 9 uses '97 of every 100' from b19, which carries a money flag. The figure isn't about earnings, but please confirm it can be used.",
+    "Scene 11 mentions applying for a Gold contract. No terms are given, and no 'your contract governs' disclaimer appears in the cited blocks. Check whether one is needed.",
+    "Total voiceover is about 450 words, roughly 3:13 at 140 words a minute. The first step starts at about 0:10."
+  ]
+}
+```

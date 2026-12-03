@@ -2,14 +2,53 @@
   "layers": {
     "provenance_and_code": {
       "checks": 15,
-      "problems": 1
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 33,
+      "supported_share": 0.879,
+      "contradicts": 0,
+      "escalated": [
+        "A bigger genre reaches more people, but the wrong people.",
+        "In every one of Pocket FM's biggest shows, that's where the biggest drop is.",
+        "Visibility also depends on you continuing to publish.",
+        "Their listening earns the next circle."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
+      },
+      "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
+        "objections": 0
+      },
+      "completed": [
+        "anthropic_review"
+      ]
+    },
+    "registry": {
+      "flags": [
+        {
+          "conflict": "continuation_97",
+          "said": "97 of every 100",
+          "note": "Other articles state this differently: 97 of every 100, at least 97 of 100, 97 to 99 of 100, 97 of 100"
+        }
+      ]
     }
   },
-  "problems": [
-    {
-      "rule": "number_in_cited_block",
-      "scene": 8,
-      "say": "Scene 8 says 2, which does not appear in its cited blocks."
-    }
-  ]
+  "problems": [],
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 224,
+    "vo_words": 504,
+    "mean_sentence_words": 9.2,
+    "scenes": 13,
+    "chapters": 6
+  }
 }
