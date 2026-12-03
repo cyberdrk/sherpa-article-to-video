@@ -91,6 +91,23 @@ def run(ctx):
     sp = ctx.read_json("06_screenplay", "screenplay.json")
     route = ctx.read_json("03_route", "route.json")
     name, fn = pick_engine(ctx)
+    try:
+        return _record(ctx, sp, route, name, fn)
+    except requests.HTTPError as e:      # e.g. the voice account ran out: fall back to the free local voice
+        msg = ""
+        try:
+            msg = str((e.response.json().get("detail") or {}).get("status") or e.response.text[:120])
+        except Exception:
+            msg = str(e)[:120]
+        for alt, afn, ok in ENGINES:
+            if alt != name and ok():
+                ctx.log.emit("09_voice", "fallback", f"The {name} voice failed ({msg}); recording with {alt} instead.",
+                             {"wanted": name, "used": alt})
+                return _record(ctx, sp, route, alt, afn)
+        raise
+
+
+def _record(ctx, sp, route, name, fn):
     speed = calibrate(ctx, name, fn)
     d = ctx.stage_dir("09_voice")
     lines, total = [], 0.0
