@@ -100,6 +100,11 @@
   "note": "HTTP 200"
  },
  {
+  "check": "cloudflare account",
+  "ok": false,
+  "note": "token sees 0 account(s); saved ID is 32 hex characters; matches one: no; KV list: HTTP 401 Authentication error; Workers list: HTTP 401 Authentication error"
+ },
+ {
   "check": "relay github token",
   "ok": true,
   "note": "HTTP 200"
@@ -111,7 +116,7 @@
  },
  {
   "check": "image google",
-  "ok": false,
-  "note": "google:gemini-3-pro-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; google:gemini-3.1-flash-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; google:gemini-2.5-flash-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+  "ok": true,
+  "note": "google:gemini-3-pro-image: ok (1 image); google:gemini-3.1-flash-image: ok (1 image); google:gemini-2.5-flash-image: ok (1 image)"
  }
 ]

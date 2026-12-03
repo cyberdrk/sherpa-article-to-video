@@ -23,6 +23,7 @@
 | github pages | yes | HTTP 200 build_type=workflow |
 | workflow permissions | NO | HTTP 403  |
 | cloudflare token | yes | HTTP 200 |
+| cloudflare account | NO | token sees 0 account(s); saved ID is 32 hex characters; matches one: no; KV list: HTTP 401 Authentication error; Workers list: HTTP 401 Authentication error |
 | relay github token | yes | HTTP 200 |
 | image openai | NO | openai:gpt-image-2: HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. |
-| image google | NO | google:gemini-3-pro-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; google:gemini-3.1-flash-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; google:gemini-2.5-flash-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g |
+| image google | yes | google:gemini-3-pro-image: ok (1 image); google:gemini-3.1-flash-image: ok (1 image); google:gemini-2.5-flash-image: ok (1 image) |
