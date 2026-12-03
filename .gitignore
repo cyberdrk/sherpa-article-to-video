@@ -18,3 +18,8 @@ data/snapshots/*
 runs/*/01_fetch/raw.json
 runs/*/02_structure/article_ir.json
 runs/*/handoff/*.request.json
+
+# one copy of each video is enough: keep package/video.mp4
+runs/*/10_render/video_raw.mp4
+runs/*/11_master/video.mp4
+runs/*/10_render/project/
