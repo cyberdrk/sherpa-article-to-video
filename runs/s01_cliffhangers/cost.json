@@ -4,8 +4,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 1 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.005037,
-    "usd": 0.005,
+    "unit_price": 0.0071730000000000006,
+    "usd": 0.0072,
     "cache_hit": false
   },
   {
@@ -13,8 +13,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 2 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.010299,
-    "usd": 0.0103,
+    "unit_price": 0.0041789999999999996,
+    "usd": 0.0042,
     "cache_hit": false
   },
   {
@@ -22,8 +22,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 3 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.019548,
-    "usd": 0.0195,
+    "unit_price": 0.010338,
+    "usd": 0.0103,
     "cache_hit": false
   },
   {
@@ -31,8 +31,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 4 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.005928,
-    "usd": 0.0059,
+    "unit_price": 0.006351000000000001,
+    "usd": 0.0064,
     "cache_hit": false
   },
   {
@@ -40,8 +40,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 5 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.012183000000000001,
-    "usd": 0.0122,
+    "unit_price": 0.005919,
+    "usd": 0.0059,
     "cache_hit": false
   },
   {
@@ -49,8 +49,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 6 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.005436,
-    "usd": 0.0054,
+    "unit_price": 0.0037530000000000003,
+    "usd": 0.0038,
     "cache_hit": false
   },
   {
@@ -58,8 +58,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 7 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.01542,
-    "usd": 0.0154,
+    "unit_price": 0.0075,
+    "usd": 0.0075,
     "cache_hit": false
   },
   {
@@ -67,8 +67,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 8 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.00246,
-    "usd": 0.0025,
+    "unit_price": 0.003516,
+    "usd": 0.0035,
     "cache_hit": false
   },
   {
@@ -76,8 +76,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 9 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.015039,
-    "usd": 0.015,
+    "unit_price": 0.00489,
+    "usd": 0.0049,
     "cache_hit": false
   },
   {
@@ -85,8 +85,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 10 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.005738999999999999,
-    "usd": 0.0057,
+    "unit_price": 0.003849,
+    "usd": 0.0038,
     "cache_hit": false
   },
   {
@@ -94,8 +94,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 11 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.01863,
-    "usd": 0.0186,
+    "unit_price": 0.009003,
+    "usd": 0.009,
     "cache_hit": false
   },
   {
@@ -103,8 +103,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 12 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.014844000000000001,
-    "usd": 0.0148,
+    "unit_price": 0.007124999999999999,
+    "usd": 0.0071,
     "cache_hit": false
   },
   {
@@ -112,8 +112,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 13 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.019736999999999998,
-    "usd": 0.0197,
+    "unit_price": 0.010641,
+    "usd": 0.0106,
     "cache_hit": false
   },
   {
@@ -121,8 +121,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 14 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.008919,
-    "usd": 0.0089,
+    "unit_price": 0.008990999999999999,
+    "usd": 0.009,
     "cache_hit": false
   },
   {
@@ -130,17 +130,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 15 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.012188999999999998,
-    "usd": 0.0122,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 16 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.00537,
-    "usd": 0.0054,
+    "unit_price": 0.007071,
+    "usd": 0.0071,
     "cache_hit": false
   },
   {
@@ -148,8 +139,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 17 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.010977,
-    "usd": 0.011,
+    "unit_price": 0.004545,
+    "usd": 0.0045,
     "cache_hit": false
   },
   {
@@ -157,8 +148,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 18 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.021363,
-    "usd": 0.0214,
+    "unit_price": 0.008508,
+    "usd": 0.0085,
     "cache_hit": false
   },
   {
@@ -166,44 +157,17 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 19 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.0108,
-    "usd": 0.0108,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 20 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.00918,
-    "usd": 0.0092,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 21 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.009144,
-    "usd": 0.0091,
+    "unit_price": 0.005594999999999999,
+    "usd": 0.0056,
     "cache_hit": false
   },
   {
     "stage": "06_screenplay",
     "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [1, 2, 3, 5, 6, 7, 9, 10, 13, 15, 16, 17, 18, 19, 21]",
+    "what": "repair scenes [1, 3, 4, 5, 7, 12, 18]",
     "units": 1,
-    "unit_price": 0.636885,
-    "usd": 0.6369,
-    "cache_hit": false
-  },
-  {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [3, 10]",
-    "units": 1,
-    "unit_price": 0.31607999999999997,
-    "usd": 0.3161,
+    "unit_price": 0.405885,
+    "usd": 0.4059,
     "cache_hit": false
   },
   {
@@ -211,17 +175,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 1 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.0060420000000000005,
-    "usd": 0.006,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 2 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.009906,
-    "usd": 0.0099,
+    "unit_price": 0.005922,
+    "usd": 0.0059,
     "cache_hit": false
   },
   {
@@ -229,8 +184,17 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 3 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.017709,
-    "usd": 0.0177,
+    "unit_price": 0.009891,
+    "usd": 0.0099,
+    "cache_hit": false
+  },
+  {
+    "stage": "07_verify",
+    "provider": "anthropic_review:claude-sonnet-5-5",
+    "what": "review scene 4 (anthropic_review)",
+    "units": 1,
+    "unit_price": 0.004677,
+    "usd": 0.0047,
     "cache_hit": false
   },
   {
@@ -238,17 +202,8 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 5 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.011232,
-    "usd": 0.0112,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 6 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.005544,
-    "usd": 0.0055,
+    "unit_price": 0.005103,
+    "usd": 0.0051,
     "cache_hit": false
   },
   {
@@ -256,125 +211,17 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 7 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.019377,
-    "usd": 0.0194,
+    "unit_price": 0.006972,
+    "usd": 0.007,
     "cache_hit": false
   },
   {
     "stage": "07_verify",
     "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 9 (anthropic_review)",
+    "what": "review scene 12 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.014901,
-    "usd": 0.0149,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 10 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.005183999999999999,
-    "usd": 0.0052,
-    "cache_hit": false
-  },
-  {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [1, 3, 9, 10, 13, 15, 16, 17, 18, 19, 21]",
-    "units": 1,
-    "unit_price": 0.55545,
-    "usd": 0.5554,
-    "cache_hit": false
-  },
-  {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [13]",
-    "units": 1,
-    "unit_price": 0.25050000000000006,
-    "usd": 0.2505,
-    "cache_hit": false
-  },
-  {
-    "stage": "06_screenplay",
-    "provider": "anthropic:claude-opus-5-5",
-    "what": "repair scenes [13]",
-    "units": 1,
-    "unit_price": 0.210735,
-    "usd": 0.2107,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 1 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.013452,
-    "usd": 0.0135,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 3 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.023088,
-    "usd": 0.0231,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 9 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.010683,
-    "usd": 0.0107,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 10 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.004005,
-    "usd": 0.004,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 13 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.016323,
-    "usd": 0.0163,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 15 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.009693,
-    "usd": 0.0097,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 16 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.001968,
-    "usd": 0.002,
-    "cache_hit": false
-  },
-  {
-    "stage": "07_verify",
-    "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 17 (anthropic_review)",
-    "units": 1,
-    "unit_price": 0.003258,
-    "usd": 0.0033,
+    "unit_price": 0.006750000000000001,
+    "usd": 0.0068,
     "cache_hit": false
   },
   {
@@ -382,26 +229,53 @@
     "provider": "anthropic_review:claude-sonnet-5-5",
     "what": "review scene 18 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.017835,
-    "usd": 0.0178,
+    "unit_price": 0.008241,
+    "usd": 0.0082,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "repair scenes [3]",
+    "units": 1,
+    "unit_price": 0.18199500000000002,
+    "usd": 0.182,
     "cache_hit": false
   },
   {
     "stage": "07_verify",
     "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 19 (anthropic_review)",
+    "what": "review scene 3 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.004902,
-    "usd": 0.0049,
+    "unit_price": 0.00966,
+    "usd": 0.0097,
+    "cache_hit": false
+  },
+  {
+    "stage": "06_screenplay",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "repair scenes [3]",
+    "units": 1,
+    "unit_price": 0.20542500000000002,
+    "usd": 0.2054,
     "cache_hit": false
   },
   {
     "stage": "07_verify",
     "provider": "anthropic_review:claude-sonnet-5-5",
-    "what": "review scene 21 (anthropic_review)",
+    "what": "review scene 3 (anthropic_review)",
     "units": 1,
-    "unit_price": 0.004821,
-    "usd": 0.0048,
+    "unit_price": 0.009312,
+    "usd": 0.0093,
+    "cache_hit": false
+  },
+  {
+    "stage": "08_storyboard",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "storyboard",
+    "units": 1,
+    "unit_price": 0.47485499999999997,
+    "usd": 0.4749,
     "cache_hit": false
   }
 ]

@@ -1,10 +1,10 @@
 {
   "run": "s01_cliffhangers",
-  "url": "https://sherpa.pocketfm.com/academy/storytelling-craft/cliffhangers",
-  "status": "held",
-  "reason": "Re-reading the article failed: StageFailed: Only 3 blocks found; the page may not have loaded properly.",
-  "resume_at": null,
-  "cost_usd": 0,
+  "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers",
+  "status": "awaiting_approval",
+  "reason": "script_and_storyboard",
+  "resume_at": "08b_capture",
+  "cost_usd": 1.4537,
   "stack": "premium",
   "model_mode": "api"
 }

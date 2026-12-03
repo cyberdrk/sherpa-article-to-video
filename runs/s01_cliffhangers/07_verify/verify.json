@@ -2,14 +2,46 @@
   "layers": {
     "provenance_and_code": {
       "checks": 15,
-      "problems": 1
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 65,
+      "supported_share": 0.954,
+      "contradicts": 0,
+      "escalated": [
+        "The title gives a strong guess, and that's fine.",
+        "In The Alpha's Bride, the Elders want Damon married.",
+        "In Episode 3, he calls his grandfather and offers his money."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
+      },
+      "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
+        "objections": 0
+      },
+      "completed": [
+        "anthropic_review"
+      ]
+    },
+    "registry": {
+      "flags": []
     }
   },
-  "problems": [
-    {
-      "rule": "quote_exact",
-      "scene": 13,
-      "say": "Scene 13 quotes \"The tables have turned,\", which is not word for word in its cited blocks."
-    }
-  ]
+  "problems": [],
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 411,
+    "vo_words": 929,
+    "mean_sentence_words": 7.9,
+    "scenes": 22,
+    "chapters": 6
+  }
 }
