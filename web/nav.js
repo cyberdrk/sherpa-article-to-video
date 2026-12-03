@@ -24,7 +24,7 @@ var nav=document.querySelector('header nav');
 if(nav){nav.innerHTML=TOP.map(function(x){return '<a href="'+BASE+x[1]+'" data-f="'+x[1].split('#')[0]+'" data-h="'+(x[1].split('#')[1]||'')+'">'+x[0]+'</a>'}).join('');
  Array.prototype.forEach.call(nav.children,function(a){if(!a.dataset.h&&a.dataset.f===file)a.setAttribute('aria-current','page')})}
 var hdr=document.querySelector('header'),theme=document.getElementById('theme');
-if(hdr&&theme&&!document.querySelector('header .pdfbtn')){var p=document.createElement('a');p.className='pdfbtn';p.href=BASE+'note.pdf';p.setAttribute('download','');p.innerHTML='&#8595; <span>Note </span>PDF';p.title='Download the note as a PDF';theme.parentNode.insertBefore(p,theme)}
+if(hdr&&theme&&!document.querySelector('header .pdfbtn')){var p=document.createElement('a');p.className='pdfbtn';p.href=BASE+'note.pdf';p.setAttribute('download','');p.innerHTML='&#8595; PDF';p.title='Download the PDF summary';theme.parentNode.insertBefore(p,theme)}
 if(hdr&&!document.getElementById('menubtn')){var mb=document.createElement('button');mb.id='menubtn';mb.type='button';mb.textContent='Contents';mb.setAttribute('aria-controls','side');mb.onclick=function(){document.body.classList.toggle('side-open')};hdr.insertBefore(mb,hdr.firstChild)}
 function setHdr(){if(hdr)document.documentElement.style.setProperty('--hdr',hdr.offsetHeight+'px')}
 setHdr();window.addEventListener('resize',setHdr);
@@ -47,7 +47,7 @@ if(!here&&secs.length)html+='<div class="pg on"><a href="#">'+esc(document.title
 html+=TREE.map(function(n){var on=n===here;var kids='';
  if(on&&n.kids){var q=location.search+location.hash;kids='<div class="secs">'+n.kids.map(function(k){var cur=(q.indexOf(k[1].split(/[?#]/)[1])>=0);return '<div><a href="'+BASE+k[1]+'"'+(cur?' class="on"':'')+'>'+esc(k[0])+'</a></div>'}).join('')+'</div>'}
  return '<div class="pg'+(on?' on':'')+'"><a href="'+BASE+n.h+'">'+esc(n.t)+'</a>'+(on?(n.kids?kids:secHtml):'')+'</div>'}).join('');
-html+='<div class="kick">Quick links</div><div class="quick"><a href="'+BASE+'note.pdf" download><b>&#8595;</b>Download the note (PDF)</a><a href="'+BASE+'index.html?tour=1"><b>&#9654;</b>Take the 2-minute tour</a><a href="https://github.com/'+((window.A2V&&A2V.REPO)||'cyberdrk/sherpa-article-to-video')+'" target="_blank" rel="noopener"><b>&lt;/&gt;</b>Code on GitHub</a></div>';
+html+='<div class="kick">Quick links</div><div class="quick"><a href="'+BASE+'note.pdf" download><b>&#8595;</b>Download the PDF</a><a href="'+BASE+'index.html?tour=1"><b>&#9654;</b>Take the 2-minute tour</a><a href="https://github.com/'+((window.A2V&&A2V.REPO)||'cyberdrk/sherpa-article-to-video')+'" target="_blank" rel="noopener"><b>&lt;/&gt;</b>Code on GitHub</a></div>';
 side.innerHTML=html;document.body.appendChild(side);document.body.classList.add('has-side');
 side.addEventListener('click',function(e){if(e.target.closest('a'))document.body.classList.remove('side-open')});
 window.addEventListener('hashchange',function(){if(here&&here.kids)Array.prototype.forEach.call(side.querySelectorAll('.pg.on .secs a'),function(a){a.classList.toggle('on',a.getAttribute('href').split('#')[1]===location.hash.slice(1))})});

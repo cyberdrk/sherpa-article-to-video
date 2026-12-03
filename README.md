@@ -2,7 +2,9 @@
 
 **An agent that turns any Sherpa academy article into a cited screenplay, a storyboard and a video, without inventing facts.**
 
-[Site and live runs](https://cyberdrk.github.io/sherpa-article-to-video/) · [Guided tour](https://cyberdrk.github.io/sherpa-article-to-video/?tour=1) · [Decision note](https://cyberdrk.github.io/sherpa-article-to-video/note.html) ([PDF](docs/note.pdf)) · [Report cards](https://cyberdrk.github.io/sherpa-article-to-video/report.html) · [Reference videos](https://cyberdrk.github.io/sherpa-article-to-video/references.html)
+[Guided tour](https://cyberdrk.github.io/sherpa-article-to-video/?tour=1) · [Site and live runs](https://cyberdrk.github.io/sherpa-article-to-video/) · [PDF summary](docs/note.pdf) · [Decision note](https://cyberdrk.github.io/sherpa-article-to-video/note.html) · [Report cards](https://cyberdrk.github.io/sherpa-article-to-video/report.html) · [Reference videos](https://cyberdrk.github.io/sherpa-article-to-video/references.html)
+
+*By Dipti Kulkarni ([@cyberdrk](https://github.com/cyberdrk)), for Pocket FM, 3 December 2026.*
 
 ## The answer
 

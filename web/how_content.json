@@ -1,0 +1,447 @@
+{
+ "stages": [
+  {
+   "lane": "1 · Read the article",
+   "items": [
+    {
+     "id": "01_fetch",
+     "n": "01",
+     "name": "Fetch",
+     "own": "code",
+     "what": "Opens the live article in a real browser and clicks every tab. Saves the full text and the Sherpa logo.",
+     "why": "Half of some articles hides behind tabs. Code can prove it opened every one.",
+     "check": "Tabs opened must equal panels captured. Cliffhangers: 14 of 14. Gold: 10 of 10.",
+     "fail": "A half-loaded page is read again, three times, then the run holds. One run held with \"only 3 blocks found\", exactly the silent under-fetch this was built to stop."
+    },
+    {
+     "id": "02_structure",
+     "n": "02",
+     "name": "Structure",
+     "own": "code",
+     "what": "Splits the article into numbered blocks and flags money talk and disclaimers.",
+     "why": "Every later line cites a block number, so every claim can be traced back.",
+     "check": "The article's \"In short\" box must be found, and enough blocks must exist.",
+     "fail": "Holds with the reason. Nothing is guessed."
+    },
+    {
+     "id": "03_route",
+     "n": "03",
+     "name": "Route",
+     "own": "code",
+     "what": "Picks the format and length band for the article's module.",
+     "why": "Modules differ in length, as Pocket FM confirmed. Reads of two minutes or less get an image, not a video.",
+     "check": "Bands are soft: up to 15% over passes, so content is never cut abruptly.",
+     "fail": "Short reads stop cleanly as image-only."
+    }
+   ]
+  },
+  {
+   "lane": "2 · Write and check",
+   "items": [
+    {
+     "id": "04_extract",
+     "n": "04",
+     "name": "Extract",
+     "own": "model",
+     "what": "Pulls the teachable points, each tied to its block numbers.",
+     "why": "Deciding what matters is judgement.",
+     "check": "Every point must cite a block.",
+     "fail": "Broken answers are repaired and asked again, never cached."
+    },
+    {
+     "id": "05_plan",
+     "n": "05",
+     "name": "Plan",
+     "own": "model",
+     "what": "Turns the points into beats that fill the length band.",
+     "why": "Pacing needs judgement; the arithmetic is checked by code.",
+     "check": "Planned length must fit the band.",
+     "fail": "A script of the wrong length comes back here to be re-planned."
+    },
+    {
+     "id": "06_screenplay",
+     "n": "06",
+     "name": "Screenplay",
+     "own": "model",
+     "what": "Writes the voiceover, on-screen words, visual notes, music and sound effects, scene by scene, each citing its blocks.",
+     "why": "Writing for a tired, often non-native listener is judgement.",
+     "check": "It fixes its own length before the checks run.",
+     "fail": "When a check fails, only the failing scenes are rewritten."
+    },
+    {
+     "id": "07_verify",
+     "n": "07",
+     "name": "Verify",
+     "own": "code",
+     "sub": "code + models",
+     "what": "Five layers: citations, 15 code checks, a local fact-checker, reviewer models, and a registry. The registry flags figures that differ across articles.",
+     "why": "The writer never checks itself.",
+     "check": "A reviewer that errors counts for nothing. If none can run, the run stops.",
+     "fail": "Failing scenes go back to 06. Unsure sentences go to the reviewer."
+    },
+    {
+     "id": "08_storyboard",
+     "n": "08",
+     "name": "Storyboard",
+     "own": "model",
+     "sub": "model + code",
+     "what": "Chooses a scene type for every line: step card, diagram, live screen, quote and so on, with timings.",
+     "why": "Art direction is judgement; timings are code.",
+     "check": "Every frame maps to a script line.",
+     "fail": "Scenes with no usable asset fall back to a designed card."
+    }
+   ]
+  },
+  {
+   "lane": "3 · A person approves",
+   "items": [
+    {
+     "id": "gate1",
+     "n": "✓",
+     "name": "Script and storyboard",
+     "own": "person",
+     "what": "A person reads the script and storyboard before anything paid is made. Money articles get a second check on every figure.",
+     "why": "It is the last cheap point to change your mind.",
+     "check": "The approval is tied to the exact script. If the script changes, it is asked again.",
+     "fail": "Sent back with a note, it returns to 06. Three scripts were sent back."
+    }
+   ]
+  },
+  {
+   "lane": "4 · Make the video",
+   "items": [
+    {
+     "id": "08b_capture",
+     "n": "08b",
+     "name": "Sherpa screens",
+     "own": "code",
+     "what": "Captures real Sherpa pages, dated.",
+     "why": "A product screen must be real.",
+     "check": "Public pages only, no login.",
+     "fail": "A stored capture, then a text card. Never a mock."
+    },
+    {
+     "id": "08c_imagery",
+     "n": "08c",
+     "name": "Images + critic",
+     "own": "model",
+     "sub": "model + critic",
+     "what": "Generates illustrations and a critic picks the best or rejects all.",
+     "why": "No designer downstream, so the agent art-directs.",
+     "check": "The critic must pass an image.",
+     "fail": "Tries OpenAI, then three Gemini models, then a designed background. In these runs every account was out of credit."
+    },
+    {
+     "id": "09_voice",
+     "n": "09",
+     "name": "Voice",
+     "own": "code",
+     "sub": "text to speech",
+     "what": "Records each line, calibrated to 135 to 145 words a minute.",
+     "why": "Pace was measured from reference videos.",
+     "check": "The recording must fit the band plus 15%.",
+     "fail": "Too long goes back to 06. If the voice account fails, a free voice records instead."
+    },
+    {
+     "id": "10_render",
+     "n": "10",
+     "name": "Render",
+     "own": "code",
+     "what": "Builds every scene as HTML and renders it to MP4 with HyperFrames.",
+     "why": "The same input always gives the same file, and every word on screen is exact.",
+     "check": "Every word on screen comes from the script.",
+     "fail": "An FFmpeg text render."
+    },
+    {
+     "id": "11_master",
+     "n": "11",
+     "name": "Master",
+     "own": "code",
+     "what": "Sets loudness to -14 LUFS and writes captions and chapters.",
+     "why": "Measured, not judged.",
+     "check": "Loudness and true peak are measured and reported. They do not stop a run.",
+     "fail": "Reported on the scorecard."
+    }
+   ]
+  },
+  {
+   "lane": "5 · Watch and ship",
+   "items": [
+    {
+     "id": "gate2",
+     "n": "✓",
+     "name": "Final cut",
+     "own": "person",
+     "what": "A person watches the finished video.",
+     "why": "Nothing a check can't see ships unseen.",
+     "check": "Tied to the exact script.",
+     "fail": "Sent back, or held."
+    },
+    {
+     "id": "12_package",
+     "n": "12",
+     "name": "Package",
+     "own": "code",
+     "what": "Video, captions, chapters, screenplay, storyboard and scorecard in one folder.",
+     "why": "One place to review.",
+     "check": "Every number on the scorecard comes from the run.",
+     "fail": "n/a"
+    },
+    {
+     "id": "13_library",
+     "n": "13",
+     "name": "Library",
+     "own": "code",
+     "what": "Writes notes for the content team: possible typos and figures that differ across articles.",
+     "why": "The articles are the truth; the team should hear what the agent found.",
+     "check": "It flags, it never fixes the article.",
+     "fail": "n/a"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "b": "risk",
+   "h": "Facts are checked independently of the writer",
+   "c": "Every scene cites article blocks. Fifteen code checks, a local fact-checker and a reviewer model from another provider test each sentence. Made-up figures must be framed as examples.",
+   "x": "The writing model checking its own work.",
+   "y": "A model is a poor judge of its own inventions. A Gold draft added \"your contract governs\"; the reviewer caught it.",
+   "w": "truth.layers"
+  },
+  {
+   "b": "pfm",
+   "h": "A person approves at the two costly points",
+   "c": "The script and storyboard, before any paid asset, with every figure checked on money articles. Then the final cut.",
+   "x": "Full automation, or a review at every stage.",
+   "y": "Review where a mistake is expensive, without slowing every step. Each approval is tied to the exact script version.",
+   "w": "approvals.gates"
+  },
+  {
+   "b": "meas",
+   "h": "The video is built for the article page",
+   "c": "Writers meet it while reading the article. It opens with the writer's question, not a search hook.",
+   "x": "Optimising for YouTube search.",
+   "y": "\"How to write a cliffhanger\" draws under 750 YouTube searches a month. The current video had 411 views in 15 months.",
+   "w": ""
+  },
+  {
+   "b": "meas",
+   "h": "The first useful step arrives by 0:30",
+   "c": "No greeting and no money talk in the opening. The samples' median is 0:10.",
+   "x": "A greeting and context first.",
+   "y": "The strongest references reach it at 0:14 to 0:16. Pocket FM's current video takes 3:24, after 453 words.",
+   "w": "structure.first_step_by_s"
+  },
+  {
+   "b": "pfm",
+   "h": "Length follows the module, within 15%",
+   "c": "Each module has its own length band. Up to 15% either side passes.",
+   "x": "One length for every article.",
+   "y": "Modules differ in depth. Content is never cut off or padded to hit a number.",
+   "w": "format.runtime_tolerance"
+  },
+  {
+   "b": "meas",
+   "h": "Narration at 135 to 145 words a minute",
+   "c": "Each voice is calibrated to land inside the band.",
+   "x": "The voice's default pace, 145 to 170.",
+   "y": "TED-Ed narrates at 137. Many writers listen in a second language, and early cuts at 170 were too fast.",
+   "w": "pace.wpm"
+  },
+  {
+   "b": "risk",
+   "h": "Product screens are real, or a text card",
+   "c": "Public Sherpa pages are captured live and dated. Otherwise the scene becomes a designed text card.",
+   "x": "Mocked screens.",
+   "y": "A writer copies what the screen shows. A mocked screen teaches the wrong click.",
+   "w": "picture.mocked_screens"
+  },
+  {
+   "b": "risk",
+   "h": "Every word on screen comes from the script",
+   "c": "On-screen text is typeset from the screenplay.",
+   "x": "Text drawn inside generated images.",
+   "y": "Image models misspell. On-screen text and captions stay exact.",
+   "w": "picture.text_in_generated_images"
+  },
+  {
+   "b": "pfm",
+   "h": "The article is the source of truth",
+   "c": "Quote the article in hand. Figures that differ across articles go to the content team.",
+   "x": "Resolving conflicts between articles.",
+   "y": "Editing Pocket FM's content is not the agent's role. Possible typos are reported, never corrected.",
+   "w": "source_of_truth.conflicts_rule"
+  },
+  {
+   "b": "pfm",
+   "h": "Short reads get an image, not a video",
+   "c": "Articles of two minutes or less produce an image.",
+   "x": "Merging short articles into one video.",
+   "y": "A merged video teaches no single article well.",
+   "w": "format.short_articles"
+  },
+  {
+   "b": "cost",
+   "h": "Premium models by default, with the cost shown",
+   "c": "The most capable models run by default. A slider prices any volume.",
+   "x": "The cheapest stack, or an unpriced \"unlimited\" budget.",
+   "y": "At $5.66 a video, quality costs little against at least $3,500 from a freelancer.",
+   "w": "config/prices.yaml"
+  }
+ ],
+ "basis": {
+  "risk": "Risk control",
+  "pfm": "Pocket FM guidance",
+  "meas": "Measured",
+  "cost": "Cost"
+ },
+ "kind": {
+  "build": "Built",
+  "fix": "Fixed",
+  "owned": "Corrected",
+  "course": "Changed course",
+  "push": "Held firm"
+ },
+ "days": [
+  {
+   "d": "1 Dec",
+   "h": "Scope the problem",
+   "e": [
+    [
+     "build",
+     "The brief",
+     "Turn any Sherpa academy article into a screenplay, a storyboard and, as a stretch, a video. Invent nothing and flag uncertainty. Deliver a repo, five screenplays, one storyboard and a note on decisions."
+    ],
+    [
+     "build",
+     "Audit of all 58 articles",
+     "Inventoried by module, read time, money content, product screens and made-up examples. Reads run 2 to 14 minutes; 15 need product screens; 9 cover money."
+    ],
+    [
+     "build",
+     "Parallel prototypes",
+     "Separate builds were run side by side to compare approaches quickly. By evening there were scripts, checks and two rough cuts."
+    ],
+    [
+     "owned",
+     "The rough cuts were too fast",
+     "They ran at 169 to 170 words a minute. That set the pace rule: 135 to 145, calibrated per voice."
+    ],
+    [
+     "fix",
+     "First fact-check pass",
+     "It found ten places where a draft drifted from the article's meaning. Each was rewritten."
+    ]
+   ]
+  },
+  {
+   "d": "2 Dec",
+   "h": "Decide, measure, ask",
+   "e": [
+    [
+     "build",
+     "Each decision scored against its alternatives",
+     "Judged at three levels: the scene, the pipeline and the business. The strongest parts of the prototypes were merged into one brief."
+    ],
+    [
+     "build",
+     "References measured",
+     "vidIQ showed under 750 monthly searches for \"how to write a cliffhanger\". Bookfox reaches its first step at 0:14. StudioBinder closes each section with a one-line recap."
+    ],
+    [
+     "owned",
+     "Three claims withdrawn",
+     "A \"mispronunciation\" came from automatic captions. A suspected typo was a working FAQ link. \"Plain on purpose\" visuals assumed a designer who does not exist."
+    ],
+    [
+     "course",
+     "Questions to Pocket FM, answered the same day",
+     "Use the public pages. Take any article. Review at critical stages is welcome. Modules differ in length. Short reads become an image. English first. Logo only. The articles are the truth."
+    ],
+    [
+     "course",
+     "The build changed to match",
+     "Two approval points replaced \"no human\". A band per module replaced one length. Image-only routing replaced merging."
+    ],
+    [
+     "course",
+     "Budget reframed",
+     "\"Unlimited\" became a large budget, priced openly with a cost slider."
+    ]
+   ]
+  },
+  {
+   "d": "2 Dec, evening",
+   "h": "Build",
+   "e": [
+    [
+     "build",
+     "First commit, 20:17 UTC",
+     "Fifteen stages, one brief file, and tests with planted errors that must each be caught. Runs on GitHub's machines."
+    ],
+    [
+     "fix",
+     "Tabs that did not open",
+     "Some pages label panels differently. The fetch now finds them by heading too, and checks that tabs equal panels."
+    ],
+    [
+     "fix",
+     "Malformed model answers",
+     "They are repaired and asked again, and never cached, so a retry cannot repeat a bad answer."
+    ],
+    [
+     "fix",
+     "Scripts of the wrong length",
+     "A one-scene repair cannot fix a whole-script length problem, so length sends the run back to planning."
+    ],
+    [
+     "fix",
+     "A checker too strict to be useful",
+     "It rejected lines copied word for word from the article. Exact lines now pass at once, and questions are not scored as facts."
+    ],
+    [
+     "course",
+     "Cliffhangers sent back as too long",
+     "Sent back at 6:47 with notes: cut the recaps and split a crowded scene. It returned at 6:14."
+    ]
+   ]
+  },
+  {
+   "d": "3 Dec",
+   "h": "Harden and ship",
+   "e": [
+    [
+     "owned",
+     "Provider credit ran out",
+     "OpenAI and ElevenLabs credit and Google's image quota were exhausted. Runs continued on fallbacks and recorded each one."
+    ],
+    [
+     "fix",
+     "Every script independently reviewed",
+     "The reviewer raised objections on all five, including Gold's invented \"your contract governs\". Each was rewritten and approved again."
+    ],
+    [
+     "fix",
+     "Approvals tied to the exact script",
+     "If a script changes after approval, the approval no longer counts."
+    ],
+    [
+     "fix",
+     "Designed visuals without image credit",
+     "Step numbers, connected diagrams, a milestone ladder drawn from the narrator's numbers, a live Sherpa screen and the logo. Every word on screen comes from the script."
+    ],
+    [
+     "build",
+     "Five finished videos",
+     "Gold 3:12, Cliffhangers 6:14, Sherpa in five minutes 3:07, Villains 4:33, Listeners 3:50. All 1920 by 1080, loudness on target."
+    ],
+    [
+     "push",
+     "Independent review of the repo",
+     "A separate review cloned the repo, ran the tests and measured every video. Text fixes were made. Gaps that need a re-render are listed in the report cards."
+    ]
+   ]
+  }
+ ]
+}

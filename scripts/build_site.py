@@ -34,7 +34,7 @@ def note_html(md_text, web=True):
     meta = re.sub(r"<h1>.*?</h1>", "", head, flags=re.S).strip()
     meta = re.sub(r"^<p>(.*)</p>$", r"\1", meta, flags=re.S)
     pdf = '<a class="pdfbtn" href="note.pdf" download>&#8595; Download the PDF</a>' if web else ""
-    out = (f'<div class="notehead"><div><div class="kicker">Prepared for Pocket FM · 3 December 2026</div>'
+    out = (f'<div class="notehead"><div><div class="kicker">Prepared for Pocket FM by Dipti Kulkarni · 3 December 2026</div>'
            f'<h1>{title}</h1><p class="notemeta">{meta}</p></div>{pdf}</div>')
     for i, (h, body) in enumerate(secs, 1):
         body = re.sub(r"<h3>(.*?)</h3>", lambda m: f'<h3 id="{_slug(m.group(1))}">{m.group(1)}</h3>', body)

@@ -1,11 +1,11 @@
 /* Pocket FM palette. Accent pink #E51A4D is sampled from the Pocket FM logo; text tints are chosen for 4.5:1 contrast. */
 :root{--ground:#0B0709;--panel:#151013;--panel2:#1F171B;--line:#34262D;--ink:#F6EEF1;--muted:#B9AFB3;
 --accent:#FF5C85;--accent-fill:#E51A4D;--accent-deep:#B5123C;--accent-soft:color-mix(in srgb,#E51A4D 16%,transparent);
---gold:var(--accent);--red:#F07A3C;--green:#5FC08A;--amber:#E9A23B;--blue:#7FA6E8;--violet:#B48CE8;
+--gold:var(--accent);--link:#8AB4F8;--red:#F07A3C;--green:#5FC08A;--amber:#E9A23B;--blue:#7FA6E8;--violet:#B48CE8;
 --side:248px;--hdr:62px;
 --disp:Inter,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
 [data-theme=light]{--ground:#FFFFFF;--panel:#FFFFFF;--panel2:#FFF4F7;--line:#EEDDE3;--ink:#1A1216;--muted:#5E5560;
---accent:#C8143F;--accent-soft:color-mix(in srgb,#E51A4D 9%,transparent);--red:#C2410C;--green:#1E7A4B;--amber:#9A5E00;--blue:#2E5AA8;--violet:#6B3FB0}
+--accent:#C8143F;--accent-soft:color-mix(in srgb,#E51A4D 9%,transparent);--link:#1558D6;--red:#C2410C;--green:#1E7A4B;--amber:#9A5E00;--blue:#2E5AA8;--violet:#6B3FB0}
 *{box-sizing:border-box}html{background:var(--ground);color:var(--ink);font:16px/1.55 var(--disp);scroll-padding-top:calc(var(--hdr) + 16px)}body{margin:0}
 a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 ::selection{background:color-mix(in srgb,#E51A4D 35%,transparent)}
@@ -42,6 +42,7 @@ section{scroll-margin-top:calc(var(--hdr) + 16px)}
 .runbox{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.runbox input{flex:1;min-width:240px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .muted{color:var(--muted)}.mono{font-family:var(--mono);font-size:13px}.k{color:var(--accent)}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+main a{color:var(--link)}main a:hover{text-decoration-thickness:2px}
 main img{max-width:100%;height:auto;border-radius:12px}
 main table{display:block;overflow-x:auto;max-width:100%}
 
@@ -74,9 +75,9 @@ main p>.btn{display:inline-block;margin:0 6px 8px 0}
 .notehead .pdfbtn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
 .nsec{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:22px 0;background:var(--panel)}
 .nsec:nth-of-type(even){background:var(--panel2)}
-.nhead{display:flex;gap:12px;align-items:center;padding:12px 22px;background:linear-gradient(90deg,var(--accent-fill),var(--accent-deep));color:#fff}
-.nhead h2{margin:0;color:#fff;font-size:21px}.nhead h2:before{display:none}
-.nnum{font:700 13px var(--mono);background:rgba(255,255,255,.2);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.nhead{display:flex;gap:12px;align-items:center;padding:11px 22px;background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent-fill);border-bottom:1px solid var(--line)}
+.nhead h2{margin:0;color:var(--ink);font-size:20px}.nhead h2:before{display:none}
+.nnum{font:700 12px var(--mono);background:var(--accent-fill);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center}
 .nbody{padding:10px 24px 20px}.nbody>ul{padding-left:20px}.nbody li{margin:7px 0}
 .nbody h3{color:var(--accent);font-size:17.5px;margin:24px 0 8px;padding-left:10px;border-left:3px solid var(--accent-fill);scroll-margin-top:calc(var(--hdr) + 16px)}
 .nbody table{font-size:14px;margin:10px 0 14px;border:1px solid var(--line);border-radius:10px}
@@ -99,7 +100,7 @@ main p>.btn{display:inline-block;margin:0 6px 8px 0}
 .flags .r{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}.flags .w{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}.flags .g{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}
 
 /* sources line */
-.sources{font-size:13px;color:var(--muted);margin-top:12px}.sources a{color:var(--muted)}.sources a:hover{color:var(--accent)}
+.sources{font-size:13px;color:var(--muted);margin-top:12px}.sources a{color:var(--link)}
 
 @media print{header,.side,#tourbtn,.tour-card,.tour-hole{display:none!important}body.has-side main{margin:0}main{max-width:none;padding:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

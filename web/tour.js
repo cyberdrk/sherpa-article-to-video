@@ -50,8 +50,13 @@ function show(i){var st=STEPS[i];
  setTimeout(place,450);setTimeout(place,1200);
 }
 document.addEventListener('keydown',function(e){if(!card)return;if(e.key==='Escape')close()});
-var q=new URLSearchParams(location.search);
+var q=new URLSearchParams(location.search),SEEN="a2v-tour-seen";
+function seen(){try{return localStorage.getItem(SEEN)==='1'}catch(e){return true}}
+function markSeen(){try{localStorage.setItem(SEEN,'1')}catch(e){}}
 if(q.get('tour')==='1'){set(0)}
+// First visit to the overview page: start the tour once. ?tour=0 skips it.
+if(get()===null&&here('index.html')&&!seen()&&q.get('tour')!=='0'&&!location.hash){set(0)}
+if(get()!==null)markSeen();
 var cur=get();
 if(cur!==null&&STEPS[cur]){if(here(STEPS[cur].p)){setTimeout(function(){show(cur)},500)}else if(q.get('tour')==='1'){go(cur)}else{
  // tour active but the reader went elsewhere: offer to continue
