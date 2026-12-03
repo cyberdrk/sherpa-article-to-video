@@ -5,14 +5,26 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 samples = yaml.safe_load((ROOT / "config" / "samples.yaml").read_text())
-cards, events = [], []
+cards, events, spent = [], [], {}
+
+
+def total_spend(evs):
+    """Everything this sample cost, across every attempt: the sum of each run segment's final cost."""
+    tot, seg = 0.0, 0.0
+    for e in evs:
+        if e["type"] == "run_start":
+            tot += seg; seg = 0.0
+        seg = max(seg, e.get("cost_usd") or 0.0)
+    return round(tot + seg, 2)
+
+
 for s in samples:
+    ev = ROOT / "runs" / (s.get("run") or "-") / "events.jsonl"
+    evs = [json.loads(l) for l in ev.read_text().splitlines() if l.strip()] if ev.exists() else []
+    events += evs
     pk = ROOT / "runs" / (s.get("run") or "-") / "package" / "scorecard.json"
     if pk.exists():
-        c = json.loads(pk.read_text()); c["module"] = s["module"]; cards.append(c)
-    ev = ROOT / "runs" / (s.get("run") or "-") / "events.jsonl"
-    if ev.exists():
-        events += [json.loads(l) for l in ev.read_text().splitlines() if l.strip()]
+        c = json.loads(pk.read_text()); c["module"] = s["module"]; c["spent"] = total_spend(evs); cards.append(c)
 
 def mmss(x): return f"{int(x // 60)}:{int(x % 60):02d}" if x is not None else "n/a"
 
@@ -24,11 +36,11 @@ try:
 except Exception:
     planted = 0
 firsts = [c["first_step_s"] for c in cards if c.get("first_step_s") is not None]
-costs = [c["cost_usd"] for c in cards if c.get("cost_usd")]
+costs = [c["spent"] for c in cards if c.get("spent")]
 cpv = round(statistics.mean(costs), 2) if costs else 45
-rows = ["| Module | Runtime | First step | Chapters | Repairs | Cost |", "|---|---|---|---|---|---|"]
+rows = ["| Module | Runtime | First step | Chapters | Scenes rewritten | Spent, all attempts |", "|---|---|---|---|---|---|"]
 for c in cards:
-    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('chapters')} | {c.get('repairs', 0)} | ${c.get('cost_usd', 0):.2f} |")
+    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('chapters')} | {c.get('repairs', 0)} | ${c['spent']:.2f} |")
 said = " ".join(e["say"] for e in events if e["type"] in ("check_fail", "rewind", "decision"))
 found = []
 if "word for word" in said: found.append("It caught quotes that were not word for word in the article.")
@@ -37,11 +49,13 @@ if "Registry:" in said: found.append("It flagged figures that other articles sta
 if "sent it back" in said: found.append("It rewrote a script when the reviewer sent it back.")
 catch = [" ".join(found[:2]), " ".join(found[2:3])]
 gate_share = 90
+rev_obj = sum(1 for e in events if e["type"] == "check_fail" and e["say"].startswith("Reviewer ("))
+rev_down = sum(1 for e in events if e["type"] == "fallback" and "could not run" in e["say"])
 fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": gate_share,
         "FIRST_STEP_MEDIAN": mmss(statistics.median(firsts)) if firsts else "n/a",
         "COST_PER_VIDEO": f"{cpv:.0f}", "MULTIPLE": round(1500 / cpv) if cpv else "n/a",
         "N_SETTINGS": n_settings, "N_CODE_GATES": 15, "RESULTS_TABLE": "\n".join(rows),
-        "CATCH_1": catch[0], "CATCH_2": catch[1],
+        "CATCH_1": catch[0], "CATCH_2": catch[1], "REVIEW_OBJECTIONS": rev_obj,
         "COST_ROWS": "\n".join([f"| Lean | $1.50 | $81 | $81,000 | 1000 |",
                                 f"| Premium (measured) | ${cpv:.2f} | ${cpv * 54:,.0f} | $81,000 | {round(1500 / cpv) if cpv else 'n/a'} |"])}
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()

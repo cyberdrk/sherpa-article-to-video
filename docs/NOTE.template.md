@@ -9,7 +9,7 @@
 - **It invents nothing.** Every line cites the article. Five layers check every sentence. All {PLANTED} planted errors are caught.
 - **A person approves at the cheap point.** Nothing expensive runs until the screenplay and storyboard are approved. That protects about {GATE_SHARE}% of the cost per video.
 - **It teaches faster than today's video.** First step at {FIRST_STEP_MEDIAN} on average, against 3:24 in Pocket FM's cliffhanger video.
-- **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video, against roughly $1,500 by hand. That is about {MULTIPLE} times cheaper. The cost is a slider below.
+- **It costs a fraction of hand-made.** About ${COST_PER_VIDEO} per video, counting every retry. A hand-made video is roughly $1,500 (my estimate). That is about {MULTIPLE} times cheaper. The cost is a slider below.
 
 ![The pipeline](docs/img/pipeline.png)
 
@@ -27,6 +27,7 @@
 - **I measured references instead of guessing.** Six videos, chosen with vidIQ data. Pace 135 to 145 words a minute. First step by 0:30. Chapters always.
 - **I let code check what code can check.** Quotes, numbers, dates and disclaimers: {N_CODE_GATES} code checks.
 - **I let other models check meaning.** One model writes. Two from other companies review. A local model checks each factual sentence.
+- **A failed check never counts as a pass.** If both outside reviewers fail, a different Claude model reviews. The scorecard labels it less independent. If none can run, the run stops.
 - **I never fake the product.** Real Sherpa screens, captured live. Public pages need no login.
 - **I made re-renders cheap.** Generated assets are cached by content. A changed article remakes only the scenes it touches.
 - **I asked, and changed course.** Balaji's answers cut the scope to five samples. They added human approval and dropped clubbing. Each module now has its own length.
@@ -51,9 +52,12 @@
 {RESULTS_TABLE}
 
 - **The agent caught real problems.** {CATCH_1} {CATCH_2}
+- **The reviewer layer did real work.** It raised {REVIEW_OBJECTIONS} objections across the five scripts. One example: Gold added "your contract governs", which the article never says. It was cut.
+- **I found and fixed my own bug overnight.** A reviewer that errored was logged as agreeing. Now it counts for nothing, and a test proves it.
 - **It found problems in the articles themselves.** Figures differ across articles: "97 of 100" appears four ways. These go to the content team, not into a fix.
 - **It changed course when told.** I sent Cliffhangers back as too long. It replanned and came back shorter.
 - **We will know it worked at 30 days.** Writers publishing an episode within 7 days of watching, against matched articles without video. Article helpfulness must not fall.
+- **Two accounts ran dry overnight.** OpenAI had no credit, and Google's image quota was used up. So these samples use a Claude reviewer, and designed motion graphics instead of generated pictures. Both switch back on with credit, no code change.
 - **What it does not do yet.** No signed-in Sherpa screens. English only. Verticals are designed, not run. Reference shot lengths are model estimates. No real viewer data yet.
 
 <!-- COST_SLIDER -->

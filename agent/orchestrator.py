@@ -97,8 +97,16 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
             # A fresh machine has no article text (it is never committed): re-run the free code stages.
             try:
                 if not (ctx.run_dir / "02_structure" / "article_ir.json").exists():
-                    for free in ("01_fetch", "02_structure"):
-                        _stage(free).run(ctx)
+                    for attempt in range(3):          # the live page sometimes loads half-way: wait and read again
+                        try:
+                            for free in ("01_fetch", "02_structure"):
+                                _stage(free).run(ctx)
+                            break
+                        except StageFailed as sf:
+                            if attempt == 2:
+                                raise
+                            log.emit("orchestrator", "fallback", f"The article page did not load fully ({sf}); reading it again.")
+                            time.sleep(20 * (attempt + 1))
                 if not (ctx.run_dir / "03_route" / "route.json").exists():
                     _stage("03_route").run(ctx)
             except Exception as e:     # never leave a run without a status
