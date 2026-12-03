@@ -1,0 +1,457 @@
+{
+  "title": "Pick your genre, subgenre and trope, and keep your promise",
+  "chapters": [
+    {
+      "title": "Pick the feeling first",
+      "scene": 2
+    },
+    {
+      "title": "Choose a known subgenre",
+      "scene": 4
+    },
+    {
+      "title": "One trope as engine",
+      "scene": 7
+    },
+    {
+      "title": "Stack tropes that feed",
+      "scene": 10
+    },
+    {
+      "title": "Mix genres with one event",
+      "scene": 14
+    },
+    {
+      "title": "Promise early, taste soon",
+      "scene": 18
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "role": "hook",
+      "chapter": "Hook",
+      "vo": "You're stuck mid-episode. What kind of story is this, really? Which genre, subgenre, and trope fit? And how will listeners know what they're getting, and keep listening?",
+      "on_screen": "Stuck mid-episode?\nWhat are you promising listeners?",
+      "visual_note": "A half-written episode in a dark text editor. The cursor blinks after an unfinished line. Three empty labels fade in above the page: GENRE, SUBGENRE, TROPE.",
+      "bgm": "Soft, low piano pad. Calm and late-evening.",
+      "sfx": "Single cursor blink tick",
+      "cites": [
+        "b01",
+        "b02",
+        "b06"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 2,
+      "role": "step",
+      "chapter": "Pick the feeling first",
+      "vo": "Genre is the shelf: fantasy, romantasy, romance, drama. Subgenre is the row. A trope is a familiar situation listeners love. Listeners pick a show for a feeling they already want. Cheering a comeback? Swooning? That points you to a genre.",
+      "on_screen": "Shelf = genre · Row = subgenre\nTrope = situation listeners love",
+      "visual_note": "Flat illustration of a bookshelf. Four shelves are labelled fantasy, romantasy, romance, drama. One row on the fantasy shelf glows. Two feeling icons appear, a raised fist and a heart, and each slides toward a shelf.",
+      "bgm": "Piano pad continues, a light pulse enters.",
+      "sfx": "Soft wooden shelf tap",
+      "cites": [
+        "b06",
+        "b11",
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 3,
+      "role": "recap",
+      "chapter": "Pick the feeling first",
+      "vo": "Feeling first. Your genre promises it.",
+      "on_screen": "Recap: feeling → genre",
+      "visual_note": "The heart icon locks onto the romance shelf and a small tick appears.",
+      "bgm": "Pulse resolves on one chord.",
+      "sfx": "Gentle chime",
+      "cites": [
+        "b06"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 4,
+      "role": "step",
+      "chapter": "Choose a known subgenre",
+      "vo": "Next, narrow it to a subgenre. See what's popular in your genre on Pocket FM. Beast tamers, system heroes, rejected mates, hidden heirs, contract marriages all have loyal audiences.",
+      "on_screen": "Popular rows on Pocket FM:\nbeast tamers, system heroes, hidden heirs…",
+      "visual_note": "Camera pushes into one shelf. Row labels slide in one by one: beast tamer, system hero, rejected mate, hidden heir, contract marriage. A small crowd of listener silhouettes gathers under each.",
+      "bgm": "Light, steady rhythm.",
+      "sfx": "Soft card-slide per label",
+      "cites": [
+        "b12",
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 5,
+      "role": "step",
+      "chapter": "Choose a known subgenre",
+      "vo": "Genre also tells you who's listening. A hero's rise, like progression fantasy or male drama, draws one crowd. Werewolf romantasy and billionaire romance draw romance lovers.",
+      "on_screen": "Genre = audience\nRise stories vs. relationship stories",
+      "visual_note": "Split screen. Left: a staircase with a figure climbing, tagged progression fantasy and male drama. Right: two linked rings and a wolf silhouette, tagged werewolf romantasy and billionaire romance.",
+      "bgm": "Same rhythm, slightly warmer.",
+      "sfx": "",
+      "cites": [
+        "b11"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 6,
+      "role": "recap",
+      "chapter": "Choose a known subgenre",
+      "vo": "Pick a row listeners already look for.",
+      "on_screen": "Recap: a row with real listeners",
+      "visual_note": "One row label gets a tick. Its listener crowd lights up.",
+      "bgm": "Rhythm resolves.",
+      "sfx": "Gentle chime",
+      "cites": [
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 7,
+      "role": "step",
+      "chapter": "One trope as engine",
+      "vo": "Now choose one main trope as your engine. It must keep creating scenes for a long time.",
+      "on_screen": "Main trope = engine\nIt keeps generating scenes",
+      "visual_note": "A simple engine icon with gears turning. Each turn drops a small scene card onto a growing stack.",
+      "bgm": "Mechanical, soft ticking groove.",
+      "sfx": "Low gear click loop",
+      "cites": [
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 8,
+      "role": "example",
+      "chapter": "One trope as engine",
+      "vo": "\"The weakest class in the trial\" creates scenes. \"Has a nice sword\" doesn't. No next scene? Then it's a detail.",
+      "on_screen": "Engine: weakest class ✓\nDetail: nice sword ✗",
+      "visual_note": "Two cards side by side. The left card feeds the engine and scene cards keep falling. The right card, a sword icon, sits still and greys out.",
+      "bgm": "Groove continues.",
+      "sfx": "Soft buzz on the grey card",
+      "cites": [
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 9,
+      "role": "recap",
+      "chapter": "One trope as engine",
+      "vo": "One engine that keeps making scenes.",
+      "on_screen": "Recap: one scene-making trope",
+      "visual_note": "The scene-card stack grows taller. A tick appears beside the engine.",
+      "bgm": "Groove resolves.",
+      "sfx": "Gentle chime",
+      "cites": [
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 10,
+      "role": "step",
+      "chapter": "Stack tropes that feed",
+      "vo": "Add a second trope only if it makes your lead's problem harder.",
+      "on_screen": "Second trope?\nOnly if it tightens the conflict",
+      "visual_note": "A clamp icon labelled 'main conflict'. A second block slides in and tightens the clamp one notch.",
+      "bgm": "Low, slightly tense strings.",
+      "sfx": "Clamp ratchet click",
+      "cites": [
+        "b16"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 11,
+      "role": "example",
+      "chapter": "Stack tropes that feed",
+      "vo": "In I'm Married to a Stranger, Keira has a secret marriage. Her family treats her as the failure, and her sister Isla as the star. Secretly, she's Dr. South.",
+      "on_screen": "Secret marriage + family 'failure'\n+ hidden identity",
+      "visual_note": "Show card: I'm Married to a Stranger, Drama. A silhouette of Keira with a ring icon. A family portrait frame where her sister glows and Keira is dimmed. A lab-coat badge reading 'Dr. South' flips over to show Keira's silhouette.",
+      "bgm": "Strings continue, a quiet piano motif enters.",
+      "sfx": "Card flip",
+      "cites": [
+        "b32"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 12,
+      "role": "example",
+      "chapter": "Stack tropes that feed",
+      "vo": "In Episode 4, Isla boasts to Keira's professor about an admired scientist. She has no idea it's Keira. All three tropes push one problem: a family that thinks she's nothing. A trope that doesn't feed that problem would pull the story apart.",
+      "on_screen": "Three tropes, one pressure point:\nthe family underestimates Keira",
+      "visual_note": "Episode 4 label. Two silhouettes face a professor. One speech bubble shows a 'Dr. South' badge, and the other silhouette's question mark grows. Three arrows, labelled with the three tropes, all point at one knot. A loose grey block marked 'unrelated trope' drops in, and the knot frays.",
+      "bgm": "Strings tighten, then ease.",
+      "sfx": "Rope fray creak on the loose block",
+      "cites": [
+        "b32",
+        "b33",
+        "b34",
+        "b35"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 13,
+      "role": "recap",
+      "chapter": "Stack tropes that feed",
+      "vo": "Stack only tropes that squeeze the same problem.",
+      "on_screen": "Recap: every trope feeds one conflict",
+      "visual_note": "The clamp from scene 10 returns with three blocks, all tightening it.",
+      "bgm": "Strings resolve.",
+      "sfx": "Gentle chime",
+      "cites": [
+        "b35"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 14,
+      "role": "step",
+      "chapter": "Mix genres with one event",
+      "vo": "Mixing genres works when one event ties them together. Get both into one scene, as early as you can.",
+      "on_screen": "Two genres need\none linking event, early",
+      "visual_note": "Two coloured circles labelled with genres slide together. A single spark at the overlap is labelled 'one event'.",
+      "bgm": "Playful plucked strings.",
+      "sfx": "Spark pop",
+      "cites": [
+        "b06",
+        "b30"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 15,
+      "role": "example",
+      "chapter": "Mix genres with one event",
+      "vo": "In My Dragon Princess, Jacob swallows a girl's magic bead in Episode 1. In Episode 2, she finds him on campus and reveals his dragon-like tattoo. His roommate Sam just stares.",
+      "on_screen": "Episode 2: bead → tattoo\n→ roommate in shock",
+      "visual_note": "Show card: My Dragon Princess, Fantasy. Episode 1: a glowing bead falls through a storm. Episode 2: a campus lawn, three silhouettes. A sleeve rolls up to show a green dragon-like mark. A third silhouette shows wide-eyed shock lines. No close contact is shown.",
+      "bgm": "Plucked strings with a light comic bounce.",
+      "sfx": "Small magical shimmer on the tattoo",
+      "cites": [
+        "b27",
+        "b28",
+        "b29"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 16,
+      "role": "example",
+      "chapter": "Mix genres with one event",
+      "vo": "That one scene is campus comedy and fantasy at once. By Episode 5, he beats the biggest jocks at arm-wrestling.",
+      "on_screen": "Campus comedy + fantasy\nin a single scene",
+      "visual_note": "The scene from before splits into two tags, 'comedy' and 'fantasy', which snap back together. Cut to Episode 5: an arm-wrestling table and a slim silhouette winning easily against a huge one.",
+      "bgm": "Bounce builds, then lands.",
+      "sfx": "Table thud",
+      "cites": [
+        "b29"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 17,
+      "role": "recap",
+      "chapter": "Mix genres with one event",
+      "vo": "One event, both genres, one early scene.",
+      "on_screen": "Recap: link the genres fast",
+      "visual_note": "The two circles from scene 14 overlap fully. The spark stays lit.",
+      "bgm": "Resolves.",
+      "sfx": "Gentle chime",
+      "cites": [
+        "b30"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 18,
+      "role": "step",
+      "chapter": "Promise early, taste soon",
+      "vo": "Last, name the promise early. Your title and first lines can make it. Give a real taste within the first few episodes. Does your power or romance take time? Then say so early. A status screen or a narrator's promise can say the wait is worth it.",
+      "on_screen": "Make the promise loud.\nPay a taste quickly.",
+      "visual_note": "Four icons in a row: a title card, an opening line, a game-style status panel, a microphone. A timeline below shows early episodes with a small glowing 'taste' marker.",
+      "bgm": "Mysterious, low synth pad.",
+      "sfx": "",
+      "cites": [
+        "b06",
+        "b16",
+        "b25"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 19,
+      "role": "example",
+      "chapter": "Promise early, taste soon",
+      "vo": "Take one fantasy show. In Episode 2, Sunny wakes up inside a deadly trial. He checks his status screen. It reads \"Temple Slave\" and \"Child of Shadows\". They look like useless labels. They're a promise.",
+      "on_screen": "Episode 2: the status screen\nsets the promise",
+      "visual_note": "Show card: Shadow Slave, Fantasy. A cold mountain road in silhouette. A translucent game-style status panel appears. Two lines on it glow softly, Aspect and Attributes.",
+      "bgm": "Synth pad with a faint rising tone.",
+      "sfx": "Status-panel UI blip",
+      "cites": [
+        "b07",
+        "b08",
+        "b21"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 20,
+      "role": "example",
+      "chapter": "Promise early, taste soon",
+      "vo": "In Episode 3, as night falls on the mountain, Sunny can see in the dark. That's the first taste.",
+      "on_screen": "Episode 3: first taste\nnight vision on the mountain",
+      "visual_note": "The mountain scene goes dark blue. Everything is black except the outline of the path, which lights up from the silhouette's point of view.",
+      "bgm": "Rising tone holds.",
+      "sfx": "Soft whoosh as the dark clears",
+      "cites": [
+        "b16",
+        "b19"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 21,
+      "role": "example",
+      "chapter": "Promise early, taste soon",
+      "vo": "In Episode 14, Sunny is trapped in a ruined temple. Then the Spell speaks. Its blessing repeats three phrases from the status screen. The blessing says \"the mark of divinity\", \"a temple slave\" and \"Child of Shadows\".",
+      "on_screen": "Episode 14: the same three phrases\nreturn as payoff",
+      "visual_note": "A ruined temple hall in silhouette, calm and dim, with no injury or creature shown. The Episode 2 status panel floats in. Three phrases lift off it and line up with matching words in a glowing text. Shadows on the walls begin to move.",
+      "bgm": "Swell, then a held chord.",
+      "sfx": "Three soft matching chimes",
+      "cites": [
+        "b19",
+        "b20",
+        "b21"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 22,
+      "role": "step",
+      "chapter": "Promise early, taste soon",
+      "vo": "When the payoff repeats the promise word for word, listeners feel it was planned. And they trust your next promise.",
+      "on_screen": "Exact echo = planned story\n= trusted next promise",
+      "visual_note": "Two speech bubbles, 'promise' and 'payoff', overlap perfectly. A trust meter beside them fills.",
+      "bgm": "Chord resolves warmly.",
+      "sfx": "",
+      "cites": [
+        "b21"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 23,
+      "role": "recap",
+      "chapter": "Promise early, taste soon",
+      "vo": "Promise early, taste soon, pay off in the same words.",
+      "on_screen": "Recap: promise → taste → echo",
+      "visual_note": "Timeline: promise marker, taste marker, payoff marker. A line links the first and last.",
+      "bgm": "Soft resolve.",
+      "sfx": "Gentle chime",
+      "cites": [
+        "b06",
+        "b21"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 24,
+      "role": "summary",
+      "chapter": "Wrap-up",
+      "vo": "Feeling, shelf, row, engine. Feed one problem. Tie genres with one event. Promise, then deliver.",
+      "on_screen": "Feeling → genre → subgenre → trope\n→ promise → payoff",
+      "visual_note": "All the icons from the video line up in order across the screen: heart, shelf, row, engine, clamp, spark, status panel.",
+      "bgm": "Opening piano pad returns.",
+      "sfx": "",
+      "cites": [
+        "b06"
+      ],
+      "illustrative": false
+    },
+    {
+      "id": 25,
+      "role": "end",
+      "chapter": "Wrap-up",
+      "vo": "Tonight, write down your genre, subgenre, and main trope. Could a listener name all three, and taste the main one, in your first few episodes?",
+      "on_screen": "Tonight: genre, subgenre, main trope.\nClear in your opening?",
+      "visual_note": "Back to the text editor from scene 1. The three empty labels are now filled in by a typing cursor. A checklist appears beside the opening episodes.",
+      "bgm": "Piano pad fades out.",
+      "sfx": "Keyboard typing, then a soft final tick",
+      "cites": [
+        "b38"
+      ],
+      "illustrative": false
+    }
+  ],
+  "cut_log": [
+    {
+      "what": "Shadow Slave's 'more than ten million dollars' earnings claim (b09)",
+      "why": "Relevance: it doesn't help a writer fix tonight's episode. The source gives no timeframe and doesn't say gross or net."
+    },
+    {
+      "what": "The b09 line that the status screen tells the listener the story type 'before the hero knows it himself'",
+      "why": "It sits in a money-flagged block with the earnings claim. The same idea is carried by b21's 'useless labels' wording instead."
+    },
+    {
+      "what": "Editors comparing your tropes with paying shows during contract applications (b14)",
+      "why": "Relevance: it is about applying for a contract, not writing the episode."
+    },
+    {
+      "what": "Crowned in Shadow example (b22 to b24)",
+      "why": "Repetition: it makes the same promise-and-payoff point as Shadow Slave."
+    },
+    {
+      "what": "Mistakes-to-avoid list (b37)",
+      "why": "Time and repetition: each mistake is the reverse of a step already covered."
+    },
+    {
+      "what": "'Scared' and 'laughing' as starting feelings",
+      "why": "The article names no horror or comedy genre among Pocket FM's popular genres."
+    },
+    {
+      "what": "'Ten episodes' and 'twenty episodes' thresholds",
+      "why": "'First few episodes' and 'as early as you can' cover the idea. The article gives neither as a firm limit."
+    },
+    {
+      "what": "'Five steps' count (b15)",
+      "why": "The video uses six chapters, so saying 'five' would confuse. Step numbers are also kept off screen."
+    },
+    {
+      "what": "Verbatim reading of the My Dragon Princess excerpt (b28)",
+      "why": "It includes physical touching. The scene is described in plain words instead."
+    },
+    {
+      "what": "Episode 14 injury and monster details (b19)",
+      "why": "Violent detail. The scene keeps only 'trapped in a ruined temple' and the blessing's matching phrases."
+    },
+    {
+      "what": "Keira's 'Who did you say?' line and the Episode 5 inner monologue (b33, b34)",
+      "why": "Time: the plain description of the Episode 4 moment already makes the point."
+    },
+    {
+      "what": "Romance subgenre examples (billionaire, historical) in the subgenre scene",
+      "why": "Time. Billionaire romance still appears in the audience scene."
+    }
+  ],
+  "flags": [
+    "b16 and b19 are flagged 'money' but show no 'indicative / your contract governs' disclaimer text. No contract wording was added, because the scenes are about craft, not pay. Please confirm this is correct.",
+    "b35 is flagged 'sensitive'. The video names 'a sudden murder mystery' only as a genre label that doesn't fit, with no violent detail. Please confirm this is acceptable.",
+    "The voiceover is about 503 words by our count, close to the 515 maximum. Re-check with the checker's counter. If trimming is needed, the first cut would be the 'progression fantasy or male drama' clause in scene 5.",
+    "Scene 5 paraphrases b11's 'listeners who want romance and relationships' as 'romance lovers'.",
+    "The title 'I'm Married to a Stranger' contains an apostrophe. It is not a quote, but make sure the checker doesn't treat it as one."
+  ]
+}

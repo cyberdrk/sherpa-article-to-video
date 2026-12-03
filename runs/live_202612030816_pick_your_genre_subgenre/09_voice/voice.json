@@ -1,0 +1,133 @@
+{
+  "engine": "kokoro",
+  "speed": 0.813,
+  "lines": [
+    {
+      "scene": 1,
+      "file": "09_voice/scene_01.wav",
+      "seconds": 11.72
+    },
+    {
+      "scene": 2,
+      "file": "09_voice/scene_02.wav",
+      "seconds": 19.73
+    },
+    {
+      "scene": 3,
+      "file": "09_voice/scene_03.wav",
+      "seconds": 3.58
+    },
+    {
+      "scene": 4,
+      "file": "09_voice/scene_04.wav",
+      "seconds": 15.15
+    },
+    {
+      "scene": 5,
+      "file": "09_voice/scene_05.wav",
+      "seconds": 14.25
+    },
+    {
+      "scene": 6,
+      "file": "09_voice/scene_06.wav",
+      "seconds": 3.05
+    },
+    {
+      "scene": 7,
+      "file": "09_voice/scene_07.wav",
+      "seconds": 6.38
+    },
+    {
+      "scene": 8,
+      "file": "09_voice/scene_08.wav",
+      "seconds": 8.43
+    },
+    {
+      "scene": 9,
+      "file": "09_voice/scene_09.wav",
+      "seconds": 3.02
+    },
+    {
+      "scene": 10,
+      "file": "09_voice/scene_10.wav",
+      "seconds": 4.5
+    },
+    {
+      "scene": 11,
+      "file": "09_voice/scene_11.wav",
+      "seconds": 12.15
+    },
+    {
+      "scene": 12,
+      "file": "09_voice/scene_12.wav",
+      "seconds": 18.52
+    },
+    {
+      "scene": 13,
+      "file": "09_voice/scene_13.wav",
+      "seconds": 3.65
+    },
+    {
+      "scene": 14,
+      "file": "09_voice/scene_14.wav",
+      "seconds": 7.97
+    },
+    {
+      "scene": 15,
+      "file": "09_voice/scene_15.wav",
+      "seconds": 14.82
+    },
+    {
+      "scene": 16,
+      "file": "09_voice/scene_16.wav",
+      "seconds": 9.35
+    },
+    {
+      "scene": 17,
+      "file": "09_voice/scene_17.wav",
+      "seconds": 3.75
+    },
+    {
+      "scene": 18,
+      "file": "09_voice/scene_18.wav",
+      "seconds": 19.18
+    },
+    {
+      "scene": 19,
+      "file": "09_voice/scene_19.wav",
+      "seconds": 16.0
+    },
+    {
+      "scene": 20,
+      "file": "09_voice/scene_20.wav",
+      "seconds": 7.47
+    },
+    {
+      "scene": 21,
+      "file": "09_voice/scene_21.wav",
+      "seconds": 17.23
+    },
+    {
+      "scene": 22,
+      "file": "09_voice/scene_22.wav",
+      "seconds": 8.15
+    },
+    {
+      "scene": 23,
+      "file": "09_voice/scene_23.wav",
+      "seconds": 4.4
+    },
+    {
+      "scene": 24,
+      "file": "09_voice/scene_24.wav",
+      "seconds": 8.3
+    },
+    {
+      "scene": 25,
+      "file": "09_voice/scene_25.wav",
+      "seconds": 10.35
+    }
+  ],
+  "total_s": 259.9,
+  "measured_wpm": 132.4
+}

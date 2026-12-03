@@ -2,9 +2,9 @@
   "run": "live_202612030816_pick_your_genre_subgenre",
   "url": "https://sherpa.pocketfm.com/academy/plan-your-story/pick-your-genre-subgenre-and-trope",
   "status": "awaiting_approval",
-  "reason": "script_and_storyboard",
-  "resume_at": "08b_capture",
-  "cost_usd": 3.8983,
+  "reason": "final_cut",
+  "resume_at": "13_library",
+  "cost_usd": 1.8,
   "stack": "premium",
   "model_mode": "api"
 }
