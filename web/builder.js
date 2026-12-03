@@ -108,6 +108,7 @@ function render(){
   });
   readout();
 }
+var MEAS=0;fetch('cost_summary.json').then(function(r){return r.json()}).then(function(c){MEAS=c.premium_per_video||0;if(document.getElementById('read').innerHTML)readout()}).catch(function(){});
 function readout(){
   var price=0,setup=0,human=0,acc=6,lock=0,flags=[],picked=0;
   STAGES.forEach(function(st,si){
@@ -124,11 +125,12 @@ function readout(){
     return '<div class="meter"><span class="mn">'+label+'</span><span class="mt"><i style="width:'+Math.round(100*v/max)+'%"></i></span><span class="mv">'+txt+'</span></div>';
   }
   var html='<div class="big">'+
-   '<div><b>$'+(price<10?price.toFixed(2):price.toFixed(0))+'</b><span>per video</span></div>'+
-   '<div><b>$'+(tot<1000?tot.toFixed(0):(tot/1000).toFixed(1)+'k')+'</b><span>for 54 videos</span></div>'+
+   '<div><b>$'+(price<10?price.toFixed(2):price.toFixed(0))+'</b><span>per video, one clean pass (estimate)</span></div>'+
+   '<div><b>$'+(tot<1000?tot.toFixed(0):(tot/1000).toFixed(1)+'k')+'</b><span>for 54 videos, one clean pass</span></div>'+
    '<div><b>'+setup.toFixed(1)+'h</b><span>one-off setup</span></div>'+
    '<div><b>'+hrs.toFixed(0)+'h</b><span>human time, 54 videos</span></div>'+
    '</div>'+
+   (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured on the five runs: <b>$'+MEAS.toFixed(2)+' a video</b>, every retry included. Rewrites repeat the writing step, so real runs cost more than one clean pass.</p>':'')+
    meter('weakest link',acc,5,acc+'/5')+
    meter('lock-in',lock,5,lock+'/5')+
    meter('human per video',Math.min(human,45),45,human+'m')+

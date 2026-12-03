@@ -136,7 +136,7 @@ def journey(days, kind):
 
 def decisions(dec, basis):
     rows = "".join(f'<tr><td class="rk">{i}</td><td><b>{H.escape(d["h"])}</b><br><span class="muted">{H.escape(d["c"])}</span></td>'
-                   f'<td>{H.escape(d["x"])}</td><td>{H.escape(d["y"])}</td><td><span class="tag t-{d["b"]}">{H.escape(basis[d["b"]])}</span></td></tr>'
+                   f'<td>{H.escape(d["x"])}</td><td>{H.escape(d["y"])}</td><td><span class="tag t-{d["b"]}">{H.escape(d.get("bl") or basis[d["b"]])}</span></td></tr>'
                    for i, d in enumerate(dec, 1))
     return ('<p style="margin:2px 0 4px">Ranked by effect on what Pocket FM gets: trust first, then the writer\'s outcome, then cost.</p>'
             '<table><tr><th>#</th><th>Decision, and what was chosen</th><th>Instead of</th><th>Why</th><th>Basis</th></tr>' + rows + '</table>'

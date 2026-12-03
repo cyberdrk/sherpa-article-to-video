@@ -238,8 +238,9 @@
    "h": "Length follows the module, within 15%",
    "c": "Each module has its own length band. Up to 15% either side passes.",
    "x": "One length for every article.",
-   "y": "Modules differ in depth. Content is never cut off or padded to hit a number.",
-   "w": "format.runtime_tolerance"
+   "y": "Pocket FM confirmed modules differ but gave no numbers. The bands are my assumption from read times; content is never cut or padded.",
+   "w": "format.runtime_tolerance",
+   "bl": "Pocket FM guidance + assumption"
   },
   {
    "b": "meas",

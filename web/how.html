@@ -99,30 +99,6 @@
 <p class="rules"><b>Rules followed rather than decided:</b> only the Sherpa logo is used, because the brand kit is licensed, and music must have clear rights.</p>
 </section>
 
-<section class="sec" id="journey"><h2 data-nav="How I went about it">How I went about it</h2>
-<p class="sub">Three days, from the brief to five finished videos. Errors and course changes are listed alongside what was built.</p>
-<div class="chips" id="tlf" role="group" aria-label="Filter by kind"></div>
-<div class="tabs" id="tabs" role="tablist" aria-label="Day"></div>
-<div class="tl" id="tl"></div>
-</section>
-
-<section class="sec" id="pushback"><h2 data-nav="Held firm, changed course">Where I held firm, and where I changed course</h2>
-<div class="two">
-<div class="card"><h3>Held firm</h3><ul>
-<li><b>No words inside generated pictures.</b> Image models misspell, so every word on screen is typeset from the script.</li>
-<li><b>No mocked product screens.</b> Sherpa screens are captured live from the public site, or the scene becomes a text card.</li>
-<li><b>No merging of short articles.</b> Pocket FM agreed: a short read gets an image instead.</li>
-<li><b>No ranking between articles.</b> Where articles disagree, the agent quotes the one in hand and flags the rest.</li>
-</ul></div>
-<div class="card"><h3>Changed course</h3><ul>
-<li><b>"No human anywhere" was wrong.</b> Pocket FM welcomed review at critical stages, so two approval points replaced it.</li>
-<li><b>"Plain on purpose" visuals were wrong.</b> There is no designer downstream, so the agent art-directs and a critic holds the bar.</li>
-<li><b>"Unlimited budget" was the wrong frame.</b> It is a large budget, priced openly with a cost slider.</li>
-<li><b>The first cost figure was too low.</b> A full sum of every charge gives $5.66 a video. That figure is used throughout.</li>
-</ul></div>
-</div>
-</section>
-
 <section class="sec" id="limits"><h2 data-nav="Limits">What it does not do yet</h2>
 <ul class="limits">
 <li><b>The samples are voiced animatics.</b> The storyboard plans camera moves, sound effects and illustrations. The renderer makes the script, on-screen text and layouts. The <a href="report.html">report cards</a> list each gap.</li>
@@ -134,6 +110,28 @@
 <li><b>No viewer data yet.</b> The test that matters, writers publishing within 7 days of watching, starts when videos ship.</li>
 </ul>
 </section>
+
+<section class="sec" id="journey"><h2 data-nav="How I went about it">How I went about it</h2>
+<p class="sub">Three days, from the brief to five finished videos. Errors and course changes are listed alongside what was built.</p>
+<div class="chips" id="tlf" role="group" aria-label="Filter by kind"></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Day"></div>
+<div class="tl" id="tl"></div>
+</section>
+
+<section class="sec" id="pushback"><h2 data-nav="Held firm, changed course">Where I held firm, and where I changed course</h2>
+<div class="two">
+<div class="card"><h3>Held firm</h3><ul>
+<li><b>Accuracy over speed.</b> No mocked product screens and no words drawn by image models, even where a mock-up would have been faster.</li>
+<li><b>Each article stands on its own.</b> Short reads get an image rather than being merged, and conflicting articles are flagged, not resolved.</li>
+</ul></div>
+<div class="card"><h3>Changed course</h3><ul>
+<li><b>From "no human anywhere" to two approval points.</b> Pocket FM welcomed review at critical stages.</li>
+<li><b>From "plain on purpose" visuals to an agent that art-directs.</b> No designer works downstream.</li>
+<li><b>From an "unlimited" budget to a priced one.</b> The first cost figure was also too low; the full sum, $5.66 a video, is used throughout.</li>
+</ul></div>
+</div>
+</section>
+
 
 <p class="foot">Every count on this page is read from the sample runs' event logs at build time (<code>how_data.json</code>). The full reasoning and every number with its source are in <a href="note.html">the note</a>. The code is on <a href="https://github.com/cyberdrk/sherpa-article-to-video">GitHub</a>.</p>
 </main>
@@ -203,7 +201,7 @@ function renderDec(){
  $('decf').innerHTML=["All"].concat(Object.keys(BASIS)).map(function(w){return '<button class="chip '+(BCLS[w]||'')+'" aria-pressed="'+(w===decSel)+'"'+(w==="All"?'':' data-w="'+w+'"')+' data-k="'+w+'">'+(w==="All"?"All eleven":esc(BASIS[w]))+'</button>'}).join('');
  Array.prototype.forEach.call($('decf').children,function(b){b.onclick=function(){decSel=b.dataset.k;renderDec()}});
  $('dec').innerHTML=DEC.map(function(d,i){return [d,i+1]}).filter(function(p){return decSel==="All"||p[0].b===decSel}).map(function(p){var d=p[0];
-  return '<div class="dc '+BCLS[d.b]+'"><div class="rk">'+p[1]+'</div><h4>'+esc(d.h)+'</h4><span class="basis">'+esc(BASIS[d.b])+'</span><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Instead of</dt><dd>'+esc(d.x)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd>'+(d.w?'<dt>Setting</dt><dd><code>'+esc(d.w)+'</code></dd>':'')+'</dl></div>'}).join('');
+  return '<div class="dc '+BCLS[d.b]+'"><div class="rk">'+p[1]+'</div><h4>'+esc(d.h)+'</h4><span class="basis">'+esc(d.bl||BASIS[d.b])+'</span><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Instead of</dt><dd>'+esc(d.x)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd>'+(d.w?'<dt>Setting</dt><dd><code>'+esc(d.w)+'</code></dd>':'')+'</dl></div>'}).join('');
 }
 
 var KIND={};

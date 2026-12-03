@@ -29,7 +29,7 @@
 | 2 | A person approves the script before any spend, and the final cut | Full automation, or review at every stage | Pocket FM guidance |
 | 3 | The video is built for the article page | Optimising for YouTube search | Measured: under 750 searches a month |
 | 4 | The first useful step arrives by 0:30 | A greeting and context first | Measured: best references at 0:14 to 0:16 |
-| 5 | Length follows the module, within 15% | One length for every article | Pocket FM guidance |
+| 5 | Length follows the module, within 15% | One length for every article | Pocket FM guidance + assumption |
 | 6 | Narration at 135 to 145 words a minute | The voice's default, up to 170 | Measured: TED-Ed narrates at 137 |
 | 7 | Product screens are captured live, or replaced by a text card | Mocked screens | Risk control |
 | 8 | Every word on screen is typeset from the script | Text drawn by an image model | Risk control |

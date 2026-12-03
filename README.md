@@ -70,16 +70,16 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 - **Three provider accounts ran out of credit.** So a same-provider model reviewed, there are no illustrations, and two videos use a free voice.
 - **Each video has a [report card](https://cyberdrk.github.io/sherpa-article-to-video/report.html).** It grades the screenplay, storyboard and video against the brief.
 
-## Run it
-
-- **On the web:** paste an article URL on the [site](https://cyberdrk.github.io/sherpa-article-to-video/). Live runs need the demo passcode.
-- **On GitHub:** Actions, then *Run on an article*.
-- **On your machine:** Python 3.11 and `uv`, then `make setup` and `make run URL=<article>`.
-- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 69 tests run in about a second.
-
 ## Limits
 
 - **No signed-in Sherpa screens.** The editor needs a demo account.
 - **English only, as asked.**
 - **The renderer is ahead of the videos.** Later renderer fixes are in the code, not in these five renders.
 - **The repo is about 480 MB.** The videos are committed so they play from the site.
+
+## Run it
+
+- **On the web:** paste an article URL on the [site](https://cyberdrk.github.io/sherpa-article-to-video/). Live runs need the demo passcode.
+- **On GitHub:** Actions, then *Run on an article*.
+- **On your machine:** Python 3.11 and `uv`, then `make setup` and `make run URL=<article>`.
+- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 69 tests run in about a second.
