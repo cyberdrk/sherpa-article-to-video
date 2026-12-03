@@ -34,11 +34,19 @@ def parts(text):
     return [p for p in SPLIT.split(text or "") if p.strip()]
 
 
+LIST_COMMA = re.compile(r",\s+(?![^()]*\))")        # a list comma has a space after it; "50,000" never splits
+
+
 def items(text):
     ps = parts(text)
-    if len(ps) == 1 and ps[0].count(",") >= 2:      # "a, b, c" lists become separate items
-        ps = [x.strip() for x in ps[0].split(",") if x.strip()]
+    if len(ps) == 1 and len(LIST_COMMA.findall(ps[0])) >= 2:      # "a, b, c" lists become separate items
+        ps = [x.strip() for x in LIST_COMMA.split(ps[0]) if x.strip()]
     return ps[:7]
+
+
+def is_list(text):
+    ps = parts(text)
+    return len(ps) == 1 and len(LIST_COMMA.findall(ps[0])) >= 2
 
 
 def orbs():
@@ -56,11 +64,14 @@ def scene_html(f, i, start, dur, assets, step_no=None, chapter="", logo=None, to
     if st == "step_card":
         bg = plain
         ps = items(f.get("on_screen"))
-        head = hi(ps[0], f.get("highlight")) if ps else os_
-        chips = "".join(f'<span class="chip">{hi(x, f.get("highlight"))}</span>' for x in ps[1:])
+        if is_list(f.get("on_screen")):          # a plain list: every item is a chip, none promoted to a heading
+            head, rest, big = "", ps, " big"
+        else:
+            head, rest, big = (hi(ps[0], f.get("highlight")) if ps else os_), ps[1:], ""
+        chips = "".join(f'<span class="chip{big}">{hi(x, f.get("highlight"))}</span>' for x in rest)
         dots = "".join(f'<i class="{"on" if n + 1 <= (step_no or 0) else ""}"></i>' for n in range(max(total_steps, step_no or 0)))
         body = (f'<div class="step"><div class="num">{step_no}</div><div class="stxt"><div class="lbl">Step {step_no}</div>'
-                f'<h1>{head}</h1><div class="chips">{chips}</div><div class="dots">{dots}</div></div></div>')
+                f'{f"<h1>{head}</h1>" if head else ""}<div class="chips">{chips}</div><div class="dots">{dots}</div></div></div>')
     elif st == "excerpt_card":
         ps = parts(f.get("on_screen"))
         tag = f'<div class="tag">{esc(ps[0])}</div>' if len(ps) > 1 else ""
@@ -123,7 +134,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--g
 .wave path{fill:none;stroke:var(--gold);stroke-width:3}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,16,.10) 0%,rgba(14,11,16,.50) 100%)}
 .chrome{position:absolute;left:80px;right:80px;top:56px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.logo{height:44px}.wordmark{font:600 28px var(--display);color:var(--ink);letter-spacing:.04em}
+.logo{height:44px;mix-blend-mode:screen}.wordmark{font:600 28px var(--display);color:var(--ink);letter-spacing:.04em}
 .chap{font:600 24px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.16em}
 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 160px}
 h1{font:700 92px/1.08 var(--display);color:var(--ink);margin:0;letter-spacing:-.02em}
@@ -136,6 +147,7 @@ h2{font:650 84px/1.14 var(--display);color:var(--ink);margin:0;letter-spacing:-.
 .stxt{flex:1}.stxt h1{text-align:left}
 .chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px}
 .chip{font:600 40px var(--display);color:var(--ink);padding:14px 26px;border-radius:999px;background:rgba(244,238,230,.10);border:2px solid rgba(244,238,230,.18)}
+.chip.big{font-size:52px;padding:18px 32px}
 .dots{display:flex;gap:14px;margin-top:44px}.dots i{width:18px;height:18px;border-radius:50%;background:rgba(244,238,230,.22)}.dots i.on{background:var(--gold)}
 .lower{position:absolute;left:120px;right:120px;bottom:110px;font:650 60px/1.15 var(--display);color:var(--ink);text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .lower.small{font-size:52px;text-align:center}
@@ -143,7 +155,7 @@ h2{font:650 84px/1.14 var(--display);color:var(--ink);margin:0;letter-spacing:-.
 .qm{font:700 260px/0.6 var(--excerpt);color:var(--gold);opacity:.8;margin-bottom:10px}
 .tag{font:700 30px var(--display);color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-bottom:26px}
 .quote p{font:italic 500 70px/1.25 var(--excerpt);color:var(--ink);text-align:center;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.7)}
-.screen{position:absolute;left:50%;top:44%;width:1280px;transform:translate(-50%,-50%);border-radius:22px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.12);background:#16121a}
+.screen{position:absolute;left:50%;top:47%;width:1120px;transform:translate(-50%,-50%);border-radius:22px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.12);background:#16121a}
 .screen .bar{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#1d1822}
 .screen .bar i{width:14px;height:14px;border-radius:50%;background:rgba(244,238,230,.25)}
 .screen .bar span{margin-left:18px;font:500 20px var(--display);color:var(--muted)}
@@ -164,7 +176,7 @@ h2{font:650 84px/1.14 var(--display);color:var(--ink);margin:0;letter-spacing:-.
 .tick{position:absolute;top:70px;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 10px rgba(242,169,59,.2)}
 .tick span{position:absolute;top:-78px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 48px var(--display);color:var(--ink)}
 .dtitle{position:absolute;left:0;right:0;top:200px;text-align:center;font:700 64px var(--display);color:var(--ink)}
-.logo-big{height:120px;margin-bottom:50px}
+.logo-big{height:120px;margin-bottom:50px;mix-blend-mode:screen}
 .brand{margin-top:40px;font:500 34px var(--display);color:var(--muted);letter-spacing:.06em}
 .progress{position:absolute;left:0;bottom:0;height:8px;background:var(--gold);z-index:9}
 """
