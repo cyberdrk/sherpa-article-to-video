@@ -27,13 +27,16 @@ async function hmacHex(secret, body) {
   return [...new Uint8Array(sig)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 
+// Compare passcodes ignoring stray spaces or line breaks from copy and paste; never accept an empty one.
+const passOk = (given, real) => { const g = String(given || "").trim(), r = String(real || "").trim(); return r.length > 0 && g === r; };
+
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, {headers: CORS});
     const u = new URL(req.url);
     if (u.pathname === "/start" && req.method === "POST") {
       const b = await req.json().catch(() => ({}));
-      if (b.passcode !== env.PASSCODE) return json({error: "wrong passcode"}, 403);
+      if (!passOk(b.passcode, env.PASSCODE)) return json({error: "wrong passcode"}, 403);
       if (!URLRE.test(b.url || "")) return json({error: "not a Sherpa academy article URL"}, 400);
       if (!(await allowRun(env))) return json({error: "too many runs this hour; replay a sample instead"}, 429);
       const slug = b.url.replace(/\/$/, "").split("/").pop().replace(/-/g, "_").slice(0, 24);
@@ -43,7 +46,7 @@ export default {
     }
     if (u.pathname === "/approve" && req.method === "POST") {
       const b = await req.json().catch(() => ({}));
-      if (b.passcode !== env.PASSCODE) return json({error: "wrong passcode"}, 403);
+      if (!passOk(b.passcode, env.PASSCODE)) return json({error: "wrong passcode"}, 403);
       if (!/^[a-z0-9_]+$/.test(b.run_id || "") || !URLRE.test(b.url || "")) return json({error: "bad request"}, 400);
       const approve = JSON.stringify([{gate: String(b.gate || ""), approved: !!b.approved,
                                       note: String(b.note || "").slice(0, 1000), by: String(b.by || "reviewer (run page)")}]);
