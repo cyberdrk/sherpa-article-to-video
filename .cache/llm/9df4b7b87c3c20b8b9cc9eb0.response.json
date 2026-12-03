@@ -1,0 +1,18 @@
+```json
+{
+  "verdicts": [
+    {
+      "n": 1,
+      "same": true,
+      "quote": "Mixing genres works when one event ties them together.",
+      "problem": ""
+    },
+    {
+      "n": 2,
+      "same": true,
+      "quote": "put both in the same scene as early as you can.",
+      "problem": ""
+    }
+  ]
+}
+```

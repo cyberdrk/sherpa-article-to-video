@@ -1,0 +1,52 @@
+{
+  "layers": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 36,
+      "supported_share": 0.778,
+      "contradicts": 0,
+      "escalated": [
+        "Werewolf romantasy and billionaire romance draw romance lovers.",
+        "A trope that doesn't feed that problem would pull the story apart.",
+        "Stack only tropes that squeeze the same problem.",
+        "In My Dragon Princess, Jacob swallows a girl's magic bead in Episode 1.",
+        "That one scene is campus comedy and fantasy at once.",
+        "A status screen or a narrator's promise can say the wait is worth it.",
+        "Its blessing repeats three phrases from the status screen.",
+        "Promise early, taste soon, pay off in the same words."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "status": "failed",
+        "reason": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
+        "objections": 0
+      },
+      "completed": [
+        "anthropic_review"
+      ]
+    },
+    "registry": {
+      "flags": []
+    }
+  },
+  "problems": [],
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 252,
+    "vo_words": 554,
+    "mean_sentence_words": 7.7,
+    "scenes": 25,
+    "chapters": 6
+  }
+}

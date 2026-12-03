@@ -1,0 +1,62 @@
+```json
+{
+  "core_idea": "Genre, subgenre, and trope are labels that promise listeners a feeling they already want, so name that promise early and deliver a real taste of it within the first few episodes.",
+  "key_points": [
+    {"text": "Genre is the shelf (fantasy, romantasy, romance, and drama), subgenre is the row on that shelf, and a trope is a familiar situation listeners love.", "cites": ["b06"]},
+    {"text": "Listeners pick a show for a feeling they already know they want, and your labels promise that feeling.", "cites": ["b06"]},
+    {"text": "On Pocket FM the most popular genres are fantasy, romantasy (romance with magic, often werewolves), romance, and drama.", "cites": ["b11"]},
+    {"text": "Fantasy includes system stories, which writers elsewhere call progression fantasy or LitRPG. In these the hero grows stronger through a game-like system of levels, stats, and skills.", "cites": ["b11"]},
+    {"text": "Genre also tells you who's listening. Progression fantasy and male drama lean toward listeners who want a hero's rise. Werewolf romantasy and billionaire romance lean toward listeners who want romance and relationships.", "cites": ["b11"]},
+    {"text": "A subgenre narrows a genre. Examples: beast tamer, academy, or progression fantasy; rejected omega or werewolf academy; billionaire or historical romance.", "cites": ["b12"]},
+    {"text": "A trope is a promise. Listeners hearing 'temple slave' or 'omega' already know the feelings coming: humiliation now, and a rise later. That's why they press play.", "cites": ["b13"]},
+    {"text": "When you apply for a contract, editors compare your story's tropes with the ones in shows listeners already pay for.", "cites": ["b14"]},
+    {"text": "When the payoff uses the exact words of the promise, the listener feels the story was planned and trusts the next promise too.", "cites": ["b21"]},
+    {"text": "If your romance or your power takes time to arrive, say so early. A title, first line, status screen, or narrator's promise tells the listener the wait is worth it.", "cites": ["b25"]},
+    {"text": "When mixing genres, connect them with a single event and put both in the same scene as early as you can. Don't make listeners wait twenty episodes for the two to meet.", "cites": ["b30"]},
+    {"text": "Stacked tropes should each make the same problem worse. A trope that doesn't feed that problem, like a sudden murder mystery, would pull the story apart.", "cites": ["b35"]},
+    {"text": "Check that a listener could name your genre, subgenre, and main trope, and feel a taste of the main trope, within your first few episodes.", "cites": ["b38"]}
+  ],
+  "steps": [
+    {"name": "Pick the feeling first", "text": "Decide whether you want listeners cheering a comeback, swooning, scared, or laughing. That points you to a genre.", "cites": ["b16"]},
+    {"name": "Pick a subgenre listeners already look for", "text": "Look at what's popular in your genre on Pocket FM. Beast tamers, system heroes, rejected mates, hidden heirs, and contract marriages all have huge, loyal audiences.", "cites": ["b16"]},
+    {"name": "Choose one main trope as your engine", "text": "The main trope has to keep creating scenes for a long time. 'The weakest class in the trial' creates scenes. 'Has a nice sword' doesn't.", "cites": ["b16"]},
+    {"name": "Add tropes only if they feed the main conflict", "text": "A second trope should make the first one harder for your lead.", "cites": ["b16"]},
+    {"name": "Name the promise early, and pay a taste of it soon", "text": "Your title and first lines can make the promise. A real taste should land within the first few episodes, like Sunny finding he can see in the dark in Episode 3.", "cites": ["b16"]}
+  ],
+  "examples": [
+    {"text": "In Episode 2, Sunny's status screen lists Aspect: Temple Slave and the attribute Child of Shadows. Fans of progression fantasy hear the promise: the weakest class in the game, hiding a power the hero hasn't noticed yet. The screen tells the listener what kind of story this is before the hero knows it himself.", "cites": ["b07", "b08", "b09"], "illustrative": false, "show": "Shadow Slave", "sensitive": false},
+    {"text": "One episode after the promise, Sunny finds he can see perfectly in the dark as night falls on the mountain. This is the small early taste of the payoff.", "cites": ["b16", "b19"], "illustrative": false, "show": "Shadow Slave", "sensitive": true},
+    {"text": "The full payoff comes in Episode 14. Trapped in a ruined temple, coughing blood, with a monster reaching for him, Sunny receives the Shadow God's blessing. The blessing repeats three phrases from the Episode 2 screen: mark of divinity, temple slave, child of shadows.", "cites": ["b19", "b20", "b21"], "illustrative": false, "show": "Shadow Slave", "sensitive": true},
+    {"text": "Talia is an omega, beaten and starved for six episodes. In Episode 7 her wolf Sylvie speaks through her ('I am a warrior child of the moon goddess'). The scene pays off two big romantasy promises: she has a wolf after all, and she descends from a goddess.", "cites": ["b22", "b23", "b24"], "illustrative": false, "show": "Crowned in Shadow", "sensitive": false},
+    {"text": "The show's first line, 'I never imagined an alpha would fall for me,' makes the promise that keeps listeners through six hard episodes.", "cites": ["b24"], "illustrative": false, "show": "Crowned in Shadow", "sensitive": false},
+    {"text": "Jacob swallows a girl's magic bead in Episode 1. In Episode 2 she confronts him on campus in front of his roommate Sam and reveals the dragon-like tattoo. The scene is campus comedy and fantasy at once, tied together by one event. By Episode 5 Jacob is winning arm-wrestling matches against the biggest jocks without trying.", "cites": ["b27", "b28", "b29"], "illustrative": false, "show": "My Dragon Princess", "sensitive": false},
+    {"text": "Keira learns she is secretly married to a stranger, which is the main trope. The writer stacks a second trope: her family treats her as the failure, while she is secretly Dr. South. In Episode 4 her sister Isla brags about Dr. South to Keira's professor without knowing Dr. South is Keira.", "cites": ["b32", "b33", "b34"], "illustrative": false, "show": "I'm Married to a Stranger", "sensitive": false},
+    {"text": "Counting the tropes: the secret marriage, the underestimated heroine with a hidden identity, and the sister who gets all the love. All three worsen the same problem, a family that thinks Keira is nothing while she quietly holds more than any of them.", "cites": ["b35"], "illustrative": false, "show": "I'm Married to a Stranger", "sensitive": true},
+    {"text": "'The weakest class in the trial' creates scenes; 'Has a nice sword' doesn't.", "cites": ["b16"], "illustrative": true, "show": "", "sensitive": false},
+    {"text": "Mistake examples: a progression fantasy where the hero gains nothing for ten episodes; 'Beast-tamer academy' as a setting with no person who wants something; a hidden power never used; 'fated mates' where the bond never matters; copying a hit's academy, names, and scenes.", "cites": ["b37"], "illustrative": true, "show": "", "sensitive": false}
+  ],
+  "claims": [
+    {"text": "Shadow Slave has earned more than ten million dollars, and its listeners sit through a brutal opening to reach what the status screen points to.", "cites": ["b09"], "certainty": "stated", "risk": "money"},
+    {"text": "When you apply for a contract, Pocket FM editors compare your story's tropes with the ones in shows listeners already pay for.", "cites": ["b14"], "certainty": "stated", "risk": "money"},
+    {"text": "Beast tamers, system heroes, rejected mates, hidden heirs, and contract marriages all have huge, loyal audiences.", "cites": ["b16"], "certainty": "stated", "risk": "money"},
+    {"text": "Stack tropes only when each one makes the same conflict harder.", "cites": ["b06", "b16"], "certainty": "conditional", "risk": "craft"},
+    {"text": "Mixing genres works when one event ties them together.", "cites": ["b06"], "certainty": "conditional", "risk": "craft"},
+    {"text": "A clear promise buys patience, provided the payoff is worth the wait.", "cites": ["b24"], "certainty": "conditional", "risk": "craft"},
+    {"text": "If your romance or power takes time to arrive, say so early so the listener knows the wait is worth it.", "cites": ["b25"], "certainty": "conditional", "risk": "craft"},
+    {"text": "When the payoff uses the exact words of the promise, the listener feels the story was planned and trusts the next promise.", "cites": ["b21"], "certainty": "stated", "risk": "craft"},
+    {"text": "If you hide the genre, listeners leave before the good part.", "cites": ["b37"], "certainty": "stated", "risk": "craft"}
+  ],
+  "disclaimers": [],
+  "uncertainties": [
+    "b09 gives the Shadow Slave earnings figure ('more than ten million dollars') with no timeframe, source, or note on whether it is gross or net.",
+    "b14 says editors compare tropes during contract applications but does not say how the comparison affects the decision.",
+    "b16 says a taste should land 'within the first few episodes' but does not define 'few'. The Crowned in Shadow payoff arrives in Episode 7 (b22, b24), and the full Shadow Slave payoff in Episode 14 (b19).",
+    "Two different waiting thresholds appear: 'ten episodes' in b37 and 'twenty episodes' in b30. Neither is stated as a firm limit.",
+    "b16 lists 'scared' and 'laughing' as feelings that point to a genre, but b11 names no horror or comedy genre among the popular Pocket FM genres.",
+    "b29 describes the My Dragon Princess scene as campus comedy plus fantasy, but the b28 caption labels it only Fantasy.",
+    "b19 and b35 are flagged sensitive. b22 and b23, which describe beating, starvation, and a throat grab, are not flagged. The flags may be inconsistent.",
+    "b11 mentions 'male drama' as a genre lean, but drama gets no subgenre examples in b12.",
+    "b03 and b04 are page boilerplate with no content."
+  ]
+}
+```

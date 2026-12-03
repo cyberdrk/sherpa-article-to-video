@@ -1,0 +1,59 @@
+```json
+{
+  "hook_question": "I'm stuck mid-episode. How do I choose my genre and tropes so listeners know what they're getting and keep listening?",
+  "chapters": [
+    {
+      "title": "Pick the feeling first",
+      "point": "Genre is the shelf (fantasy, romantasy, romance, drama). Subgenre is the row on that shelf. A trope is a familiar situation listeners love. Listeners pick a show for a feeling they already want, so start there. Do you want them cheering a comeback or swooning? That feeling points you to a genre, and your labels promise it.",
+      "example": null,
+      "cites": ["b06", "b11", "b16"]
+    },
+    {
+      "title": "Choose a known subgenre",
+      "point": "A subgenre narrows a genre. Check what's popular in your genre on Pocket FM: beast tamers, system heroes, rejected mates, hidden heirs, contract marriages. Genre also tells you who's listening. Hero's-rise stories like progression fantasy and male drama draw one audience. Werewolf romantasy and billionaire romance draw listeners who want romance and relationships.",
+      "example": null,
+      "cites": ["b11", "b12", "b16"]
+    },
+    {
+      "title": "One trope as engine",
+      "point": "Your main trope has to keep making scenes for a long time. If it can't produce the next scene, it's a detail, not an engine.",
+      "example": "'The weakest class in the trial' creates scenes; 'Has a nice sword' doesn't.",
+      "cites": ["b16"]
+    },
+    {
+      "title": "Stack tropes that feed",
+      "point": "Add a second trope only if it makes the same problem harder for your lead. A trope that doesn't feed that problem, like a sudden murder mystery, pulls the story apart.",
+      "example": "I'm Married to a Stranger: Keira's secret marriage is the main trope. Her family treats her as the failure, but she is secretly Dr. South. In Episode 4 her sister Isla brags about Dr. South to Keira's professor without knowing it's Keira. All three tropes make one problem worse: a family that thinks Keira is nothing while she quietly holds more than any of them. Describe the family tension in plain words.",
+      "cites": ["b16", "b32", "b33", "b34", "b35"]
+    },
+    {
+      "title": "Mix genres with one event",
+      "point": "Mixing genres works when one event ties them together. Put both genres in the same scene as early as you can. Don't make listeners wait many episodes for them to meet.",
+      "example": "My Dragon Princess: Jacob swallows a girl's magic bead in Episode 1. In Episode 2 she confronts him on campus in front of his roommate Sam and reveals the dragon-like tattoo. That one scene is campus comedy and fantasy at once. By Episode 5 he beats the biggest jocks at arm-wrestling without trying.",
+      "cites": ["b27", "b28", "b29", "b30"]
+    },
+    {
+      "title": "Promise early, taste soon",
+      "point": "Your title, first line, status screen, or narrator can make the promise. Deliver a real taste within the first few episodes. If the romance or power takes longer to arrive, say so early. When the full payoff repeats the exact words of the promise, listeners feel the story was planned and trust your next promise.",
+      "example": "Shadow Slave: In Episode 2, Sunny's status screen shows Aspect: Temple Slave and Child of Shadows. It tells the listener what kind of story this is before Sunny knows. In Episode 3, as night falls on the mountain, he finds he can see in the dark: the first taste. In Episode 14 the blessing repeats the screen's words: mark of divinity, temple slave, child of shadows. Describe Episode 14 briefly, without its injury and monster details.",
+      "cites": ["b07", "b08", "b16", "b19", "b20", "b21", "b25"]
+    }
+  ],
+  "covers_in_short": [
+    {"item": 1, "chapter": 1},
+    {"item": 2, "chapter": 1},
+    {"item": 3, "chapter": 6},
+    {"item": 4, "chapter": 4},
+    {"item": 5, "chapter": 5}
+  ],
+  "cuts": [
+    {"what": "Shadow Slave's 'more than ten million dollars' earnings claim", "why": "Relevance: it doesn't help a writer fix tonight's episode, and the source gives no timeframe and doesn't say whether the figure is gross or net."},
+    {"what": "Editors comparing your tropes with paying shows during contract applications", "why": "Relevance and time: it's about applying for a contract, not writing the episode, and the source doesn't say how the comparison affects the decision."},
+    {"what": "Crowned in Shadow example (Talia's wolf in Episode 7, and the first line 'I never imagined an alpha would fall for me')", "why": "Repetition: it makes the same promise-and-payoff point as Shadow Slave, and the time is better spent on the stacking and mixing chapters."},
+    {"what": "The list of common mistakes (hero gains nothing for ten episodes, setting with no one who wants something, unused hidden power, fated-mates bond that never matters, copying a hit)", "why": "Time and repetition: each mistake is the reverse of a step already covered."},
+    {"what": "'Scared' and 'laughing' as starting feelings", "why": "Relevance: the article names no horror or comedy genre among Pocket FM's popular genres, so using these as examples could point writers to a shelf that isn't there."},
+    {"what": "Exact episode thresholds ('ten episodes', 'twenty episodes')", "why": "Repetition: 'the first few episodes' and 'as early as you can' already cover the idea, and the article doesn't state either number as a firm limit."}
+  ],
+  "end_action": "Tonight, check your first few episodes: could a listener name your genre, subgenre, and main trope, and feel a real taste of that trope?"
+}
+```

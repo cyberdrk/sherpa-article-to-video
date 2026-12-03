@@ -1,0 +1,30 @@
+```json
+{
+  "verdicts": [
+    {
+      "n": 1,
+      "same": true,
+      "quote": "Genre is the shelf: fantasy, romantasy, romance, and drama.",
+      "problem": ""
+    },
+    {
+      "n": 2,
+      "same": true,
+      "quote": "A trope is a familiar situation listeners love.",
+      "problem": ""
+    },
+    {
+      "n": 3,
+      "same": true,
+      "quote": "Listeners pick a show for a feeling they already know they want.",
+      "problem": ""
+    },
+    {
+      "n": 4,
+      "same": true,
+      "quote": "That points you to a genre.",
+      "problem": ""
+    }
+  ]
+}
+```
