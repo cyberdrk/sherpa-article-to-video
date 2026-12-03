@@ -8,8 +8,8 @@
 | secret DEMO_PASSCODE | yes | present |
 | secret RELAY_SHARED_SECRET | yes | present |
 | secret CLOUDFLARE_API_TOKEN | yes | present |
-| secret CLOUDFLARE_ACCOUNT_ID | NO | missing |
-| secret RELAY_GITHUB_TOKEN | NO | missing |
+| secret CLOUDFLARE_ACCOUNT_ID | yes | present |
+| secret RELAY_GITHUB_TOKEN | yes | present |
 | anthropic writer | yes | claude-opus-5-5: HTTP 200 |
 | openai reviewer | NO | gpt-6.1-sol: HTTP 429 {
     "error": {
@@ -23,6 +23,6 @@
 | github pages | yes | HTTP 200 build_type=workflow |
 | workflow permissions | NO | HTTP 403  |
 | cloudflare token | yes | HTTP 200 |
-| relay github token | NO | no token |
+| relay github token | yes | HTTP 200 |
 | image openai | NO | openai:gpt-image-2: HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/. |
 | image google | NO | google:gemini-3-pro-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; google:gemini-3.1-flash-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g; google:gemini-2.5-flash-image: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g |

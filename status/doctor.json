@@ -41,13 +41,13 @@
  },
  {
   "check": "secret CLOUDFLARE_ACCOUNT_ID",
-  "ok": false,
-  "note": "missing"
+  "ok": true,
+  "note": "present"
  },
  {
   "check": "secret RELAY_GITHUB_TOKEN",
-  "ok": false,
-  "note": "missing"
+  "ok": true,
+  "note": "present"
  },
  {
   "check": "anthropic writer",
@@ -101,8 +101,8 @@
  },
  {
   "check": "relay github token",
-  "ok": false,
-  "note": "no token"
+  "ok": true,
+  "note": "HTTP 200"
  },
  {
   "check": "image openai",
