@@ -95,11 +95,17 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
         st = json.loads(prev.read_text())
         if st.get("status") == "awaiting_approval" and st.get("resume_at") in order:
             # A fresh machine has no article text (it is never committed): re-run the free code stages.
-            if not (ctx.run_dir / "02_structure" / "article_ir.json").exists():
-                for free in ("01_fetch", "02_structure"):
-                    _stage(free).run(ctx)
-            if not (ctx.run_dir / "03_route" / "route.json").exists():
-                _stage("03_route").run(ctx)
+            try:
+                if not (ctx.run_dir / "02_structure" / "article_ir.json").exists():
+                    for free in ("01_fetch", "02_structure"):
+                        _stage(free).run(ctx)
+                if not (ctx.run_dir / "03_route" / "route.json").exists():
+                    _stage("03_route").run(ctx)
+            except Exception as e:     # never leave a run without a status
+                log.emit("orchestrator", "hold", f"Holding this article: re-reading the article failed ({type(e).__name__}: {str(e)[:160]}).",
+                         {"reason": str(e)[:300]})
+                _write_status(ctx, "held", f"Re-reading the article failed: {type(e).__name__}: {str(e)[:200]}")
+                return ctx
             i = order.index(st["resume_at"])
             log.emit("orchestrator", "decision", f"Resuming at {st['resume_at']} ({st.get('reason') or 'after the approval step'}).", st)
     try:

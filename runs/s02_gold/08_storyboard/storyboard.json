@@ -11,7 +11,7 @@
       "visual_note": "Late-night desk, lamp on. A writing app shows a word counter at 50,000. A phone beside it lights up with the Sherpa icon.",
       "bgm": "Soft, warm piano, low and calm",
       "sfx": "Gentle chime as the phone lights up",
-      "scene_type": "kinetic_type",
+      "scene_type": "cold_open",
       "image_prompt": "A painterly late-night writing desk at dusk, a warm brass lamp casting golden rim light, an open laptop glowing softly with an abstract blurred screen, a smartphone beside it lighting up with a soft warm glow, a cooling cup of tea and scattered notebooks, deep night blue shadows, cinematic digital painting, painterly texture, no text, no logos",
       "highlight": "Gold contract",
       "transition": "crossfade",
@@ -52,9 +52,7 @@
       "highlight": "opens the form",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": "series",
-      "screen": "08b_capture/scene_3_series.png",
-      "screen_date": "2026-12-02"
+      "sherpa_page": "series"
     },
     {
       "scene": 4,
@@ -121,7 +119,7 @@
       "visual_note": "Dropdowns open as examples. Release Frequency shows Updates 1-3 days a week. Estimated length shows Less than 100 chapters. Then a short film-trailer frame plays beside a long scroll of text.",
       "bgm": "Light, a little lift",
       "sfx": "Projector click",
-      "scene_type": "kinetic_type",
+      "scene_type": "before_after",
       "image_prompt": "Split composition: on one side a tangled, overflowing scroll of paper spilling off a desk into shadow; on the other a vintage film projector throwing a single warm golden beam across a dark room, dust glittering in the light, dusk tones, cinematic digital painting, painterly texture, no text, no logos",
       "highlight": "trailer",
       "transition": "cut",
@@ -247,7 +245,7 @@
       "visual_note": "An editor's note card opens with a Got it button.",
       "bgm": "Hold",
       "sfx": "",
-      "scene_type": "kinetic_type",
+      "scene_type": "motion_shot",
       "image_prompt": "A folded handwritten note card slowly opening on a dark wooden desk, warm lamplight spilling across the paper, soft gold highlights on its edges, deep night shadows around it, cinematic digital painting, painterly texture, no text, no logos",
       "highlight": "the note",
       "transition": "cut",

@@ -119,8 +119,10 @@ def run(ctx):
     lo, hi = route["runtime_s"]
     ctx.log.emit("09_voice", "artifact", f"Recorded {len(lines)} lines with {name}: {total:.0f} s at {real_wpm:.0f} words a minute.",
                  {"engine": name, "total_s": round(total, 1)})
-    if total > hi + 5:
-        over = total - hi
-        raise StageFailed(f"The recorded voice runs {total:.0f} s, {over:.0f} s over the {hi} s limit.", rewind_to="06_screenplay",
+    tol = float(((ctx.brief.get("format") or {}).get("runtime_tolerance") or {}).get("value", 0.15))
+    limit = hi * (1 + tol)          # Dipti: soft bands, +/-15% is fine; never cut content abruptly
+    if total > limit:
+        over = total - limit
+        raise StageFailed(f"The recorded voice runs {total:.0f} s, {over:.0f} s over the {limit:.0f} s limit (band {hi} s + {tol:.0%}).", rewind_to="06_screenplay",
                           detail={"over_s": round(over), "trim_words": int(over / 60 * real_wpm) + 10,
                                   "instruction": f"Cut about {int(over / 60 * real_wpm) + 10} words from the longest scenes; keep every step."})
