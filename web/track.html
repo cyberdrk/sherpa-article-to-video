@@ -23,7 +23,7 @@
 .pill.here{outline:2px solid var(--gold);outline-offset:1px}
 .hidden{display:none}
 </style></head><body>
-<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="report.html">Report cards</a></nav>
+<header><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav>
 <span id="livectl" class="hidden"><button id="play">Play</button><button id="step">Next decision</button><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option></select><label class="muted"><input type="checkbox" id="tourOn" checked> Tour</label></span><button id="theme">Light</button></header>
 <main>
 <h1 id="title" style="font-size:28px">Loading run…</h1>
@@ -37,7 +37,7 @@
   <div class="feed hidden" id="feed"></div><div class="tour" id="tour"><b id="tour-say"></b><p class="muted" id="tour-why" style="margin:6px 0 0"></p></div></section>
  <section class="card"><div class="tabs"><button data-t="screenplay">Screenplay</button><button data-t="storyboard">Storyboard</button><button data-t="checks">Checks</button><button data-t="cost">Cost</button><button data-t="video">Video</button></div><div class="panel" id="panel"><p class="muted">Pick a tab.</p></div></section>
 </div></main>
-<script src="config.js"></script><script src="theme.js"></script>
+<script src="config.js"></script><script src="theme.js"></script><script src="tour.js"></script>
 <script>
 const STAGES=["01_fetch","02_structure","03_route","04_extract","05_plan","06_screenplay","07_verify","08_storyboard","08b_capture","08c_imagery","09_voice","10_render","11_master","12_package","13_library"];
 const NAMES={"01_fetch":"Fetch","02_structure":"Structure","03_route":"Route","04_extract":"Extract","05_plan":"Plan","06_screenplay":"Screenplay","07_verify":"Verify","08_storyboard":"Storyboard","08b_capture":"Sherpa screens","08c_imagery":"Imagery","09_voice":"Voice","10_render":"Render","11_master":"Master","12_package":"Package","13_library":"Library"};

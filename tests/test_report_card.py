@@ -29,3 +29,9 @@ def test_range_partial_within_slack():
 def test_at_most_and_at_least():
     assert rc.grade_at_most(9.0, 9, 12) == "Pass" and rc.grade_at_most(11, 9, 12) == "Partial" and rc.grade_at_most(13, 9, 12) == "Fail"
     assert rc.grade_at_least(0.9, 0.9, 0.75) == "Pass" and rc.grade_at_least(0.8, 0.9, 0.75) == "Partial" and rc.grade_at_least(0.7, 0.9, 0.75) == "Fail"
+
+
+def test_renderer_read_set_is_pinned():
+    """If the renderer starts reading camera, transition or sfx, this fails and the report card rows must change too."""
+    assert rc.render_read_set() == ["chapter", "duration_s", "highlight", "image", "on_screen", "render_duration_s",
+                                    "render_start_s", "scene", "scene_type", "screen", "vo"]

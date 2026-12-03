@@ -9,8 +9,9 @@ Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch
              fetch('how_data.json').then(function(r){return r.json()}).catch(function(){return {totals:{}}})]).then(function(a){
  var cs=a[0], T=(a[1]||{}).totals||{};
  var P={premium:cs.premium_per_video||0, lean:cs.lean_per_video||1.5, perLang:cs.per_language||8, perVertical:cs.per_vertical||1.2};
+ var MIN=3.5; // minutes in a typical video
  var S=[["n","Videos (54 cover the academy)",5,600,1,54],["lang","Languages (each extra one is an estimate)",1,6,1,1],
-        ["vert","Vertical cutdowns per video (estimate)",0,6,1,0],["hand","Hand-made cost per video (my estimate: $500 to $1,500)",100,5000,50,1500]];
+        ["vert","Vertical cutdowns per video (estimate)",0,6,1,0],["rate","Freelance price per finished minute (2026 guides: $1,000 to $3,000)",500,5000,100,1000]];
  var V={stack:"premium"};
  var h='<div class="chips" role="group" aria-label="Stack" style="display:flex;gap:8px;margin-bottom:12px">'+
    '<button type="button" data-s="premium" class="btn primary" aria-pressed="true">Premium: measured</button>'+
@@ -28,13 +29,13 @@ Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch
      '. Images, music and the outside reviewers cost $0 here because those accounts were out of credit. Rewrites are most of the screenplay figure.</p>';
  }
  el.innerHTML=h;
- function calc(){S.forEach(function(s){var v=V[s[0]];document.getElementById('o_'+s[0]).textContent=s[0]==='hand'?'$'+v.toLocaleString():v});
+ function calc(){S.forEach(function(s){var v=V[s[0]];document.getElementById('o_'+s[0]).textContent=s[0]==='rate'?'$'+v.toLocaleString():v});
   var base=V.stack==='premium'?P.premium:P.lean, per=base+(V.lang-1)*(V.stack==='premium'?P.perLang:0.3)+V.vert*V.lang*P.perVertical,
-      all=per*V.n, hand=V.hand*V.n*V.lang*(1+0.25*V.vert);
-  var tiles=[[m(per),'per video'],[m(all),'for '+V.n+' videos'],[m(hand),'made by hand, same '+V.n],[(all>0?Math.round(hand/all):0)+' times','cheaper than by hand']];
+      all=per*V.n, hand=V.rate*MIN*V.n*V.lang*(1+0.25*V.vert);
+  var tiles=[[m(per),'per video'],[m(all),'for '+V.n+' videos'],[m(hand),'by a freelancer, same '+V.n],[(all>0?Math.round(hand/all).toLocaleString():0)+' times','cheaper than a freelancer']];
   document.getElementById('cost_out').innerHTML=tiles.map(function(t){return '<div class="card"><div style="font-size:24px;font-weight:700">'+t[0]+'</div><div class="muted" style="font-size:12px">'+t[1]+'</div></div>'}).join('');
   document.getElementById('cost_note').textContent=(V.stack==='premium'?'Premium is measured: '+m(P.premium)+' per video across the five sample runs, every attempt counted. ':'Lean is an estimate: one model, the free voice, no images. ')+
-   'Extra languages and vertical cutdowns are estimates. The hand-made figure is my estimate; move it.';}
+   'Freelance prices assume 3.5 minutes a video, from 2026 market guides (Maverickframe, ContentBeta). Extra languages and vertical cutdowns are estimates.';}
  el.addEventListener('input',function(e){var k=e.target.dataset.k;if(k){V[k]=+e.target.value;calc()}});
  el.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){V.stack=b.dataset.s;el.querySelectorAll('[data-s]').forEach(function(x){var on=x===b;x.className='btn'+(on?' primary':'');x.setAttribute('aria-pressed',on)});calc()}});
  calc();});})();

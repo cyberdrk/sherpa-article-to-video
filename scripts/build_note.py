@@ -40,9 +40,14 @@ except Exception:
 firsts = [c["first_step_s"] for c in cards if c.get("first_step_s") is not None]
 costs = [c["spent"] for c in cards if c.get("spent")]
 cpv = round(statistics.mean(costs), 2) if costs else 45
-rows = ["| Module | Runtime | First step | Chapters | Rewrite rounds | Sent back by a person | Voice | Spent, all attempts |", "|---|---|---|---|---|---|---|---|"]
+RC = {}
+if (ROOT / "reports" / "report_cards.json").exists():
+    RC = {c["run"]: c["tally"] for c in json.loads((ROOT / "reports" / "report_cards.json").read_text())}
+rows = ["| Module | Length | First step | Voice | Report card | Spent, all attempts |", "|---|---|---|---|---|---|"]
 for c in cards:
-    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('chapters')} | {c['rewrites']} | {c['sendbacks']} | {c.get('voice', {}).get('engine', '')} | ${c['spent']:.2f} |")
+    t = RC.get(c.get("run"), {})
+    rc = f"{t.get('Pass', 0)} pass, {t.get('Partial', 0)} partial, {t.get('Fail', 0)} fail" if t else "n/a"
+    rows.append(f"| {c['module']} | {mmss(c.get('runtime_s'))} | {mmss(c.get('first_step_s'))} | {c.get('voice', {}).get('engine', '')} | {rc} | ${c['spent']:.2f} |")
 said = " ".join(e["say"] for e in events if e["type"] in ("check_fail", "rewind", "decision"))
 found = []
 if "word for word" in said: found.append("It caught quotes that were not word for word in the article.")
@@ -58,8 +63,8 @@ fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": g
         "COST_PER_VIDEO": f"{cpv:.2f}", "COST_TOTAL": f"{sum(costs):.2f}", "MULTIPLE": round(1500 / cpv) if cpv else "n/a",
         "N_SETTINGS": n_settings, "N_CODE_GATES": 15, "RESULTS_TABLE": "\n".join(rows),
         "CATCH_1": catch[0], "CATCH_2": catch[1], "REVIEW_OBJECTIONS": rev_obj,
-        "COST_ROWS": "\n".join([f"| Lean, estimate (one model, free voice) | $1.50 | $81 | $81,000 | 1000 |",
-                                f"| Premium, measured on these five | ${cpv:.2f} | ${cpv * 54:,.0f} | $81,000 | {round(1500 / cpv) if cpv else 'n/a'} |"])}
+        "COST_ROWS": "\n".join([f"| Lean, estimate (one model, free voice) | $1.50 | $81 | $189,000 | 2,333 |",
+                                f"| Premium, measured on these five | ${cpv:.2f} | ${cpv * 54:,.0f} | $189,000 | {round(3500 / cpv):,} |"])}
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()
 out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))), tpl)
 (ROOT / "NOTE.md").write_text(out)

@@ -30,6 +30,19 @@ LU_TOL = float(TH.get("loudness_tolerance_lu", 1.0))
 SUPPORT_MIN = float(TH.get("local_checker_supported_min_share", 0.9))
 
 
+RENDER = ROOT / "agent" / "10_render" / "run.py"
+PROD_UI = re.compile(r"\b(screen|phone|app|form|button|panel|cursor|menu|editor|dashboard)\b", re.I)
+
+
+def render_read_set():
+    """Storyboard fields the renderer actually reads, taken from its code (not from any document)."""
+    code = RENDER.read_text()
+    found = set(re.findall(r'(?:f|prev)(?:\.get\(|\[)"([a-z_]+)"', code))
+    for grp in re.findall(r'for k in \(([^)]*)\)', code):
+        found |= set(re.findall(r'"([a-z_]+)"', grp))
+    return sorted(found)
+
+
 def mmss(s):
     return f"{int(s // 60)}:{int(s % 60):02d}"
 
@@ -82,8 +95,10 @@ def probe(video):
     v = next((s for s in j.get("streams", []) if s.get("codec_type") == "video"), {})
     a = next((s for s in j.get("streams", []) if s.get("codec_type") == "audio"), {})
     num, den = (v.get("r_frame_rate") or "0/1").split("/")
+    ch = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_chapters", "-of", "json", str(video)], capture_output=True, text=True).stdout or "{}")
     return {"width": v.get("width"), "height": v.get("height"), "video_codec": v.get("codec_name"), "audio_codec": a.get("codec_name"),
-            "fps": round(int(num) / max(1, int(den)), 2), "duration_s": round(float(j.get("format", {}).get("duration", 0)), 1)}
+            "fps": round(int(num) / max(1, int(den)), 2), "duration_s": round(float(j.get("format", {}).get("duration", 0)), 1),
+            "chapters": len(ch.get("chapters", []))}
 
 
 def card(sample, old=None):
@@ -135,9 +150,10 @@ def card(sample, old=None):
     B.append(line("Variety of scene types", grade_at_least(len(types), 4, 3), f"{len(types)}: {', '.join(t.replace('_', ' ') for t in types)}", "4 or more",
                   "style_bible.yaml scene types"))
     durs = [f.get("render_duration_s") or f.get("duration_s") for f in sb["frames"]]
-    med = statistics.median(durs)
-    B.append(line("Pacing: median frame length", grade_at_most(med, 9, 12), f"{med:.1f} s (longest {max(durs):.1f} s); one frame is one scene, with no cuts inside it", "9 s or less",
-                  "reference shot lengths 3.5 to 8.6 s (vidIQ)"))
+    mean = statistics.mean(durs)
+    lo_s, hi_s = val(BRIEF["picture"]["mean_shot_s"]) if "picture" in BRIEF and "mean_shot_s" in BRIEF["picture"] else (4, 6)
+    B.append(line("Pacing: average time on one frame", grade_at_most(mean, hi_s, 9), f"{mean:.1f} s (longest {max(durs):.1f} s); one frame is one scene, with no cuts inside it",
+                  f"{lo_s} to {hi_s} s; up to 9 s is Partial", "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"))
     planned = [f for f in sb["frames"] if f.get("scene_type") == "sherpa_screen"]
     used = [f for f in planned if f.get("screen")]
     if route.get("needs_sherpa_ui"):
@@ -150,6 +166,37 @@ def card(sample, old=None):
     imgs = sum(1 for f in sb["frames"] if f.get("image"))
     B.append(line("Generated pictures", "Pass" if imgs else "Not run", f"{imgs} used" + ("" if imgs else "; image accounts were out of credit"),
                   "illustrations chosen by a critic", "stage 08c"))
+
+    # specified vs rendered
+    R = []
+    rs = set(render_read_set())
+    fr = sb["frames"]
+    n = len(fr)
+    bed = any("Eleven Music is not wired" in e["say"] for e in ev)
+    cues = sum(1 for f in fr if (f.get("bgm") or "").strip())
+    R.append(line("Music", "Partial" if bed else "Pass",
+                  (f"one generated bed at a steady level; {cues} of {n} frames specify a music cue" if bed else "provider score"),
+                  "a scored track that follows the cues", "events: 'Eleven Music is not wired'; renderer plays one music.wav"))
+    sfx = sum(1 for f in fr if (f.get("sfx") or "").strip())
+    R.append(line("Sound effects", "Pass" if "sfx" in rs else ("Fail" if sfx else "Pass"),
+                  f"{sfx} of {n} frames specify one; " + ("rendered" if "sfx" in rs else "the renderer has no sound-effect path"),
+                  "each specified effect is heard", "agent/10_render/run.py read-set"))
+    cam = sum(1 for f in fr if (f.get("camera") or "").strip())
+    R.append(line("Camera moves", "Pass" if "camera" in rs else "Not run",
+                  f"{cam} of {n} frames specify one; " + ("rendered" if "camera" in rs else "not read by the renderer (it adds its own slow zoom on screens)"),
+                  "each specified move is made", "agent/10_render/run.py read-set"))
+    tr = sum(1 for f in fr if (f.get("transition") or "").strip())
+    R.append(line("Transitions", "Pass" if "transition" in rs else "Not run",
+                  f"{tr} of {n} frames specify one; " + ("rendered" if "transition" in rs else "not read by the renderer (every scene fades in)"),
+                  "each specified transition is used", "agent/10_render/run.py read-set"))
+    ui = [f for f in fr if PROD_UI.search(f.get("visual_note") or "") and not f.get("screen")]
+    share = len(ui) / max(1, n)
+    R.append(line("Visual notes the frame cannot draw", "Pass" if not ui else ("Partial" if share <= 0.25 else "Fail"),
+                  f"{len(ui)} of {n} frames ({round(share * 100)}%) describe a phone, app or product screen, drawn as a designed card instead",
+                  "none", "storyboard visual_note against scene type"))
+    ip = sum(1 for f in fr if (f.get("image_prompt") or "").strip() and not f.get("image"))
+    R.append(line("Imagery prompts without a picture", "Pass" if not ip else "Not run", f"{ip} of {n} frames carry a prompt with no picture made",
+                  "every prompt becomes a picture", "stage 08c; image accounts out of credit"))
 
     # video
     V = []
@@ -165,8 +212,16 @@ def card(sample, old=None):
                   "brief sound.loudness_lufs"))
     V.append(line("True peak", grade_at_most(m.get("true_peak", 0), TP, TP + 0.5), f"{m.get('true_peak')} dBTP", f"{TP:g} dBTP or lower",
                   "brief sound.true_peak_dbtp"))
-    have = [f for f in ("captions.srt", "chapters.txt") if (pk / f).exists()]
-    V.append(line("Captions and chapters files", "Pass" if len(have) == 2 else "Fail", " and ".join(have) or "missing", "both present", "package/"))
+    V.append(line("Captions file", "Pass" if (pk / "captions.srt").exists() else "Fail", "captions.srt" if (pk / "captions.srt").exists() else "missing",
+                  "present", "package/"))
+    V.append(line("Chapters file", "Pass" if (pk / "chapters.txt").exists() else "Fail", "chapters.txt" if (pk / "chapters.txt").exists() else "missing",
+                  "present", "package/"))
+    if p and p.get("chapters") is not None:
+        V.append(line("Chapter markers inside the video", "Pass" if p["chapters"] else "Fail",
+                      f"{p['chapters']} markers" + ("" if p["chapters"] else "; the chapters are a separate file, so a viewer cannot jump to a section"),
+                      "one marker per chapter", "ffprobe -show_chapters"))
+    else:
+        V.append(line("Chapter markers inside the video", "Not run", "ffprobe not available here", "one marker per chapter", "ffprobe -show_chapters"))
     eng = sc.get("voice", {}).get("engine", "")
     V.append(line("Voice", "Pass" if eng == "elevenlabs" else "Partial", eng + (" (professional voice, calibrated)" if eng == "elevenlabs" else
                   " (free voice; the professional voice account ran out)"), "professional voice, calibrated pace", "brief voice"))
@@ -189,9 +244,10 @@ def card(sample, old=None):
          "holds": sum(1 for e in ev if e["type"] == "hold"),
          "reviewer_objections": sum(1 for e in ev if e["type"] == "check_fail" and e["say"].startswith("Reviewer (")),
          "spent_usd": round(spent, 2)}
-    sections = {"Screenplay": S, "Storyboard": B, "Video": V}
+    sections = {"Screenplay": S, "Storyboard": B, "Specified vs rendered": R, "Video": V}
     tally = {k: sum(1 for sec in sections.values() for x in sec if x["status"] == k) for k in ("Pass", "Partial", "Fail", "Not run")}
-    return {"run": run, "module": sample["module"], "title": sp.get("title", ""), "sections": sections, "process": P, "tally": tally, "probe": p}
+    return {"run": run, "module": sample["module"], "title": sp.get("title", ""), "sections": sections, "process": P, "tally": tally, "probe": p,
+            "render_read_set": sorted(rs)}
 
 
 def common_fail(cards):
@@ -219,6 +275,8 @@ def markdown(cards):
     for c in cards:
         out += [f"### {c['module']}: {c['title']}", ""]
         for sec, rows in c["sections"].items():
+            if sec == "Specified vs rendered":
+                out += ["*The storyboard specifies more than this renderer makes. These rows list the difference.*", ""]
             out += [f"**{sec}**", "", "| Check | Result | Measured | Target | Source |", "|---|---|---|---|---|"]
             out += [f"| {r['name']} | {r['status']} | {r['value']} | {r['target']} | `{r['source']}` |" for r in rows]
             out.append("")

@@ -85,11 +85,11 @@
      "source": "style_bible.yaml scene types"
     },
     {
-     "name": "Pacing: median frame length",
-     "status": "Partial",
-     "value": "9.7 s (longest 28.5 s); one frame is one scene, with no cuts inside it",
-     "target": "9 s or less",
-     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+     "name": "Pacing: average time on one frame",
+     "status": "Fail",
+     "value": "12.8 s (longest 28.5 s); one frame is one scene, with no cuts inside it",
+     "target": "4 to 6 s; up to 9 s is Partial",
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
     },
     {
      "name": "Real Sherpa screens",
@@ -104,6 +104,50 @@
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
      "source": "stage 08c"
+    }
+   ],
+   "Specified vs rendered": [
+    {
+     "name": "Music",
+     "status": "Partial",
+     "value": "one generated bed at a steady level; 15 of 15 frames specify a music cue",
+     "target": "a scored track that follows the cues",
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+    },
+    {
+     "name": "Sound effects",
+     "status": "Fail",
+     "value": "8 of 15 frames specify one; the renderer has no sound-effect path",
+     "target": "each specified effect is heard",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Camera moves",
+     "status": "Not run",
+     "value": "15 of 15 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
+     "target": "each specified move is made",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Transitions",
+     "status": "Not run",
+     "value": "15 of 15 frames specify one; not read by the renderer (every scene fades in)",
+     "target": "each specified transition is used",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Visual notes the frame cannot draw",
+     "status": "Fail",
+     "value": "10 of 15 frames (67%) describe a phone, app or product screen, drawn as a designed card instead",
+     "target": "none",
+     "source": "storyboard visual_note against scene type"
+    },
+    {
+     "name": "Imagery prompts without a picture",
+     "status": "Not run",
+     "value": "10 of 15 frames carry a prompt with no picture made",
+     "target": "every prompt becomes a picture",
+     "source": "stage 08c; image accounts out of credit"
     }
    ],
    "Video": [
@@ -129,11 +173,25 @@
      "source": "brief sound.true_peak_dbtp"
     },
     {
-     "name": "Captions and chapters files",
+     "name": "Captions file",
      "status": "Pass",
-     "value": "captions.srt and chapters.txt",
-     "target": "both present",
+     "value": "captions.srt",
+     "target": "present",
      "source": "package/"
+    },
+    {
+     "name": "Chapters file",
+     "status": "Pass",
+     "value": "chapters.txt",
+     "target": "present",
+     "source": "package/"
+    },
+    {
+     "name": "Chapter markers inside the video",
+     "status": "Fail",
+     "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
+     "target": "one marker per chapter",
+     "source": "ffprobe -show_chapters"
     },
     {
      "name": "Voice",
@@ -166,10 +224,10 @@
    "spent_usd": 5.36
   },
   "tally": {
-   "Pass": 16,
+   "Pass": 17,
    "Partial": 3,
-   "Fail": 0,
-   "Not run": 2
+   "Fail": 4,
+   "Not run": 5
   },
   "probe": {
    "width": 1920,
@@ -177,8 +235,22 @@
    "video_codec": "h264",
    "audio_codec": "aac",
    "fps": 30.0,
-   "duration_s": 192.7
-  }
+   "duration_s": 192.7,
+   "chapters": 0
+  },
+  "render_read_set": [
+   "chapter",
+   "duration_s",
+   "highlight",
+   "image",
+   "on_screen",
+   "render_duration_s",
+   "render_start_s",
+   "scene",
+   "scene_type",
+   "screen",
+   "vo"
+  ]
  },
  {
   "run": "s01_cliffhangers",
@@ -266,11 +338,11 @@
      "source": "style_bible.yaml scene types"
     },
     {
-     "name": "Pacing: median frame length",
+     "name": "Pacing: average time on one frame",
      "status": "Fail",
-     "value": "14.6 s (longest 37.3 s); one frame is one scene, with no cuts inside it",
-     "target": "9 s or less",
-     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+     "value": "17.0 s (longest 37.3 s); one frame is one scene, with no cuts inside it",
+     "target": "4 to 6 s; up to 9 s is Partial",
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
     },
     {
      "name": "Real Sherpa screens",
@@ -285,6 +357,50 @@
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
      "source": "stage 08c"
+    }
+   ],
+   "Specified vs rendered": [
+    {
+     "name": "Music",
+     "status": "Partial",
+     "value": "one generated bed at a steady level; 22 of 22 frames specify a music cue",
+     "target": "a scored track that follows the cues",
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+    },
+    {
+     "name": "Sound effects",
+     "status": "Fail",
+     "value": "14 of 22 frames specify one; the renderer has no sound-effect path",
+     "target": "each specified effect is heard",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Camera moves",
+     "status": "Not run",
+     "value": "22 of 22 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
+     "target": "each specified move is made",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Transitions",
+     "status": "Not run",
+     "value": "22 of 22 frames specify one; not read by the renderer (every scene fades in)",
+     "target": "each specified transition is used",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Visual notes the frame cannot draw",
+     "status": "Fail",
+     "value": "6 of 22 frames (27%) describe a phone, app or product screen, drawn as a designed card instead",
+     "target": "none",
+     "source": "storyboard visual_note against scene type"
+    },
+    {
+     "name": "Imagery prompts without a picture",
+     "status": "Not run",
+     "value": "11 of 22 frames carry a prompt with no picture made",
+     "target": "every prompt becomes a picture",
+     "source": "stage 08c; image accounts out of credit"
     }
    ],
    "Video": [
@@ -310,11 +426,25 @@
      "source": "brief sound.true_peak_dbtp"
     },
     {
-     "name": "Captions and chapters files",
+     "name": "Captions file",
      "status": "Pass",
-     "value": "captions.srt and chapters.txt",
-     "target": "both present",
+     "value": "captions.srt",
+     "target": "present",
      "source": "package/"
+    },
+    {
+     "name": "Chapters file",
+     "status": "Pass",
+     "value": "chapters.txt",
+     "target": "present",
+     "source": "package/"
+    },
+    {
+     "name": "Chapter markers inside the video",
+     "status": "Fail",
+     "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
+     "target": "one marker per chapter",
+     "source": "ffprobe -show_chapters"
     },
     {
      "name": "Voice",
@@ -347,10 +477,10 @@
    "spent_usd": 8.15
   },
   "tally": {
-   "Pass": 15,
-   "Partial": 3,
-   "Fail": 1,
-   "Not run": 2
+   "Pass": 16,
+   "Partial": 4,
+   "Fail": 4,
+   "Not run": 5
   },
   "probe": {
    "width": 1920,
@@ -358,8 +488,22 @@
    "video_codec": "h264",
    "audio_codec": "aac",
    "fps": 30.0,
-   "duration_s": 374.4
-  }
+   "duration_s": 374.4,
+   "chapters": 0
+  },
+  "render_read_set": [
+   "chapter",
+   "duration_s",
+   "highlight",
+   "image",
+   "on_screen",
+   "render_duration_s",
+   "render_start_s",
+   "scene",
+   "scene_type",
+   "screen",
+   "vo"
+  ]
  },
  {
   "run": "s03_sherpa5",
@@ -447,11 +591,11 @@
      "source": "style_bible.yaml scene types"
     },
     {
-     "name": "Pacing: median frame length",
-     "status": "Pass",
-     "value": "8.1 s (longest 33.6 s); one frame is one scene, with no cuts inside it",
-     "target": "9 s or less",
-     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+     "name": "Pacing: average time on one frame",
+     "status": "Fail",
+     "value": "10.4 s (longest 33.6 s); one frame is one scene, with no cuts inside it",
+     "target": "4 to 6 s; up to 9 s is Partial",
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
     },
     {
      "name": "Real Sherpa screens",
@@ -466,6 +610,50 @@
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
      "source": "stage 08c"
+    }
+   ],
+   "Specified vs rendered": [
+    {
+     "name": "Music",
+     "status": "Partial",
+     "value": "one generated bed at a steady level; 18 of 18 frames specify a music cue",
+     "target": "a scored track that follows the cues",
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+    },
+    {
+     "name": "Sound effects",
+     "status": "Fail",
+     "value": "15 of 18 frames specify one; the renderer has no sound-effect path",
+     "target": "each specified effect is heard",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Camera moves",
+     "status": "Not run",
+     "value": "18 of 18 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
+     "target": "each specified move is made",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Transitions",
+     "status": "Not run",
+     "value": "18 of 18 frames specify one; not read by the renderer (every scene fades in)",
+     "target": "each specified transition is used",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Visual notes the frame cannot draw",
+     "status": "Fail",
+     "value": "13 of 18 frames (72%) describe a phone, app or product screen, drawn as a designed card instead",
+     "target": "none",
+     "source": "storyboard visual_note against scene type"
+    },
+    {
+     "name": "Imagery prompts without a picture",
+     "status": "Not run",
+     "value": "11 of 18 frames carry a prompt with no picture made",
+     "target": "every prompt becomes a picture",
+     "source": "stage 08c; image accounts out of credit"
     }
    ],
    "Video": [
@@ -491,11 +679,25 @@
      "source": "brief sound.true_peak_dbtp"
     },
     {
-     "name": "Captions and chapters files",
+     "name": "Captions file",
      "status": "Pass",
-     "value": "captions.srt and chapters.txt",
-     "target": "both present",
+     "value": "captions.srt",
+     "target": "present",
      "source": "package/"
+    },
+    {
+     "name": "Chapters file",
+     "status": "Pass",
+     "value": "chapters.txt",
+     "target": "present",
+     "source": "package/"
+    },
+    {
+     "name": "Chapter markers inside the video",
+     "status": "Fail",
+     "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
+     "target": "one marker per chapter",
+     "source": "ffprobe -show_chapters"
     },
     {
      "name": "Voice",
@@ -529,9 +731,9 @@
   },
   "tally": {
    "Pass": 13,
-   "Partial": 5,
-   "Fail": 1,
-   "Not run": 2
+   "Partial": 6,
+   "Fail": 5,
+   "Not run": 5
   },
   "probe": {
    "width": 1920,
@@ -539,8 +741,22 @@
    "video_codec": "h264",
    "audio_codec": "aac",
    "fps": 30.0,
-   "duration_s": 187.2
-  }
+   "duration_s": 187.2,
+   "chapters": 0
+  },
+  "render_read_set": [
+   "chapter",
+   "duration_s",
+   "highlight",
+   "image",
+   "on_screen",
+   "render_duration_s",
+   "render_start_s",
+   "scene",
+   "scene_type",
+   "screen",
+   "vo"
+  ]
  },
  {
   "run": "s04_villains",
@@ -628,11 +844,11 @@
      "source": "style_bible.yaml scene types"
     },
     {
-     "name": "Pacing: median frame length",
+     "name": "Pacing: average time on one frame",
      "status": "Fail",
-     "value": "18.0 s (longest 33.1 s); one frame is one scene, with no cuts inside it",
-     "target": "9 s or less",
-     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+     "value": "16.1 s (longest 33.1 s); one frame is one scene, with no cuts inside it",
+     "target": "4 to 6 s; up to 9 s is Partial",
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
     },
     {
      "name": "Real Sherpa screens",
@@ -647,6 +863,50 @@
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
      "source": "stage 08c"
+    }
+   ],
+   "Specified vs rendered": [
+    {
+     "name": "Music",
+     "status": "Partial",
+     "value": "one generated bed at a steady level; 17 of 17 frames specify a music cue",
+     "target": "a scored track that follows the cues",
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+    },
+    {
+     "name": "Sound effects",
+     "status": "Fail",
+     "value": "12 of 17 frames specify one; the renderer has no sound-effect path",
+     "target": "each specified effect is heard",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Camera moves",
+     "status": "Not run",
+     "value": "17 of 17 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
+     "target": "each specified move is made",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Transitions",
+     "status": "Not run",
+     "value": "17 of 17 frames specify one; not read by the renderer (every scene fades in)",
+     "target": "each specified transition is used",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Visual notes the frame cannot draw",
+     "status": "Partial",
+     "value": "4 of 17 frames (24%) describe a phone, app or product screen, drawn as a designed card instead",
+     "target": "none",
+     "source": "storyboard visual_note against scene type"
+    },
+    {
+     "name": "Imagery prompts without a picture",
+     "status": "Not run",
+     "value": "12 of 17 frames carry a prompt with no picture made",
+     "target": "every prompt becomes a picture",
+     "source": "stage 08c; image accounts out of credit"
     }
    ],
    "Video": [
@@ -672,11 +932,25 @@
      "source": "brief sound.true_peak_dbtp"
     },
     {
-     "name": "Captions and chapters files",
+     "name": "Captions file",
      "status": "Pass",
-     "value": "captions.srt and chapters.txt",
-     "target": "both present",
+     "value": "captions.srt",
+     "target": "present",
      "source": "package/"
+    },
+    {
+     "name": "Chapters file",
+     "status": "Pass",
+     "value": "chapters.txt",
+     "target": "present",
+     "source": "package/"
+    },
+    {
+     "name": "Chapter markers inside the video",
+     "status": "Fail",
+     "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
+     "target": "one marker per chapter",
+     "source": "ffprobe -show_chapters"
     },
     {
      "name": "Voice",
@@ -709,10 +983,10 @@
    "spent_usd": 4.54
   },
   "tally": {
-   "Pass": 14,
-   "Partial": 4,
-   "Fail": 1,
-   "Not run": 2
+   "Pass": 15,
+   "Partial": 6,
+   "Fail": 3,
+   "Not run": 5
   },
   "probe": {
    "width": 1920,
@@ -720,8 +994,22 @@
    "video_codec": "h264",
    "audio_codec": "aac",
    "fps": 30.0,
-   "duration_s": 273.5
-  }
+   "duration_s": 273.5,
+   "chapters": 0
+  },
+  "render_read_set": [
+   "chapter",
+   "duration_s",
+   "highlight",
+   "image",
+   "on_screen",
+   "render_duration_s",
+   "render_start_s",
+   "scene",
+   "scene_type",
+   "screen",
+   "vo"
+  ]
  },
  {
   "run": "s05_listeners",
@@ -809,11 +1097,11 @@
      "source": "style_bible.yaml scene types"
     },
     {
-     "name": "Pacing: median frame length",
+     "name": "Pacing: average time on one frame",
      "status": "Fail",
-     "value": "15.3 s (longest 36.8 s); one frame is one scene, with no cuts inside it",
-     "target": "9 s or less",
-     "source": "reference shot lengths 3.5 to 8.6 s (vidIQ)"
+     "value": "17.7 s (longest 36.8 s); one frame is one scene, with no cuts inside it",
+     "target": "4 to 6 s; up to 9 s is Partial",
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
     },
     {
      "name": "Real Sherpa screens",
@@ -828,6 +1116,50 @@
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
      "source": "stage 08c"
+    }
+   ],
+   "Specified vs rendered": [
+    {
+     "name": "Music",
+     "status": "Partial",
+     "value": "one generated bed at a steady level; 13 of 13 frames specify a music cue",
+     "target": "a scored track that follows the cues",
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+    },
+    {
+     "name": "Sound effects",
+     "status": "Fail",
+     "value": "11 of 13 frames specify one; the renderer has no sound-effect path",
+     "target": "each specified effect is heard",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Camera moves",
+     "status": "Not run",
+     "value": "13 of 13 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
+     "target": "each specified move is made",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Transitions",
+     "status": "Not run",
+     "value": "13 of 13 frames specify one; not read by the renderer (every scene fades in)",
+     "target": "each specified transition is used",
+     "source": "agent/10_render/run.py read-set"
+    },
+    {
+     "name": "Visual notes the frame cannot draw",
+     "status": "Fail",
+     "value": "4 of 13 frames (31%) describe a phone, app or product screen, drawn as a designed card instead",
+     "target": "none",
+     "source": "storyboard visual_note against scene type"
+    },
+    {
+     "name": "Imagery prompts without a picture",
+     "status": "Not run",
+     "value": "10 of 13 frames carry a prompt with no picture made",
+     "target": "every prompt becomes a picture",
+     "source": "stage 08c; image accounts out of credit"
     }
    ],
    "Video": [
@@ -853,11 +1185,25 @@
      "source": "brief sound.true_peak_dbtp"
     },
     {
-     "name": "Captions and chapters files",
+     "name": "Captions file",
      "status": "Pass",
-     "value": "captions.srt and chapters.txt",
-     "target": "both present",
+     "value": "captions.srt",
+     "target": "present",
      "source": "package/"
+    },
+    {
+     "name": "Chapters file",
+     "status": "Pass",
+     "value": "chapters.txt",
+     "target": "present",
+     "source": "package/"
+    },
+    {
+     "name": "Chapter markers inside the video",
+     "status": "Fail",
+     "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
+     "target": "one marker per chapter",
+     "source": "ffprobe -show_chapters"
     },
     {
      "name": "Voice",
@@ -890,10 +1236,10 @@
    "spent_usd": 4.95
   },
   "tally": {
-   "Pass": 13,
-   "Partial": 5,
-   "Fail": 1,
-   "Not run": 2
+   "Pass": 14,
+   "Partial": 6,
+   "Fail": 4,
+   "Not run": 5
   },
   "probe": {
    "width": 1920,
@@ -901,7 +1247,21 @@
    "video_codec": "h264",
    "audio_codec": "aac",
    "fps": 30.0,
-   "duration_s": 230.7
-  }
+   "duration_s": 230.7,
+   "chapters": 0
+  },
+  "render_read_set": [
+   "chapter",
+   "duration_s",
+   "highlight",
+   "image",
+   "on_screen",
+   "render_duration_s",
+   "render_start_s",
+   "scene",
+   "scene_type",
+   "screen",
+   "vo"
+  ]
  }
 ]

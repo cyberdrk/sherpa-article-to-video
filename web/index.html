@@ -1,10 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sherpa article to video</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="logo">Article to Video<em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="#samples">Samples</a><a href="#run">Run it</a><a href="note.html">The note</a><a href="#cost-sec">Cost</a><a href="how.html">How it works</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
+<header><div class="logo">Article to Video<em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div><nav><a href="#samples">Samples</a><a href="#run">Run it</a><a href="note.html">The note</a><a href="#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
 <main>
 <p class="muted mono">Take-home for Pocket FM · 3 December 2026</p>
 <h1>Paste a Sherpa academy article. Get a checked screenplay, storyboard and video.</h1>
 <p class="lede">Every line cites the article. Code and a separate reviewer model check each sentence. A person approves the script before anything costly is made. Five finished videos below, about $6 each.</p>
+<p><a class="btn primary" href="?tour=1" style="text-decoration:none">Take the 2-minute tour</a> <a class="btn" href="references.html" style="text-decoration:none">Reference videos</a> <a class="btn" href="report.html" style="text-decoration:none">Report cards</a></p>
 <section id="run"><h2>Run it on an article</h2>
 <div class="runbox"><input id="url" placeholder="https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers" aria-label="Article URL"><input id="pass" type="password" placeholder="Demo passcode" aria-label="Passcode" style="max-width:200px"><button class="btn primary" id="go">Run</button></div>
 <p class="muted" id="runmsg">A run takes about 20 to 35 minutes and costs about $6. It pauses for a person to approve the script. While it runs, replay a finished sample below.</p></section>
@@ -26,7 +27,7 @@
 <p class="muted" style="font-size:13px">On the five samples, images and the outside reviewers did not run, because those accounts were out of credit. Music used a simple generated bed; the music service is not connected yet.</p>
 </section>
 </main>
-<script src="config.js"></script><script src="theme.js"></script><script src="cost.js"></script><script src="builder.js"></script>
+<script src="config.js"></script><script src="theme.js"></script><script src="tour.js"></script><script src="cost.js"></script><script src="builder.js"></script>
 <script>
 fetch('samples.json').then(r=>r.json()).then(list=>{
  const g=document.getElementById('sample-grid');
