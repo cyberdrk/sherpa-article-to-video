@@ -1,10 +1,10 @@
 {
   "run": "s04_villains",
   "url": "https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate",
-  "status": "awaiting_approval",
-  "reason": "final_cut",
-  "resume_at": "13_library",
-  "cost_usd": 0.2959,
+  "status": "done",
+  "reason": "",
+  "resume_at": null,
+  "cost_usd": 0,
   "stack": "premium",
   "model_mode": "api"
 }
