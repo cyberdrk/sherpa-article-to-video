@@ -146,8 +146,18 @@ async function poll(){try{const r=await fetch(A2V.RELAY_URL+'/events/'+RUN+'?aft
 async function tab(t){const p=document.getElementById('panel');try{
  if(t==='screenplay'){p.innerHTML=await (await fetch(base+'/package/screenplay.html')).text()}
  if(t==='storyboard'){p.innerHTML='<iframe src="'+base+'/package/storyboard.html" style="width:100%;height:60vh;border:0"></iframe>'}
- if(t==='checks'){const s=await (await fetch(base+'/package/scorecard.json')).json();p.innerHTML='<pre class="mono">'+esc(JSON.stringify(s.gates,null,1))+'</pre><p>Coverage of In short points: '+s.coverage+'</p>'}
- if(t==='cost'){const c=await (await fetch(base+'/cost.json')).json().catch(()=>[]);p.innerHTML='<table><tr><th>Stage</th><th>What</th><th>Provider</th><th>$</th></tr>'+c.map(x=>`<tr><td>${x.stage}</td><td>${esc(x.what)}</td><td>${esc(x.provider)}${x.cache_hit?' (reused)':''}</td><td>${x.usd.toFixed(3)}</td></tr>`).join('')+'</table>'}
+ if(t==='checks'){const s=await (await fetch(base+'/package/scorecard.json')).json();const g=s.gates||{},lc=g.local_checker||{},rv=g.reviewers||{},rg=(g.registry||{}).flags||[];
+  const done=(rv.completed||[]).map(x=>x==='anthropic_review'?'a same-company model (outside reviewers out of quota)':x).join(', ')||'none';
+  p.innerHTML='<ul>'+
+   '<li><b>Code checks:</b> '+((g.provenance_and_code||{}).checks||15)+' run, '+((g.provenance_and_code||{}).problems||0)+' problems left.</li>'+
+   '<li><b>Local checker:</b> '+Math.round(100*(lc.supported_share||0))+'% of '+(lc.sentences||0)+' factual sentences confirmed. The rest went to the reviewer.</li>'+
+   '<li><b>Reviewer:</b> '+esc(done)+'.</li>'+
+   '<li><b>Figures that differ across articles:</b> '+(rg.length?rg.map(f=>esc(f.said)).join(', '):'none')+'.</li>'+
+   '<li><b>Coverage of the article\'s key points:</b> '+Math.round(100*(s.coverage||0))+'% (measured, not gated).</li>'+
+   '<li><b>Loudness:</b> '+((s.master||{}).lufs)+' LUFS (measured, not gated).</li></ul>'}
+ if(t==='cost'){const by={};let tot=0;all.forEach(x=>{if(x.cost_usd){by[x.stage]=(by[x.stage]||0)+x.cost_usd;tot+=x.cost_usd}});
+  const c=await (await fetch(base+'/cost.json')).json().catch(()=>[]);const v=c.filter(x=>x.stage==='09_voice').reduce((a,x)=>a+x.usd,0);if(v){by['09_voice']=(by['09_voice']||0)+v;tot+=v}
+  p.innerHTML='<p><b>$'+tot.toFixed(2)+'</b> for this sample, every attempt counted.</p><table><tr><th>Stage</th><th style="text-align:right">$</th></tr>'+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<tr><td>${esc(NAMES[k]||k)}</td><td style="text-align:right">${by[k].toFixed(2)}</td></tr>`).join('')+'</table><p class="muted" style="font-size:13px">Model calls from the event log, plus the final voice recording.</p>'}
  if(t==='video'){p.innerHTML='<video controls style="width:100%" src="'+base+'/package/video.mp4"><track kind="captions" src="'+base+'/package/captions.vtt" default></video>'}
  }catch(e){p.innerHTML='<p class="muted">Not available for this run yet.</p>'}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));

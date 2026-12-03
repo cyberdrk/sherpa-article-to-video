@@ -102,7 +102,8 @@ flowchart TB
 
 - **On the web:** paste a Sherpa academy URL on the [run page](https://cyberdrk.github.io/sherpa-article-to-video/). It asks for the demo passcode, sent separately.
 - **On GitHub:** Actions, then *Run on an article*, then paste the URL.
-- **On your machine:** `make setup`, copy `.env.example` to `.env`, then `make run URL=<article>`. With one model key, add `STACK=lean`.
+- **On your machine:** install Python 3.11 or later and `uv`. Run `make setup`, copy `.env.example` to `.env`, then `make run URL=<article>`. With one model key, add `STACK=lean`.
+- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 37 tests run in under a second.
 - **To approve a gate:** `python -m agent approve <run_id> script_and_storyboard`, or `--reject "what to change"`. Then run again with `--run-id <run_id>`.
 
 ## Notes
