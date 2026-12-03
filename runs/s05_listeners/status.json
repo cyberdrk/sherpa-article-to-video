@@ -1,10 +1,10 @@
 {
   "run": "s05_listeners",
   "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story",
-  "status": "held",
-  "reason": "09_voice failed: HTTPError: 401 Client Error: Unauthorized for url: https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM",
-  "resume_at": null,
-  "cost_usd": 0.0112,
+  "status": "awaiting_approval",
+  "reason": "final_cut",
+  "resume_at": "13_library",
+  "cost_usd": 0,
   "stack": "premium",
   "model_mode": "api"
 }

@@ -2,10 +2,10 @@
   "run": "s05_listeners",
   "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story",
   "format": "explainer",
-  "runtime_s": 187.8,
-  "first_step_s": 11.23,
+  "runtime_s": 230.7,
+  "first_step_s": 10.13,
   "chapters": 6,
-  "scenes": 12,
+  "scenes": 13,
   "gates": {
     "provenance_and_code": {
       "checks": 15,
@@ -13,25 +13,31 @@
     },
     "local_checker": {
       "model": "nli-deberta-v3-base",
-      "sentences": 32,
-      "supported_share": 0.812,
+      "sentences": 33,
+      "supported_share": 0.879,
       "contradicts": 0,
       "escalated": [
-        "Recap: your first small group decides what comes next.",
-        "Recap: the right label brings the right first listeners.",
-        "That holds even in Pocket FM's biggest shows.",
-        "The first ten episodes decide how far the circle widens.",
-        "Recap: put your strongest hook early.",
-        "Visibility also depends on new episodes arriving."
+        "A bigger genre reaches more people, but the wrong people.",
+        "In every one of Pocket FM's biggest shows, that's where the biggest drop is.",
+        "Visibility also depends on you continuing to publish.",
+        "Their listening earns the next circle."
       ]
     },
     "reviewers": {
       "google": {
-        "objections": 0
+        "status": "failed",
+        "reason": "HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your curren"
       },
       "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
         "objections": 0
-      }
+      },
+      "completed": [
+        "anthropic_review"
+      ]
     },
     "registry": {
       "flags": [
@@ -45,24 +51,24 @@
   },
   "coverage": 1.0,
   "stats": {
-    "planned_runtime_s": 198,
-    "vo_words": 445,
-    "mean_sentence_words": 8.9,
-    "scenes": 12,
+    "planned_runtime_s": 224,
+    "vo_words": 504,
+    "mean_sentence_words": 9.2,
+    "scenes": 13,
     "chapters": 6
   },
   "voice": {
-    "engine": "elevenlabs",
-    "measured_wpm": 148.9,
-    "speed": 0.959
+    "engine": "kokoro",
+    "measured_wpm": 136.3,
+    "speed": 0.813
   },
   "master": {
-    "lufs": -14.08,
-    "true_peak": -0.71,
+    "lufs": -14.04,
+    "true_peak": -0.88,
     "asr": "not run"
   },
-  "repairs": 1,
-  "cost_usd": 0.2007,
+  "repairs": 0,
+  "cost_usd": 0,
   "stack": "premium",
   "model_mode": "api"
 }

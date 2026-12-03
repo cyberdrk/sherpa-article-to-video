@@ -16,7 +16,9 @@
       "highlight": "Who hears",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 0.0,
+      "render_duration_s": 10.13
     },
     {
       "scene": 2,
@@ -34,7 +36,9 @@
       "highlight": "small group",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 10.13,
+      "render_duration_s": 15.35
     },
     {
       "scene": 3,
@@ -52,7 +56,9 @@
       "highlight": "decide",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 25.48,
+      "render_duration_s": 13.47
     },
     {
       "scene": 4,
@@ -70,7 +76,9 @@
       "highlight": "1,000",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 38.95,
+      "render_duration_s": 19.93
     },
     {
       "scene": 5,
@@ -88,7 +96,9 @@
       "highlight": "wanting more",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 58.88,
+      "render_duration_s": 12.45
     },
     {
       "scene": 6,
@@ -106,7 +116,9 @@
       "highlight": "labels",
       "transition": "cut",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 71.33,
+      "render_duration_s": 15.07
     },
     {
       "scene": 7,
@@ -124,7 +136,9 @@
       "highlight": "Wrong genre",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 86.4,
+      "render_duration_s": 24.17
     },
     {
       "scene": 8,
@@ -142,7 +156,9 @@
       "highlight": "Biggest drop",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 110.57,
+      "render_duration_s": 17.3
     },
     {
       "scene": 9,
@@ -160,7 +176,9 @@
       "highlight": "promise",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 127.87,
+      "render_duration_s": 24.1
     },
     {
       "scene": 10,
@@ -178,7 +196,9 @@
       "highlight": "better odds",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 151.97,
+      "render_duration_s": 36.78
     },
     {
       "scene": 11,
@@ -196,7 +216,9 @@
       "highlight": "50,000 words",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 188.75,
+      "render_duration_s": 19.57
     },
     {
       "scene": 12,
@@ -214,7 +236,9 @@
       "highlight": "Strong start",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 208.32,
+      "render_duration_s": 12.32
     },
     {
       "scene": 13,
@@ -232,7 +256,9 @@
       "highlight": "genre",
       "transition": "crossfade",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 220.64,
+      "render_duration_s": 10.02
     }
   ],
   "total_s": 223.8

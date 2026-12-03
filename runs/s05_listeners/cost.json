@@ -1,11 +1,119 @@
 [
   {
     "stage": "09_voice",
-    "provider": "elevenlabs",
+    "provider": "kokoro",
     "what": "scene 1",
     "units": 140,
-    "unit_price": 8e-05,
-    "usd": 0.0112,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 2",
+    "units": 188,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 3",
+    "units": 172,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 4",
+    "units": 215,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 5",
+    "units": 167,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 6",
+    "units": 184,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 7",
+    "units": 317,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 8",
+    "units": 206,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 9",
+    "units": 270,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 10",
+    "units": 517,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 11",
+    "units": 234,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 12",
+    "units": 160,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 13",
+    "units": 127,
+    "unit_price": 0,
+    "usd": 0,
     "cache_hit": false
   }
 ]
