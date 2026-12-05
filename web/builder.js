@@ -1,5 +1,5 @@
-// Pipeline price builder: pick a tool per stage; prices are estimates for comparing options (published 2026 prices,
-// one clean pass of a 3.5-minute video). Ported from the planning studio.
+// Pipeline price builder: pick a tool per stage. Model-stage prices are calibrated from the five sample runs (average spend
+// per video, rewrites included); other options are scaled by the same ratio or use published 2026 list prices.
 (function(){
 
 var STAGES=[
@@ -20,32 +20,32 @@ var STAGES=[
   {id:"s1",label:"Custom parser, typed blocks",price:0,setup:2,human:0,acc:5,lock:1},
   {id:"s2",label:"Let the model structure it",price:0.03,setup:0.3,human:0,acc:3,lock:2,flag:["w|Block IDs can shift between runs, which breaks every citation."]}]},
  {n:"04",name:"Extract and select",hint:"Which 20% of the article survives",opts:[
-  {id:"e0",label:"Model picks, unlogged",price:0.04,setup:0.2,human:0,acc:2,lock:2,flag:["w|A different cut every run, and no reason an editor can overturn."]},
-  {id:"e1",label:"Model proposes, rules rank, cuts logged",price:0.05,setup:1.5,human:0,acc:4,lock:1},
+  {id:"e0",label:"Model picks, unlogged",price:0.3,setup:0.2,human:0,acc:2,lock:2,flag:["w|A different cut every run, and no reason an editor can overturn."]},
+  {id:"e1",label:"Model proposes, rules rank, cuts logged",price:0.37,setup:1.5,human:0,acc:4,lock:1},
   {id:"e2",label:"Human editor selects",price:0,setup:0,human:20,acc:5,lock:1,flag:["w|Best editorial judgment, but 20 minutes a video is what the brief set out to avoid."]}]},
  {n:"05",name:"Screenplay",hint:"VO, on-screen text, visual note, music, SFX, sources",opts:[
-  {id:"w0",label:"One big prompt, free prose",price:0.2,setup:0.2,human:0,acc:2,lock:1,flag:["w|Prose cannot be checked, counted, rendered or diffed."]},
-  {id:"w1",label:"Opus-class, structured output, fixed template",price:0.3,setup:2,human:0,acc:5,lock:1},
-  {id:"w2",label:"Cheaper model, structured output",price:0.06,setup:2,human:0,acc:3,lock:1},
+  {id:"w0",label:"One big prompt, free prose",price:2.6,setup:0.2,human:0,acc:2,lock:1,flag:["w|Prose cannot be checked, counted, rendered or diffed."]},
+  {id:"w1",label:"Opus-class, structured output, fixed template",price:3.9,setup:2,human:0,acc:5,lock:1},
+  {id:"w2",label:"Cheaper model, structured output",price:0.78,setup:2,human:0,acc:3,lock:1},
   {id:"w3",label:"Human scriptwriter",price:400,setup:0,human:0,acc:5,lock:1,flag:["r|At $400 a script this is the status quo the brief exists to replace."]}]},
  {n:"06",name:"Verify",hint:"Prove nothing was invented; flag the unsure",opts:[
   {id:"v0",label:"Prompt says 'be accurate'",price:0,setup:0,human:0,acc:1,lock:1,flag:["r|Fails requirement 4. A request to a system that sometimes guesses is not a control."]},
   {id:"v1",label:"Deterministic checks only",price:0,setup:2.5,human:0,acc:3,lock:1,flag:["w|Catches invention, misses meaning drift such as a dropped condition."]},
-  {id:"v2",label:"Checks + same-model second read",price:0.08,setup:3,human:0,acc:4,lock:1,flag:["w|Circular: the same model writes and reviews, so it tends to miss its own inventions."]},
-  {id:"v3",label:"Checks + different model, fresh context",price:0.1,setup:3.2,human:0,acc:5,lock:1,flag:["g|Independent review at the same cost. The cheapest credibility upgrade in the build."]},
-  {id:"v4",label:"Checks + fresh context + local NLI model",price:0.1,setup:4,human:0,acc:5,lock:1,flag:["g|Three different kinds of checker, one of them free and local. Hard to argue with."]}]},
+  {id:"v2",label:"Checks + same-model second read",price:0.27,setup:3,human:0,acc:4,lock:1,flag:["w|Circular: the same model writes and reviews, so it tends to miss its own inventions."]},
+  {id:"v3",label:"Checks + different model, fresh context",price:0.34,setup:3.2,human:0,acc:5,lock:1,flag:["g|Independent review at the same cost. The cheapest credibility upgrade in the build."]},
+  {id:"v4",label:"Checks + fresh context + local NLI model",price:0.34,setup:4,human:0,acc:5,lock:1,flag:["g|Three different kinds of checker, one of them free and local. Hard to argue with."]}]},
  {n:"07",name:"Storyboard",hint:"Frames, timing, transitions",opts:[
-  {id:"b0",label:"Free-form visual notes",price:0.05,setup:0.2,human:0,acc:2,lock:1,flag:["w|Promises shots the renderer cannot make, so the storyboard stops matching the video."]},
-  {id:"b1",label:"Closed set of ~11 layouts",price:0.1,setup:2.5,human:0,acc:5,lock:1},
-  {id:"b2",label:"Image model draws each panel",price:0.6,setup:1.5,human:0,acc:2,lock:3,flag:["w|Non-deterministic, so two regenerations cannot be compared. It will also invent product screens."]}]},
+  {id:"b0",label:"Free-form visual notes",price:0.43,setup:0.2,human:0,acc:2,lock:1,flag:["w|Promises shots the renderer cannot make, so the storyboard stops matching the video."]},
+  {id:"b1",label:"Closed set of ~11 layouts",price:0.87,setup:2.5,human:0,acc:5,lock:1},
+  {id:"b2",label:"Image model draws each panel",price:1.5,setup:1.5,human:0,acc:2,lock:3,flag:["w|Non-deterministic, so two regenerations cannot be compared. It will also invent product screens."]}]},
  {n:"08",name:"Voice",hint:"The spine the whole video is timed to",opts:[
   {id:"t0",label:"Kokoro, self-hosted (open)",price:0.002,setup:1.5,human:0,acc:3,lock:1},
-  {id:"t1",label:"ElevenLabs v4 Turbo / Flash",price:0.12,setup:0.3,human:0,acc:5,lock:3},
-  {id:"t2",label:"ElevenLabs v4 / Multilingual",price:0.25,setup:0.3,human:0,acc:5,lock:3},
-  {id:"t3",label:"Cartesia Sonic",price:0.15,setup:0.3,human:0,acc:4,lock:3},
-  {id:"t4",label:"OpenAI / Google / Azure TTS",price:0.05,setup:0.3,human:0,acc:4,lock:2},
+  {id:"t1",label:"ElevenLabs v4 Turbo / Flash",price:0.3,setup:0.3,human:0,acc:5,lock:3},
+  {id:"t2",label:"ElevenLabs v4 / Multilingual",price:0.6,setup:0.3,human:0,acc:5,lock:3},
+  {id:"t3",label:"Cartesia Sonic",price:0.37,setup:0.3,human:0,acc:4,lock:3},
+  {id:"t4",label:"OpenAI / Google / Azure TTS",price:0.12,setup:0.3,human:0,acc:4,lock:2},
   {id:"t5",label:"Pocket FM's own voice stack",price:0.01,setup:0.5,human:0,acc:5,lock:1,flag:["g|The production answer inside Pocket FM: its own voices, at near-zero cost. Not available to this build."]},
-  {id:"t6",label:"Human voice artist",price:150,setup:0,human:0,acc:5,lock:1,flag:["r|Does not survive 58 videos times languages times every re-render."]}]},
+  {id:"t6",label:"Human voice artist",price:150,setup:0,human:0,acc:5,lock:1,flag:["r|Does not survive 54 videos times languages times every re-render."]}]},
  {n:"09",name:"Picture render",hint:"Frames into a watchable file",opts:[
   {id:"p0",label:"HyperFrames (HTML, Apache 2.0)",price:0.01,setup:3,human:0,acc:5,lock:1},
   {id:"p1",label:"Remotion (React, licensed)",price:1.7,setup:3,human:0,acc:5,lock:3,flag:["w|Free only up to 3 people. Above that a company licence from about $100 a month, so it is a procurement decision, not a technical one."]},
@@ -58,7 +58,7 @@ var STAGES=[
  {n:"10",name:"Music and sound",hint:"A licensing decision in creative clothing",opts:[
   {id:"m0",label:"Epidemic Sound API (direct licence)",price:0.2,setup:0.5,human:0,acc:5,lock:3},
   {id:"m1",label:"Artlist API",price:0.2,setup:0.5,human:0,acc:4,lock:3},
-  {id:"m2",label:"Free library, mixed terms",price:0,setup:0.3,human:0,acc:2,lock:1,flag:["w|Licence varies by track. Fine for a demo, risky on a company channel at 58 videos."]},
+  {id:"m2",label:"Free library, mixed terms",price:0,setup:0.3,human:0,acc:2,lock:1,flag:["w|Licence varies by track. Fine for a demo, risky on a company channel at 54 videos."]},
   {id:"m3",label:"AI-generated music",price:0.05,setup:0.5,human:0,acc:2,lock:3,flag:["w|Rights position unsettled. Nobody wants to litigate a backing track."]},
   {id:"m4",label:"No music",price:0,setup:0,human:0,acc:3,lock:1}]},
  {n:"11",name:"Captions and master",hint:"Most of this is watched with the sound off",opts:[
@@ -67,11 +67,12 @@ var STAGES=[
   {id:"c2",label:"Transcribe the render, burn in, ship SRT",price:0,setup:1.5,human:0,acc:5,lock:1,flag:["g|Captions and an automatic check on the voice, from one step."]}]},
  {n:"12",name:"Gates and publish",hint:"Gates, critic, hold, and a person at the cheap points",opts:[
   {id:"q0",label:"Publish with no gates",price:0,setup:0,human:0,acc:1,lock:1,flag:["r|One wrong line about contract terms costs more than every video saved."]},
-  {id:"q1",label:"Hard gates + hold on failure",price:0.2,setup:2,human:0,acc:4,lock:1},
+  {id:"q1",label:"Hard gates + hold on failure",price:0.0,setup:2,human:0,acc:4,lock:1},
   {id:"q2",label:"Hard gates + visual critic + self-healing + hold, edit distance tracked",price:1.5,setup:3,human:0,acc:5,lock:1,flag:["g|Machines enforce quality between gates; a person approves before anything expensive. Pocket FM asked for review at critical stages."]},
   {id:"q3",label:"Human review queue",price:0,setup:0,human:15,acc:5,lock:1,flag:["w|Reviewing every line by hand is where scale breaks. Approve at gates instead."]}]}
 ];
 var PRESETS={
+ ran:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m4","c2","q1"],
  mine:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m0","c2","q2"],
  cheap:["r1","i5","s1","e1","w2","v1","b1","t0","p0","m4","c2","q1"],
  quality:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m0","c2","q2"],
@@ -125,12 +126,12 @@ function readout(){
     return '<div class="meter"><span class="mn">'+label+'</span><span class="mt"><i style="width:'+Math.round(100*v/max)+'%"></i></span><span class="mv">'+txt+'</span></div>';
   }
   var html='<div class="big">'+
-   '<div><b>$'+(price<10?price.toFixed(2):price.toFixed(0))+'</b><span>per video, one clean pass (estimate)</span></div>'+
-   '<div><b>$'+(tot<1000?tot.toFixed(0):(tot/1000).toFixed(1)+'k')+'</b><span>for 54 videos, one clean pass</span></div>'+
+   '<div><b>$'+(price<10?price.toFixed(2):price.toFixed(0))+'</b><span>per video (calibrated estimate)</span></div>'+
+   '<div><b>$'+(tot<1000?tot.toFixed(0):(tot/1000).toFixed(1)+'k')+'</b><span>for 54 videos</span></div>'+
    '<div><b>'+setup.toFixed(1)+'h</b><span>one-off setup</span></div>'+
    '<div><b>'+hrs.toFixed(0)+'h</b><span>human time, 54 videos</span></div>'+
    '</div>'+
-   (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured on the five runs: <b>$'+MEAS.toFixed(2)+' a video</b>, every retry included. Rewrites repeat the writing step, so real runs cost more than one clean pass.</p>':'')+
+   (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured on the five runs: <b>$'+MEAS.toFixed(2)+' a video</b>, every retry included. &quot;As the samples ran&quot; lands within 3% of it; the gap is two videos using the free voice. Other presets add steps that did not run on the samples, such as images, the visual critic and licensed music, at list prices.</p>':'')+
    meter('weakest link',acc,5,acc+'/5')+
    meter('lock-in',lock,5,lock+'/5')+
    meter('human per video',Math.min(human,45),45,human+'m')+
@@ -152,6 +153,6 @@ document.querySelectorAll('[data-preset]').forEach(function(b){
     p.forEach(function(id,i){ sel[i]=id; }); render();
   });
 });
-(function(){ var p=PRESETS.mine; p.forEach(function(id,i){ sel[i]=id; }); render(); })();
+(function(){ var p=PRESETS.ran; p.forEach(function(id,i){ sel[i]=id; }); render(); })();
 
 })();

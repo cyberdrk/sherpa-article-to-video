@@ -144,6 +144,11 @@ def decisions(dec, basis):
             'Every setting lives in <code>config/brief.yaml</code> with its source.</p>')
 
 
+def infra(items):
+    rows = "".join(f'<tr><td><b>{H.escape(d["h"])}</b></td><td>{H.escape(d["x"])}</td><td>{H.escape(d["y"])}</td></tr>' for d in items)
+    return '<table><tr><th>Decision</th><th>Instead of</th><th>Why</th></tr>' + rows + '</table>'
+
+
 def limits():
     t = (ROOT / "web" / "how.html").read_text()
     ul = re.search(r'<ul class="limits">(.*?)</ul>', t, re.S).group(1)
@@ -167,7 +172,7 @@ def main():
     try_it = ('<ul class="try">'
               f'<li><strong>Take the guided tour.</strong> Fourteen steps across the site, about two minutes: <a href="{S}/?tour=1">{S.replace("https://", "")}/?tour=1</a></li>'
               f'<li><strong>Run it on any article.</strong> Paste a Sherpa academy URL and the demo passcode, which is sent separately. '
-              f'A run takes 20 to 35 minutes and pauses twice for approval: <a href="{S}/#run">Run it on an article</a></li>'
+              f'A run takes about 45 minutes of machine time and pauses twice for approval: <a href="{S}/#run">Run it on an article</a></li>'
               f'<li><strong>Replay a finished run.</strong> The Gold run, decision by decision: <a href="{S}/track.html?run=s02_gold">Watch the run</a></li>'
               f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 69 tests in about a second.</li></ul>')
     numbers = (f'<h3>Results per video<a href="{S}/report.html">Report cards</a></h3>' + md(how_worked)
@@ -186,6 +191,7 @@ def main():
         + sec(4, "The pipeline, stage by stage", f"{S}/how.html#pipeline", pipeline(content["stages"]), True)
         + sec(5, "How I went about it", f"{S}/how.html#journey", journey(content["days"], content["kind"]))
         + sec(6, "Key decisions, ranked by impact", f"{S}/how.html#decisions", decisions(content["decisions"], content["basis"]))
+        + sec("6b", "How it runs, and why", f"{S}/how.html#infra", infra(content.get("infra", [])), True)
         + sec(7, "What it does not do yet", f"{S}/how.html#limits", limits() + "<h3>Next steps</h3>" + md(N["Next steps"]), True)
         + sec(8, "Try it yourself", f"{S}/#run", try_it, True)
         + sec(9, "What the numbers show", f"{S}/references.html#numbers", numbers)

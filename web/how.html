@@ -49,6 +49,7 @@
 .dc code{font:12px var(--mono);background:var(--panel2);padding:1px 5px;border-radius:4px}
 .b-risk{--bc:var(--red)}.b-pfm{--bc:var(--accent)}.b-meas{--bc:var(--blue)}.b-cost{--bc:var(--green)}
 #decf .chip[data-w]{border-left:4px solid var(--bc)}
+.dc.plain{grid-template-columns:1fr}.dc.plain dl{grid-column:1}
 .rules{margin-top:14px;font-size:14px;color:var(--muted)}
 /* timeline */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -97,6 +98,11 @@
 <div class="chips" id="decf" role="group" aria-label="Filter decisions by basis"></div>
 <div class="dec" id="dec"></div>
 <p class="rules"><b>Rules followed rather than decided:</b> only the Sherpa logo is used, because the brand kit is licensed, and music must have clear rights.</p>
+</section>
+
+<section class="sec" id="infra"><h2 data-nav="How it runs, and why">How it runs, and why</h2>
+<p class="sub">Where each part runs is a decision too. Each card shows the option rejected and the reason.</p>
+<div class="dec" id="infradec"></div>
 </section>
 
 <section class="sec" id="limits"><h2 data-nav="Limits">What it does not do yet</h2>
@@ -219,13 +225,14 @@ function renderTL(){
 }
 
 function renderHero(){var T=D.totals,n=Object.keys(D.runs).length||5;
- var K=[[n,"finished videos, one per module"],["15","stages and 2 approval gates"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds instead of shipping"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
+ var K=[[n,"finished videos, one per module"],["15","stages and 2 approval points"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds instead of shipping"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
  $('hero').innerHTML=K.filter(function(k){return k[0]!==undefined&&k[0]!==""}).map(function(k){return '<div class="k"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join('');
 }
 
 function all(){renderHero();renderLanes();renderSteps(0);renderLadder();renderDec();renderTL()}
 // Stages, decisions and the journey live in how_content.json, which the PDF builder also reads.
 Promise.all([fetch('how_content.json').then(function(r){return r.json()}),fetch('how_data.json').then(function(r){return r.json()}).catch(function(){return D})]).then(function(a){
- var c=a[0];STAGES=c.stages;DEC=c.decisions;BASIS=c.basis;KIND=c.kind;DAYS=c.days;D=a[1]||D;all()});
+ var c=a[0];STAGES=c.stages;DEC=c.decisions;BASIS=c.basis;KIND=c.kind;DAYS=c.days;INFRA=c.infra||[];D=a[1]||D;all();renderInfra()});
+var INFRA=[];function renderInfra(){var el=$('infradec');if(!el)return;el.innerHTML=INFRA.map(function(d){return '<div class="dc b-meas plain"><h4>'+esc(d.h)+'</h4><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Instead of</dt><dd>'+esc(d.x)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd><dt>Where</dt><dd><code>'+esc(d.w)+'</code></dd></dl></div>'}).join('')}
 })();
 </script></body></html>

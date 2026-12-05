@@ -59,6 +59,7 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 
 - **Decisions are ranked by impact.** Independent fact checks come first, then approval before spend, then building for the article page. The full list is in the [note](https://cyberdrk.github.io/sherpa-article-to-video/note.html).
 - **Six reference videos set the numbers.** They fix the pace, the first-step target and the chapter structure. They are on the [reference videos page](https://cyberdrk.github.io/sherpa-article-to-video/references.html).
+- **Where it runs is a decision too.** GitHub Actions does the heavy work. A small Cloudflare relay holds the keys and checks the passcode. The site is static. The reasons are on the [How it works page](https://cyberdrk.github.io/sherpa-article-to-video/how.html#infra).
 - **One file holds every setting.** `config/brief.yaml` gives each setting its source.
 - **Product screens are captured live or replaced by a designed card.** They are never mocked.
 

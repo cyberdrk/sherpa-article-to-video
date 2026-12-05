@@ -444,5 +444,49 @@
     ]
    ]
   }
+ ],
+ "infra": [
+  {
+   "h": "The heavy work runs on GitHub Actions",
+   "c": "Each run gets a fresh GitHub machine, billed by the minute. Logs and outputs are saved to the repo.",
+   "x": "A rented always-on server, or a laptop.",
+   "y": "It costs $0 when idle and there is nothing to maintain or patch. A laptop only works while it is on, and gives reviewers no public link. At steady volume I would move to a container service with a queue.",
+   "w": ".github/workflows/run.yml"
+  },
+  {
+   "h": "A small Cloudflare relay sits between the site and GitHub",
+   "c": "About 100 lines. It holds the GitHub key, checks the passcode, allows 6 runs an hour and streams progress to the page.",
+   "x": "Putting the GitHub key in the web page, or running a server.",
+   "y": "A static page cannot keep a secret. The relay is free and always on. It only starts runs, because serverless time limits are minutes and a run takes about 45.",
+   "w": "relay/worker.js"
+  },
+  {
+   "h": "The site is static, on GitHub Pages",
+   "c": "Plain HTML pages rebuilt on every push and after every run.",
+   "x": "A web app with its own server and database.",
+   "y": "Free, fast and nothing to break. Live state comes from the relay.",
+   "w": "scripts/build_site.py"
+  },
+  {
+   "h": "The repo is public, with no article text in it",
+   "c": "Code, scripts, storyboards and videos are public. Articles are fetched live at run time.",
+   "x": "A private repo.",
+   "y": "Reviewers can read and run the code. Nothing licensed from Pocket FM is republished.",
+   "w": ".gitignore"
+  },
+  {
+   "h": "Models are called by API, with every answer cached",
+   "c": "The pipeline calls each provider directly. An identical request reuses the saved answer at $0.",
+   "x": "A person passing prompts to a model in a chat, as the earlier prototypes did.",
+   "y": "Anyone can start a run from a link, and nobody has to operate it. A re-run after a small article change costs cents.",
+   "w": "agent/llm.py"
+  },
+  {
+   "h": "Finished videos are committed to the repo",
+   "c": "Each sample's MP4 sits next to its screenplay and storyboard.",
+   "x": "A separate video host.",
+   "y": "The videos play straight from the site with no extra account. The cost is a repo of about 480 MB.",
+   "w": "runs/*/package/"
+  }
  ]
 }

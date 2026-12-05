@@ -66,7 +66,7 @@
 
 | Option | Price for a 3.5-minute video | Turnaround |
 |---|---|---|
-| This agent, measured on five runs | ${COST_PER_VIDEO} | 20 to 35 minutes |
+| This agent, measured on five runs | ${COST_PER_VIDEO} | About 45 minutes, plus approvals |
 | Freelancer, $1,000 to $3,000 a finished minute | $3,500 to $10,500 | Not published |
 | Studio, median of 61 quotes for 60 seconds | $9,680 for one minute | 7 weeks, median |
 | Upwork motion designer, median rate | $18 to $35 an hour | Depends on hours |
