@@ -63,7 +63,7 @@
 - **The checks did real work.** The reviewer raised {REVIEW_OBJECTIONS} objections. One caught an invented clause about contracts, which was cut.
 - **Pacing is the main gap.** Frames hold 10 to 18 seconds against 4 to 6 in the references.
 - **Three provider accounts ran out of credit.** So a second Anthropic model reviewed, there are no illustrations, and two videos use a free voice.
-- **Two steps did not run.** The speech-to-text check hit a software error, and the licensed music service is not connected.
+- **Two steps did not run.** The speech-to-text check hit a library error, now fixed for the next run. The licensed music service is not connected.
 
 ### Cost and time against the market
 
@@ -87,6 +87,8 @@
 - **Restore credit, then re-run.** Images, outside reviewers and the professional voice switch back on with no code change.
 - **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers inside the video.
 - **Cut long frames into shots of 4 to 6 seconds.** This closes the main gap in the report cards.
+- **Require an outside reviewer.** The switch exists and is off. Turn it on once Google or OpenAI has credit, so a run holds without one.
+- **Move the videos out of the repo.** 192 MB of the 195 MB under `runs/` is 7 video files. At 55 videos the repo becomes slow to clone.
 
 ### Sources
 

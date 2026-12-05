@@ -241,7 +241,7 @@
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
-     "why": "Pocket FM welcomed review at critical stages."
+     "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti approved each step and the build assistant wrote the file, so it is signed 'dipti (delegated)'. Live runs record the name the approver types."
     }
    ]
   },
@@ -523,7 +523,7 @@
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
-     "why": "Pocket FM welcomed review at critical stages."
+     "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti approved each step and the build assistant wrote the file, so it is signed 'dipti (delegated)'. Live runs record the name the approver types."
     }
    ]
   },
@@ -805,7 +805,7 @@
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
-     "why": "Pocket FM welcomed review at critical stages."
+     "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti approved each step and the build assistant wrote the file, so it is signed 'dipti (delegated)'. Live runs record the name the approver types."
     }
    ]
   },
@@ -1087,7 +1087,7 @@
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
-     "why": "Pocket FM welcomed review at critical stages."
+     "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti approved each step and the build assistant wrote the file, so it is signed 'dipti (delegated)'. Live runs record the name the approver types."
     }
    ]
   },
@@ -1369,7 +1369,7 @@
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
-     "why": "Pocket FM welcomed review at critical stages."
+     "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti approved each step and the build assistant wrote the file, so it is signed 'dipti (delegated)'. Live runs record the name the approver types."
     }
    ]
   },

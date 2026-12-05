@@ -1,0 +1,121 @@
+"""Draw the pipeline as a flowchart: web/flowchart.svg. Used by the How page, the note page and the PDF.
+
+Colours follow the site: blue is code, violet is a model, pink is a person, grey is a hold.
+Text takes the page's colour where the page defines --text, so it works in light and dark.
+"""
+import html
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / "web" / "flowchart.svg"
+
+W, H = 1100, 670
+BW, BH = 184, 50
+C = {"code": "#7FA6E8", "model": "#8B5CF6", "person": "#E51A4D", "hold": "#8A8F98"}
+parts = []
+
+
+def text(x, y, lines, size=13, weight=400, anchor="middle"):
+    dy = size + 3
+    y0 = y - (len(lines) - 1) * dy / 2
+    spans = "".join(f'<tspan x="{x}" y="{y0 + i * dy:.1f}">{html.escape(t)}</tspan>' for i, t in enumerate(lines))
+    parts.append(f'<text class="t" text-anchor="{anchor}" dominant-baseline="middle" font-size="{size}" font-weight="{weight}">{spans}</text>')
+
+
+def box(x, y, lines, kind, w=BW, h=BH):
+    parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{C[kind]}" fill-opacity=".16" stroke="{C[kind]}" stroke-width="1.6"/>')
+    text(x + w / 2, y + h / 2, lines)
+    return {"l": (x, y + h / 2), "r": (x + w, y + h / 2), "t": (x + w / 2, y), "b": (x + w / 2, y + h)}
+
+
+def diamond(cx, cy, lines, kind, w=210, h=96):
+    pts = f"{cx},{cy - h / 2} {cx + w / 2},{cy} {cx},{cy + h / 2} {cx - w / 2},{cy}"
+    parts.append(f'<polygon points="{pts}" fill="{C[kind]}" fill-opacity=".16" stroke="{C[kind]}" stroke-width="1.6"/>')
+    text(cx, cy, lines, size=12)
+    return {"l": (cx - w / 2, cy), "r": (cx + w / 2, cy), "t": (cx, cy - h / 2), "b": (cx, cy + h / 2)}
+
+
+def arrow(points, label=None, at=None, dashed=False, anchor="middle"):
+    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    dash = ' stroke-dasharray="5 4"' if dashed else ""
+    parts.append(f'<path d="{d}" class="a" fill="none" stroke-width="1.6"{dash} marker-end="url(#h)"/>')
+    if label:
+        text(at[0], at[1], label if isinstance(label, list) else [label], size=11.5, anchor=anchor)
+
+
+# Row 1: read and plan, left to right
+xs = [30, 245, 460, 675, 890]
+y1 = 40
+r1 = [box(xs[0], y1, ["1  Fetch the article"], "code"),
+      box(xs[1], y1, ["2  Split into", "numbered blocks"], "code"),
+      box(xs[2], y1, ["3  Route by module:", "format and length"], "code"),
+      box(xs[3], y1, ["4  List every claim,", "step and example"], "model"),
+      box(xs[4], y1, ["5  Plan the scenes"], "model")]
+for a, b in zip(r1, r1[1:]):
+    arrow([a["r"], b["l"]])
+
+# Row 2: write and check, right to left
+y2 = 190
+write = box(890, y2, ["6  Write the screenplay,", "every line cited"], "model")
+check = diamond(650, y2 + BH / 2, ["7  Every line passes", "15 code checks, a fact-", "checker and a reviewer?"], "code", w=230, h=104)
+board = box(296, y2, ["8  Storyboard: one", "frame per scene"], "model")
+gate1 = diamond(115, y2 + BH / 2, ["Person approves", "script and storyboard?", "(money articles: also", "every figure)"], "person", w=200, h=112)
+arrow([r1[4]["b"], write["t"]])
+arrow([write["l"], check["r"]])
+arrow([check["l"], board["r"]], "yes", ((check["l"][0] + board["r"][0]) / 2, check["l"][1] - 12))
+arrow([board["l"], gate1["r"]])
+# repair loop below row 2
+yl = y2 + BH + 40
+arrow([check["b"], (check["b"][0], yl), (write["b"][0], yl), write["b"]],
+      "no: rewrite only the failing scene, up to 5 times", (check["b"][0] + 150, yl + 13))
+# rewind to planning above row 2
+yr = y1 + BH + 30
+arrow([(check["t"][0], check["t"][1]), (check["t"][0], yr), (r1[4]["b"][0] - 50, yr), (r1[4]["b"][0] - 50, r1[4]["b"][1])],
+      "wrong length: back to planning", (check["t"][0] + 112, yr - 11))
+
+# Row 3: make the video, left to right
+y3 = 380
+r3 = [box(xs[0], y3, ["8b  Capture live", "Sherpa screens"], "code"),
+      box(xs[1], y3, ["8c  Images, picked", "by a critic"], "model"),
+      box(xs[2], y3, ["9  Record the voice,", "135 to 145 words a min"], "code"),
+      box(xs[3], y3, ["10  Render with", "HyperFrames"], "code"),
+      box(xs[4], y3, ["11  Loudness, captions,", "chapters (FFmpeg)"], "code")]
+arrow([gate1["b"], (gate1["b"][0], y3 - 18), (r3[0]["t"][0], y3 - 18), r3[0]["t"]], "yes", (gate1["b"][0] + 16, y3 - 30), anchor="start")
+ys = yl + 42
+arrow([gate1["l"], (12, gate1["l"][1]), (12, ys), (write["b"][0] - 40, ys), (write["b"][0] - 40, write["b"][1])], dashed=True)
+text(140, ys + 13, ["no: sent back with a note, to step 6"], size=11.5, anchor="start")
+for a, b in zip(r3, r3[1:]):
+    arrow([a["r"], b["l"]])
+
+# Row 4: approve and publish, right to left
+y4 = 530
+pack = box(890, y4, ["12  Package: video,", "captions, scorecard"], "code")
+gate2 = diamond(700, y4 + BH / 2, ["Person approves", "the final cut?"], "person", w=200, h=86)
+pub = box(360, y4, ["13  Publish to the", "library"], "code")
+hold = box(30, y4, ["Hold: stop, say why,", "open an issue"], "hold")
+arrow([r3[4]["b"], pack["t"]])
+arrow([pack["l"], gate2["r"]])
+arrow([gate2["l"], pub["r"]], "yes", ((gate2["l"][0] + pub["r"][0]) / 2, gate2["l"][1] - 12))
+yb = gate2["b"][1] + 16
+arrow([gate2["b"], (gate2["b"][0], yb), (W - 12, yb), (W - 12, write["r"][1]), write["r"]], dashed=True)
+text(gate2["b"][0] + 12, yb + 13, ["no: sent back with a note, to step 6"], size=11.5, anchor="start")
+text(hold["b"][0] + 2, y4 + BH + 18, ["Any step that runs out of repairs or fallbacks"], size=11, anchor="middle")
+
+# legend
+lx, ly = 30, H - 12
+for i, (k, lab) in enumerate([("code", "Code: the same answer every time"), ("model", "Model: judgement"),
+                              ("person", "A person decides"), ("hold", "Hold")]):
+    x = lx + [0, 260, 420, 570][i]
+    parts.append(f'<rect x="{x}" y="{ly - 10}" width="14" height="14" rx="3" fill="{C[k]}" fill-opacity=".5" stroke="{C[k]}"/>')
+    text(x + 20, ly - 3, [lab], size=12, anchor="start")
+
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
+       'aria-label="Flowchart of the pipeline: read the article, write and check the screenplay with a repair loop, '
+       'a person approves the script, the video is made, a person approves the final cut, then it is published. Any step can hold.">'
+       '<style>.t{fill:var(--text,#1d1d1f);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}'
+       '.a{stroke:var(--muted,#6b7280)}#h path{fill:var(--muted,#6b7280)}</style>'
+       '<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+       '<path d="M0,0 L10,5 L0,10 z"/></marker></defs>'
+       + "".join(parts) + "</svg>\n")
+OUT.write_text(svg)
+print(f"wrote {OUT.relative_to(ROOT)}")

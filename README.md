@@ -76,7 +76,7 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 
 - **No signed-in Sherpa screens.** The editor needs a demo account.
 - **English only, as asked.**
-- **Two steps did not run on the samples.** The speech-to-text check hit a software error, so captions come from the script. The licensed music service is not connected, so music is a simple generated bed.
+- **Two steps did not run on the samples.** The speech-to-text check hit a library error, so captions come from the script. The fix is in the code for the next run. The licensed music service is not connected, so music is a simple generated bed.
 - **The renderer is ahead of the videos.** Later renderer fixes are in the code. These five videos were rendered before them.
 - **The repo is about 480 MB.** The videos are committed so they play from the site.
 
@@ -85,4 +85,4 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 - **On the web:** paste an article URL on the [site](https://cyberdrk.github.io/sherpa-article-to-video/). Live runs need the demo passcode.
 - **On GitHub:** Actions, then *Run on an article*.
 - **On your machine:** Python 3.11 and `uv`, then `make setup` and `make run URL=<article>`.
-- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 69 tests run in about a second.
+- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 72 tests run in about a second.

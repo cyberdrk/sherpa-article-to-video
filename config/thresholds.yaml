@@ -1,11 +1,12 @@
-# Every gate's number, in one place. Provisional; recalibrated on the golden set.
-reviewer_same_meaning_share: 1.0     # every line, with a supporting quote
-local_checker_contradicts_max: 0
-local_checker_supported_min_share: 0.90
+# Every gate's number, in one place. Provisional: chosen, and not yet calibrated on a test set.
+# Six are not read by any code yet. Each is marked, so nobody mistakes it for a working gate.
+reviewer_same_meaning_share: 1.0     # not read by code yet; the reviewer fails on any objection
+local_checker_contradicts_max: 0     # not read by code yet; any contradiction already fails
+local_checker_supported_min_share: 0.90  # below this, unsure sentences go to the reviewer; fails the check only when no reviewer is set
 critic_item_min: 7                   # out of 10, every rubric item
-critic_style_similarity_min: 0.80    # image-embedding cosine vs style bible references
-ocr_match_min: 1.0
-contrast_min: 4.5
-name_word_error_max: 0.0
-overall_word_error_max: 0.03
-loudness_tolerance_lu: 1.0
+critic_style_similarity_min: 0.80    # not read by code yet; no image-similarity check exists
+ocr_match_min: 1.0                   # not read by code yet; no on-screen text reader exists
+contrast_min: 4.5                    # not read by code yet; no colour-contrast check exists
+name_word_error_max: 0.0             # not read by code yet
+overall_word_error_max: 0.09         # speech-to-text check; was 0.03 multiplied by 3 in code
+loudness_tolerance_lu: 1.0           # logged; a miss does not stop the run

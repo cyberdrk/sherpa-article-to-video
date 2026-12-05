@@ -11,7 +11,7 @@
      "what": "Opens the live article in a real browser and clicks every tab. Saves the full text and the Sherpa logo.",
      "why": "Half of some articles hides behind tabs. Code can prove it opened every one.",
      "check": "Tabs opened must equal panels captured. Cliffhangers: 14 of 14. Gold: 10 of 10.",
-     "fail": "A half-loaded page is read again, up to three times, then the run holds. One run saw \"only 3 blocks found\" twice; the next read got the whole article."
+     "fail": "A half-loaded page is read again, up to three times, then the run holds. One run held twice on \"only 3 blocks found\"; the next attempt read all 87 blocks."
     },
     {
      "id": "02_structure",
@@ -404,6 +404,11 @@
      "course",
      "Cliffhangers sent back as too long",
      "Sent back at 6:47 with notes: cut the recaps and split a crowded scene. It returned at 6:14."
+    ],
+    [
+     "fix",
+     "A failed reviewer was logged as agreeing",
+     "Until 22:57 UTC, a reviewer whose call failed was logged as agreeing. The gate now counts it as not run and holds if no reviewer runs. A test guards it, and the run pages mark the old lines."
     ]
    ]
   },

@@ -54,7 +54,7 @@ sound:
   music_source: {value: "our pick: Eleven Music (licensed for commercial use); a licensed library as fallback", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: pick anything relevant"}
   music_under_vo: {value: "throughout, ducked", source: reference, owner: measured}
   sfx: {value: "one at each section change and on story beats; no constant swishes", source: reference, owner: measured}
-  loudness_lufs: {value: -14, source: judgement, owner: dipti, note: "platform standard, not measured from a reference"}
+  loudness_lufs: {value: -14, source: judgement, owner: dipti, note: "platform standard; no reference was measured for it"}
   true_peak_dbtp: {value: -1, source: judgement, owner: dipti}
 
 voice:
@@ -66,13 +66,14 @@ truth:
   layers: {value: [provenance, code_checks, local_grounded_checker, reviewer_models, claim_registry], source: dipti, owner: dipti}
   local_checker: {value: "lytesyntax/MiniCheck-Flan-T5-Large or bespoke-minicheck class; fallback cross-encoder/nli-deberta-v3-base", source: judgement, owner: dipti}
   reviewers: {value: ["google:gemini", "openai:gpt"], source: judgement, owner: dipti, note: "different companies from the writer"}
+  require_independent_review: {value: false, source: dipti, owner: dipti, note: "true holds a run when neither outside reviewer could run and only the same-company fallback checked it. Off while both outside accounts lack credit, so live runs still finish"}
   writer: {value: "anthropic:claude-opus-5-5", source: pocket_fm, owner: dipti, note: "email recommends Opus 5.5"}
   illustrative_framing_words: {value: ["for example", "for instance", "say", "imagine", "suppose", "in this made-up", "as an example", "let's say"], source: article, owner: dipti}
   dated_specifics_banned: {value: true, source: judgement, owner: dipti, note: "contest dates and prizes expire"}
   excerpts_with_violence: {value: "describe, never read aloud", source: judgement, owner: dipti}
 
 budget:
-  stack: {value: premium, source: dipti, owner: dipti, note: "large budget, not unlimited; premium still a fraction of hand-made"}
+  stack: {value: premium, source: dipti, owner: dipti, note: "a large budget with a limit; premium still costs a fraction of hand-made"}
   run_cap_usd: {value: 75, source: dipti, owner: dipti}
   handmade_cost_per_video_usd: {value: 1500, alt: 500, source: judgement, owner: dipti, note: "assumption for comparison; a slider on the pages"}
 
@@ -83,7 +84,7 @@ recovery:
 
 brand:
   logo: {value: "the Sherpa logo, downloaded from sherpa.pocketfm.com during the fetch; the only brand asset used", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: the brand kit is licensed and cannot be shared; do not solve for it"}
-  palette_and_type: {value: "our own (style_bible.yaml), not Pocket FM's licensed brand kit", source: pocket_fm, owner: dipti}
+  palette_and_type: {value: "our own (style_bible.yaml); Pocket FM's brand kit is licensed and not used", source: pocket_fm, owner: dipti}
 
 audience:
   language: {value: "English only", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: English-speaking audience is the priority; languages are not built for this assignment"}

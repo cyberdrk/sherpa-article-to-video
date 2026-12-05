@@ -50,3 +50,15 @@ def test_no_reviewer_at_all_holds(monkeypatch):
     monkeypatch.setattr(verify.llm, "ask", ask)
     with pytest.raises(Hold):
         verify.run(ctx_with(["google:gemini", "openai:gpt"]))
+
+
+def test_require_independent_review_holds_on_fallback_only(monkeypatch):
+    def ask(ctx, stage, role, system, user, provider="anthropic", **k):
+        if provider in ("google", "openai"):
+            raise RuntimeError("HTTP 429: no credits")
+        return {"verdicts": [{"n": 1, "same": True, "quote": "50,000 words"}]}
+    monkeypatch.setattr(verify.llm, "ask", ask)
+    c = ctx_with(["google:gemini", "openai:gpt"])
+    c.brief = {"truth": {"require_independent_review": {"value": True}}}
+    with pytest.raises(Hold):
+        verify.run(c)

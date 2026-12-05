@@ -19,6 +19,16 @@ class ApprovalPending(Exception):
         self.gate = gate
 
 
+def load_ledger(ctx) -> None:
+    """Carry the cost ledger across pauses, so the run cap and status.json count the whole run."""
+    cf = ctx.run_dir / "cost.json"
+    if cf.exists() and not ctx.cost:
+        try:
+            ctx.cost.extend(json.loads(cf.read_text()))
+        except ValueError:
+            pass
+
+
 def _gates(ctx: RunContext) -> list[dict]:
     ap = ctx.brief.get("approvals", {})
     mode = os.environ.get("APPROVALS") or val(ap.get("mode", {"value": "auto"}))
@@ -88,6 +98,7 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
     max_rewinds, max_minutes = val(rec["rewinds_per_run"]), val(rec["run_minutes_max"])
     log.emit("orchestrator", "run_start", f"Starting a run on {ctx.slug}.",
              {"url": url, "stack": ctx.stack, "model_mode": ctx.model_mode, "rules": rules})
+    load_ledger(ctx)
     order = ORDER if not until else ORDER[:ORDER.index(until) + 1]
     i, rewinds, t0 = 0, 0, time.time()
     prev = ctx.run_dir / "status.json"

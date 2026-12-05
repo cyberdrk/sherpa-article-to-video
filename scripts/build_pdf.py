@@ -19,6 +19,7 @@ VOICE = {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}
 
 CSS = """
 @page{size:A4}
+.flow svg{display:block;width:100%;height:auto}
 *{box-sizing:border-box}
 body{font:9.8pt/1.45 Inter,"Helvetica Neue",Arial,sans-serif;color:#1A1216;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 a{color:#1558D6;text-decoration:underline;text-decoration-color:#9DB8EE;text-underline-offset:2px}
@@ -174,7 +175,7 @@ def main():
               f'<li><strong>Run it on any article.</strong> Paste a Sherpa academy URL and the demo passcode, which is sent separately. '
               f'A run takes about 45 minutes of machine time and pauses for approval twice, or three times when the article has money figures: <a href="{S}/#run">Run it on an article</a></li>'
               f'<li><strong>Replay a finished run.</strong> The Gold run, decision by decision: <a href="{S}/track.html?run=s02_gold">Watch the run</a></li>'
-              f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 69 tests in about a second.</li></ul>')
+              f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 72 tests in about a second.</li></ul>')
     numbers = (f'<h3>Results per video<a href="{S}/report.html">Report cards</a></h3>' + md(how_worked)
                + f'<h3>Cost and time against the market<a href="{S}/#cost-sec">Cost on the site</a></h3>' + md(cost)
                + f'<h3>Reference videos<a href="{S}/references.html">Reference videos page</a></h3>'
@@ -188,7 +189,7 @@ def main():
         + sec(1, "The answer", f"{S}/note.html#the-answer", md(N["The answer"]), True)
         + sec(2, "The context", f"{S}/note.html#the-context", context, True)
         + sec(3, "Five finished videos, one per module", f"{S}/#samples", samples_table(), True)
-        + sec(4, "The pipeline, stage by stage", f"{S}/how.html#pipeline", pipeline(content["stages"]), True)
+        + sec(4, "The pipeline, stage by stage", f"{S}/how.html#pipeline", '<div class="flow">' + (ROOT / "web" / "flowchart.svg").read_text() + '</div>', True)
         + sec(5, "How I went about it", f"{S}/how.html#journey", journey(content["days"], content["kind"]))
         + sec(6, "Key decisions, ranked by impact", f"{S}/how.html#decisions", decisions(content["decisions"], content["basis"]))
         + sec("6b", "How it runs, and why", f"{S}/how.html#infra", infra(content.get("infra", [])), True)

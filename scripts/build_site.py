@@ -36,7 +36,12 @@ def note_html(md_text, web=True):
     pdf = '<a class="pdfbtn" href="note.pdf" download>&#8595; Download the PDF</a>' if web else ""
     out = (f'<div class="notehead"><div><div class="kicker">Prepared for Pocket FM by Dipti Kulkarni · 3 December 2026</div>'
            f'<h1>{title}</h1><p class="notemeta">{meta}</p></div>{pdf}</div>')
+    flow = ROOT / "web" / "flowchart.svg"
     for i, (h, body) in enumerate(secs, 1):
+        if web and h == "What I did" and flow.exists():
+            body = ('<h3 id="the-pipeline">The pipeline</h3><figure class="flow">' + flow.read_text()
+                    + '</figure><p class="muted">Each step, with its checks and what happens when it fails: '
+                    '<a href="how.html#pipeline">How it works</a>.</p>' + body)
         body = re.sub(r"<h3>(.*?)</h3>", lambda m: f'<h3 id="{_slug(m.group(1))}">{m.group(1)}</h3>', body)
         out += (f'<section class="nsec" id="{_slug(h)}"><div class="nhead"><span class="nnum">{i}</span><h2>{h}</h2></div>'
                 f'<div class="nbody">{body}</div></section>')
@@ -67,7 +72,7 @@ def screenplay_md(sp, sb):
 
 
 def spent(run_dir):
-    """Model calls across every attempt (event log) plus the voice charges of the final recording (cost.json)."""
+    """Model calls across every attempt (event log) plus the voice charges in cost.json. From 5 Dec that ledger keeps every recording across pauses."""
     f = run_dir / "events.jsonl"
     models = sum((json.loads(l).get("cost_usd") or 0.0) for l in f.read_text().splitlines() if l.strip()) if f.exists() else 0.0
     return models + voice_spent(run_dir)
@@ -210,6 +215,8 @@ def main():
         (SITE / "note.html").write_text(page("The note · Article to Video", body + '<p class="muted" style="margin-top:20px"><a href="note.pdf" download>Download the full note as a PDF</a>. It adds the pipeline, every decision and how it runs.</p>'))
     if (ROOT / "reports" / "report_cards.json").exists():
         shutil.copy(ROOT / "reports" / "report_cards.json", SITE / "report_cards.json")
+    if (ROOT / "reports" / "run_summary.json").exists():
+        shutil.copy(ROOT / "reports" / "run_summary.json", SITE / "run_summary.json")
     if (ROOT / "docs" / "note.pdf").exists():
         shutil.copy(ROOT / "docs" / "note.pdf", SITE / "note.pdf")
     if (ROOT / "docs" / "img").exists():

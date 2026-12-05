@@ -1,0 +1,171 @@
+{
+ "kpi": {
+  "samples": 5,
+  "first_draft_pass": 2,
+  "runs_with_a_hold": 5,
+  "holds": 10,
+  "hold_mix": {
+   "a provider account out of credit or refused": 4,
+   "checks still failing after 5 repairs": 3,
+   "the article page did not load fully": 2,
+   "the model returned an empty screenplay": 1
+  },
+  "independent_review": 0,
+  "usd_per_minute": 1.35,
+  "attempts": 42
+ },
+ "runs": [
+  {
+   "run": "live_202612030816_pick_your_genre_subgenre",
+   "status": "done",
+   "attempts": 3,
+   "spend_usd": 3.89,
+   "runtime_s": 264.1,
+   "usd_per_minute": 0.88,
+   "final_reviewers": [
+    "anthropic_review"
+   ],
+   "independent_review": false,
+   "supported_share": 0.778,
+   "holds": 0,
+   "hold_reasons": [],
+   "sent_back_by_person": 0,
+   "approved_by": {
+    "final_cut": "reviewer (run page)",
+    "script_and_storyboard": "reviewer (run page)"
+   }
+  },
+  {
+   "run": "r_test",
+   "status": "done",
+   "attempts": 8,
+   "spend_usd": 0.0,
+   "runtime_s": 46.1,
+   "usd_per_minute": 0.0,
+   "final_reviewers": [],
+   "independent_review": false,
+   "supported_share": null,
+   "holds": 0,
+   "hold_reasons": [],
+   "sent_back_by_person": 0,
+   "approved_by": {}
+  },
+  {
+   "run": "s01_cliffhangers",
+   "status": "done",
+   "attempts": 9,
+   "spend_usd": 8.15,
+   "runtime_s": 374.4,
+   "usd_per_minute": 1.31,
+   "final_reviewers": [
+    "anthropic_review"
+   ],
+   "independent_review": false,
+   "supported_share": 0.954,
+   "holds": 3,
+   "hold_reasons": [
+    "Scene(s) [1, 3, 18] still fail after 5 repairs: Reviewer anthropic_review (same company as writer) objected.",
+    "re-reading the article failed (StageFailed: Only 3 blocks found; the page may not have loaded properly.).",
+    "re-reading the article failed (StageFailed: Only 3 blocks found; the page may not have loaded properly.)."
+   ],
+   "sent_back_by_person": 1,
+   "approved_by": {
+    "final_cut": "dipti (delegated)",
+    "script_and_storyboard": "dipti (delegated)"
+   }
+  },
+  {
+   "run": "s02_gold",
+   "status": "done",
+   "attempts": 8,
+   "spend_usd": 5.36,
+   "runtime_s": 192.7,
+   "usd_per_minute": 1.67,
+   "final_reviewers": [
+    "anthropic_review"
+   ],
+   "independent_review": false,
+   "supported_share": 0.931,
+   "holds": 2,
+   "hold_reasons": [
+    "08c_imagery failed: HTTPError: 429 Client Error: Too Many Requests for url: https://api.openai.com/v1/images/generations",
+    "Scene(s) [3] still fail after 5 repairs: Local fact-checker objections."
+   ],
+   "sent_back_by_person": 0,
+   "approved_by": {
+    "final_cut": "dipti (delegated)",
+    "money_facts": "dipti (delegated)",
+    "script_and_storyboard": "dipti (delegated)"
+   }
+  },
+  {
+   "run": "s03_sherpa5",
+   "status": "done",
+   "attempts": 9,
+   "spend_usd": 5.31,
+   "runtime_s": 187.1,
+   "usd_per_minute": 1.7,
+   "final_reviewers": [
+    "anthropic_review"
+   ],
+   "independent_review": false,
+   "supported_share": 0.821,
+   "holds": 1,
+   "hold_reasons": [
+    "09_voice failed: HTTPError: 401 Client Error: Unauthorized for url: https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM"
+   ],
+   "sent_back_by_person": 1,
+   "approved_by": {
+    "final_cut": "dipti (delegated)",
+    "money_facts": "dipti (delegated)",
+    "script_and_storyboard": "dipti (delegated)"
+   }
+  },
+  {
+   "run": "s04_villains",
+   "status": "done",
+   "attempts": 7,
+   "spend_usd": 4.54,
+   "runtime_s": 273.4,
+   "usd_per_minute": 1.0,
+   "final_reviewers": [
+    "anthropic_review"
+   ],
+   "independent_review": false,
+   "supported_share": 0.86,
+   "holds": 1,
+   "hold_reasons": [
+    "The screenplay came back with no scenes."
+   ],
+   "sent_back_by_person": 0,
+   "approved_by": {
+    "final_cut": "dipti (delegated)",
+    "script_and_storyboard": "dipti (delegated)"
+   }
+  },
+  {
+   "run": "s05_listeners",
+   "status": "done",
+   "attempts": 9,
+   "spend_usd": 4.95,
+   "runtime_s": 230.7,
+   "usd_per_minute": 1.29,
+   "final_reviewers": [
+    "anthropic_review"
+   ],
+   "independent_review": false,
+   "supported_share": 0.879,
+   "holds": 3,
+   "hold_reasons": [
+    "08c_imagery failed: HTTPError: 429 Client Error: Too Many Requests for url: https://api.openai.com/v1/images/generations",
+    "Scene(s) [8] still fail after 5 repairs: Local fact-checker objections.",
+    "09_voice failed: HTTPError: 401 Client Error: Unauthorized for url: https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM"
+   ],
+   "sent_back_by_person": 1,
+   "approved_by": {
+    "final_cut": "dipti (delegated)",
+    "script_and_storyboard": "dipti (delegated)"
+   }
+  }
+ ]
+}

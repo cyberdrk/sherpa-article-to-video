@@ -48,7 +48,7 @@ def items(text):
 
 
 def _plain_list(t):
-    """A list, not a sentence: two or more list commas and no sentence break inside."""
+    """Detects a list: two or more list commas and no sentence break inside."""
     return len(LIST_COMMA.findall(t)) >= 2 and not re.search(r"[.?!:;]\s", t.strip())
 
 

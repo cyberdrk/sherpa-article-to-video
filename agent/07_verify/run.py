@@ -104,7 +104,7 @@ def run(ctx):
         ctx.log.emit("07_verify", "check_pass", f"Local checker ({res['model']}): {share:.0%} of {len(pairs)} factual sentences follow from their sources "
                      f"({skipped} instructions, questions and transitions are not factual claims and were not scored).")
 
-    # layer 4: reviewer models from other companies, shown one passage and its statements, not told it is a script
+    # layer 4: reviewer models from other companies, shown one passage and its statements; they are not told it is a script
     reviewers = [r.split(":")[0] for r in ctx.tools.get("reviewers", [])]
     if not reviewers:
         report["layers"]["reviewers"] = {"status": "not run (lean stack)"}
@@ -154,10 +154,14 @@ def run(ctx):
         if judge("anthropic_review", "anthropic_review (same company as writer)"):
             done.append("anthropic_review")
     report["layers"].setdefault("reviewers", {})["completed"] = done
+    need_outside = ctx.brief.get("truth", {}).get("require_independent_review", {})
+    if reviewers and done and not any(p in reviewers for p in done) and (need_outside.get("value") if isinstance(need_outside, dict) else need_outside):
+        raise Hold("Neither outside reviewer could run, and this run requires one from another provider. "
+                   "Check the provider credits, then run again.")
     escalated = report["layers"].get("local_checker", {}).get("escalated", [])
     if reviewers and not done:
         raise Hold(f"No reviewer model could run, and {len(escalated)} sentence(s) need a reviewer to confirm them. "
-                   "The run waits rather than pass unchecked lines. Check the provider credits, then run again.")
+                   "The run waits, so no unchecked line passes. Check the provider credits, then run again.")
 
     # layer 5: claim registry (flags, never fails a run)
     reg = load_yaml("canonical_terms.yaml")["conflicts"]

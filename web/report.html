@@ -25,15 +25,25 @@
 <h1>Each sample, graded against the brief</h1>
 <p class="lede">Screenplay, storyboard and video, graded line by line. Each line shows the measured value, the target and the source of the target.</p>
 <ul>
-<li><b>Pass</b> meets the target. <b>Partial</b> works, but below the standard set. <b>Fail</b> misses it. <b>Not run</b> means the step was skipped.</li>
+<li><b>Pass</b> meets the target. <b>Partial</b> works, but below the standard set. <b>Fail</b> misses it. <b>Not run</b> means the step did not run, or the renderer does not make it yet.</li>
 <li><b>Three fails appear on all five: pacing, sound effects and chapter markers inside the video.</b> Each frame is one scene with no cuts, so frames hold 10 to 18 seconds against 4 to 6 in the references.</li>
 <li><b>Three partials appear on all five: the reviewer, music and true peak.</b> Both outside reviewers were out of quota, so a second Anthropic model reviewed. Music is a generated bed.</li>
 <li><b>"Specified vs rendered" lists what the storyboard planned but this renderer does not make.</b> The storyboard carries camera moves, transitions, music cues, sound effects and illustrations. The renderer makes the script, the on-screen text and the layouts. The samples are voiced animatics.</li>
 </ul>
 <div class="tally" id="tally"></div>
-<p class="muted" style="font-size:13px">Click a sample to show only its column. Click any result to see its source. Built by <code>scripts/report_card.py</code> from the run files.</p>
+<p class="muted" style="font-size:13px">Click a sample to show only its column. Click any result to see its source and why the target is that number. Built by <code>scripts/report_card.py</code> from the run files.</p>
 <div style="overflow-x:auto"><table class="mx" id="mx"></table></div>
 <div id="srcbox" class="card" style="display:none;margin-top:12px"></div>
+<section id="kpi" style="margin-top:34px"><h2 data-nav="What the card does not measure">What the card does not measure yet</h2>
+<p class="muted">The card grades each video. These numbers describe the pipeline as a whole. The first five come from the run logs of the five samples, through <code>scripts/run_summary.py</code>. The last four need data this build does not have.</p>
+<div id="kpi-now"><p class="muted">Loading…</p></div>
+<h3 style="margin-top:18px">Needs more data</h3>
+<ul>
+<li><b>Human minutes per video.</b> Sets the cost of 55 videos more than API spend does. Needs a timer on each approval step.</li>
+<li><b>Freshness.</b> The share of videos whose article is unchanged. Each run logs the article's fingerprint; a weekly re-check would compare it with the live page.</li>
+<li><b>Completion and chapter jumps.</b> How much of each video writers watch, and which chapters they skip to. Needs the video player's data.</li>
+<li><b>Episodes published within 7 days of watching.</b> Compared with writers who read the same articles without a video. This is the outcome the videos exist for. Needs Sherpa product data. The counter-measure: each article's "Was this article helpful?" score must not fall.</li>
+</ul></section>
 </main>
 <script src="config.js"></script><script src="theme.js"></script><script src="nav.js"></script><script src="tour.js"></script>
 <script>
@@ -64,6 +74,14 @@ function render(){
   var b=document.getElementById('srcbox');b.style.display='block';b.innerHTML='<b>'+esc(c.module)+' · '+esc(r.name)+': '+esc(r.status)+'</b><p style="margin:6px 0 0">Measured: '+esc(r.value)+'. Target: '+esc(r.target)+'.</p>'+(r.why?'<p style="margin:4px 0 0">Why this target: '+esc(r.why)+'</p>':'')+'<p class="muted" style="margin:4px 0 0">Source: <code>'+esc(r.source)+'</code></p>'}});
 }
 window.addEventListener('hashchange',function(){var h=location.hash.slice(1);only=cards.some(function(c){return c.run===h})?h:null;if(cards.length)render()});
+fetch('run_summary.json').then(function(r){return r.json()}).then(function(s){var k=s.kpi,n=k.samples,p=function(a){return (100*a/n).toFixed(1)+'%'};
+ var mix=Object.keys(k.hold_mix).map(function(x){return k.hold_mix[x]+' '+esc(x)}).join(', ');
+ document.getElementById('kpi-now').innerHTML='<table class="mx"><tr><th>Measure</th><th>Five samples</th><th>What it says</th></tr>'+
+ '<tr><td>First-draft pass</td><td>'+k.first_draft_pass+' of '+n+' ('+p(k.first_draft_pass)+')</td><td>Scripts approved with no send-back. Sets how many videos one person can approve a week.</td></tr>'+
+ '<tr><td>Holds</td><td>'+k.holds+' across '+k.runs_with_a_hold+' runs</td><td>Why runs stopped: '+mix+'. Each hold was fixed and the run resumed.</td></tr>'+
+ '<tr><td>Independent review</td><td>'+k.independent_review+' of '+n+' ('+p(k.independent_review)+')</td><td>Final scripts checked by a reviewer from another provider. Both outside accounts were out of credit.</td></tr>'+
+ '<tr><td>Cost per finished minute</td><td>$'+k.usd_per_minute.toFixed(2)+'</td><td>Spend divided by video length. $5.66 a video at an average of 4:12.</td></tr>'+
+ '<tr><td>Attempts</td><td>'+k.attempts+' for '+n+' videos</td><td>Each approval pause, hold or fix starts a new attempt. Work already done is reused.</td></tr></table>'}).catch(function(){});
 fetch('report_cards.json').then(function(r){return r.json()}).then(function(j){cards=j;var h=location.hash.slice(1);if(h&&cards.some(function(c){return c.run===h}))only=h;render()})
  .catch(function(){document.getElementById('mx').innerHTML='<tr><td>Report cards are not built yet.</td></tr>'});
 })();

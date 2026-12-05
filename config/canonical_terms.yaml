@@ -14,4 +14,4 @@ conflicts:
     variants: ["11 to 15 minutes", "8 to 12 minutes"]
 # Removed 3 Dec: the "150,000" in a Gold-article link is not a typo. It points to an FAQ
 # ("Do I need to wait for 100,000 or 150,000 words to apply for Gold?") whose answer is
-# that you can apply from 50,000; the higher figures are reminders, not requirements.
+# that you can apply from 50,000; the higher figures are reminders only.

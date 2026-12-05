@@ -151,5 +151,5 @@ def run(ctx):
                    "disclaimer": f"{v} block(s) carry an 'indicative' disclaimer that must travel into the video.",
                    "money": f"{v} block(s) talk about money; strictest checks apply.",
                    "dated": f"{v} block(s) carry dates or deadlines; those are never spoken.",
-                   "sensitive": f"{v} block(s) contain violent or sensitive content; excerpts will be described, not read."}[k]
+                   "sensitive": f"{v} block(s) contain violent or sensitive content; excerpts will be described and never read aloud."}[k]
             ctx.log.emit("02_structure", "decision", say, {"flag": k, "count": v})

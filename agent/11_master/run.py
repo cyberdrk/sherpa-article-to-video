@@ -68,13 +68,18 @@ def run(ctx):
         from faster_whisper import WhisperModel
         import jiwer
         m = WhisperModel("small.en", compute_type="int8")
-        segs, _ = m.transcribe(str(d / "video.mp4"))
+        # Decode with FFmpeg: newer PyAV releases dropped an argument faster-whisper passes, which
+        # stopped this check on every run before 5 Dec.
+        import numpy as np
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(d / "video.mp4"), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+        segs, _ = m.transcribe(np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0)
         heard = " ".join(s.text for s in segs)
         script = " ".join(f.get("vo") or "" for f in sb["frames"])
         clean = lambda t: re.sub(r"[^a-z0-9 ]", " ", t.lower())
         wer = jiwer.wer(clean(script), clean(heard))
         report.update(asr="faster-whisper small.en", word_error=round(wer, 3))
-        ctx.log.emit("11_master", "check_pass" if wer <= ctx.thresholds["overall_word_error_max"] * 3 else "check_fail",
+        ctx.log.emit("11_master", "check_pass" if wer <= ctx.thresholds["overall_word_error_max"] else "check_fail",
                      f"Transcribed our own audio: word error {wer:.1%} against the script.", {"wer": wer})
     except Exception as e:
         ctx.log.emit("11_master", "fallback", f"Speech-to-text check not run here ({type(e).__name__}: {str(e)[:140]}).")
