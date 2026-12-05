@@ -27,7 +27,7 @@
 | # | Decision | Instead of | Basis |
 |---|---|---|---|
 | 1 | Facts are checked by code and by a second model, from another provider by design | The writing model checking itself | Risk control |
-| 2 | A person approves the script and storyboard before voice and rendering, then the final cut | Full automation, or review at every stage | Pocket FM guidance |
+| 2 | A person approves the script and storyboard before voice and rendering, then the final cut. Money articles add a figures check | Full automation, or review at every stage | Pocket FM guidance |
 | 3 | The video is built for the article page | Optimising for YouTube search | Measured: under 750 searches a month |
 | 4 | The first useful step arrives by 0:30 | A greeting and context first | Measured: best references at 0:14 to 0:16 |
 | 5 | Length follows the module, within 15% | One length for every article | Pocket FM guidance + assumption |
@@ -37,6 +37,7 @@
 
 - **Three further decisions are on the site.** The article is the source of truth, short reads get an image, and premium models run by default.
 - **Brand and music follow Pocket FM's rules.** Only the Sherpa logo is used, and music must have clear rights.
+- **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
 - **Every setting lives in one file.** `config/brief.yaml` holds {N_SETTINGS} settings, each with its source.
 
 ### Reference videos

@@ -179,6 +179,8 @@ def main():
                 (out / "package" / "captions.vtt").write_text(srt_to_vtt((pk / "captions.srt").read_text()))
             if (pk / "scorecard.json").exists() and d.name in {s.get("run") for s in samples}:
                 costs.append(("premium", spent(d)))
+    rc_file = ROOT / "reports" / "report_cards.json"
+    tallies = {c["run"]: c["tally"] for c in json.loads(rc_file.read_text())} if rc_file.exists() else {}
     for s in samples:
         if not s.get("run"):
             continue
@@ -195,7 +197,7 @@ def main():
                     f"Local checker: {round(100 * lc.get('supported_share', 0))}% of factual sentences confirmed. Reviewed by {who}.")
         published.append({"module": s["module"], "title": sp.get("title", ""), "run": s["run"], "base": f"runs/{s['run']}/package",
                           "runtime": fmt_t(c.get("runtime_s")), "first_step": fmt_t(c.get("first_step_s")),
-                          "chapters": c.get("chapters"), "gates": gate_txt, "voice": {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}.get(c.get("voice", {}).get("engine", ""), c.get("voice", {}).get("engine", ""))})
+                          "chapters": c.get("chapters"), "gates": gate_txt, "tally": tallies.get(s["run"], {}), "voice": {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}.get(c.get("voice", {}).get("engine", ""), c.get("voice", {}).get("engine", ""))})
     (SITE / "samples.json").write_text(json.dumps(published, indent=1))
     prem = [c for s, c in costs if s == "premium" and c > 0]
     summary = {"premium_per_video": round(sum(prem) / len(prem), 2) if prem else 45, "lean_per_video": 2.03,
@@ -205,7 +207,7 @@ def main():
     note = ROOT / "NOTE.md"
     if note.exists():
         body = note_html(note.read_text(), web=True)
-        (SITE / "note.html").write_text(page("The note · Article to Video", body + '<p class="muted" style="margin-top:20px"><a href="note.pdf" download>Download the note as a PDF</a></p>'))
+        (SITE / "note.html").write_text(page("The note · Article to Video", body + '<p class="muted" style="margin-top:20px"><a href="note.pdf" download>Download the full note as a PDF</a>. It adds the pipeline, every decision and how it runs.</p>'))
     if (ROOT / "reports" / "report_cards.json").exists():
         shutil.copy(ROOT / "reports" / "report_cards.json", SITE / "report_cards.json")
     if (ROOT / "docs" / "note.pdf").exists():

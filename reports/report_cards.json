@@ -10,63 +10,72 @@
      "status": "Pass",
      "value": "3:12 (9% over the band, inside the 15% tolerance)",
      "target": "2:00 to 2:56, +/-15%",
-     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance",
+     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
     },
     {
      "name": "First step",
      "status": "Pass",
      "value": "0:10",
      "target": "by 0:30",
-     "source": "brief structure.first_step_by_s"
+     "source": "brief structure.first_step_by_s",
+     "why": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
     },
     {
      "name": "Pace",
      "status": "Pass",
      "value": "140 words a minute",
      "target": "135 to 145",
-     "source": "brief pace.wpm (measured references)"
+     "source": "brief pace.wpm (measured references)",
+     "why": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
     },
     {
      "name": "Every scene cites the article",
      "status": "Pass",
      "value": "15 of 15 scenes",
      "target": "all scenes",
-     "source": "truth layer 1, provenance"
+     "source": "truth layer 1, provenance",
+     "why": "Pocket FM rule. The article is the source of truth."
     },
     {
      "name": "Facts confirmed by the local checker",
      "status": "Pass",
      "value": "93% of 29 factual sentences",
      "target": "90% or more; the rest go to the reviewer",
-     "source": "config/thresholds.yaml"
+     "source": "config/thresholds.yaml",
+     "why": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model."
     },
     {
      "name": "Reviewer",
      "status": "Partial",
      "value": "same-company model only (outside reviewers out of quota)",
      "target": "two outside reviewers",
-     "source": "brief truth.reviewers"
+     "source": "brief truth.reviewers",
+     "why": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots."
     },
     {
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "100%",
      "target": "80% or more (measured; it does not stop a run)",
-     "source": "agent/07_verify/checks.coverage"
+     "source": "agent/07_verify/checks.coverage",
+     "why": "My call. A soft score that flags a missing key point."
     },
     {
      "name": "Chapters",
      "status": "Pass",
      "value": "6",
      "target": "3 or more",
-     "source": "brief: chapters always"
+     "source": "brief: chapters always",
+     "why": "Measured. The structure reference uses one chapter per tip."
     },
     {
      "name": "Longest sentence",
      "status": "Pass",
      "value": "15 words (mean 7.8)",
      "target": "20 words or fewer",
-     "source": "code check sentence_length"
+     "source": "code check sentence_length",
+     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -75,35 +84,40 @@
      "status": "Pass",
      "value": "15 of 15 frames",
      "target": "all frames",
-     "source": "storyboard.json"
+     "source": "storyboard.json",
+     "why": "Rule. The storyboard must follow the approved script."
     },
     {
      "name": "Variety of scene types",
      "status": "Pass",
      "value": "5: diagram, end card, kinetic type, sherpa screen, step card",
      "target": "4 or more",
-     "source": "style_bible.yaml scene types"
+     "source": "style_bible.yaml scene types",
+     "why": "My call, from the style bible. No outside basis."
     },
     {
      "name": "Pacing: average time on one frame",
      "status": "Fail",
      "value": "12.8 s (longest 28.5 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
-     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
     },
     {
      "name": "Real Sherpa screens",
      "status": "Pass",
      "value": "1 live capture(s) used",
      "target": "used where the article needs the product",
-     "source": "picture.mocked_screens: never"
+     "source": "picture.mocked_screens: never",
+     "why": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked."
     },
     {
      "name": "Generated pictures",
      "status": "Not run",
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
-     "source": "stage 08c"
+     "source": "stage 08c",
+     "why": "Design choice. A critic picks the best of several images."
     }
    ],
    "Specified vs rendered": [
@@ -112,42 +126,48 @@
      "status": "Partial",
      "value": "one generated bed at a steady level; 15 of 15 frames specify a music cue",
      "target": "a scored track that follows the cues",
-     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Sound effects",
      "status": "Fail",
      "value": "8 of 15 frames specify one; the renderer has no sound-effect path",
      "target": "each specified effect is heard",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Camera moves",
      "status": "Not run",
      "value": "15 of 15 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
      "target": "each specified move is made",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Transitions",
      "status": "Not run",
      "value": "15 of 15 frames specify one; not read by the renderer (every scene fades in)",
      "target": "each specified transition is used",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Visual notes the frame cannot draw",
      "status": "Fail",
      "value": "10 of 15 frames (67%) describe a phone, app or product screen, drawn as a designed card instead",
      "target": "none",
-     "source": "storyboard visual_note against scene type"
+     "source": "storyboard visual_note against scene type",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Imagery prompts without a picture",
      "status": "Not run",
      "value": "10 of 15 frames carry a prompt with no picture made",
      "target": "every prompt becomes a picture",
-     "source": "stage 08c; image accounts out of credit"
+     "source": "stage 08c; image accounts out of credit",
+     "why": "The storyboard specifies it, so the video should carry it."
     }
    ],
    "Video": [
@@ -156,63 +176,72 @@
      "status": "Pass",
      "value": "1920 by 1080, 30 fps, h264 and aac, 3:12",
      "target": "1920 by 1080, H.264 and AAC",
-     "source": "ffprobe"
+     "source": "ffprobe",
+     "why": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform."
     },
     {
      "name": "Loudness",
      "status": "Pass",
      "value": "-14.11 LUFS",
      "target": "-14 LUFS, +/-1",
-     "source": "brief sound.loudness_lufs"
+     "source": "brief sound.loudness_lufs",
+     "why": "Delivery standard. YouTube and Spotify play back at about -14 LUFS."
     },
     {
      "name": "True peak",
      "status": "Partial",
      "value": "-0.54 dBTP",
      "target": "-1 dBTP or lower",
-     "source": "brief sound.true_peak_dbtp"
+     "source": "brief sound.true_peak_dbtp",
+     "why": "Delivery standard. -1 dBTP leaves headroom so compressed audio does not clip."
     },
     {
      "name": "Captions file",
      "status": "Pass",
      "value": "captions.srt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Access. Captions help viewers with the sound off or listening in a second language."
     },
     {
      "name": "Chapters file",
      "status": "Pass",
      "value": "chapters.txt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Lets the player list the chapters."
     },
     {
      "name": "Chapter markers inside the video",
      "status": "Fail",
      "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
      "target": "one marker per chapter",
-     "source": "ffprobe -show_chapters"
+     "source": "ffprobe -show_chapters",
+     "why": "Lets a viewer jump to a chapter in any player."
     },
     {
      "name": "Voice",
      "status": "Pass",
      "value": "elevenlabs (professional voice, calibrated)",
      "target": "professional voice, calibrated pace",
-     "source": "brief voice"
+     "source": "brief voice",
+     "why": "Design choice. A professional voice at the calibrated pace."
     },
     {
      "name": "Speech-to-text check",
      "status": "Not run",
      "value": "not run",
      "target": "word error 9% or less",
-     "source": "stage 11"
+     "source": "stage 11",
+     "why": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
     },
     {
      "name": "A person approved the final cut",
      "status": "Pass",
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
-     "source": "runs/<id>/approvals/final_cut.json"
+     "source": "runs/<id>/approvals/final_cut.json",
+     "why": "Pocket FM welcomed review at critical stages."
     }
    ]
   },
@@ -263,63 +292,72 @@
      "status": "Pass",
      "value": "6:14 (inside the band)",
      "target": "4:00 to 7:00, +/-15%",
-     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance",
+     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
     },
     {
      "name": "First step",
      "status": "Pass",
      "value": "0:18",
      "target": "by 0:30",
-     "source": "brief structure.first_step_by_s"
+     "source": "brief structure.first_step_by_s",
+     "why": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
     },
     {
      "name": "Pace",
      "status": "Partial",
      "value": "154 words a minute",
      "target": "135 to 145",
-     "source": "brief pace.wpm (measured references)"
+     "source": "brief pace.wpm (measured references)",
+     "why": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
     },
     {
      "name": "Every scene cites the article",
      "status": "Pass",
      "value": "22 of 22 scenes",
      "target": "all scenes",
-     "source": "truth layer 1, provenance"
+     "source": "truth layer 1, provenance",
+     "why": "Pocket FM rule. The article is the source of truth."
     },
     {
      "name": "Facts confirmed by the local checker",
      "status": "Pass",
      "value": "95% of 65 factual sentences",
      "target": "90% or more; the rest go to the reviewer",
-     "source": "config/thresholds.yaml"
+     "source": "config/thresholds.yaml",
+     "why": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model."
     },
     {
      "name": "Reviewer",
      "status": "Partial",
      "value": "same-company model only (outside reviewers out of quota)",
      "target": "two outside reviewers",
-     "source": "brief truth.reviewers"
+     "source": "brief truth.reviewers",
+     "why": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots."
     },
     {
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "100%",
      "target": "80% or more (measured; it does not stop a run)",
-     "source": "agent/07_verify/checks.coverage"
+     "source": "agent/07_verify/checks.coverage",
+     "why": "My call. A soft score that flags a missing key point."
     },
     {
      "name": "Chapters",
      "status": "Pass",
      "value": "6",
      "target": "3 or more",
-     "source": "brief: chapters always"
+     "source": "brief: chapters always",
+     "why": "Measured. The structure reference uses one chapter per tip."
     },
     {
      "name": "Longest sentence",
      "status": "Pass",
      "value": "18 words (mean 7.9)",
      "target": "20 words or fewer",
-     "source": "code check sentence_length"
+     "source": "code check sentence_length",
+     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -328,35 +366,40 @@
      "status": "Pass",
      "value": "22 of 22 frames",
      "target": "all frames",
-     "source": "storyboard.json"
+     "source": "storyboard.json",
+     "why": "Rule. The storyboard must follow the approved script."
     },
     {
      "name": "Variety of scene types",
      "status": "Pass",
      "value": "4: diagram, end card, kinetic type, step card",
      "target": "4 or more",
-     "source": "style_bible.yaml scene types"
+     "source": "style_bible.yaml scene types",
+     "why": "My call, from the style bible. No outside basis."
     },
     {
      "name": "Pacing: average time on one frame",
      "status": "Fail",
      "value": "17.0 s (longest 37.3 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
-     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
     },
     {
      "name": "Real Sherpa screens",
      "status": "Pass",
      "value": "not needed for this article",
      "target": "used where the article needs the product",
-     "source": "picture.mocked_screens: never"
+     "source": "picture.mocked_screens: never",
+     "why": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked."
     },
     {
      "name": "Generated pictures",
      "status": "Not run",
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
-     "source": "stage 08c"
+     "source": "stage 08c",
+     "why": "Design choice. A critic picks the best of several images."
     }
    ],
    "Specified vs rendered": [
@@ -365,42 +408,48 @@
      "status": "Partial",
      "value": "one generated bed at a steady level; 22 of 22 frames specify a music cue",
      "target": "a scored track that follows the cues",
-     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Sound effects",
      "status": "Fail",
      "value": "14 of 22 frames specify one; the renderer has no sound-effect path",
      "target": "each specified effect is heard",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Camera moves",
      "status": "Not run",
      "value": "22 of 22 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
      "target": "each specified move is made",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Transitions",
      "status": "Not run",
      "value": "22 of 22 frames specify one; not read by the renderer (every scene fades in)",
      "target": "each specified transition is used",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Visual notes the frame cannot draw",
      "status": "Fail",
      "value": "6 of 22 frames (27%) describe a phone, app or product screen, drawn as a designed card instead",
      "target": "none",
-     "source": "storyboard visual_note against scene type"
+     "source": "storyboard visual_note against scene type",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Imagery prompts without a picture",
      "status": "Not run",
      "value": "11 of 22 frames carry a prompt with no picture made",
      "target": "every prompt becomes a picture",
-     "source": "stage 08c; image accounts out of credit"
+     "source": "stage 08c; image accounts out of credit",
+     "why": "The storyboard specifies it, so the video should carry it."
     }
    ],
    "Video": [
@@ -409,63 +458,72 @@
      "status": "Pass",
      "value": "1920 by 1080, 30 fps, h264 and aac, 6:14",
      "target": "1920 by 1080, H.264 and AAC",
-     "source": "ffprobe"
+     "source": "ffprobe",
+     "why": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform."
     },
     {
      "name": "Loudness",
      "status": "Pass",
      "value": "-14.09 LUFS",
      "target": "-14 LUFS, +/-1",
-     "source": "brief sound.loudness_lufs"
+     "source": "brief sound.loudness_lufs",
+     "why": "Delivery standard. YouTube and Spotify play back at about -14 LUFS."
     },
     {
      "name": "True peak",
      "status": "Partial",
      "value": "-0.63 dBTP",
      "target": "-1 dBTP or lower",
-     "source": "brief sound.true_peak_dbtp"
+     "source": "brief sound.true_peak_dbtp",
+     "why": "Delivery standard. -1 dBTP leaves headroom so compressed audio does not clip."
     },
     {
      "name": "Captions file",
      "status": "Pass",
      "value": "captions.srt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Access. Captions help viewers with the sound off or listening in a second language."
     },
     {
      "name": "Chapters file",
      "status": "Pass",
      "value": "chapters.txt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Lets the player list the chapters."
     },
     {
      "name": "Chapter markers inside the video",
      "status": "Fail",
      "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
      "target": "one marker per chapter",
-     "source": "ffprobe -show_chapters"
+     "source": "ffprobe -show_chapters",
+     "why": "Lets a viewer jump to a chapter in any player."
     },
     {
      "name": "Voice",
      "status": "Pass",
      "value": "elevenlabs (professional voice, calibrated)",
      "target": "professional voice, calibrated pace",
-     "source": "brief voice"
+     "source": "brief voice",
+     "why": "Design choice. A professional voice at the calibrated pace."
     },
     {
      "name": "Speech-to-text check",
      "status": "Not run",
      "value": "not run",
      "target": "word error 9% or less",
-     "source": "stage 11"
+     "source": "stage 11",
+     "why": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
     },
     {
      "name": "A person approved the final cut",
      "status": "Pass",
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
-     "source": "runs/<id>/approvals/final_cut.json"
+     "source": "runs/<id>/approvals/final_cut.json",
+     "why": "Pocket FM welcomed review at critical stages."
     }
    ]
   },
@@ -516,63 +574,72 @@
      "status": "Pass",
      "value": "3:07 (6% over the band, inside the 15% tolerance)",
      "target": "2:00 to 2:56, +/-15%",
-     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance",
+     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
     },
     {
      "name": "First step",
      "status": "Pass",
      "value": "0:05",
      "target": "by 0:30",
-     "source": "brief structure.first_step_by_s"
+     "source": "brief structure.first_step_by_s",
+     "why": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
     },
     {
      "name": "Pace",
      "status": "Partial",
      "value": "129 words a minute",
      "target": "135 to 145",
-     "source": "brief pace.wpm (measured references)"
+     "source": "brief pace.wpm (measured references)",
+     "why": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
     },
     {
      "name": "Every scene cites the article",
      "status": "Pass",
      "value": "18 of 18 scenes",
      "target": "all scenes",
-     "source": "truth layer 1, provenance"
+     "source": "truth layer 1, provenance",
+     "why": "Pocket FM rule. The article is the source of truth."
     },
     {
      "name": "Facts confirmed by the local checker",
      "status": "Partial",
      "value": "82% of 28 factual sentences",
      "target": "90% or more; the rest go to the reviewer",
-     "source": "config/thresholds.yaml"
+     "source": "config/thresholds.yaml",
+     "why": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model."
     },
     {
      "name": "Reviewer",
      "status": "Partial",
      "value": "same-company model only (outside reviewers out of quota)",
      "target": "two outside reviewers",
-     "source": "brief truth.reviewers"
+     "source": "brief truth.reviewers",
+     "why": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots."
     },
     {
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "80%",
      "target": "80% or more (measured; it does not stop a run)",
-     "source": "agent/07_verify/checks.coverage"
+     "source": "agent/07_verify/checks.coverage",
+     "why": "My call. A soft score that flags a missing key point."
     },
     {
      "name": "Chapters",
      "status": "Pass",
      "value": "8",
      "target": "3 or more",
-     "source": "brief: chapters always"
+     "source": "brief: chapters always",
+     "why": "Measured. The structure reference uses one chapter per tip."
     },
     {
      "name": "Longest sentence",
      "status": "Pass",
      "value": "15 words (mean 6.9)",
      "target": "20 words or fewer",
-     "source": "code check sentence_length"
+     "source": "code check sentence_length",
+     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -581,35 +648,40 @@
      "status": "Pass",
      "value": "18 of 18 frames",
      "target": "all frames",
-     "source": "storyboard.json"
+     "source": "storyboard.json",
+     "why": "Rule. The storyboard must follow the approved script."
     },
     {
      "name": "Variety of scene types",
      "status": "Pass",
      "value": "6: before after, chart, diagram, end card, kinetic type, step card",
      "target": "4 or more",
-     "source": "style_bible.yaml scene types"
+     "source": "style_bible.yaml scene types",
+     "why": "My call, from the style bible. No outside basis."
     },
     {
      "name": "Pacing: average time on one frame",
      "status": "Fail",
      "value": "10.4 s (longest 33.6 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
-     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
     },
     {
      "name": "Real Sherpa screens",
      "status": "Fail",
      "value": "none planned in the final storyboard",
      "target": "used where the article needs the product",
-     "source": "picture.mocked_screens: never"
+     "source": "picture.mocked_screens: never",
+     "why": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked."
     },
     {
      "name": "Generated pictures",
      "status": "Not run",
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
-     "source": "stage 08c"
+     "source": "stage 08c",
+     "why": "Design choice. A critic picks the best of several images."
     }
    ],
    "Specified vs rendered": [
@@ -618,42 +690,48 @@
      "status": "Partial",
      "value": "one generated bed at a steady level; 18 of 18 frames specify a music cue",
      "target": "a scored track that follows the cues",
-     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Sound effects",
      "status": "Fail",
      "value": "15 of 18 frames specify one; the renderer has no sound-effect path",
      "target": "each specified effect is heard",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Camera moves",
      "status": "Not run",
      "value": "18 of 18 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
      "target": "each specified move is made",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Transitions",
      "status": "Not run",
      "value": "18 of 18 frames specify one; not read by the renderer (every scene fades in)",
      "target": "each specified transition is used",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Visual notes the frame cannot draw",
      "status": "Fail",
      "value": "13 of 18 frames (72%) describe a phone, app or product screen, drawn as a designed card instead",
      "target": "none",
-     "source": "storyboard visual_note against scene type"
+     "source": "storyboard visual_note against scene type",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Imagery prompts without a picture",
      "status": "Not run",
      "value": "11 of 18 frames carry a prompt with no picture made",
      "target": "every prompt becomes a picture",
-     "source": "stage 08c; image accounts out of credit"
+     "source": "stage 08c; image accounts out of credit",
+     "why": "The storyboard specifies it, so the video should carry it."
     }
    ],
    "Video": [
@@ -662,63 +740,72 @@
      "status": "Pass",
      "value": "1920 by 1080, 30 fps, h264 and aac, 3:07",
      "target": "1920 by 1080, H.264 and AAC",
-     "source": "ffprobe"
+     "source": "ffprobe",
+     "why": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform."
     },
     {
      "name": "Loudness",
      "status": "Pass",
      "value": "-14.03 LUFS",
      "target": "-14 LUFS, +/-1",
-     "source": "brief sound.loudness_lufs"
+     "source": "brief sound.loudness_lufs",
+     "why": "Delivery standard. YouTube and Spotify play back at about -14 LUFS."
     },
     {
      "name": "True peak",
      "status": "Partial",
      "value": "-0.66 dBTP",
      "target": "-1 dBTP or lower",
-     "source": "brief sound.true_peak_dbtp"
+     "source": "brief sound.true_peak_dbtp",
+     "why": "Delivery standard. -1 dBTP leaves headroom so compressed audio does not clip."
     },
     {
      "name": "Captions file",
      "status": "Pass",
      "value": "captions.srt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Access. Captions help viewers with the sound off or listening in a second language."
     },
     {
      "name": "Chapters file",
      "status": "Pass",
      "value": "chapters.txt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Lets the player list the chapters."
     },
     {
      "name": "Chapter markers inside the video",
      "status": "Fail",
      "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
      "target": "one marker per chapter",
-     "source": "ffprobe -show_chapters"
+     "source": "ffprobe -show_chapters",
+     "why": "Lets a viewer jump to a chapter in any player."
     },
     {
      "name": "Voice",
      "status": "Partial",
      "value": "kokoro (free voice; the professional voice account ran out)",
      "target": "professional voice, calibrated pace",
-     "source": "brief voice"
+     "source": "brief voice",
+     "why": "Design choice. A professional voice at the calibrated pace."
     },
     {
      "name": "Speech-to-text check",
      "status": "Not run",
      "value": "not run",
      "target": "word error 9% or less",
-     "source": "stage 11"
+     "source": "stage 11",
+     "why": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
     },
     {
      "name": "A person approved the final cut",
      "status": "Pass",
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
-     "source": "runs/<id>/approvals/final_cut.json"
+     "source": "runs/<id>/approvals/final_cut.json",
+     "why": "Pocket FM welcomed review at critical stages."
     }
    ]
   },
@@ -769,63 +856,72 @@
      "status": "Pass",
      "value": "4:33 (1% over the band, inside the 15% tolerance)",
      "target": "3:45 to 4:30, +/-15%",
-     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance",
+     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
     },
     {
      "name": "First step",
      "status": "Pass",
      "value": "0:06",
      "target": "by 0:30",
-     "source": "brief structure.first_step_by_s"
+     "source": "brief structure.first_step_by_s",
+     "why": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
     },
     {
      "name": "Pace",
      "status": "Partial",
      "value": "150 words a minute",
      "target": "135 to 145",
-     "source": "brief pace.wpm (measured references)"
+     "source": "brief pace.wpm (measured references)",
+     "why": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
     },
     {
      "name": "Every scene cites the article",
      "status": "Pass",
      "value": "17 of 17 scenes",
      "target": "all scenes",
-     "source": "truth layer 1, provenance"
+     "source": "truth layer 1, provenance",
+     "why": "Pocket FM rule. The article is the source of truth."
     },
     {
      "name": "Facts confirmed by the local checker",
      "status": "Partial",
      "value": "86% of 50 factual sentences",
      "target": "90% or more; the rest go to the reviewer",
-     "source": "config/thresholds.yaml"
+     "source": "config/thresholds.yaml",
+     "why": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model."
     },
     {
      "name": "Reviewer",
      "status": "Partial",
      "value": "same-company model only (outside reviewers out of quota)",
      "target": "two outside reviewers",
-     "source": "brief truth.reviewers"
+     "source": "brief truth.reviewers",
+     "why": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots."
     },
     {
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "80%",
      "target": "80% or more (measured; it does not stop a run)",
-     "source": "agent/07_verify/checks.coverage"
+     "source": "agent/07_verify/checks.coverage",
+     "why": "My call. A soft score that flags a missing key point."
     },
     {
      "name": "Chapters",
      "status": "Pass",
      "value": "5",
      "target": "3 or more",
-     "source": "brief: chapters always"
+     "source": "brief: chapters always",
+     "why": "Measured. The structure reference uses one chapter per tip."
     },
     {
      "name": "Longest sentence",
      "status": "Pass",
      "value": "17 words (mean 8.5)",
      "target": "20 words or fewer",
-     "source": "code check sentence_length"
+     "source": "code check sentence_length",
+     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -834,35 +930,40 @@
      "status": "Pass",
      "value": "17 of 17 frames",
      "target": "all frames",
-     "source": "storyboard.json"
+     "source": "storyboard.json",
+     "why": "Rule. The storyboard must follow the approved script."
     },
     {
      "name": "Variety of scene types",
      "status": "Pass",
      "value": "5: chart, diagram, end card, kinetic type, step card",
      "target": "4 or more",
-     "source": "style_bible.yaml scene types"
+     "source": "style_bible.yaml scene types",
+     "why": "My call, from the style bible. No outside basis."
     },
     {
      "name": "Pacing: average time on one frame",
      "status": "Fail",
      "value": "16.1 s (longest 33.1 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
-     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
     },
     {
      "name": "Real Sherpa screens",
      "status": "Pass",
      "value": "not needed for this article",
      "target": "used where the article needs the product",
-     "source": "picture.mocked_screens: never"
+     "source": "picture.mocked_screens: never",
+     "why": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked."
     },
     {
      "name": "Generated pictures",
      "status": "Not run",
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
-     "source": "stage 08c"
+     "source": "stage 08c",
+     "why": "Design choice. A critic picks the best of several images."
     }
    ],
    "Specified vs rendered": [
@@ -871,42 +972,48 @@
      "status": "Partial",
      "value": "one generated bed at a steady level; 17 of 17 frames specify a music cue",
      "target": "a scored track that follows the cues",
-     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Sound effects",
      "status": "Fail",
      "value": "12 of 17 frames specify one; the renderer has no sound-effect path",
      "target": "each specified effect is heard",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Camera moves",
      "status": "Not run",
      "value": "17 of 17 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
      "target": "each specified move is made",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Transitions",
      "status": "Not run",
      "value": "17 of 17 frames specify one; not read by the renderer (every scene fades in)",
      "target": "each specified transition is used",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Visual notes the frame cannot draw",
      "status": "Partial",
      "value": "4 of 17 frames (24%) describe a phone, app or product screen, drawn as a designed card instead",
      "target": "none",
-     "source": "storyboard visual_note against scene type"
+     "source": "storyboard visual_note against scene type",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Imagery prompts without a picture",
      "status": "Not run",
      "value": "12 of 17 frames carry a prompt with no picture made",
      "target": "every prompt becomes a picture",
-     "source": "stage 08c; image accounts out of credit"
+     "source": "stage 08c; image accounts out of credit",
+     "why": "The storyboard specifies it, so the video should carry it."
     }
    ],
    "Video": [
@@ -915,63 +1022,72 @@
      "status": "Pass",
      "value": "1920 by 1080, 30 fps, h264 and aac, 4:33",
      "target": "1920 by 1080, H.264 and AAC",
-     "source": "ffprobe"
+     "source": "ffprobe",
+     "why": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform."
     },
     {
      "name": "Loudness",
      "status": "Pass",
      "value": "-14.1 LUFS",
      "target": "-14 LUFS, +/-1",
-     "source": "brief sound.loudness_lufs"
+     "source": "brief sound.loudness_lufs",
+     "why": "Delivery standard. YouTube and Spotify play back at about -14 LUFS."
     },
     {
      "name": "True peak",
      "status": "Partial",
      "value": "-0.51 dBTP",
      "target": "-1 dBTP or lower",
-     "source": "brief sound.true_peak_dbtp"
+     "source": "brief sound.true_peak_dbtp",
+     "why": "Delivery standard. -1 dBTP leaves headroom so compressed audio does not clip."
     },
     {
      "name": "Captions file",
      "status": "Pass",
      "value": "captions.srt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Access. Captions help viewers with the sound off or listening in a second language."
     },
     {
      "name": "Chapters file",
      "status": "Pass",
      "value": "chapters.txt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Lets the player list the chapters."
     },
     {
      "name": "Chapter markers inside the video",
      "status": "Fail",
      "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
      "target": "one marker per chapter",
-     "source": "ffprobe -show_chapters"
+     "source": "ffprobe -show_chapters",
+     "why": "Lets a viewer jump to a chapter in any player."
     },
     {
      "name": "Voice",
      "status": "Pass",
      "value": "elevenlabs (professional voice, calibrated)",
      "target": "professional voice, calibrated pace",
-     "source": "brief voice"
+     "source": "brief voice",
+     "why": "Design choice. A professional voice at the calibrated pace."
     },
     {
      "name": "Speech-to-text check",
      "status": "Not run",
      "value": "not run",
      "target": "word error 9% or less",
-     "source": "stage 11"
+     "source": "stage 11",
+     "why": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
     },
     {
      "name": "A person approved the final cut",
      "status": "Pass",
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
-     "source": "runs/<id>/approvals/final_cut.json"
+     "source": "runs/<id>/approvals/final_cut.json",
+     "why": "Pocket FM welcomed review at critical stages."
     }
    ]
   },
@@ -1022,63 +1138,72 @@
      "status": "Pass",
      "value": "3:50 (6% over the band, inside the 15% tolerance)",
      "target": "2:30 to 3:37, +/-15%",
-     "source": "config/routing.yaml module band, brief format.runtime_tolerance"
+     "source": "config/routing.yaml module band, brief format.runtime_tolerance",
+     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
     },
     {
      "name": "First step",
      "status": "Pass",
      "value": "0:10",
      "target": "by 0:30",
-     "source": "brief structure.first_step_by_s"
+     "source": "brief structure.first_step_by_s",
+     "why": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
     },
     {
      "name": "Pace",
      "status": "Pass",
      "value": "136 words a minute",
      "target": "135 to 145",
-     "source": "brief pace.wpm (measured references)"
+     "source": "brief pace.wpm (measured references)",
+     "why": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
     },
     {
      "name": "Every scene cites the article",
      "status": "Pass",
      "value": "13 of 13 scenes",
      "target": "all scenes",
-     "source": "truth layer 1, provenance"
+     "source": "truth layer 1, provenance",
+     "why": "Pocket FM rule. The article is the source of truth."
     },
     {
      "name": "Facts confirmed by the local checker",
      "status": "Partial",
      "value": "88% of 33 factual sentences",
      "target": "90% or more; the rest go to the reviewer",
-     "source": "config/thresholds.yaml"
+     "source": "config/thresholds.yaml",
+     "why": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model."
     },
     {
      "name": "Reviewer",
      "status": "Partial",
      "value": "same-company model only (outside reviewers out of quota)",
      "target": "two outside reviewers",
-     "source": "brief truth.reviewers"
+     "source": "brief truth.reviewers",
+     "why": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots."
     },
     {
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "100%",
      "target": "80% or more (measured; it does not stop a run)",
-     "source": "agent/07_verify/checks.coverage"
+     "source": "agent/07_verify/checks.coverage",
+     "why": "My call. A soft score that flags a missing key point."
     },
     {
      "name": "Chapters",
      "status": "Pass",
      "value": "6",
      "target": "3 or more",
-     "source": "brief: chapters always"
+     "source": "brief: chapters always",
+     "why": "Measured. The structure reference uses one chapter per tip."
     },
     {
      "name": "Longest sentence",
      "status": "Pass",
      "value": "17 words (mean 9.2)",
      "target": "20 words or fewer",
-     "source": "code check sentence_length"
+     "source": "code check sentence_length",
+     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -1087,35 +1212,40 @@
      "status": "Pass",
      "value": "13 of 13 frames",
      "target": "all frames",
-     "source": "storyboard.json"
+     "source": "storyboard.json",
+     "why": "Rule. The storyboard must follow the approved script."
     },
     {
      "name": "Variety of scene types",
      "status": "Partial",
      "value": "3: end card, kinetic type, step card",
      "target": "4 or more",
-     "source": "style_bible.yaml scene types"
+     "source": "style_bible.yaml scene types",
+     "why": "My call, from the style bible. No outside basis."
     },
     {
      "name": "Pacing: average time on one frame",
      "status": "Fail",
      "value": "17.7 s (longest 36.8 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
-     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"
+     "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
     },
     {
      "name": "Real Sherpa screens",
      "status": "Pass",
      "value": "not needed for this article",
      "target": "used where the article needs the product",
-     "source": "picture.mocked_screens: never"
+     "source": "picture.mocked_screens: never",
+     "why": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked."
     },
     {
      "name": "Generated pictures",
      "status": "Not run",
      "value": "0 used; image accounts were out of credit",
      "target": "illustrations chosen by a critic",
-     "source": "stage 08c"
+     "source": "stage 08c",
+     "why": "Design choice. A critic picks the best of several images."
     }
    ],
    "Specified vs rendered": [
@@ -1124,42 +1254,48 @@
      "status": "Partial",
      "value": "one generated bed at a steady level; 13 of 13 frames specify a music cue",
      "target": "a scored track that follows the cues",
-     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav"
+     "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Sound effects",
      "status": "Fail",
      "value": "11 of 13 frames specify one; the renderer has no sound-effect path",
      "target": "each specified effect is heard",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Camera moves",
      "status": "Not run",
      "value": "13 of 13 frames specify one; not read by the renderer (it adds its own slow zoom on screens)",
      "target": "each specified move is made",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Transitions",
      "status": "Not run",
      "value": "13 of 13 frames specify one; not read by the renderer (every scene fades in)",
      "target": "each specified transition is used",
-     "source": "agent/10_render/run.py read-set"
+     "source": "agent/10_render/run.py read-set",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Visual notes the frame cannot draw",
      "status": "Fail",
      "value": "4 of 13 frames (31%) describe a phone, app or product screen, drawn as a designed card instead",
      "target": "none",
-     "source": "storyboard visual_note against scene type"
+     "source": "storyboard visual_note against scene type",
+     "why": "The storyboard specifies it, so the video should carry it."
     },
     {
      "name": "Imagery prompts without a picture",
      "status": "Not run",
      "value": "10 of 13 frames carry a prompt with no picture made",
      "target": "every prompt becomes a picture",
-     "source": "stage 08c; image accounts out of credit"
+     "source": "stage 08c; image accounts out of credit",
+     "why": "The storyboard specifies it, so the video should carry it."
     }
    ],
    "Video": [
@@ -1168,63 +1304,72 @@
      "status": "Pass",
      "value": "1920 by 1080, 30 fps, h264 and aac, 3:50",
      "target": "1920 by 1080, H.264 and AAC",
-     "source": "ffprobe"
+     "source": "ffprobe",
+     "why": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform."
     },
     {
      "name": "Loudness",
      "status": "Pass",
      "value": "-14.03 LUFS",
      "target": "-14 LUFS, +/-1",
-     "source": "brief sound.loudness_lufs"
+     "source": "brief sound.loudness_lufs",
+     "why": "Delivery standard. YouTube and Spotify play back at about -14 LUFS."
     },
     {
      "name": "True peak",
      "status": "Partial",
      "value": "-0.82 dBTP",
      "target": "-1 dBTP or lower",
-     "source": "brief sound.true_peak_dbtp"
+     "source": "brief sound.true_peak_dbtp",
+     "why": "Delivery standard. -1 dBTP leaves headroom so compressed audio does not clip."
     },
     {
      "name": "Captions file",
      "status": "Pass",
      "value": "captions.srt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Access. Captions help viewers with the sound off or listening in a second language."
     },
     {
      "name": "Chapters file",
      "status": "Pass",
      "value": "chapters.txt",
      "target": "present",
-     "source": "package/"
+     "source": "package/",
+     "why": "Lets the player list the chapters."
     },
     {
      "name": "Chapter markers inside the video",
      "status": "Fail",
      "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
      "target": "one marker per chapter",
-     "source": "ffprobe -show_chapters"
+     "source": "ffprobe -show_chapters",
+     "why": "Lets a viewer jump to a chapter in any player."
     },
     {
      "name": "Voice",
      "status": "Partial",
      "value": "kokoro (free voice; the professional voice account ran out)",
      "target": "professional voice, calibrated pace",
-     "source": "brief voice"
+     "source": "brief voice",
+     "why": "Design choice. A professional voice at the calibrated pace."
     },
     {
      "name": "Speech-to-text check",
      "status": "Not run",
      "value": "not run",
      "target": "word error 9% or less",
-     "source": "stage 11"
+     "source": "stage 11",
+     "why": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
     },
     {
      "name": "A person approved the final cut",
      "status": "Pass",
      "value": "approved by dipti (delegated), tied to this exact script",
      "target": "approved, same script",
-     "source": "runs/<id>/approvals/final_cut.json"
+     "source": "runs/<id>/approvals/final_cut.json",
+     "why": "Pocket FM welcomed review at critical stages."
     }
    ]
   },

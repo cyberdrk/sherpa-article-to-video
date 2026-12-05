@@ -2,7 +2,7 @@
 
 **An agent that turns any Sherpa academy article into a cited screenplay, a storyboard and a video, without inventing facts.**
 
-[Guided tour](https://cyberdrk.github.io/sherpa-article-to-video/?tour=1) · [Site and live runs](https://cyberdrk.github.io/sherpa-article-to-video/) · [PDF summary](docs/note.pdf) · [Decision note](https://cyberdrk.github.io/sherpa-article-to-video/note.html) · [Report cards](https://cyberdrk.github.io/sherpa-article-to-video/report.html) · [Reference videos](https://cyberdrk.github.io/sherpa-article-to-video/references.html)
+[Guided tour](https://cyberdrk.github.io/sherpa-article-to-video/?tour=1) · [Site and live runs](https://cyberdrk.github.io/sherpa-article-to-video/) · [Full note as a PDF](docs/note.pdf) · [Decision note](https://cyberdrk.github.io/sherpa-article-to-video/note.html) · [Report cards](https://cyberdrk.github.io/sherpa-article-to-video/report.html) · [Reference videos](https://cyberdrk.github.io/sherpa-article-to-video/references.html)
 
 *By Dipti Kulkarni ([@cyberdrk](https://github.com/cyberdrk)), for Pocket FM, 3 December 2026.*
 
@@ -60,6 +60,7 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 - **Decisions are ranked by impact.** Fact checks by code and a second model come first, then approval before production, then building for the article page. The full list is in the [note](https://cyberdrk.github.io/sherpa-article-to-video/note.html).
 - **Six reference videos set the numbers.** They fix the pace, the first-step target and the chapter structure. They are on the [reference videos page](https://cyberdrk.github.io/sherpa-article-to-video/references.html).
 - **Where it runs is a decision too.** GitHub Actions does the heavy work. A small Cloudflare relay holds the GitHub key and checks the passcode. The site is static. The reasons are on the [How it works page](https://cyberdrk.github.io/sherpa-article-to-video/how.html#infra).
+- **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
 - **One file holds every setting.** `config/brief.yaml` gives each setting its source.
 - **Product screens are captured live or replaced by a designed text card.** They are never mocked.
 

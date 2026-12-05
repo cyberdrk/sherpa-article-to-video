@@ -61,7 +61,7 @@ function render(){
  h+='<tr><td>Watch</td><td></td>'+cs.map(function(c){var b='runs/'+c.run+'/package/';return '<td class="proc"><a href="'+b+'video.mp4">Video</a> · <a href="'+b+'screenplay.html">Screenplay</a> · <a href="'+b+'storyboard.html">Storyboard</a> · <a href="track.html?run='+c.run+'">Run</a></td>'}).join('')+'</tr>';
  var mx=document.getElementById('mx');mx.innerHTML=h;
  Array.prototype.forEach.call(mx.querySelectorAll('.cell'),function(td){td.onclick=function(){var c=cards.filter(function(x){return x.run===td.dataset.r})[0],r=c.sections[td.dataset.s][+td.dataset.i];
-  var b=document.getElementById('srcbox');b.style.display='block';b.innerHTML='<b>'+esc(c.module)+' · '+esc(r.name)+': '+esc(r.status)+'</b><p style="margin:6px 0 0">Measured: '+esc(r.value)+'. Target: '+esc(r.target)+'.</p><p class="muted" style="margin:4px 0 0">Source: <code>'+esc(r.source)+'</code></p>'}});
+  var b=document.getElementById('srcbox');b.style.display='block';b.innerHTML='<b>'+esc(c.module)+' · '+esc(r.name)+': '+esc(r.status)+'</b><p style="margin:6px 0 0">Measured: '+esc(r.value)+'. Target: '+esc(r.target)+'.</p>'+(r.why?'<p style="margin:4px 0 0">Why this target: '+esc(r.why)+'</p>':'')+'<p class="muted" style="margin:4px 0 0">Source: <code>'+esc(r.source)+'</code></p>'}});
 }
 window.addEventListener('hashchange',function(){var h=location.hash.slice(1);only=cards.some(function(c){return c.run===h})?h:null;if(cards.length)render()});
 fetch('report_cards.json').then(function(r){return r.json()}).then(function(j){cards=j;var h=location.hash.slice(1);if(h&&cards.some(function(c){return c.run===h}))only=h;render()})

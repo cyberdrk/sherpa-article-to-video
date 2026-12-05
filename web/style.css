@@ -104,3 +104,5 @@ main p>.btn{display:inline-block;margin:0 6px 8px 0}
 
 @media print{header,.side,#tourbtn,.tour-card,.tour-hole{display:none!important}body.has-side main{margin:0}main{max-width:none;padding:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.card video.thumb{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;margin:0 0 10px}

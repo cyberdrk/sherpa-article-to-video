@@ -3,7 +3,7 @@
 var STEPS=[
  {p:"index.html",s:"h1",t:"What this is",b:"Paste any Sherpa academy article. The agent writes a cited screenplay, checks every line against the article, draws a storyboard and renders a video. Two minutes, fourteen steps."},
  {p:"index.html",s:"#samples",t:"Five finished videos",b:"One per academy module, from 3:07 to 6:14. Each card links to the video, screenplay, storyboard, a replay of the run and its report card. Gold contract, the money article, comes first."},
- {p:"index.html",s:"#run",t:"Run it live",b:"Paste an article and the demo passcode. A run takes about 45 minutes of machine time and pauses twice for a person: to approve the script and storyboard, and to approve the final cut."},
+ {p:"index.html",s:"#run",t:"Run it live",b:"Paste an article and the demo passcode. A run takes about 45 minutes of machine time and pauses for a person to approve the script and storyboard, and again for the final cut. Articles with money figures add a third pause."},
  {p:"index.html",s:"#cost-sec",t:"Cost",b:"$5.66 a video, measured, every retry included. A freelancer charges at least $3,500 for a 3.5-minute video. The bars show where each dollar went; sources are linked."},
  {p:"index.html",s:"#build",t:"Price it yourself",b:"Pick one tool per stage and compare cost, setup time and the weakest link. This is how the build's tools were chosen."},
  {p:"how.html",s:"#pipeline",t:"How it works",b:"Fifteen stages, each with an owner. Code handles what must be exact, models handle judgement, and a person decides where a mistake is expensive. Click any stage."},

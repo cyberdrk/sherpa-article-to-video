@@ -172,7 +172,7 @@ def main():
     try_it = ('<ul class="try">'
               f'<li><strong>Take the guided tour.</strong> Fourteen steps across the site, about two minutes: <a href="{S}/?tour=1">{S.replace("https://", "")}/?tour=1</a></li>'
               f'<li><strong>Run it on any article.</strong> Paste a Sherpa academy URL and the demo passcode, which is sent separately. '
-              f'A run takes about 45 minutes of machine time and pauses twice for approval: <a href="{S}/#run">Run it on an article</a></li>'
+              f'A run takes about 45 minutes of machine time and pauses for approval twice, or three times when the article has money figures: <a href="{S}/#run">Run it on an article</a></li>'
               f'<li><strong>Replay a finished run.</strong> The Gold run, decision by decision: <a href="{S}/track.html?run=s02_gold">Watch the run</a></li>'
               f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 69 tests in about a second.</li></ul>')
     numbers = (f'<h3>Results per video<a href="{S}/report.html">Report cards</a></h3>' + md(how_worked)

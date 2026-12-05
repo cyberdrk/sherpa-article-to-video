@@ -47,8 +47,41 @@ def mmss(s):
     return f"{int(s // 60)}:{int(s % 60):02d}"
 
 
+# Why each target is that number. Standing: a delivery standard, measured from the references,
+# a Pocket FM rule, or my own call. Shown beside the source on the report card page.
+WHY = {
+    "Length": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side.",
+    "First step": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24.",
+    "Pace": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132.",
+    "Every scene cites the article": "Pocket FM rule. The article is the source of truth.",
+    "Facts confirmed by the local checker": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model.",
+    "Reviewer": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots.",
+    "Coverage of the article's key points": "My call. A soft score that flags a missing key point.",
+    "Chapters": "Measured. The structure reference uses one chapter per tip.",
+    "Longest sentence": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener.",
+    "Every frame maps to a script scene": "Rule. The storyboard must follow the approved script.",
+    "Variety of scene types": "My call, from the style bible. No outside basis.",
+    "Pacing: average time on one frame": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end.",
+    "Real Sherpa screens": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked.",
+    "Generated pictures": "Design choice. A critic picks the best of several images.",
+    "Format": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform.",
+    "Loudness": "Delivery standard. YouTube and Spotify play back at about -14 LUFS.",
+    "True peak": "Delivery standard. -1 dBTP leaves headroom so compressed audio does not clip.",
+    "Captions file": "Access. Captions help viewers with the sound off or listening in a second language.",
+    "Chapters file": "Lets the player list the chapters.",
+    "Chapter markers inside the video": "Lets a viewer jump to a chapter in any player.",
+    "Voice": "Design choice. A professional voice at the calibrated pace.",
+    "Speech-to-text check": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3.",
+    "A person approved the final cut": "Pocket FM welcomed review at critical stages.",
+}
+SPEC = "The storyboard specifies it, so the video should carry it."
+
+
 def line(name, status, value, target, source):
-    return {"name": name, "status": status, "value": value, "target": target, "source": source}
+    why = WHY.get(name) or next((v for k, v in WHY.items() if name.startswith(k)), None)
+    if why is None and source.startswith(("agent/10_render", "stage 08c", "storyboard visual_note", "events:")):
+        why = SPEC
+    return {"name": name, "status": status, "value": value, "target": target, "source": source, "why": why or ""}
 
 
 # ---- grading rules (kept small and pure so tests can check the boundaries) ----
@@ -281,7 +314,8 @@ def common_lines(cards):
     return [f"- **Partial means it works, below the standard set.** {words.get(len(parts), len(parts))} partials appear on {where(pt, n)}: {listed(parts)}."
             + (" A second Anthropic model stood in as reviewer, and music is a generated bed." if {"the reviewer", "music"} <= set(parts) else ""),
             "- **Not run means the step did not run, or the renderer does not make it yet.** Images and the speech-to-text check did not run. Camera moves and transitions are not rendered yet.",
-            f"- **{words.get(len(fails), len(fails))} fails appear on {where(ft, n)}: {listed(fails)}.** Pacing is the first thing to fix on the next render."]
+            f"- **{words.get(len(fails), len(fails))} fails appear on {where(ft, n)}: {listed(fails)}.**"
+            + (" Pacing is the first thing to fix on the next render." if "pacing" in fails else "")]
 
 
 def markdown(cards):
@@ -292,7 +326,7 @@ def markdown(cards):
         t = c["tally"]
         out.append(f"- **{c['module']}: {t['Pass']} pass, {t['Partial']} partial, {t['Fail']} fail, {t['Not run']} not run.** {c['title']}")
     out += ["", "## The context", "",
-            "- **Every target comes from the brief or a measured reference.** No grade is a matter of taste.",
+            "- **Every target has a stated source and reason.** Click any result on the site to see both. Some come from delivery standards or measured references. Others are my own calls, and the card says which.",
             *common_lines(cards), "",
             "## What I did", "",
             "- **I graded each sample in four parts.** The screenplay, the storyboard, the video, and what the storyboard specifies but the renderer does not make.",

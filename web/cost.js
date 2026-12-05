@@ -33,7 +33,7 @@ Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch
  function calc(){S.forEach(function(s){var v=V[s[0]];document.getElementById('o_'+s[0]).textContent=s[0]==='rate'?'$'+v.toLocaleString():v});
   var base=V.stack==='premium'?P.premium:P.lean, per=base*V.lang+V.vert*V.lang*P.perVertical,
       all=per*V.n, hand=V.rate*MIN*V.n*V.lang*(1+0.25*V.vert);
-  var tiles=[[m(per),'per video'],[m(all),'for '+V.n+' videos'],[m(hand),'by a freelancer, same '+V.n],[(all>0?Math.round(hand/all).toLocaleString():0)+' times','cheaper than a freelancer']];
+  var tiles=[[m(per),'per video'],[m(all),'for '+V.n+' videos'],[m(hand),'by a freelancer, same '+V.n],[(all>0?Math.round(hand/all).toLocaleString():0)+' times','cheaper than a freelancer at $'+V.rate.toLocaleString()+' a minute'+(V.rate<=1000?', the low end':'')]];
   document.getElementById('cost_out').innerHTML=tiles.map(function(t){return '<div class="card"><div style="font-size:24px;font-weight:700;color:var(--accent)">'+t[0]+'</div><div class="muted" style="font-size:12px">'+t[1]+'</div></div>'}).join('');
   document.getElementById('cost_note').textContent=(V.stack==='premium'?'Premium is measured: '+m(P.premium)+' per video across the five sample runs, every attempt counted. ':'Lean is an estimate, the same as "Cheapest" in the panel below: a cheaper writing model, code checks only, the free voice, no images. ')+
    'Freelance prices assume 3.5 minutes a video. Each extra language is priced as one more full run. Vertical cutdowns are estimates.';}

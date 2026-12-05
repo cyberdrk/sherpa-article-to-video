@@ -12,7 +12,7 @@
 
 ## The context
 
-- **Every target comes from the brief or a measured reference.** No grade is a matter of taste.
+- **Every target has a stated source and reason.** Click any result on the site to see both. Some come from delivery standards or measured references. Others are my own calls, and the card says which.
 - **Partial means it works, below the standard set.** Three partials appear on all five: the reviewer, music and true peak. A second Anthropic model stood in as reviewer, and music is a generated bed.
 - **Not run means the step did not run, or the renderer does not make it yet.** Images and the speech-to-text check did not run. Camera moves and transitions are not rendered yet.
 - **Three fails appear on all five: pacing, sound effects and chapter markers inside the video.** Pacing is the first thing to fix on the next render.

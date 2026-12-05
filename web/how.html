@@ -133,7 +133,7 @@
 <li><b>Each article stands on its own.</b> Short reads get an image and are never merged. Articles that conflict are flagged for the content team.</li>
 </ul></div>
 <div class="card"><h3>Changed course</h3><ul>
-<li><b>From "no human anywhere" to two approval points.</b> Pocket FM welcomed review at critical stages.</li>
+<li><b>From "no human anywhere" to two approval points, three on articles with money figures.</b> Pocket FM welcomed review at critical stages.</li>
 <li><b>From "plain on purpose" visuals to an agent that art-directs.</b> No designer works downstream.</li>
 <li><b>From an "unlimited" budget to a priced one.</b> The first cost figure was also too low; the full sum, $5.66 a video, is used throughout.</li>
 </ul></div>
@@ -227,7 +227,7 @@ function renderTL(){
 }
 
 function renderHero(){var T=D.totals,n=Object.keys(D.runs).length||5;
- var K=[[n,"finished videos, one per module"],["15","stages and 2 approval points"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds, each with a reason"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
+ var K=[[n,"finished videos, one per module"],["15","stages; 2 approvals, 3 with money figures"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds, each with a reason"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
  $('hero').innerHTML=K.filter(function(k){return k[0]!==undefined&&k[0]!==""}).map(function(k){return '<div class="k"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join('');
 }
 
