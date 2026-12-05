@@ -83,9 +83,23 @@ table.t td a{font-weight:600}.br span a{color:inherit}.yt{font:600 11px var(--mo
 <ul style="margin-top:14px">
 <li><b>Code measurement was planned, and blocked.</b> Frame-accurate tools (yt-dlp, faster-whisper, PySceneDetect, FFmpeg) need YouTube, which blocks GitHub's machines. So visual numbers stay labelled as estimates.</li>
 <li><b>One claim was withdrawn.</b> Automatic captions suggested Pocket FM's narrator mispronounced a word. vidIQ's watch found no error, so I dropped it.</li>
-<li><b>References are a stored library.</b> They are chosen once and refreshed monthly. A YouTube outage cannot break a run.</li>
+<li><b>The rules are stored in the brief.</b> Runs read <code>config/brief.yaml</code> and never call YouTube, so a YouTube outage cannot stop a run. Refreshing the rules is a manual step today.</li>
 </ul></section>
 
+<section class="sec" id="approaches"><h2 data-nav="Approaches considered">Approaches considered, and why not</h2>
+<p class="sub">The reference step ran once, on 2 and 3 December, before the build. It used 135 of vidIQ's 150 free-plan credits. These were the other ways to set the rules.</p>
+<table class="t"><tr><th>Approach</th><th>Used?</th><th>Why, or why not</th></tr>
+<tr><td>vidIQ: keyword research, outlier scores, transcripts and its video-watch model</td><td>Yes</td><td>Gives demand, transcripts and visual estimates for any public video, without downloading it. Visual numbers are model estimates, so they are labelled.</td></tr>
+<tr><td>Frame-accurate code: yt-dlp, faster-whisper, PySceneDetect, FFmpeg</td><td>Planned, blocked</td><td>The most exact option. It needs to download from YouTube, which blocks GitHub's machines. The stub is <code>agent/00_references</code>.</td></tr>
+<tr><td>YouTube Data API</td><td>No</td><td>Gives views, lengths and chapters. It does not give transcripts of other channels' videos, so pace and first step could not be measured.</td></tr>
+<tr><td>Copy Pocket FM's current video</td><td>No, it is the baseline</td><td>Its first tip comes at 3:24, after 453 words, and it had 411 views in 15 months. It shows what to beat.</td></tr>
+<tr><td>Write from taste, with no references</td><td>No</td><td>Nobody could check the numbers. Each rule now carries its source.</td></tr>
+<tr><td>Look up references during each run</td><td>No</td><td>A YouTube block would stop runs, and each of 55 videos could follow a different style. The rules are stored once and every run reads the same ones.</td></tr>
+<tr><td>Watch each video and take notes by hand</td><td>Partly</td><td>Used to judge audience fit and reject DeeTheDot. Too slow and too subjective for pace and shot counts.</td></tr>
+</table>
+<h3 style="margin-top:18px">Where the results went</h3>
+<p>15 settings in <a href="https://github.com/cyberdrk/sherpa-article-to-video/blob/main/config/brief.yaml"><code>config/brief.yaml</code></a> carry <code>source: reference</code> with their evidence. Code reads the pace, the longest sentence, the first step by 0:30 and the words before it, and a code check stops a greeting opener. The writing prompts ask for a recap line per chapter and an example inside each step. Shot length and on-screen text share are targets the renderer does not meet yet; the report card grades them.</p>
+</section>
 <section class="sec" id="search"><h2 data-nav="Search demand">Search demand, from vidIQ</h2>
 <table class="t"><tr><th>Search</th><th>Monthly YouTube searches</th></tr>
 <tr><td>how to write a cliffhanger</td><td>under 750</td></tr><tr><td>how to write a villain</td><td>about 15,600</td></tr>

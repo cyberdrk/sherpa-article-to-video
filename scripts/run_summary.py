@@ -3,6 +3,7 @@
 Reads only. It never changes a run. The numbers feed the KPI panel on the report card page.
 """
 import collections
+import datetime
 import json
 import pathlib
 import sys
@@ -34,12 +35,17 @@ def summarise(run_dir):
         a = json.loads(f.read_text())
         appr[a.get("gate", f.stem)] = a.get("by", "")
     runtime = sc.get("runtime_s") or 0
+    starts = [i for i, e in enumerate(ev) if e["type"] == "run_start"] or [0]
+    bounds = starts[1:] + [len(ev)]
+    ts = lambda e: datetime.datetime.fromisoformat(e["ts"].replace("Z", "+00:00"))
+    machine_min = sum((ts(ev[b - 1]) - ts(ev[a])).total_seconds() for a, b in zip(starts, bounds)) / 60
     usd = round(spent(run_dir), 2)
     lc = sc.get("gates", {}).get("local_checker", {})
     return {
         "run": run_dir.name,
         "status": json.loads((run_dir / "status.json").read_text()).get("status") if (run_dir / "status.json").exists() else "",
         "attempts": sum(e["type"] == "run_start" for e in ev),
+        "machine_minutes": round(machine_min, 1),
         "spend_usd": usd,
         "runtime_s": runtime,
         "usd_per_minute": round(usd / (runtime / 60), 2) if runtime else None,
@@ -82,6 +88,7 @@ def main():
         "independent_review": sum(r["independent_review"] for r in S),
         "usd_per_minute": round(sum(r["spend_usd"] for r in S) / total_min, 2) if total_min else None,
         "attempts": sum(r["attempts"] for r in S),
+        "machine_minutes": round(sum(r["machine_minutes"] for r in S) / n, 1) if n else None,
     }
     out = {"kpi": kpi, "runs": rows}
     (ROOT / "reports" / "run_summary.json").write_text(json.dumps(out, indent=1) + "\n")

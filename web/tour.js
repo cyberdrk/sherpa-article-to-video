@@ -8,7 +8,7 @@ var STEPS=[
  {p:"index.html",s:"#build",t:"Price it yourself",b:"Pick one tool per stage and compare cost, setup time and the weakest link. This is how the build's tools were chosen."},
  {p:"how.html",s:"#pipeline",t:"How it works",b:"Fifteen stages, each with an owner. Code handles what must be exact, models handle judgement, and a person decides where a mistake is expensive. Click any stage."},
  {p:"how.html",s:"#sentence",t:"How a fact is checked",b:"A real line from the Gold script passed every code check but was invented. The reviewer caught it and it was cut. Step through it."},
- {p:"how.html",s:"#decisions",t:"Key decisions, ranked",b:"Eleven decisions, ranked by impact. Each shows the option rejected, the evidence, and its basis: Pocket FM guidance, measurement, risk control or cost."},
+ {p:"how.html",s:"#decisions",t:"Key decisions, ranked",b:"Twelve decisions, ranked by impact. Each shows the option rejected, the evidence, and its basis: Pocket FM guidance, measurement, risk control or cost."},
  {p:"how.html",s:"#journey",t:"How I went about it",b:"Three days, 1 to 3 December: what was built, what was corrected, and where the plan changed after Pocket FM's answers."},
  {p:"references.html",s:"#picks",t:"Reference videos",b:"Six videos, chosen with vidIQ data, set the rules: pace, first step by 0:30, chapters and recaps. Each title opens the video."},
  {p:"references.html",s:"#numbers",t:"How the samples compare",b:"Four of the five samples reach the first step faster than the best reference, at 0:14. They hold each frame too long; that is the next fix."},

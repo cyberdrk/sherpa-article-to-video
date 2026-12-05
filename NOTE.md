@@ -26,16 +26,16 @@
 
 | # | Decision | Instead of | Basis |
 |---|---|---|---|
-| 1 | Facts are checked by code and by a second model, from another provider by design | The writing model checking itself | Risk control |
+| 1 | Facts are checked by code and by a second model: another provider's when one is available, and the report card says when it was not | The writing model checking itself | Risk control |
 | 2 | A person approves the script and storyboard before voice and rendering, then the final cut. Money articles add a figures check | Full automation, or review at every stage | Pocket FM guidance |
-| 3 | The video is built for the article page | Optimising for YouTube search | Measured: under 750 searches a month |
-| 4 | The first useful step arrives by 0:30 | A greeting and context first | Measured: best references at 0:14 to 0:16 |
-| 5 | Length follows the module, within 15% | One length for every article | Pocket FM guidance + assumption |
-| 6 | Narration at 135 to 145 words a minute | The voice's default, up to 170 | Measured: TED-Ed narrates at 137 |
-| 7 | Product screens are captured live, or replaced by a designed text card | Mocked screens | Risk control |
-| 8 | Every word on screen is typeset from the script | Text drawn by an image model | Risk control |
+| 3 | Rules come from six measured reference videos | Taste, or copying Pocket FM's current video | Measured: vidIQ transcripts and estimates |
+| 4 | The video is built for the article page | Optimising for YouTube search | Measured: under 750 searches a month |
+| 5 | The first useful step arrives by 0:30 | A greeting and context first | Measured: best references at 0:14 to 0:16 |
+| 6 | Length follows the module, within 15% | One length for every article | Pocket FM guidance + assumption |
+| 7 | Narration at 135 to 145 words a minute | The voice's default, up to 170 | Measured: TED-Ed narrates at 137 |
+| 8 | Product screens are captured live, or replaced by a designed text card | Mocked screens | Risk control |
 
-- **Three further decisions are on the site.** The article is the source of truth, short reads get an image, and premium models run by default.
+- **Four further decisions are on the site.** On-screen words come from the script. The article is the source of truth. Short reads get an image. Premium models run by default.
 - **Brand and music follow Pocket FM's rules.** Only the Sherpa logo is used, and music must have clear rights.
 - **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
 - **Every setting lives in one file.** `config/brief.yaml` holds 63 settings, each with its source.
@@ -44,6 +44,9 @@
 
 - **Six videos set the numbers in the brief.** I chose them from 17, scored on search demand, format, length, audience and chapters.
 - **vidIQ supplied demand, transcripts and visual estimates.** Transcripts gave pace and structure. Shot length is vidIQ's estimate and is labelled as one.
+- **Done once, before the build.** It used 135 of vidIQ's 150 free-plan credits. The results became 15 rules in `config/brief.yaml`, each with its evidence.
+- **Why vidIQ.** Frame-accurate tools (yt-dlp, faster-whisper, PySceneDetect) need YouTube, which blocks GitHub's machines. The YouTube Data API gives views but no transcripts of other channels' videos.
+- **Runs never call YouTube.** They read the rules from the brief, so a YouTube outage cannot stop a run. Refreshing the rules is a manual step today.
 
 | Role | Video | Rule it set |
 |---|---|---|

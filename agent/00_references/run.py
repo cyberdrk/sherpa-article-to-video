@@ -1,5 +1,11 @@
-"""Stage 00, references. Not part of a per-article run: the library is built in advance and refreshed monthly
-(python -m agent.00_references.run). It reads references/measurements.csv and prints the bands used in brief.yaml."""
+"""Stage 00, references. Not part of a per-article run.
+
+What happened: the six references were chosen and measured once, before the build, with vidIQ. Their numbers
+are the 15 settings marked `source: reference` in config/brief.yaml, each with its evidence.
+
+What this stub is for: frame-accurate measurement (yt-dlp, faster-whisper, PySceneDetect, FFmpeg) writing
+references/measurements.csv, then printing the bands. It has not run, because YouTube blocks GitHub's machines,
+so references/measurements.csv does not exist yet."""
 from __future__ import annotations
 import csv
 from ..core import ROOT

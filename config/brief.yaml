@@ -79,8 +79,8 @@ budget:
 
 recovery:
   repairs_per_scene: {value: 5, source: judgement, owner: dipti}
-  rewinds_per_run: {value: 3, source: judgement, owner: dipti}
-  run_minutes_max: {value: 45, source: judgement, owner: dipti}
+  rewinds_per_run: {value: 3, source: judgement, owner: dipti, note: "per attempt: stops a loop inside one attempt; each pause starts a new attempt and a new count"}
+  run_minutes_max: {value: 45, source: judgement, owner: dipti, note: "per attempt: stops a stuck attempt. Whole-run machine time, 46.4 minutes on average, is in reports/run_summary.json"}
 
 brand:
   logo: {value: "the Sherpa logo, downloaded from sherpa.pocketfm.com during the fetch; the only brand asset used", source: pocket_fm, owner: dipti, note: "Pocket FM, 3 Dec: the brand kit is licensed and cannot be shared; do not solve for it"}

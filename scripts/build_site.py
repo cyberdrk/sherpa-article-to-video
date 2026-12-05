@@ -142,6 +142,11 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     shutil.copytree(ROOT / "web", SITE)
+    # Inline the flowchart into the How page, so it shows without JavaScript and in both themes.
+    how, flow = SITE / "how.html", ROOT / "web" / "flowchart.svg"
+    if how.exists() and flow.exists():
+        how.write_text(how.read_text().replace('<figure class="flow" id="flow" aria-label="Pipeline flowchart"></figure>',
+                                               '<figure class="flow" id="flow">' + flow.read_text() + '</figure>', 1))
     samples = yaml.safe_load((ROOT / "config" / "samples.yaml").read_text())
     published, costs = [], []
     runs = sorted(d for d in (ROOT / "runs").iterdir() if d.is_dir() and d.name != "r_test")

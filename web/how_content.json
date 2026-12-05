@@ -1,6 +1,22 @@
 {
  "stages": [
   {
+   "lane": "0 · Before any run",
+   "items": [
+    {
+     "id": "00_references",
+     "n": "0",
+     "name": "Reference videos",
+     "own": "ref",
+     "sub": "person, with vidIQ data",
+     "what": "Done once, before the build, with vidIQ. Search demand first, then a shortlist of 17, six picks and their measurements. 15 rules went into config/brief.yaml, each with its evidence.",
+     "why": "Every number in the brief needs a source a reviewer can check. Runs read that file and never call YouTube, so a YouTube outage cannot stop a run.",
+     "check": "Pace, first step and chapters were measured from transcripts. Shot length and on-screen text are vidIQ model estimates, labelled as such. A claim from automatic captions was withdrawn after vidIQ's watch found no error.",
+     "fail": "Frame-accurate measurement with yt-dlp, faster-whisper, PySceneDetect and FFmpeg was planned. YouTube blocks GitHub's machines, so it did not run. Refreshing the numbers is a manual step today."
+    }
+   ]
+  },
+  {
    "lane": "1 · Read the article",
    "items": [
     {
@@ -203,8 +219,8 @@
  "decisions": [
   {
    "b": "risk",
-   "h": "Facts are checked independently of the writer",
-   "c": "Every scene cites article blocks. Fifteen code checks, a local fact-checker and a reviewer model from another provider test each sentence. Made-up figures must be framed as examples. On the samples, a second Anthropic model stood in, because the other accounts were out of credit.",
+   "h": "Facts are checked by code and a second model",
+   "c": "Every scene cites article blocks. Fifteen code checks, a local fact-checker and a reviewer model test each sentence: another provider's when one is available, and the report card says when it was not. Made-up figures must be framed as examples. On the samples, a second Anthropic model stood in, because the other accounts were out of credit.",
    "x": "The writing model checking its own work.",
    "y": "A model is a poor judge of its own inventions. A Gold draft added \"your contract governs\"; the reviewer caught it.",
    "w": "truth.layers"
@@ -216,6 +232,14 @@
    "x": "Full automation, or a review at every stage.",
    "y": "Review where a mistake is expensive, without slowing every step. Each approval is tied to the exact script version.",
    "w": "approvals.gates"
+  },
+  {
+   "b": "meas",
+   "h": "Rules come from six measured reference videos",
+   "c": "vidIQ keyword research, outlier scores, transcripts and its video-watch model, used once before the build. Six picks from a shortlist of 17 set 15 rules in the brief, each with its evidence.",
+   "x": "Writing from taste; copying Pocket FM's current video; frame-accurate code measurement; the YouTube Data API; looking up references during each run.",
+   "y": "A reviewer can check every number against its source. Pocket FM's video is the baseline to beat: first tip at 3:24, 411 views in 15 months. Code measurement needs YouTube, which blocks GitHub's machines. The Data API gives views but no transcripts of other channels' videos. Lookups during a run would fail when YouTube does, and give 55 videos 55 different styles.",
+   "w": ""
   },
   {
    "b": "meas",

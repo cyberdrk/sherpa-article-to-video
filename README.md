@@ -35,6 +35,7 @@
 
 ```mermaid
 flowchart TB
+  R0["Once, before any run: six reference<br/>videos set 15 rules (vidIQ)"]:::ref
   subgraph W["1 · Write and check"]
     direction LR
     A["Article URL"]:::io --> B["Read and number<br/>every block"]:::code --> C["Plan and write<br/>the screenplay"]:::model --> D["Check every line<br/>against the article"]:::check
@@ -45,6 +46,8 @@ flowchart TB
     E["Storyboard"]:::model --> F{{"Person approves<br/>script and storyboard"}}:::person --> G["Screens, voice,<br/>render"]:::code --> H{{"Person approves<br/>the final cut"}}:::person --> I["Video, captions,<br/>report card"]:::out
   end
   W --> M
+  R0 -.->|rules in brief.yaml| C
+  classDef ref fill:#0F4F4B,stroke:#14A39A,color:#fff
   classDef io fill:#2B2128,stroke:#B9AFB3,color:#fff
   classDef code fill:#1F3B66,stroke:#7FA6E8,color:#fff
   classDef model fill:#4A2F73,stroke:#B48CE8,color:#fff
@@ -58,7 +61,7 @@ flowchart TB
 Blue is code, purple is a model, orange is the fact check, pink is a person.
 
 - **Decisions are ranked by impact.** Fact checks by code and a second model come first, then approval before production, then building for the article page. The full list is in the [note](https://cyberdrk.github.io/sherpa-article-to-video/note.html).
-- **Six reference videos set the numbers.** They fix the pace, the first-step target and the chapter structure. They are on the [reference videos page](https://cyberdrk.github.io/sherpa-article-to-video/references.html).
+- **Six reference videos set the numbers.** I measured them once with vidIQ, before the build. They fix the pace, the first-step target and the chapter structure as 15 rules in the brief. Runs never call YouTube. They are on the [reference videos page](https://cyberdrk.github.io/sherpa-article-to-video/references.html).
 - **Where it runs is a decision too.** GitHub Actions does the heavy work. A small Cloudflare relay holds the GitHub key and checks the passcode. The site is static. The reasons are on the [How it works page](https://cyberdrk.github.io/sherpa-article-to-video/how.html#infra).
 - **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
 - **One file holds every setting.** `config/brief.yaml` gives each setting its source.

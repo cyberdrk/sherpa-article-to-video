@@ -157,7 +157,7 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
             if order[i] != name:
                 continue
             if (time.time() - t0) / 60 > max_minutes:
-                raise Hold(f"The run passed its {max_minutes}-minute budget.")
+                raise Hold(f"This attempt passed its {max_minutes}-minute limit.")
             mod = _stage(name)
             log.emit(name, "stage_start", getattr(mod, "START", f"Starting {name}."))
             try:

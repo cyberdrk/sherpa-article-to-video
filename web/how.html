@@ -17,7 +17,7 @@
 .st{position:relative;text-align:left;min-width:132px;flex:1 1 132px;max-width:220px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}
 .st:hover{transform:translateY(-2px)}.st[aria-expanded=true]{border-color:var(--accent-fill);box-shadow:0 0 0 3px var(--accent-soft)}
 .st small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.st .n{font:600 12px var(--mono);color:var(--muted)}
-.st.code{border-left:5px solid var(--blue)}.st.model{border-left:5px solid var(--violet)}.st.person{border-left:5px solid var(--accent-fill);background:color-mix(in srgb,var(--accent-fill) 10%,var(--panel))}
+.st.code{border-left:5px solid var(--blue)}.st.model{border-left:5px solid var(--violet)}.st.person{border-left:5px solid var(--accent-fill);background:color-mix(in srgb,var(--accent-fill) 10%,var(--panel))}.st.ref{border-left:5px solid #14A39A;background:color-mix(in srgb,#14A39A 10%,var(--panel))}
 .badge{position:absolute;top:-8px;right:-6px;font:600 11px var(--mono);background:var(--red);color:#fff;border-radius:999px;padding:2px 7px;display:none}
 .showruns .badge.on{display:block}
 .arrow{color:var(--muted);font-size:18px}
@@ -241,5 +241,5 @@ Promise.all([fetch('how_content.json').then(function(r){return r.json()}),fetch(
  var c=a[0];STAGES=c.stages;DEC=c.decisions;BASIS=c.basis;KIND=c.kind;DAYS=c.days;INFRA=c.infra||[];D=a[1]||D;all();renderInfra()});
 var INFRA=[];function renderInfra(){var el=$('infradec');if(!el)return;el.innerHTML=INFRA.map(function(d){return '<div class="dc b-meas plain"><h4>'+esc(d.h)+'</h4><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Instead of</dt><dd>'+esc(d.x)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd><dt>Where</dt><dd><code>'+esc(d.w)+'</code></dd></dl></div>'}).join('')}
 })();
-fetch('flowchart.svg').then(r=>r.text()).then(s=>{document.getElementById('flow').innerHTML=s}).catch(()=>{});
+if(!document.querySelector('#flow svg'))fetch('flowchart.svg').then(r=>r.text()).then(s=>{document.getElementById('flow').innerHTML=s}).catch(()=>{document.getElementById('flow').innerHTML='<a href="flowchart.svg">Open the flowchart</a>'});
 </script></body></html>

@@ -9,9 +9,10 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "web" / "flowchart.svg"
 
-W, H = 1100, 670
+W, H = 1100, 820
+DY = 150  # room for the reference band above the per-article pipeline
 BW, BH = 184, 50
-C = {"code": "#7FA6E8", "model": "#8B5CF6", "person": "#E51A4D", "hold": "#8A8F98"}
+C = {"code": "#7FA6E8", "model": "#8B5CF6", "person": "#E51A4D", "hold": "#8A8F98", "ref": "#14A39A"}
 parts = []
 
 
@@ -43,9 +44,22 @@ def arrow(points, label=None, at=None, dashed=False, anchor="middle"):
         text(at[0], at[1], label if isinstance(label, list) else [label], size=11.5, anchor=anchor)
 
 
-# Row 1: read and plan, left to right
+# Row 0: the reference band, done once before any run
 xs = [30, 245, 460, 675, 890]
-y1 = 40
+parts.append(f'<rect x="14" y="14" width="{W - 28}" height="{DY - 30}" rx="14" fill="{C["ref"]}" fill-opacity=".05" '
+             f'stroke="{C["ref"]}" stroke-dasharray="6 5" stroke-width="1.4"/>')
+text(30, 32, ["0  Once, before any run: reference videos, measured with vidIQ"], size=12.5, weight=600, anchor="start")
+y0 = 50
+r0 = [box(xs[0], y0, ["Search demand:", "vidIQ keyword research"], "ref"),
+      box(xs[1], y0, ["Shortlist 17 videos,", "scored on 5 criteria"], "ref"),
+      box(xs[2], y0, ["Pick 6, one per role;", "reject by audience fit"], "ref"),
+      box(xs[3], y0, ["Measure: transcripts,", "vidIQ watch estimates"], "ref"),
+      box(xs[4], y0, ["15 rules written into", "config/brief.yaml"], "ref")]
+for a, b in zip(r0, r0[1:]):
+    arrow([a["r"], b["l"]])
+
+# Row 1: read and plan, left to right
+y1 = 40 + DY
 r1 = [box(xs[0], y1, ["1  Fetch the article"], "code"),
       box(xs[1], y1, ["2  Split into", "numbered blocks"], "code"),
       box(xs[2], y1, ["3  Route by module:", "format and length"], "code"),
@@ -53,9 +67,11 @@ r1 = [box(xs[0], y1, ["1  Fetch the article"], "code"),
       box(xs[4], y1, ["5  Plan the scenes"], "model")]
 for a, b in zip(r1, r1[1:]):
     arrow([a["r"], b["l"]])
+arrow([(r0[4]["b"][0] + 40, r0[4]["b"][1]), (r1[4]["t"][0] + 40, r1[4]["t"][1])], dashed=True)
+text(r0[4]["b"][0] + 30, (r0[4]["b"][1] + r1[4]["t"][1]) / 2 + 14, ["every run reads these rules"], size=11.5, anchor="end")
 
 # Row 2: write and check, right to left
-y2 = 190
+y2 = 190 + DY
 write = box(890, y2, ["6  Write the screenplay,", "every line cited"], "model")
 check = diamond(650, y2 + BH / 2, ["7  Every line passes", "15 code checks, a fact-", "checker and a reviewer?"], "code", w=230, h=104)
 board = box(296, y2, ["8  Storyboard: one", "frame per scene"], "model")
@@ -74,7 +90,7 @@ arrow([(check["t"][0], check["t"][1]), (check["t"][0], yr), (r1[4]["b"][0] - 50,
       "wrong length: back to planning", (check["t"][0] + 112, yr - 11))
 
 # Row 3: make the video, left to right
-y3 = 380
+y3 = 380 + DY
 r3 = [box(xs[0], y3, ["8b  Capture live", "Sherpa screens"], "code"),
       box(xs[1], y3, ["8c  Images, picked", "by a critic"], "model"),
       box(xs[2], y3, ["9  Record the voice,", "135 to 145 words a min"], "code"),
@@ -88,7 +104,7 @@ for a, b in zip(r3, r3[1:]):
     arrow([a["r"], b["l"]])
 
 # Row 4: approve and publish, right to left
-y4 = 530
+y4 = 530 + DY
 pack = box(890, y4, ["12  Package: video,", "captions, scorecard"], "code")
 gate2 = diamond(700, y4 + BH / 2, ["Person approves", "the final cut?"], "person", w=200, h=86)
 pub = box(360, y4, ["13  Publish to the", "library"], "code")
@@ -104,13 +120,13 @@ text(hold["b"][0] + 2, y4 + BH + 18, ["Any step that runs out of repairs or fall
 # legend
 lx, ly = 30, H - 12
 for i, (k, lab) in enumerate([("code", "Code: the same answer every time"), ("model", "Model: judgement"),
-                              ("person", "A person decides"), ("hold", "Hold")]):
-    x = lx + [0, 260, 420, 570][i]
+                              ("person", "A person decides"), ("hold", "Hold"), ("ref", "Done once, before any run")]):
+    x = lx + [0, 260, 420, 570, 660][i]
     parts.append(f'<rect x="{x}" y="{ly - 10}" width="14" height="14" rx="3" fill="{C[k]}" fill-opacity=".5" stroke="{C[k]}"/>')
     text(x + 20, ly - 3, [lab], size=12, anchor="start")
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
-       'aria-label="Flowchart of the pipeline: read the article, write and check the screenplay with a repair loop, '
+       'aria-label="Flowchart: once, before any run, six reference videos set 15 rules in the brief. Then for each article: read the article, write and check the screenplay with a repair loop, '
        'a person approves the script, the video is made, a person approves the final cut, then it is published. Any step can hold.">'
        '<style>.t{fill:var(--text,#1d1d1f);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}'
        '.a{stroke:var(--muted,#6b7280)}#h path{fill:var(--muted,#6b7280)}</style>'

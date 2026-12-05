@@ -2,7 +2,7 @@
 # Six are not read by any code yet. Each is marked, so nobody mistakes it for a working gate.
 reviewer_same_meaning_share: 1.0     # not read by code yet; the reviewer fails on any objection
 local_checker_contradicts_max: 0     # not read by code yet; any contradiction already fails
-local_checker_supported_min_share: 0.90  # below this, unsure sentences go to the reviewer; fails the check only when no reviewer is set
+local_checker_supported_min_share: 0.90  # any unsure sentence goes to the reviewer, whatever the share; this share fails the check only when no reviewer is set
 critic_item_min: 7                   # out of 10, every rubric item
 critic_style_similarity_min: 0.80    # not read by code yet; no image-similarity check exists
 ocr_match_min: 1.0                   # not read by code yet; no on-screen text reader exists
