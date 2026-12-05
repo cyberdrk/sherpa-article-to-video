@@ -13,14 +13,14 @@
 ## The context
 
 - **Every target comes from the brief or a measured reference.** No grade is a matter of taste.
-- **Partial means it works, below the standard set.** The commonest reasons are the reviewer fallback and the free voice.
-- **Not run means the step was skipped.** Images and the speech-to-text check did not run on these samples.
-- **The commonest fail is pacing.** It is the first thing to fix on the next render.
+- **Partial means it works, below the standard set.** Three partials appear on all five: the reviewer, music and true peak. A second Anthropic model stood in as reviewer, and music is a generated bed.
+- **Not run means the step did not run, or the renderer does not make it yet.** Images and the speech-to-text check did not run. Camera moves and transitions are not rendered yet.
+- **Three fails appear on all five: pacing, sound effects and chapter markers inside the video.** Pacing is the first thing to fix on the next render.
 
 ## What I did
 
-- **I graded three things per sample.** The screenplay, the storyboard and the finished video.
-- **I counted the process separately.** Rewrites, send-backs, holds and spend are shown, not graded.
+- **I graded each sample in four parts.** The screenplay, the storyboard, the video, and what the storyboard specifies but the renderer does not make.
+- **I counted the process separately.** Rewrites, send-backs, holds and spend are shown without a grade.
 
 ## How it worked
 
@@ -36,7 +36,7 @@
 | Every scene cites the article | Pass | 15 of 15 scenes | all scenes | `truth layer 1, provenance` |
 | Facts confirmed by the local checker | Pass | 93% of 29 factual sentences | 90% or more; the rest go to the reviewer | `config/thresholds.yaml` |
 | Reviewer | Partial | same-company model only (outside reviewers out of quota) | two outside reviewers | `brief truth.reviewers` |
-| Coverage of the article's key points | Pass | 100% | 80% or more (measured, not gated) | `agent/07_verify/checks.coverage` |
+| Coverage of the article's key points | Pass | 100% | 80% or more (measured; it does not stop a run) | `agent/07_verify/checks.coverage` |
 | Chapters | Pass | 6 | 3 or more | `brief: chapters always` |
 | Longest sentence | Pass | 15 words (mean 7.8) | 20 words or fewer | `code check sentence_length` |
 
@@ -77,7 +77,7 @@
 | Speech-to-text check | Not run | not run | word error 9% or less | `stage 11` |
 | A person approved the final cut | Pass | approved by dipti (delegated), tied to this exact script | approved, same script | `runs/<id>/approvals/final_cut.json` |
 
-- **Process, not graded.** 13 rewrite rounds. 0 sent back by a person. 2 holds. 17 reviewer objections.
+- **Process, shown without a grade.** 13 rewrite rounds. 0 sent back by a person. 2 holds. 17 reviewer objections.
 - **Spent: $5.36.** Every attempt is counted.
 
 ### Write your episodes: How to End an Episode So Listeners Tap the Next One
@@ -92,7 +92,7 @@
 | Every scene cites the article | Pass | 22 of 22 scenes | all scenes | `truth layer 1, provenance` |
 | Facts confirmed by the local checker | Pass | 95% of 65 factual sentences | 90% or more; the rest go to the reviewer | `config/thresholds.yaml` |
 | Reviewer | Partial | same-company model only (outside reviewers out of quota) | two outside reviewers | `brief truth.reviewers` |
-| Coverage of the article's key points | Pass | 100% | 80% or more (measured, not gated) | `agent/07_verify/checks.coverage` |
+| Coverage of the article's key points | Pass | 100% | 80% or more (measured; it does not stop a run) | `agent/07_verify/checks.coverage` |
 | Chapters | Pass | 6 | 3 or more | `brief: chapters always` |
 | Longest sentence | Pass | 18 words (mean 7.9) | 20 words or fewer | `code check sentence_length` |
 
@@ -133,7 +133,7 @@
 | Speech-to-text check | Not run | not run | word error 9% or less | `stage 11` |
 | A person approved the final cut | Pass | approved by dipti (delegated), tied to this exact script | approved, same script | `runs/<id>/approvals/final_cut.json` |
 
-- **Process, not graded.** 14 rewrite rounds. 1 sent back by a person. 3 holds. 39 reviewer objections.
+- **Process, shown without a grade.** 14 rewrite rounds. 1 sent back by a person. 3 holds. 39 reviewer objections.
 - **Spent: $8.15.** Every attempt is counted.
 
 ### Getting started: Just opened Sherpa? Where to start and where everything is
@@ -148,7 +148,7 @@
 | Every scene cites the article | Pass | 18 of 18 scenes | all scenes | `truth layer 1, provenance` |
 | Facts confirmed by the local checker | Partial | 82% of 28 factual sentences | 90% or more; the rest go to the reviewer | `config/thresholds.yaml` |
 | Reviewer | Partial | same-company model only (outside reviewers out of quota) | two outside reviewers | `brief truth.reviewers` |
-| Coverage of the article's key points | Pass | 80% | 80% or more (measured, not gated) | `agent/07_verify/checks.coverage` |
+| Coverage of the article's key points | Pass | 80% | 80% or more (measured; it does not stop a run) | `agent/07_verify/checks.coverage` |
 | Chapters | Pass | 8 | 3 or more | `brief: chapters always` |
 | Longest sentence | Pass | 15 words (mean 6.9) | 20 words or fewer | `code check sentence_length` |
 
@@ -189,7 +189,7 @@
 | Speech-to-text check | Not run | not run | word error 9% or less | `stage 11` |
 | A person approved the final cut | Pass | approved by dipti (delegated), tied to this exact script | approved, same script | `runs/<id>/approvals/final_cut.json` |
 
-- **Process, not graded.** 8 rewrite rounds. 1 sent back by a person. 1 holds. 17 reviewer objections.
+- **Process, shown without a grade.** 8 rewrite rounds. 1 sent back by a person. 1 holds. 17 reviewer objections.
 - **Spent: $5.31.** Every attempt is counted.
 
 ### Build characters: How to write a villain listeners love to hate
@@ -204,7 +204,7 @@
 | Every scene cites the article | Pass | 17 of 17 scenes | all scenes | `truth layer 1, provenance` |
 | Facts confirmed by the local checker | Partial | 86% of 50 factual sentences | 90% or more; the rest go to the reviewer | `config/thresholds.yaml` |
 | Reviewer | Partial | same-company model only (outside reviewers out of quota) | two outside reviewers | `brief truth.reviewers` |
-| Coverage of the article's key points | Pass | 80% | 80% or more (measured, not gated) | `agent/07_verify/checks.coverage` |
+| Coverage of the article's key points | Pass | 80% | 80% or more (measured; it does not stop a run) | `agent/07_verify/checks.coverage` |
 | Chapters | Pass | 5 | 3 or more | `brief: chapters always` |
 | Longest sentence | Pass | 17 words (mean 8.5) | 20 words or fewer | `code check sentence_length` |
 
@@ -245,7 +245,7 @@
 | Speech-to-text check | Not run | not run | word error 9% or less | `stage 11` |
 | A person approved the final cut | Pass | approved by dipti (delegated), tied to this exact script | approved, same script | `runs/<id>/approvals/final_cut.json` |
 
-- **Process, not graded.** 4 rewrite rounds. 0 sent back by a person. 1 holds. 15 reviewer objections.
+- **Process, shown without a grade.** 4 rewrite rounds. 0 sent back by a person. 1 holds. 15 reviewer objections.
 - **Spent: $4.54.** Every attempt is counted.
 
 ### Grow your audience: How Pocket FM Decides Who Hears Your Series
@@ -260,7 +260,7 @@
 | Every scene cites the article | Pass | 13 of 13 scenes | all scenes | `truth layer 1, provenance` |
 | Facts confirmed by the local checker | Partial | 88% of 33 factual sentences | 90% or more; the rest go to the reviewer | `config/thresholds.yaml` |
 | Reviewer | Partial | same-company model only (outside reviewers out of quota) | two outside reviewers | `brief truth.reviewers` |
-| Coverage of the article's key points | Pass | 100% | 80% or more (measured, not gated) | `agent/07_verify/checks.coverage` |
+| Coverage of the article's key points | Pass | 100% | 80% or more (measured; it does not stop a run) | `agent/07_verify/checks.coverage` |
 | Chapters | Pass | 6 | 3 or more | `brief: chapters always` |
 | Longest sentence | Pass | 17 words (mean 9.2) | 20 words or fewer | `code check sentence_length` |
 
@@ -301,6 +301,6 @@
 | Speech-to-text check | Not run | not run | word error 9% or less | `stage 11` |
 | A person approved the final cut | Pass | approved by dipti (delegated), tied to this exact script | approved, same script | `runs/<id>/approvals/final_cut.json` |
 
-- **Process, not graded.** 12 rewrite rounds. 1 sent back by a person. 3 holds. 17 reviewer objections.
+- **Process, shown without a grade.** 12 rewrite rounds. 1 sent back by a person. 3 holds. 17 reviewer objections.
 - **Spent: $4.95.** Every attempt is counted.
 

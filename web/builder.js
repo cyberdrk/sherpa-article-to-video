@@ -6,8 +6,9 @@ var STAGES=[
  {n:"01",name:"Reference analysis",hint:"How you decide what good looks like",opts:[
   {id:"r0",label:"Watch and take notes",price:0,setup:2,human:0,acc:1,lock:1,flag:["r|Fails the brief's own tip: it asks for video <b>analysis</b> and references to <b>replicate</b>. Both words mean numbers."]},
   {id:"r1",label:"yt-dlp + faster-whisper + FFmpeg",price:0,setup:1.5,human:0,acc:4,lock:1},
-  {id:"r2",label:"+ replay heatmaps (data-driven picks)",price:0.01,setup:2,human:0,acc:5,lock:2,flag:["g|Strongest differentiator available: references chosen on measured watch behaviour, not taste."]},
-  {id:"r3",label:"Paid transcription service",price:0.02,setup:0.4,human:0,acc:4,lock:3}]},
+  {id:"r2",label:"+ replay heatmaps (data-driven picks)",price:0.01,setup:2,human:0,acc:5,lock:2,flag:["g|Strongest differentiator available: references chosen on measured watch behaviour."]},
+  {id:"r3",label:"Paid transcription service",price:0.02,setup:0.4,human:0,acc:4,lock:3},
+  {id:"r4",label:"vidIQ: demand, transcripts, watch estimates",price:0,setup:1,human:0,acc:4,lock:3,flag:["w|Shot lengths are model estimates, so they are labelled as estimates. YouTube blocks frame-accurate tools on GitHub's machines."]}]},
  {n:"02",name:"Ingest",hint:"Getting the whole article, tabs included",opts:[
   {id:"i0",label:"Copy and paste by hand",price:0,setup:0,human:10,acc:3,lock:1,flag:["r|Fails requirement 1: read <b>any</b> article from its URL."]},
   {id:"i1",label:"requests + Trafilatura",price:0,setup:0.5,human:0,acc:2,lock:1,flag:["r|Returns the page shell. On the cliffhangers article you lose 3 of 4 method steps and 9 of 10 endings, silently."]},
@@ -16,7 +17,7 @@ var STAGES=[
   {id:"i4",label:"Firecrawl (managed)",price:0.004,setup:0.2,human:0,acc:4,lock:3},
   {id:"i5",label:"Jina Reader prefix",price:0,setup:0.1,human:0,acc:3,lock:2}]},
  {n:"03",name:"Structure (Article IR)",hint:"Numbered, labelled blocks you can cite",opts:[
-  {id:"s0",label:"Plain markdown, no IDs",price:0,setup:0.1,human:0,acc:1,lock:1,flag:["r|With no stable block IDs, 'no invented facts' is a promise, not a test."]},
+  {id:"s0",label:"Plain markdown, no IDs",price:0,setup:0.1,human:0,acc:1,lock:1,flag:["r|With no stable block IDs, 'no invented facts' cannot be tested."]},
   {id:"s1",label:"Custom parser, typed blocks",price:0,setup:2,human:0,acc:5,lock:1},
   {id:"s2",label:"Let the model structure it",price:0.03,setup:0.3,human:0,acc:3,lock:2,flag:["w|Block IDs can shift between runs, which breaks every citation."]}]},
  {n:"04",name:"Extract and select",hint:"Which 20% of the article survives",opts:[
@@ -45,10 +46,10 @@ var STAGES=[
   {id:"t3",label:"Cartesia Sonic",price:0.37,setup:0.3,human:0,acc:4,lock:3},
   {id:"t4",label:"OpenAI / Google / Azure TTS",price:0.12,setup:0.3,human:0,acc:4,lock:2},
   {id:"t5",label:"Pocket FM's own voice stack",price:0.01,setup:0.5,human:0,acc:5,lock:1,flag:["g|The production answer inside Pocket FM: its own voices, at near-zero cost. Not available to this build."]},
-  {id:"t6",label:"Human voice artist",price:150,setup:0,human:0,acc:5,lock:1,flag:["r|Does not survive 54 videos times languages times every re-render."]}]},
+  {id:"t6",label:"Human voice artist",price:150,setup:0,human:0,acc:5,lock:1,flag:["r|Does not survive 55 videos times languages times every re-render."]}]},
  {n:"09",name:"Picture render",hint:"Frames into a watchable file",opts:[
   {id:"p0",label:"HyperFrames (HTML, Apache 2.0)",price:0.01,setup:3,human:0,acc:5,lock:1},
-  {id:"p1",label:"Remotion (React, licensed)",price:1.7,setup:3,human:0,acc:5,lock:3,flag:["w|Free only up to 3 people. Above that a company licence from about $100 a month, so it is a procurement decision, not a technical one."]},
+  {id:"p1",label:"Remotion (React, licensed)",price:1.7,setup:3,human:0,acc:5,lock:3,flag:["w|Free only up to 3 people. Above that a company licence from about $100 a month, so the choice sits with procurement."]},
   {id:"p2",label:"Revideo (TypeScript, MIT)",price:0.01,setup:3.5,human:0,acc:4,lock:1},
   {id:"p3",label:"Motion Canvas (MIT, canvas)",price:0.01,setup:4,human:0,acc:4,lock:1,flag:["w|Draws to a canvas, so HTML and CSS layouts are unavailable. That hurts when your visual language is typography."]},
   {id:"p4",label:"Shotstack / Creatomate (managed)",price:0.5,setup:1,human:0,acc:4,lock:4,flag:["w|No server to run, but a fee per render and their format owns your storyboard."]},
@@ -58,7 +59,7 @@ var STAGES=[
  {n:"10",name:"Music and sound",hint:"A licensing decision in creative clothing",opts:[
   {id:"m0",label:"Epidemic Sound API (direct licence)",price:0.2,setup:0.5,human:0,acc:5,lock:3},
   {id:"m1",label:"Artlist API",price:0.2,setup:0.5,human:0,acc:4,lock:3},
-  {id:"m2",label:"Free library, mixed terms",price:0,setup:0.3,human:0,acc:2,lock:1,flag:["w|Licence varies by track. Fine for a demo, risky on a company channel at 54 videos."]},
+  {id:"m2",label:"Free library, mixed terms",price:0,setup:0.3,human:0,acc:2,lock:1,flag:["w|Licence varies by track. Fine for a demo, risky on a company channel at 55 videos."]},
   {id:"m3",label:"AI-generated music",price:0.05,setup:0.5,human:0,acc:2,lock:3,flag:["w|Rights position unsettled. Nobody wants to litigate a backing track."]},
   {id:"m4",label:"No music",price:0,setup:0,human:0,acc:3,lock:1}]},
  {n:"11",name:"Captions and master",hint:"Most of this is watched with the sound off",opts:[
@@ -68,11 +69,11 @@ var STAGES=[
  {n:"12",name:"Gates and publish",hint:"Gates, critic, hold, and a person at the cheap points",opts:[
   {id:"q0",label:"Publish with no gates",price:0,setup:0,human:0,acc:1,lock:1,flag:["r|One wrong line about contract terms costs more than every video saved."]},
   {id:"q1",label:"Hard gates + hold on failure",price:0.0,setup:2,human:0,acc:4,lock:1},
-  {id:"q2",label:"Hard gates + visual critic + self-healing + hold, edit distance tracked",price:1.5,setup:3,human:0,acc:5,lock:1,flag:["g|Machines enforce quality between gates; a person approves before anything expensive. Pocket FM asked for review at critical stages."]},
+  {id:"q2",label:"Hard gates + visual critic + self-healing + hold, edit distance tracked",price:1.5,setup:3,human:0,acc:5,lock:1,flag:["g|Machines enforce quality between gates; a person approves before production. Pocket FM welcomed review at critical stages."]},
   {id:"q3",label:"Human review queue",price:0,setup:0,human:15,acc:5,lock:1,flag:["w|Reviewing every line by hand is where scale breaks. Approve at gates instead."]}]}
 ];
 var PRESETS={
- ran:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m4","c2","q1"],
+ ran:["r4","i2","s1","e1","w1","v4","b1","t1","p0","m4","c1","q1"],
  mine:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m0","c2","q2"],
  cheap:["r1","i5","s1","e1","w2","v1","b1","t0","p0","m4","c2","q1"],
  quality:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m0","c2","q2"],
@@ -120,18 +121,18 @@ function readout(){
     (o.flag||[]).forEach(function(f){ flags.push({k:f.split('|')[0],t:st.n+' '+st.name+': '+f.split('|')[1]}); });
   });
   if(!picked) acc=0;
-  var n=54;
+  var n=55;
   var tot=price*n, hrs=human*n/60;
   function meter(label,v,max,txt){
     return '<div class="meter"><span class="mn">'+label+'</span><span class="mt"><i style="width:'+Math.round(100*v/max)+'%"></i></span><span class="mv">'+txt+'</span></div>';
   }
   var html='<div class="big">'+
    '<div><b>$'+(price<10?price.toFixed(2):price.toFixed(0))+'</b><span>per video (calibrated estimate)</span></div>'+
-   '<div><b>$'+(tot<1000?tot.toFixed(0):(tot/1000).toFixed(1)+'k')+'</b><span>for 54 videos</span></div>'+
+   '<div><b>$'+(tot<1000?tot.toFixed(0):(tot/1000).toFixed(1)+'k')+'</b><span>for 55 videos</span></div>'+
    '<div><b>'+setup.toFixed(1)+'h</b><span>one-off setup</span></div>'+
-   '<div><b>'+hrs.toFixed(0)+'h</b><span>human time, 54 videos</span></div>'+
+   '<div><b>'+hrs.toFixed(0)+'h</b><span>human time, 55 videos</span></div>'+
    '</div>'+
-   (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured on the five runs: <b>$'+MEAS.toFixed(2)+' a video</b>, every retry included. &quot;As the samples ran&quot; lands within 3% of it; the gap is two videos using the free voice. Other presets add steps that did not run on the samples, such as images, the visual critic and licensed music, at list prices.</p>':'')+
+   (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured on the five runs: <b>$'+MEAS.toFixed(2)+' a video</b>, every retry included. &quot;As the samples ran&quot; lands within 3% of it; the gap is two videos using the free voice. Other presets add steps that did not run on the samples, such as the visual critic and licensed music, at list prices. Image generation is not in this panel; at $0.15 an image it would add about $2.50 a video.</p>':'')+
    meter('weakest link',acc,5,acc+'/5')+
    meter('lock-in',lock,5,lock+'/5')+
    meter('human per video',Math.min(human,45),45,human+'m')+

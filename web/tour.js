@@ -3,15 +3,15 @@
 var STEPS=[
  {p:"index.html",s:"h1",t:"What this is",b:"Paste any Sherpa academy article. The agent writes a cited screenplay, checks every line against the article, draws a storyboard and renders a video. Two minutes, fourteen steps."},
  {p:"index.html",s:"#samples",t:"Five finished videos",b:"One per academy module, from 3:07 to 6:14. Each card links to the video, screenplay, storyboard, a replay of the run and its report card. Gold contract, the money article, comes first."},
- {p:"index.html",s:"#run",t:"Run it live",b:"Paste an article and the demo passcode. A run takes about 45 minutes of machine time and pauses twice for a person: before any money is spent, and for the final cut."},
- {p:"index.html",s:"#cost-sec",t:"Cost",b:"$5.66 a video, measured, every retry included. A freelancer charges at least $3,500 for the same length. The bars show where each dollar went; sources are linked."},
+ {p:"index.html",s:"#run",t:"Run it live",b:"Paste an article and the demo passcode. A run takes about 45 minutes of machine time and pauses twice for a person: to approve the script and storyboard, and to approve the final cut."},
+ {p:"index.html",s:"#cost-sec",t:"Cost",b:"$5.66 a video, measured, every retry included. A freelancer charges at least $3,500 for a 3.5-minute video. The bars show where each dollar went; sources are linked."},
  {p:"index.html",s:"#build",t:"Price it yourself",b:"Pick one tool per stage and compare cost, setup time and the weakest link. This is how the build's tools were chosen."},
  {p:"how.html",s:"#pipeline",t:"How it works",b:"Fifteen stages, each with an owner. Code handles what must be exact, models handle judgement, and a person decides where a mistake is expensive. Click any stage."},
  {p:"how.html",s:"#sentence",t:"How a fact is checked",b:"A real line from the Gold script passed every code check but was invented. The reviewer caught it and it was cut. Step through it."},
  {p:"how.html",s:"#decisions",t:"Key decisions, ranked",b:"Eleven decisions, ranked by impact. Each shows the option rejected, the evidence, and its basis: Pocket FM guidance, measurement, risk control or cost."},
  {p:"how.html",s:"#journey",t:"How I went about it",b:"Three days, 1 to 3 December: what was built, what was corrected, and where the plan changed after Pocket FM's answers."},
  {p:"references.html",s:"#picks",t:"Reference videos",b:"Six videos, chosen with vidIQ data, set the rules: pace, first step by 0:30, chapters and recaps. Each title opens the video."},
- {p:"references.html",s:"#numbers",t:"How the samples compare",b:"The samples reach the first step faster than any reference. They hold each frame too long; that is the next fix."},
+ {p:"references.html",s:"#numbers",t:"How the samples compare",b:"Four of the five samples reach the first step faster than the best reference, at 0:14. They hold each frame too long; that is the next fix."},
  {p:"track.html?run=s02_gold",s:"#guide",t:"Watch a real run",b:"The Gold run, replayed step by step: failed checks, rewrites, approvals and fallbacks. Use Next or the arrow keys."},
  {p:"report.html",s:"#tally",t:"Report cards",b:"Each video graded against the brief: pass, partial, fail or not run, with the source of every target. It also lists what the storyboard specifies but the renderer does not yet make."},
  {p:"note.html",s:".notehead",t:"The note",b:"The summary for decision-makers: the answer, the context, the decisions and the results. The PDF button is at the top of the page and in the top bar."}

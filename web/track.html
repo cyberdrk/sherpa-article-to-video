@@ -106,8 +106,8 @@ function buildSteps(){steps=[];let att=0,i=0;const N=all.length;
   if(e.type==='check_fail'){let j=i;const items=[];while(j<N&&all[j].type==='check_fail'){items.push(all[j].say);j++}
    let fix=null;if(j<N&&(all[j].type==='repair'||all[j].type==='rewind')){fix=all[j].say;j++}
    push({kind:'fail',tag:'Checks failed',cls:'k-fail',title:'The checks found '+items.length+' problem'+(items.length>1?'s':''),why:'The run cannot move on until each one is fixed. The checks never loosen. Only the scenes with problems are rewritten.',items,after:fix,i0:i,i1:j-1,stage:e.stage});i=j;continue}
-  if((e.type==='rewind'||e.type==='repair')&&e.stage!=='08c_imagery'){push({kind:'fix',tag:'Going back',cls:'k-fix',title:'Going back to fix it',why:'A later stage found a problem that started earlier. The run went back to that stage instead of patching over it.',items:[e.say],i0:i,i1:i,stage:e.stage});i++;continue}
-  if(e.type==='hold'){push({kind:'hold',tag:'Stopped',cls:'k-fail',title:'The run stopped and said why',why:'The agent could not fix this within its limits. It stops rather than ship something it could not check.',items:[e.say],i0:i,i1:i,stage:e.stage});i++;continue}
+  if((e.type==='rewind'||e.type==='repair')&&e.stage!=='08c_imagery'){push({kind:'fix',tag:'Going back',cls:'k-fix',title:'Going back to fix it',why:'A later stage found a problem that started earlier. The run went back to that stage to fix it there.',items:[e.say],i0:i,i1:i,stage:e.stage});i++;continue}
+  if(e.type==='hold'){push({kind:'hold',tag:'Stopped',cls:'k-fail',title:'The run stopped and said why',why:'The agent could not fix this within its limits. It stops and says why. Nothing unchecked ships.',items:[e.say],i0:i,i1:i,stage:e.stage});i++;continue}
   if(e.type==='approval_requested'){push({kind:'ask',tag:'A person decides',cls:'k-person',title:'Waiting for a person',why:'Nothing costly has been made yet. A person reads the screenplay and storyboard, then approves or sends it back with a note.',items:[e.say],i0:i,i1:i,stage:'orchestrator',ev:e});i++;continue}
   if(e.type==='decision'&&/^Approved by/.test(e.say)){let j=i;const items=[];while(j<N&&all[j].type==='decision'&&/^Approved by/.test(all[j].say)){items.push(all[j].say);j++}
    push({kind:'ok',tag:'Approved',cls:'k-person',title:'A person approved',why:'The approval is tied to this exact script. If the script changes, it is asked again.',items,i0:i,i1:j-1,stage:e.stage});i=j;continue}
@@ -209,14 +209,14 @@ async function tab(t){curTab=t;const p=document.getElementById('panel');try{
  if(t==='screenplay'){p.innerHTML=await (await fetch(base+'/package/screenplay.html')).text()}
  if(t==='storyboard'){p.innerHTML='<iframe src="'+base+'/package/storyboard.html" style="width:100%;height:60vh;border:0"></iframe>'}
  if(t==='checks'){const s=await (await fetch(base+'/package/scorecard.json')).json();const g=s.gates||{},lc=g.local_checker||{},rv=g.reviewers||{},rg=(g.registry||{}).flags||[];
-  const done=(rv.completed||[]).map(x=>x==='anthropic_review'?'a same-provider model (outside reviewers out of quota)':x).join(', ')||'none';
+  const done=(rv.completed||[]).map(x=>x==='anthropic_review'?'a second Anthropic model (outside reviewers out of quota)':x).join(', ')||'none';
   p.innerHTML='<ul>'+
    '<li><b>Code checks:</b> '+((g.provenance_and_code||{}).checks||15)+' run, '+((g.provenance_and_code||{}).problems||0)+' problems left.</li>'+
    '<li><b>Local checker:</b> '+Math.round(100*(lc.supported_share||0))+'% of '+(lc.sentences||0)+' factual sentences confirmed. The rest went to the reviewer.</li>'+
    '<li><b>Reviewer:</b> '+esc(done)+'.</li>'+
    '<li><b>Figures that differ across articles:</b> '+(rg.length?rg.map(f=>esc(f.said)).join(', '):'none')+'.</li>'+
-   '<li><b>Coverage of the article\'s key points:</b> '+Math.round(100*(s.coverage||0))+'% (measured, not gated).</li>'+
-   '<li><b>Loudness:</b> '+((s.master||{}).lufs)+' LUFS (measured, not gated).</li></ul>'}
+   '<li><b>Coverage of the article\'s key points:</b> '+Math.round(100*(s.coverage||0))+'% (measured; it does not stop a run).</li>'+
+   '<li><b>Loudness:</b> '+((s.master||{}).lufs)+' LUFS (measured; it does not stop a run).</li></ul>'}
  if(t==='cost'){const by={};let tot=0;all.forEach(x=>{if(x.cost_usd){by[x.stage]=(by[x.stage]||0)+x.cost_usd;tot+=x.cost_usd}});
   const c=await (await fetch(base+'/cost.json')).json().catch(()=>[]);const v=c.filter(x=>x.stage==='09_voice').reduce((a,x)=>a+x.usd,0);if(v){by['09_voice']=(by['09_voice']||0)+v;tot+=v}
   p.innerHTML='<p><b>$'+tot.toFixed(2)+'</b> for this sample, every attempt counted.</p><table><tr><th>Stage</th><th style="text-align:right">$</th></tr>'+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<tr><td>${esc(NAMES[k]||k)}</td><td style="text-align:right">${by[k].toFixed(2)}</td></tr>`).join('')+'</table><p class="muted" style="font-size:13px">Model calls from the event log, plus the final voice recording.</p>'}

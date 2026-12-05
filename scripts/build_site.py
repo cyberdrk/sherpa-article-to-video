@@ -189,7 +189,7 @@ def main():
         sp = json.loads((pk / "screenplay.json").read_text())
         gates = c.get("gates", {})
         rv = gates.get("reviewers", {}).get("completed") or []
-        who = "a same-provider model, because the outside reviewers were out of quota" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
+        who = "a second Anthropic model, because the outside reviewers were out of quota" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
         lc = gates.get("local_checker", {})
         gate_txt = (f"{gates.get('provenance_and_code', {}).get('checks', 15)} code checks passed. "
                     f"Local checker: {round(100 * lc.get('supported_share', 0))}% of factual sentences confirmed. Reviewed by {who}.")
@@ -198,8 +198,8 @@ def main():
                           "chapters": c.get("chapters"), "gates": gate_txt, "voice": {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}.get(c.get("voice", {}).get("engine", ""), c.get("voice", {}).get("engine", ""))})
     (SITE / "samples.json").write_text(json.dumps(published, indent=1))
     prem = [c for s, c in costs if s == "premium" and c > 0]
-    summary = {"premium_per_video": round(sum(prem) / len(prem), 2) if prem else 45, "lean_per_video": 1.5,
-               "per_language": 8, "per_vertical": 1.2, "rerender_changed_scene": 0.6,
+    summary = {"premium_per_video": round(sum(prem) / len(prem), 2) if prem else 45, "lean_per_video": 2.03,
+               "per_vertical": 1.2, "rerender_changed_scene": 0.6,
                "measured": f"{len(prem)} sample runs, every attempt counted" if prem else ""}
     (SITE / "cost_summary.json").write_text(json.dumps(summary, indent=1))
     note = ROOT / "NOTE.md"

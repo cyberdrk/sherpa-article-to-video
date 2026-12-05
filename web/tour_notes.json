@@ -1,10 +1,10 @@
 {
  "check_fail": "A gate caught something. Nothing moves on until it is fixed, and the checks themselves can never be loosened.",
  "repair": "Only the failing scenes go back to the writer, with the exact rule and the article text. Everything else stays.",
- "rewind": "A later stage found a problem that started earlier. The run goes back to that stage instead of patching over it.",
+ "rewind": "A later stage found a problem that started earlier. The run goes back to that stage to fix it there.",
  "fallback": "A tool was unavailable or failed, so the next tool in its chain took over. The run keeps going.",
- "hold": "The agent could not fix this within its budget, so it holds the article with a reason. It never ships something wrong.",
+ "hold": "The agent could not fix this within its budget, so it holds the article and says why. Nothing unchecked ships.",
  "decision": "Every choice the agent makes is written down with its reason, so anyone can check it or overrule it.",
- "cache_hit": "Unchanged work is reused. This is why re-rendering a changed article costs cents, not a full video.",
- "approval_requested": "This is the cheap point. A person approves the screenplay and storyboard before any images, voice, music or render are paid for. Pocket FM asked for review at critical stages."
+ "cache_hit": "Unchanged work is reused. A retry or a re-run of the same article does not pay twice for work already done.",
+ "approval_requested": "A person approves the screenplay and storyboard before images, voice, music and the render are made. A change here costs no recording or rendering. Pocket FM welcomed review at critical stages."
 }

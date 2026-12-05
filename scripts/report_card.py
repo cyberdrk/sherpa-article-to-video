@@ -133,7 +133,7 @@ def card(sample, old=None):
                   ", ".join(outside) if outside else ("same-company model only (outside reviewers out of quota)" if rv else "none"),
                   "two outside reviewers", "brief truth.reviewers"))
     cov = sc.get("coverage") or 0
-    S.append(line("Coverage of the article's key points", grade_at_least(cov, 0.8, 0.6), f"{round(cov * 100)}%", "80% or more (measured, not gated)",
+    S.append(line("Coverage of the article's key points", grade_at_least(cov, 0.8, 0.6), f"{round(cov * 100)}%", "80% or more (measured; it does not stop a run)",
                   "agent/07_verify/checks.coverage"))
     S.append(line("Chapters", grade_at_least(sc.get("chapters", 0), 3), str(sc.get("chapters")), "3 or more", "brief: chapters always"))
     sents = [len(x.split()) for s in sp["scenes"] for x in re.split(r"(?<=[.!?])\s+", s.get("vo", "")) if x.strip()]
@@ -250,10 +250,38 @@ def card(sample, old=None):
             "render_read_set": sorted(rs)}
 
 
-def common_fail(cards):
+SHORT = {"Reviewer": "the reviewer", "Music": "music",
+         "Pacing: average time on one frame": "pacing"}
+
+
+def common(cards, status):
+    """The rows with this status on the most samples, tied rows included, and how many samples that is."""
     from collections import Counter
-    c = Counter(r["name"] for x in cards for rows in x["sections"].values() for r in rows if r["status"] == "Fail")
-    return c.most_common(1)[0][0].split(":")[0].lower() if c else "none"
+    c = Counter(r["name"] for x in cards for rows in x["sections"].values() for r in rows if r["status"] == status)
+    if not c:
+        return [], 0
+    top = max(c.values())
+    names = [SHORT.get(n, n[0].lower() + n[1:]) for n, v in c.items() if v == top]
+    return names, top
+
+
+def listed(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def where(top, n):
+    return "all five" if top == n == 5 else f"{top} of {n}"
+
+
+def common_lines(cards):
+    n = len(cards)
+    fails, ft = common(cards, "Fail")
+    parts, pt = common(cards, "Partial")
+    words = {1: "One", 2: "Two", 3: "Three", 4: "Four"}
+    return [f"- **Partial means it works, below the standard set.** {words.get(len(parts), len(parts))} partials appear on {where(pt, n)}: {listed(parts)}."
+            + (" A second Anthropic model stood in as reviewer, and music is a generated bed." if {"the reviewer", "music"} <= set(parts) else ""),
+            "- **Not run means the step did not run, or the renderer does not make it yet.** Images and the speech-to-text check did not run. Camera moves and transitions are not rendered yet.",
+            f"- **{words.get(len(fails), len(fails))} fails appear on {where(ft, n)}: {listed(fails)}.** Pacing is the first thing to fix on the next render."]
 
 
 def markdown(cards):
@@ -265,12 +293,10 @@ def markdown(cards):
         out.append(f"- **{c['module']}: {t['Pass']} pass, {t['Partial']} partial, {t['Fail']} fail, {t['Not run']} not run.** {c['title']}")
     out += ["", "## The context", "",
             "- **Every target comes from the brief or a measured reference.** No grade is a matter of taste.",
-            "- **Partial means it works, below the standard set.** The commonest reasons are the reviewer fallback and the free voice.",
-            "- **Not run means the step was skipped.** Images and the speech-to-text check did not run on these samples.",
-            f"- **The commonest fail is {common_fail(cards)}.** It is the first thing to fix on the next render.", "",
+            *common_lines(cards), "",
             "## What I did", "",
-            "- **I graded three things per sample.** The screenplay, the storyboard and the finished video.",
-            "- **I counted the process separately.** Rewrites, send-backs, holds and spend are shown, not graded.", "",
+            "- **I graded each sample in four parts.** The screenplay, the storyboard, the video, and what the storyboard specifies but the renderer does not make.",
+            "- **I counted the process separately.** Rewrites, send-backs, holds and spend are shown without a grade.", "",
             "## How it worked", ""]
     for c in cards:
         out += [f"### {c['module']}: {c['title']}", ""]
@@ -281,7 +307,7 @@ def markdown(cards):
             out += [f"| {r['name']} | {r['status']} | {r['value']} | {r['target']} | `{r['source']}` |" for r in rows]
             out.append("")
         p = c["process"]
-        out += [f"- **Process, not graded.** {p['rewrite_rounds']} rewrite rounds. {p['sent_back_by_a_person']} sent back by a person. "
+        out += [f"- **Process, shown without a grade.** {p['rewrite_rounds']} rewrite rounds. {p['sent_back_by_a_person']} sent back by a person. "
                 f"{p['holds']} holds. {p['reviewer_objections']} reviewer objections.",
                 f"- **Spent: ${p['spent_usd']:.2f}.** Every attempt is counted.", ""]
     return "\n".join(out)

@@ -9,9 +9,9 @@
 ## The answer
 
 - **Five finished videos, one per module.** They run 3:07 to 6:14 and reach the first useful step at 0:10, the median.
-- **Every scene cites the article.** Code and an independent model check each sentence. A person approves before money is spent.
-- **$5.66 a video, every retry included.** A freelancer charges at least $3,500 for the same length.
-- **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. Camera moves, sound effects and illustrations are specified, not yet rendered.
+- **Every scene cites the article.** Code and a second model check each sentence. A person approves the script before the voice and the render.
+- **$5.66 a video, every retry included.** A freelancer charges at least $3,500 for a 3.5-minute video.
+- **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. The storyboard also specifies camera moves, sound effects and illustrations, which the renderer does not make yet.
 
 <!-- RESULTS -->
 | Module | Video (links to the article) | Format | Runtime | First step | Chapters | Rewrite rounds | Voice | Spent, all attempts | Watch |
@@ -27,9 +27,9 @@
 
 - **For many Sherpa writers, writing is an after-work hustle.** They look for help at the end of the day, tired.
 - **They lack the time and bandwidth to read an article.** A video is easier to take in, so they would rather watch.
-- **The video supplements the article; it does not replace it.** It sits on the article page and points back to it.
+- **The video supplements the article.** It sits on the article page and points back to it.
 - **The current videos do not reach them.** Pocket FM's cliffhanger video gives its first tip at 3:24 and had 411 views in 15 months.
-- **The academy has 58 articles.** Reads run 2 to 14 minutes, so each module gets its own video length.
+- **The academy has 58 articles and needs 55 videos.** Four short reads get an image, and one long article runs in two parts. Reads run 2 to 14 minutes, so each module gets its own video length.
 
 ## What I did
 
@@ -42,7 +42,7 @@ flowchart TB
   end
   subgraph M["2 · Approve and make"]
     direction LR
-    E["Storyboard"]:::model --> F{{"Person approves<br/>before spend"}}:::person --> G["Screens, voice,<br/>render"]:::code --> H{{"Person approves<br/>the final cut"}}:::person --> I["Video, captions,<br/>report card"]:::out
+    E["Storyboard"]:::model --> F{{"Person approves<br/>script and storyboard"}}:::person --> G["Screens, voice,<br/>render"]:::code --> H{{"Person approves<br/>the final cut"}}:::person --> I["Video, captions,<br/>report card"]:::out
   end
   W --> M
   classDef io fill:#2B2128,stroke:#B9AFB3,color:#fff
@@ -57,25 +57,26 @@ flowchart TB
 
 Blue is code, purple is a model, orange is the fact check, pink is a person.
 
-- **Decisions are ranked by impact.** Independent fact checks come first, then approval before spend, then building for the article page. The full list is in the [note](https://cyberdrk.github.io/sherpa-article-to-video/note.html).
+- **Decisions are ranked by impact.** Fact checks by code and a second model come first, then approval before production, then building for the article page. The full list is in the [note](https://cyberdrk.github.io/sherpa-article-to-video/note.html).
 - **Six reference videos set the numbers.** They fix the pace, the first-step target and the chapter structure. They are on the [reference videos page](https://cyberdrk.github.io/sherpa-article-to-video/references.html).
-- **Where it runs is a decision too.** GitHub Actions does the heavy work. A small Cloudflare relay holds the keys and checks the passcode. The site is static. The reasons are on the [How it works page](https://cyberdrk.github.io/sherpa-article-to-video/how.html#infra).
+- **Where it runs is a decision too.** GitHub Actions does the heavy work. A small Cloudflare relay holds the GitHub key and checks the passcode. The site is static. The reasons are on the [How it works page](https://cyberdrk.github.io/sherpa-article-to-video/how.html#infra).
 - **One file holds every setting.** `config/brief.yaml` gives each setting its source.
-- **Product screens are captured live or replaced by a designed card.** They are never mocked.
+- **Product screens are captured live or replaced by a designed text card.** They are never mocked.
 
 ## How it worked
 
-- **The scripts meet the brief.** Every scene cites the article, and every length sits inside its band.
+- **The scripts meet the brief.** Every scene cites the article, and every length is within its band plus the 15% allowed.
 - **The reviewer raised 105 objections.** One caught an invented clause about contracts, which was cut.
 - **Pacing is the main gap.** Frames hold 10 to 18 seconds on average, against 4 to 6 in the references.
-- **Three provider accounts ran out of credit.** So a same-provider model reviewed, there are no illustrations, and two videos use a free voice.
+- **Three provider accounts ran out of credit.** So a second Anthropic model reviewed, there are no illustrations, and two videos use a free voice.
 - **Each video has a [report card](https://cyberdrk.github.io/sherpa-article-to-video/report.html).** It grades the screenplay, storyboard and video against the brief.
 
 ## Limits
 
 - **No signed-in Sherpa screens.** The editor needs a demo account.
 - **English only, as asked.**
-- **The renderer is ahead of the videos.** Later renderer fixes are in the code, not in these five renders.
+- **Two steps did not run on the samples.** The speech-to-text check hit a software error, so captions come from the script. The licensed music service is not connected, so music is a simple generated bed.
+- **The renderer is ahead of the videos.** Later renderer fixes are in the code. These five videos were rendered before them.
 - **The repo is about 480 MB.** The videos are committed so they play from the site.
 
 ## Run it

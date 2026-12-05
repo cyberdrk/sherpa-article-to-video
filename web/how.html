@@ -80,7 +80,7 @@
 <div class="lanes" id="lanes"></div>
 <div class="legend"><span><i style="background:var(--blue)"></i>Code: same answer every time</span><span><i style="background:var(--violet)"></i>Model: judgement</span><span><i style="background:var(--accent-fill)"></i>A person decides</span></div>
 <div class="detail" id="detail" aria-live="polite"></div>
-<p class="loops">Failure paths: a line that fails a check sends only its scene back to be rewritten. A script of the wrong length goes back to planning. A person can send the script back with a note. If repairs run out, the run holds and says why, rather than shipping.</p>
+<p class="loops">Failure paths: a line that fails a check sends only its scene back to be rewritten. A script of the wrong length goes back to planning. A person can send the script back with a note. If repairs run out, the run holds and says why. Nothing unchecked ships.</p>
 </section>
 
 <section class="sec" id="sentence"><h2 data-nav="How a sentence is checked">How one sentence is checked</h2>
@@ -97,7 +97,7 @@
 <p class="sub">Ranked by effect on what Pocket FM gets: trust first, then the writer's outcome, then cost. Each card shows the option rejected and the evidence. Every setting lives in <code>config/brief.yaml</code> with its source.</p>
 <div class="chips" id="decf" role="group" aria-label="Filter decisions by basis"></div>
 <div class="dec" id="dec"></div>
-<p class="rules"><b>Rules followed rather than decided:</b> only the Sherpa logo is used, because the brand kit is licensed, and music must have clear rights.</p>
+<p class="rules"><b>Rules set by Pocket FM:</b> only the Sherpa logo is used, because the brand kit is licensed, and music must have clear rights.</p>
 </section>
 
 <section class="sec" id="infra"><h2 data-nav="How it runs, and why">How it runs, and why</h2>
@@ -108,9 +108,11 @@
 <section class="sec" id="limits"><h2 data-nav="Limits">What it does not do yet</h2>
 <ul class="limits">
 <li><b>The samples are voiced animatics.</b> The storyboard plans camera moves, sound effects and illustrations. The renderer makes the script, on-screen text and layouts. The <a href="report.html">report cards</a> list each gap.</li>
-<li><b>Outside reviewers did not run on these five.</b> Both providers' quotas were exhausted, so a same-provider model reviewed, labelled as such. With credit, they switch back on with no code change.</li>
+<li><b>Outside reviewers did not run on these five.</b> Both providers' quotas were exhausted, so a second Anthropic model reviewed, labelled as such. With credit, they switch back on with no code change.</li>
 <li><b>No generated pictures in these five.</b> Both image accounts were out of credit. The videos use designed motion graphics and one live Sherpa screen.</li>
 <li><b>Two videos use a free voice.</b> The voice account ran out of credit partway through.</li>
+<li><b>The speech-to-text check did not run.</b> It hit a software error on the build machine, so captions come from the timed script.</li>
+<li><b>Music is a simple generated bed.</b> The licensed music service is not connected yet.</li>
 <li><b>The renderer is newer than the videos.</b> Later fixes are in the code but not in these renders. Examples: a transparent logo, no repeated "Step 1".</li>
 <li><b>Public pages only.</b> Signed-in Sherpa screens need a demo account. English only, as asked.</li>
 <li><b>No viewer data yet.</b> The test that matters, writers publishing within 7 days of watching, starts when videos ship.</li>
@@ -128,7 +130,7 @@
 <div class="two">
 <div class="card"><h3>Held firm</h3><ul>
 <li><b>Accuracy over speed.</b> No mocked product screens and no words drawn by image models, even where a mock-up would have been faster.</li>
-<li><b>Each article stands on its own.</b> Short reads get an image rather than being merged, and conflicting articles are flagged, not resolved.</li>
+<li><b>Each article stands on its own.</b> Short reads get an image and are never merged. Articles that conflict are flagged for the content team.</li>
 </ul></div>
 <div class="card"><h3>Changed course</h3><ul>
 <li><b>From "no human anywhere" to two approval points.</b> Pocket FM welcomed review at critical stages.</li>
@@ -181,7 +183,7 @@ var STEPS=[
  {t:"1 · Provenance",v:["v-pass","Passes"],h:'<p>The scene cites the article block about editor standards. Every scene must cite at least one block, or it fails here.</p>'},
  {t:"2 · Fifteen code checks",v:["v-pass","Passes"],h:'<p>It has no quotes to match and no numbers to find. It uses no banned words and stays under 20 words. Code checks catch what can be measured. This line breaks nothing measurable.</p>'},
  {t:"3 · Local fact-checker",v:["v-warn","Unsure"],h:'<p>A small model on the build machine scores each factual sentence against its cited block. It could not confirm this one, so the sentence was <b>escalated</b> to a reviewer with a quote required.</p>'},
- {t:"4 · Reviewer model",v:["v-fail","Objects"],h:'<p>The reviewer sees only the passage and the statements. It is not told this is a script. It answered:</p><div class="quote">The source says the standards may change over time. It says nothing about a contract governing, so this is added.</div><p class="muted">On these runs the outside reviewers were out of quota, so a same-provider model reviewed. It is labelled as less independent.</p>'},
+ {t:"4 · Reviewer model",v:["v-fail","Objects"],h:'<p>The reviewer sees only the passage and the statements. It is not told this is a script. It answered:</p><div class="quote">The source says the standards may change over time. It says nothing about a contract governing, so this is added.</div><p class="muted">On these runs the outside reviewers were out of quota, so a second Anthropic model reviewed. It is labelled as less independent.</p>'},
  {t:"5 · Rewrite and re-check",v:["v-pass","Fixed"],h:'<p>Only the failing scene went back to the writer, with the objection attached. The new line dropped the invented clause and passed all five layers again.</p><p>Then a person approved the script. Because the script had changed, the earlier approval no longer counted, so it was asked again.</p>'},
  {t:"Across all five",v:["",""],h:''}
 ];
@@ -196,7 +198,7 @@ function renderSteps(i){
 }
 
 function renderLadder(){var T=D.totals,max=Math.max(T.repair||1,T.fallback||1);
- var R=[["repair","Repair","Rewrite only the scene that failed, with the reason attached."],["fallback","Fall back","Use the next option: another model, the free voice, a designed card."],["rewind","Rewind","Go back a stage: re-plan a script of the wrong length, or rewrite after a send-back."],["hold","Hold","Stop and say why, rather than ship something unchecked."]];
+ var R=[["repair","Repair","Rewrite only the scene that failed, with the reason attached."],["fallback","Fall back","Use the next option: another model, the free voice, a designed card."],["rewind","Rewind","Go back a stage: re-plan a script of the wrong length, or rewrite after a send-back."],["hold","Hold","Stop and say why. Nothing unchecked ships."]];
  $('ladder').innerHTML=R.map(function(r){var v=T[r[0]]||0;return '<div class="rung"><b>'+v+'</b><h4>'+r[1]+'</h4><p>'+r[2]+'</p><div class="bar"><i style="width:'+Math.max(4,Math.round(100*v/max))+'%"></i></div></div>'}).join('')+
  '<div class="rung"><b>'+(T.cache_hit||0)+'</b><h4>Reuse</h4><p>Answers and assets cached by content, so a retry never pays twice for the same work.</p></div>';
 }
@@ -225,7 +227,7 @@ function renderTL(){
 }
 
 function renderHero(){var T=D.totals,n=Object.keys(D.runs).length||5;
- var K=[[n,"finished videos, one per module"],["15","stages and 2 approval points"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds instead of shipping"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
+ var K=[[n,"finished videos, one per module"],["15","stages and 2 approval points"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds, each with a reason"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
  $('hero').innerHTML=K.filter(function(k){return k[0]!==undefined&&k[0]!==""}).map(function(k){return '<div class="k"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join('');
 }
 

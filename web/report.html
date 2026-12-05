@@ -26,9 +26,9 @@
 <p class="lede">Screenplay, storyboard and video, graded line by line. Each line shows the measured value, the target and the source of the target.</p>
 <ul>
 <li><b>Pass</b> meets the target. <b>Partial</b> works, but below the standard set. <b>Fail</b> misses it. <b>Not run</b> means the step was skipped.</li>
-<li><b>The commonest fails are pacing and missing sound effects.</b> Each frame is one scene with no cuts, so frames hold 10 to 18 seconds against 4 to 6 in the references.</li>
-<li><b>The commonest partial is the reviewer.</b> Both outside reviewers were out of quota, so a same-provider model reviewed.</li>
-<li><b>"Specified vs rendered" lists what the storyboard planned but this renderer does not make.</b> The storyboard carries camera moves, transitions, music cues, sound effects and illustrations. The renderer makes the script, the on-screen text and the layouts. The samples are voiced animatics, not finished films.</li>
+<li><b>Three fails appear on all five: pacing, sound effects and chapter markers inside the video.</b> Each frame is one scene with no cuts, so frames hold 10 to 18 seconds against 4 to 6 in the references.</li>
+<li><b>Three partials appear on all five: the reviewer, music and true peak.</b> Both outside reviewers were out of quota, so a second Anthropic model reviewed. Music is a generated bed.</li>
+<li><b>"Specified vs rendered" lists what the storyboard planned but this renderer does not make.</b> The storyboard carries camera moves, transitions, music cues, sound effects and illustrations. The renderer makes the script, the on-screen text and the layouts. The samples are voiced animatics.</li>
 </ul>
 <div class="tally" id="tally"></div>
 <p class="muted" style="font-size:13px">Click a sample to show only its column. Click any result to see its source. Built by <code>scripts/report_card.py</code> from the run files.</p>
@@ -55,7 +55,7 @@ function render(){
    var same=cards.every(function(c){return c.sections[sec][i].target===row.target});
    h+='<tr><td>'+esc(row.name)+'</td><td class="muted">'+(same?esc(row.target):'differs by module; shown in each cell')+'</td>'+cs.map(function(c){var r=c.sections[sec][i];
     return '<td class="cell" data-r="'+c.run+'" data-s="'+esc(sec)+'" data-i="'+i+'"><span class="pill2 p-'+cls(r.status)+'">'+esc(r.status)+'</span><small>'+esc(r.value)+(same?'':'<br>Target: '+esc(r.target))+'</small></td>'}).join('')+'</tr>'})});
- h+='<tr class="sec-h"><td colspan="'+(2+cs.length)+'">Process, not graded</td></tr>';
+ h+='<tr class="sec-h"><td colspan="'+(2+cs.length)+'">Process, shown without a grade</td></tr>';
  [['rewrite_rounds','Rewrite rounds'],['sent_back_by_a_person','Sent back by a person'],['holds','Holds'],['reviewer_objections','Reviewer objections'],['spent_usd','Spent, every attempt ($)']].forEach(function(k){
   h+='<tr><td>'+k[1]+'</td><td class="muted">information</td>'+cs.map(function(c){var v=c.process[k[0]];return '<td class="proc">'+(k[0]==='spent_usd'?v.toFixed(2):v)+'</td>'}).join('')+'</tr>'});
  h+='<tr><td>Watch</td><td></td>'+cs.map(function(c){var b='runs/'+c.run+'/package/';return '<td class="proc"><a href="'+b+'video.mp4">Video</a> · <a href="'+b+'screenplay.html">Screenplay</a> · <a href="'+b+'storyboard.html">Storyboard</a> · <a href="track.html?run='+c.run+'">Run</a></td>'}).join('')+'</tr>';

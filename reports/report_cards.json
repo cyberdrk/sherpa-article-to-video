@@ -51,7 +51,7 @@
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "100%",
-     "target": "80% or more (measured, not gated)",
+     "target": "80% or more (measured; it does not stop a run)",
      "source": "agent/07_verify/checks.coverage"
     },
     {
@@ -304,7 +304,7 @@
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "100%",
-     "target": "80% or more (measured, not gated)",
+     "target": "80% or more (measured; it does not stop a run)",
      "source": "agent/07_verify/checks.coverage"
     },
     {
@@ -557,7 +557,7 @@
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "80%",
-     "target": "80% or more (measured, not gated)",
+     "target": "80% or more (measured; it does not stop a run)",
      "source": "agent/07_verify/checks.coverage"
     },
     {
@@ -810,7 +810,7 @@
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "80%",
-     "target": "80% or more (measured, not gated)",
+     "target": "80% or more (measured; it does not stop a run)",
      "source": "agent/07_verify/checks.coverage"
     },
     {
@@ -1063,7 +1063,7 @@
      "name": "Coverage of the article's key points",
      "status": "Pass",
      "value": "100%",
-     "target": "80% or more (measured, not gated)",
+     "target": "80% or more (measured; it does not stop a run)",
      "source": "agent/07_verify/checks.coverage"
     },
     {

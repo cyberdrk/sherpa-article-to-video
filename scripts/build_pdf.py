@@ -107,7 +107,7 @@ def samples_table():
                     f'<a href="{S}/track.html?run={r}">Run</a> · <a href="{S}/report.html#{r}">Report card</a></td></tr>')
     return ('<table><tr><th>Module</th><th>Video (opens the MP4)</th><th>Length</th><th>First step</th><th>Chapters</th><th>Voice</th><th>Also</th></tr>'
             + "".join(rows) + "</table>"
-            + '<p class="muted" style="margin:2px 0 0">Each passed all 15 code checks. A same-provider model reviewed them, because the outside reviewers were out of quota.</p>')
+            + '<p class="muted" style="margin:2px 0 0">Each passed all 15 code checks. A second Anthropic model reviewed them, because the outside reviewers were out of quota.</p>')
 
 
 def pipeline(stages):
@@ -123,7 +123,7 @@ def pipeline(stages):
             + '<div class="legend"><span><i style="background:#7FA6E8"></i>Code: same answer every time</span><span><i style="background:#8B5CF6"></i>Model: judgement</span>'
               '<span><i style="background:#E51A4D"></i>A person decides</span></div>'
             + '<p style="margin:4px 0 0">A line that fails a check sends only its scene back to be rewritten. A script of the wrong length goes back to planning. '
-              'A person can send the script back with a note. If repairs run out, the run holds and says why, rather than shipping.</p>')
+              'A person can send the script back with a note. If repairs run out, the run holds and says why. Nothing unchecked ships.</p>')
 
 
 def journey(days, kind):
@@ -140,7 +140,7 @@ def decisions(dec, basis):
                    for i, d in enumerate(dec, 1))
     return ('<p style="margin:2px 0 4px">Ranked by effect on what Pocket FM gets: trust first, then the writer\'s outcome, then cost.</p>'
             '<table><tr><th>#</th><th>Decision, and what was chosen</th><th>Instead of</th><th>Why</th><th>Basis</th></tr>' + rows + '</table>'
-            '<p class="muted" style="margin:2px 0 0">Rules followed rather than decided: only the Sherpa logo is used, and music must have clear rights. '
+            '<p class="muted" style="margin:2px 0 0">Rules set by Pocket FM: only the Sherpa logo is used, and music must have clear rights. '
             'Every setting lives in <code>config/brief.yaml</code> with its source.</p>')
 
 

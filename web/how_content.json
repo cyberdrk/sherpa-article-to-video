@@ -11,7 +11,7 @@
      "what": "Opens the live article in a real browser and clicks every tab. Saves the full text and the Sherpa logo.",
      "why": "Half of some articles hides behind tabs. Code can prove it opened every one.",
      "check": "Tabs opened must equal panels captured. Cliffhangers: 14 of 14. Gold: 10 of 10.",
-     "fail": "A half-loaded page is read again, three times, then the run holds. One run held with \"only 3 blocks found\", exactly the silent under-fetch this was built to stop."
+     "fail": "A half-loaded page is read again, up to three times, then the run holds. One run saw \"only 3 blocks found\" twice; the next read got the whole article."
     },
     {
      "id": "02_structure",
@@ -29,8 +29,8 @@
      "name": "Route",
      "own": "code",
      "what": "Picks the format and length band for the article's module.",
-     "why": "Modules differ in length, as Pocket FM confirmed. Reads of two minutes or less get an image, not a video.",
-     "check": "Bands are soft: up to 15% over passes, so content is never cut abruptly.",
+     "why": "Modules differ in length, as Pocket FM confirmed. Reads of two minutes or less get an image.",
+     "check": "Bands are soft: up to 15% either side passes, so content is never cut abruptly.",
      "fail": "Short reads stop cleanly as image-only."
     }
    ]
@@ -100,8 +100,8 @@
      "n": "✓",
      "name": "Script and storyboard",
      "own": "person",
-     "what": "A person reads the script and storyboard before anything paid is made. Money articles get a second check on every figure.",
-     "why": "It is the last cheap point to change your mind.",
+     "what": "A person reads the script and storyboard before the voice, images and render are made. Money articles get a second check on every figure.",
+     "why": "A change after this point means recording and rendering again.",
      "check": "The approval is tied to the exact script. If the script changes, it is asked again.",
      "fail": "Sent back with a note, it returns to 06. Three scripts were sent back."
     }
@@ -158,7 +158,7 @@
      "name": "Master",
      "own": "code",
      "what": "Sets loudness to -14 LUFS and writes captions and chapters.",
-     "why": "Measured, not judged.",
+     "why": "Loudness is a measurement, so code sets it.",
      "check": "Loudness and true peak are measured and reported. They do not stop a run.",
      "fail": "Reported on the scorecard."
     }
@@ -194,7 +194,7 @@
      "own": "code",
      "what": "Writes notes for the content team: possible typos and figures that differ across articles.",
      "why": "The articles are the truth; the team should hear what the agent found.",
-     "check": "It flags, it never fixes the article.",
+     "check": "It flags issues. The article stays as written.",
      "fail": "n/a"
     }
    ]
@@ -204,15 +204,15 @@
   {
    "b": "risk",
    "h": "Facts are checked independently of the writer",
-   "c": "Every scene cites article blocks. Fifteen code checks, a local fact-checker and a reviewer model from another provider test each sentence. Made-up figures must be framed as examples.",
+   "c": "Every scene cites article blocks. Fifteen code checks, a local fact-checker and a reviewer model from another provider test each sentence. Made-up figures must be framed as examples. On the samples, a second Anthropic model stood in, because the other accounts were out of credit.",
    "x": "The writing model checking its own work.",
    "y": "A model is a poor judge of its own inventions. A Gold draft added \"your contract governs\"; the reviewer caught it.",
    "w": "truth.layers"
   },
   {
    "b": "pfm",
-   "h": "A person approves at the two costly points",
-   "c": "The script and storyboard, before any paid asset, with every figure checked on money articles. Then the final cut.",
+   "h": "A person approves the script, then the final cut",
+   "c": "The script and storyboard, before voice, images and rendering, with every figure checked on money articles. Then the final cut.",
    "x": "Full automation, or a review at every stage.",
    "y": "Review where a mistake is expensive, without slowing every step. Each approval is tied to the exact script version.",
    "w": "approvals.gates"
@@ -220,7 +220,7 @@
   {
    "b": "meas",
    "h": "The video is built for the article page",
-   "c": "Writers meet it while reading the article. It opens with the writer's question, not a search hook.",
+   "c": "Writers meet it while reading the article. It opens with the writer's question.",
    "x": "Optimising for YouTube search.",
    "y": "\"How to write a cliffhanger\" draws under 750 YouTube searches a month. The current video had 411 views in 15 months.",
    "w": ""
@@ -238,14 +238,14 @@
    "h": "Length follows the module, within 15%",
    "c": "Each module has its own length band. Up to 15% either side passes.",
    "x": "One length for every article.",
-   "y": "Pocket FM confirmed modules differ but gave no numbers. The bands are my assumption from read times; content is never cut or padded.",
+   "y": "Pocket FM said 3 to 4 minutes for most articles and that modules differ. It gave no band per module, so the bands are my assumption from read times. Content is never cut or padded.",
    "w": "format.runtime_tolerance",
    "bl": "Pocket FM guidance + assumption"
   },
   {
    "b": "meas",
    "h": "Narration at 135 to 145 words a minute",
-   "c": "Each voice is calibrated to land inside the band.",
+   "c": "Each voice is calibrated to land inside the band. Two of the five samples did; the other three missed by 5 to 9 words a minute.",
    "x": "The voice's default pace, 145 to 170.",
    "y": "TED-Ed narrates at 137. Many writers listen in a second language, and early cuts at 170 were too fast.",
    "w": "pace.wpm"
@@ -271,12 +271,12 @@
    "h": "The article is the source of truth",
    "c": "Quote the article in hand. Figures that differ across articles go to the content team.",
    "x": "Resolving conflicts between articles.",
-   "y": "Editing Pocket FM's content is not the agent's role. Possible typos are reported, never corrected.",
+   "y": "Editing Pocket FM's content is not the agent's role. Possible typos go to the content team.",
    "w": "source_of_truth.conflicts_rule"
   },
   {
    "b": "pfm",
-   "h": "Short reads get an image, not a video",
+   "h": "Short reads get an image",
    "c": "Articles of two minutes or less produce an image.",
    "x": "Merging short articles into one video.",
    "y": "A merged video teaches no single article well.",
@@ -301,8 +301,7 @@
   "build": "Built",
   "fix": "Fixed",
   "owned": "Corrected",
-  "course": "Changed course",
-  "push": "Held firm"
+  "course": "Changed course"
  },
  "days": [
   {
@@ -419,7 +418,7 @@
     ],
     [
      "fix",
-     "Every script independently reviewed",
+     "Every script reviewed by a second model",
      "The reviewer raised objections on all five, including Gold's invented \"your contract governs\". Each was rewritten and approved again."
     ],
     [
@@ -438,8 +437,8 @@
      "Gold 3:12, Cliffhangers 6:14, Sherpa in five minutes 3:07, Villains 4:33, Listeners 3:50. All 1920 by 1080, loudness on target."
     ],
     [
-     "push",
-     "Independent review of the repo",
+     "fix",
+     "A separate review of the repo",
      "A separate review cloned the repo, ran the tests and measured every video. Text fixes were made. Gaps that need a re-render are listed in the report cards."
     ]
    ]
@@ -448,14 +447,14 @@
  "infra": [
   {
    "h": "The heavy work runs on GitHub Actions",
-   "c": "Each run gets a fresh GitHub machine, billed by the minute. Logs and outputs are saved to the repo.",
+   "c": "Each run gets a fresh GitHub machine, free for a public repo. Logs and outputs are saved to the repo.",
    "x": "A rented always-on server, or a laptop.",
-   "y": "It costs $0 when idle and there is nothing to maintain or patch. A laptop only works while it is on, and gives reviewers no public link. At steady volume I would move to a container service with a queue.",
+   "y": "There is nothing to pay, maintain or patch. A laptop only works while it is on, and gives reviewers no public link. At steady volume I would move to a container service with a queue.",
    "w": ".github/workflows/run.yml"
   },
   {
    "h": "A small Cloudflare relay sits between the site and GitHub",
-   "c": "About 100 lines. It holds the GitHub key, checks the passcode, allows 6 runs an hour and streams progress to the page.",
+   "c": "About 75 lines. It holds the GitHub key, checks the passcode, allows 6 runs an hour and streams progress to the page.",
    "x": "Putting the GitHub key in the web page, or running a server.",
    "y": "A static page cannot keep a secret. The relay is free and always on. It only starts runs, because serverless time limits are minutes and a run takes about 45.",
    "w": "relay/worker.js"
@@ -478,7 +477,7 @@
    "h": "Models are called by API, with every answer cached",
    "c": "The pipeline calls each provider directly. An identical request reuses the saved answer at $0.",
    "x": "A person passing prompts to a model in a chat, as the earlier prototypes did.",
-   "y": "Anyone can start a run from a link, and nobody has to operate it. A re-run after a small article change costs cents.",
+   "y": "Anyone can start a run from a link, and nobody has to operate it. A re-run of an unchanged article reuses the saved answers at $0.",
    "w": "agent/llm.py"
   },
   {

@@ -5,19 +5,20 @@
 ## The answer
 
 - **The agent turns any Sherpa academy article into a cited screenplay, a storyboard and a video.** Five samples are complete, one per module, from 3:07 to 6:14.
-- **It does not invent facts.** Every scene cites the article. Code and an independent model check each sentence. A person approves before money is spent.
-- **It costs $5.66 a video, every retry included.** A freelancer charges at least $3,500 for the same length.
+- **It does not invent facts.** Every scene cites the article. Code and a second model check each sentence. A person approves the script before the voice and the render.
+- **It costs $5.66 a video, every retry included.** A freelancer charges at least $3,500 for a 3.5-minute video.
 - **The first useful step arrives at 0:10, the median of the five.** Pocket FM's current cliffhanger video takes 3:24.
-- **The samples are voiced animatics.** Script, on-screen text and layouts are final. Camera moves, sound effects and illustrations are specified but not yet rendered.
+- **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. The storyboard also specifies camera moves, sound effects and illustrations, which the renderer does not make yet.
 
 ## The context
 
 - **For many Sherpa writers, writing is an after-work hustle.** They look for help at the end of the day, tired.
 - **They lack the time and bandwidth to read an article.** A video is easier to take in, so they would rather watch.
-- **The video supplements the article; it does not replace it.** It sits on the article page and points back to it.
+- **The video supplements the article.** It sits on the article page and points back to it.
 - **The current videos do not reach them.** Pocket FM's cliffhanger video had 411 views in 15 months.
 - **Search will not bring them either.** "How to write a cliffhanger" draws under 750 YouTube searches a month. The video therefore belongs on the article page.
 - **The academy is uneven.** Its 58 articles take 2 to 14 minutes to read. 15 need product screens and 9 cover money.
+- **It needs 55 videos.** Four short reads get an image, and one long article runs in two parts.
 
 ## What I did
 
@@ -25,13 +26,13 @@
 
 | # | Decision | Instead of | Basis |
 |---|---|---|---|
-| 1 | Facts are checked by code and by a model independent of the writer | The writing model checking itself | Risk control |
-| 2 | A person approves the script before any spend, and the final cut | Full automation, or review at every stage | Pocket FM guidance |
+| 1 | Facts are checked by code and by a second model, from another provider by design | The writing model checking itself | Risk control |
+| 2 | A person approves the script and storyboard before voice and rendering, then the final cut | Full automation, or review at every stage | Pocket FM guidance |
 | 3 | The video is built for the article page | Optimising for YouTube search | Measured: under 750 searches a month |
 | 4 | The first useful step arrives by 0:30 | A greeting and context first | Measured: best references at 0:14 to 0:16 |
 | 5 | Length follows the module, within 15% | One length for every article | Pocket FM guidance + assumption |
 | 6 | Narration at 135 to 145 words a minute | The voice's default, up to 170 | Measured: TED-Ed narrates at 137 |
-| 7 | Product screens are captured live, or replaced by a text card | Mocked screens | Risk control |
+| 7 | Product screens are captured live, or replaced by a designed text card | Mocked screens | Risk control |
 | 8 | Every word on screen is typeset from the script | Text drawn by an image model | Risk control |
 
 - **Three further decisions are on the site.** The article is the source of truth, short reads get an image, and premium models run by default.
@@ -56,17 +57,18 @@
 
 | Module | Video | Length | First step | Voice | Report card | Spent, all attempts |
 |---|---|---|---|---|---|---|
-| Earn | How do I apply for a Gold contract? | 3:12 | 0:10 | ElevenLabs | 17 pass, 3 partial, 4 fail | $5.36 |
-| Write your episodes | How to End an Episode So Listeners Tap the Next One | 6:14 | 0:18 | ElevenLabs | 16 pass, 4 partial, 4 fail | $8.15 |
-| Getting started | Just opened Sherpa? Where to start and where everything is | 3:07 | 0:05 | Kokoro (free) | 13 pass, 6 partial, 5 fail | $5.31 |
-| Build characters | How to write a villain listeners love to hate | 4:33 | 0:06 | ElevenLabs | 15 pass, 6 partial, 3 fail | $4.54 |
-| Grow your audience | How Pocket FM Decides Who Hears Your Series | 3:50 | 0:10 | Kokoro (free) | 14 pass, 6 partial, 4 fail | $4.95 |
+| Earn | How do I apply for a Gold contract? | 3:12 | 0:10 | ElevenLabs | 17 pass, 3 partial, 4 fail, 5 not run | $5.36 |
+| Write your episodes | How to End an Episode So Listeners Tap the Next One | 6:14 | 0:18 | ElevenLabs | 16 pass, 4 partial, 4 fail, 5 not run | $8.15 |
+| Getting started | Just opened Sherpa? Where to start and where everything is | 3:07 | 0:05 | Kokoro (free) | 13 pass, 6 partial, 5 fail, 5 not run | $5.31 |
+| Build characters | How to write a villain listeners love to hate | 4:33 | 0:06 | ElevenLabs | 15 pass, 6 partial, 3 fail, 5 not run | $4.54 |
+| Grow your audience | How Pocket FM Decides Who Hears Your Series | 3:50 | 0:10 | Kokoro (free) | 14 pass, 6 partial, 4 fail, 5 not run | $4.95 |
 
 - **Each sample has a report card.** It grades screenplay, storyboard and video against the brief.
-- **The scripts meet the brief.** Every scene cites the article, first steps land by 0:18, and lengths sit inside their bands.
+- **The scripts meet the brief.** Every scene cites the article, and first steps land by 0:18. Every length is within its band plus the 15% allowed.
 - **The checks did real work.** The reviewer raised 105 objections. One caught an invented clause about contracts, which was cut.
 - **Pacing is the main gap.** Frames hold 10 to 18 seconds against 4 to 6 in the references.
-- **Three provider accounts ran out of credit.** So a same-provider model reviewed, there are no illustrations, and two videos use a free voice.
+- **Three provider accounts ran out of credit.** So a second Anthropic model reviewed, there are no illustrations, and two videos use a free voice.
+- **Two steps did not run.** The speech-to-text check hit a software error, and the licensed music service is not connected.
 
 ### Cost and time against the market
 
@@ -80,7 +82,7 @@
 - **The benchmark is the freelancer low end: $3,500 a video.** It is the most conservative of the four.
 - **The sources differ because they price different things.** Upwork prices an hour, freelancers a finished minute, and studios a full service.
 - **Read together, they agree.** $1,000 to $3,000 a minute at Upwork's median rate implies 29 to 167 hours a minute. Industry estimates for 2D animation are 80 to 300 hours.
-- **At Upwork's median rate, $5.66 buys 10 to 19 minutes of a designer's time.** Across 54 videos the agent costs about $306, against at least $189,000.
+- **At Upwork's median rate, $5.66 buys 10 to 19 minutes of a designer's time.** Across the 55 videos the academy needs, the agent costs about $311, against at least $192,500.
 - **The comparison flatters the agent somewhat.** The samples are voiced animatics, while a freelance quote buys a finished film.
 
 <!-- COST_SLIDER -->
@@ -88,7 +90,7 @@
 ### Next steps
 
 - **Restore credit, then re-run.** Images, outside reviewers and the professional voice switch back on with no code change.
-- **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers.
+- **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers inside the video.
 - **Cut long frames into shots of 4 to 6 seconds.** This closes the main gap in the report cards.
 
 ### Sources
