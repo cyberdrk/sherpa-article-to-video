@@ -5,7 +5,7 @@ var me=document.currentScript&&document.currentScript.src||'';
 var BASE=me?me.replace(/nav\.js(\?.*)?$/,''):'';
 var file=(location.pathname.split('/').pop()||'index.html');
 var RUNS=[["s02_gold","Gold contract"],["s01_cliffhangers","Cliffhangers"],["s03_sherpa5","Sherpa in five minutes"],["s04_villains","Villains and rivals"],["s05_listeners","How listeners find you"]];
-var TOP=[["Samples","index.html#samples"],["Run it","index.html#run"],["The note","note.html"],["Cost","index.html#cost-sec"],["How it works","how.html"],["References","references.html"],["Report cards","report.html"]];
+var TOP=[["The note","note.html"],["Samples","index.html#samples"],["How it works","how.html"],["References","references.html"],["Report cards","report.html"],["Cost","index.html#cost-sec"],["Run it","index.html#run"]];
 var TREE=[
  {t:"Overview",h:"index.html",f:"index.html"},
  {t:"The note",h:"note.html",f:"note.html"},
@@ -24,7 +24,9 @@ var nav=document.querySelector('header nav');
 if(nav){nav.innerHTML=TOP.map(function(x){return '<a href="'+BASE+x[1]+'" data-f="'+x[1].split('#')[0]+'" data-h="'+(x[1].split('#')[1]||'')+'">'+x[0]+'</a>'}).join('');
  Array.prototype.forEach.call(nav.children,function(a){if(!a.dataset.h&&a.dataset.f===file)a.setAttribute('aria-current','page')})}
 var hdr=document.querySelector('header'),theme=document.getElementById('theme');
-if(hdr&&theme&&!document.querySelector('header .pdfbtn')){var p=document.createElement('a');p.className='pdfbtn';p.href=BASE+'note.pdf';p.setAttribute('download','');p.innerHTML='&#8595; PDF';p.title='Download the PDF summary';theme.parentNode.insertBefore(p,theme)}
+if(hdr&&theme&&!document.querySelector('header .pdfbtn')){var p=document.createElement('a');p.className='pdfbtn';p.href=BASE+'note.pdf';p.setAttribute('download','');p.innerHTML='&#8595; PDF';p.title='Download the full note as a PDF';theme.parentNode.insertBefore(p,theme)}
+// Move "Sherpa Academy · Pocket FM" to the right of the header, beside the PDF button.
+var org=document.querySelector('header .logo em');if(org&&theme){org.classList.add('org');var pb=document.querySelector('header .pdfbtn');theme.parentNode.insertBefore(org,pb||theme)}
 if(hdr&&!document.getElementById('menubtn')){var mb=document.createElement('button');mb.id='menubtn';mb.type='button';mb.textContent='Contents';mb.setAttribute('aria-controls','side');mb.onclick=function(){document.body.classList.toggle('side-open')};hdr.insertBefore(mb,hdr.firstChild)}
 function setHdr(){if(hdr)document.documentElement.style.setProperty('--hdr',hdr.offsetHeight+'px')}
 setHdr();window.addEventListener('resize',setHdr);

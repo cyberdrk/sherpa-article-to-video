@@ -1,8 +1,51 @@
 {
+  "pick-your-genre-subgenre-and-trope": {
+    "run": "live_202612030816_pick_your_genre_subgenre",
+    "source_hash": "dedfb43ef6aa3d9d",
+    "fetched_at": "2026-12-03T12:05:32.293Z",
+    "edit_distance": 0.068,
+    "finished_at": "2026-12-03T12:05:32.408Z"
+  },
   "test-article": {
     "run": "r_test",
     "source_hash": "8a8994388bc14c79",
-    "fetched_at": "2026-12-03T00:00:00+00:00",
-    "edit_distance": 0.019
+    "fetched_at": "2026-12-02T20:16:26.273Z",
+    "edit_distance": 0.019,
+    "finished_at": "2026-12-02T20:17:22.355Z"
+  },
+  "cliffhangers": {
+    "run": "s01_cliffhangers",
+    "source_hash": "a68381b2f010d0ac",
+    "fetched_at": "2026-12-03T03:09:34.573Z",
+    "edit_distance": 0.526,
+    "finished_at": "2026-12-03T03:09:34.715Z"
+  },
+  "how-to-apply-for-a-gold-contract": {
+    "run": "s02_gold",
+    "source_hash": "380f4d2451e94c87",
+    "fetched_at": "2026-12-03T03:02:16.375Z",
+    "edit_distance": 0.226,
+    "finished_at": "2026-12-03T03:02:16.606Z"
+  },
+  "sherpa-in-five-minutes": {
+    "run": "s03_sherpa5",
+    "source_hash": "fd74e0d15ba3367b",
+    "fetched_at": "2026-12-03T03:38:47.250Z",
+    "edit_distance": 0.224,
+    "finished_at": "2026-12-03T03:38:47.348Z"
+  },
+  "villains-and-rivals-listeners-love-to-hate": {
+    "run": "s04_villains",
+    "source_hash": "c53bacce67a5c263",
+    "fetched_at": "2026-12-03T03:01:34.261Z",
+    "edit_distance": 0.191,
+    "finished_at": "2026-12-03T03:01:34.371Z"
+  },
+  "how-listeners-find-your-story": {
+    "run": "s05_listeners",
+    "source_hash": "c6d777f039a2662b",
+    "fetched_at": "2026-12-03T03:38:38.411Z",
+    "edit_distance": 0.308,
+    "finished_at": "2026-12-03T03:38:38.519Z"
   }
 }

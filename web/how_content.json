@@ -4,6 +4,28 @@
    "lane": "0 · Before any run",
    "items": [
     {
+     "id": "00_answers",
+     "n": "0",
+     "name": "Pocket FM's answers",
+     "own": "ref",
+     "sub": "3 December",
+     "what": "Pocket FM answered seven questions on 3 December. 14 settings in config/brief.yaml carry source: pocket_fm, such as 3 to 4 minutes for most articles, English only and review at critical stages.",
+     "why": "Pocket FM owns the brand, the product and the audience. Their answers outrank my assumptions.",
+     "check": "Each setting names its source, so a reader can tell Pocket FM's rules from my calls.",
+     "fail": "Where Pocket FM gave no number, such as the length band per module, the setting is marked as my assumption."
+    },
+    {
+     "id": "00_audit",
+     "n": "0",
+     "name": "Article audit",
+     "own": "ref",
+     "sub": "58 articles",
+     "what": "Every academy article logged once in data/inventory.csv: module, read time, format, whether it needs product screens, and whether it covers money or contracts.",
+     "why": "Routing reads it. It sets each video's format and length band, and decides which articles get the extra approval for money figures.",
+     "check": "A test checks that routing gives every row the format the audit records.",
+     "fail": "The audit is a snapshot of 2 December. A new or changed article needs a new row before its run."
+    },
+    {
      "id": "00_references",
      "n": "0",
      "name": "Reference videos",
@@ -380,7 +402,7 @@
     ],
     [
      "course",
-     "Questions to Pocket FM, answered the same day",
+     "Questions to Pocket FM, answered on 3 December",
      "Use the public pages. Take any article. Review at critical stages is welcome. Modules differ in length. Short reads become an image. English first. Logo only. The articles are the truth."
     ],
     [

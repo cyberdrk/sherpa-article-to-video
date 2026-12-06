@@ -48,15 +48,16 @@ def arrow(points, label=None, at=None, dashed=False, anchor="middle"):
 xs = [30, 245, 460, 675, 890]
 parts.append(f'<rect x="14" y="14" width="{W - 28}" height="{DY - 30}" rx="14" fill="{C["ref"]}" fill-opacity=".05" '
              f'stroke="{C["ref"]}" stroke-dasharray="6 5" stroke-width="1.4"/>')
-text(30, 32, ["0  Once, before any run: reference videos, measured with vidIQ"], size=12.5, weight=600, anchor="start")
+text(30, 32, ["0  Once, before any run: the inputs that set the rules"], size=12.5, weight=600, anchor="start")
 y0 = 50
-r0 = [box(xs[0], y0, ["Search demand:", "vidIQ keyword research"], "ref"),
-      box(xs[1], y0, ["Shortlist 17 videos,", "scored on 5 criteria"], "ref"),
-      box(xs[2], y0, ["Pick 6, one per role;", "reject by audience fit"], "ref"),
+r0 = [box(xs[0], y0, ["Pocket FM's answers,", "3 Dec: 14 settings"], "ref"),
+      box(xs[1], y0, ["Audit of 58 articles:", "data/inventory.csv"], "ref"),
+      box(xs[2], y0, ["Reference videos: 6 of", "17, chosen with vidIQ"], "ref"),
       box(xs[3], y0, ["Measure: transcripts,", "vidIQ watch estimates"], "ref"),
-      box(xs[4], y0, ["15 rules written into", "config/brief.yaml"], "ref")]
-for a, b in zip(r0, r0[1:]):
-    arrow([a["r"], b["l"]])
+      box(xs[4], y0, ["config/brief.yaml: each", "setting has a source"], "ref")]
+arrow([r0[2]["r"], r0[3]["l"]])
+arrow([r0[3]["r"], r0[4]["l"]])
+arrow([(r0[0]["t"][0], r0[0]["t"][1]), (r0[0]["t"][0], 44), (r0[4]["t"][0], 44), r0[4]["t"]])
 
 # Row 1: read and plan, left to right
 y1 = 40 + DY
@@ -68,6 +69,8 @@ r1 = [box(xs[0], y1, ["1  Fetch the article"], "code"),
 for a, b in zip(r1, r1[1:]):
     arrow([a["r"], b["l"]])
 arrow([(r0[4]["b"][0] + 40, r0[4]["b"][1]), (r1[4]["t"][0] + 40, r1[4]["t"][1])], dashed=True)
+arrow([r0[1]["b"], (r0[1]["b"][0], y0 + BH + 22), (r1[2]["t"][0], y0 + BH + 22), r1[2]["t"]], dashed=True)
+text(r1[2]["t"][0] + 10, y0 + BH + 48, ["format, length band, money flag"], size=11.5, anchor="start")
 text(r0[4]["b"][0] + 30, (r0[4]["b"][1] + r1[4]["t"][1]) / 2 + 14, ["every run reads these rules"], size=11.5, anchor="end")
 
 # Row 2: write and check, right to left
@@ -126,7 +129,7 @@ for i, (k, lab) in enumerate([("code", "Code: the same answer every time"), ("mo
     text(x + 20, ly - 3, [lab], size=12, anchor="start")
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
-       'aria-label="Flowchart: once, before any run, six reference videos set 15 rules in the brief. Then for each article: read the article, write and check the screenplay with a repair loop, '
+       'aria-label="Flowchart: once, before any run, answers from Pocket FM, an audit of 58 articles and six reference videos set the rules. Then for each article: read the article, write and check the screenplay with a repair loop, '
        'a person approves the script, the video is made, a person approves the final cut, then it is published. Any step can hold.">'
        '<style>.t{fill:var(--text,#1d1d1f);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}'
        '.a{stroke:var(--muted,#6b7280)}#h path{fill:var(--muted,#6b7280)}</style>'

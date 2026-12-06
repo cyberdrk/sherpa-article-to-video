@@ -90,6 +90,7 @@
 - **Restore credit, then re-run.** Images, outside reviewers and the professional voice switch back on with no code change.
 - **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers inside the video.
 - **Cut long frames into shots of 4 to 6 seconds.** This closes the main gap in the report cards.
+- **Send a rejected final cut to the step that caused it.** Today every rejection returns to the screenplay. That costs a script rewrite and a second script approval, even when only the voice or a picture was wrong.
 - **Require an outside reviewer.** The switch exists and is off. Turn it on once Google or OpenAI has credit, so a run holds without one.
 - **Move the videos out of the repo.** 192 MB of the 195 MB under `runs/` is 7 video files. At 55 videos the repo becomes slow to clone.
 

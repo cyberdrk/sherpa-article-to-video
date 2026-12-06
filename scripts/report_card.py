@@ -72,7 +72,7 @@ WHY = {
     "Chapter markers inside the video": "Lets a viewer jump to a chapter in any player.",
     "Voice": "Design choice. A professional voice at the calibrated pace.",
     "Speech-to-text check": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3.",
-    "A person approved the final cut": "Pocket FM welcomed review at critical stages. On the five samples, Dipti approved each step and the build assistant wrote the file, so it is signed 'dipti (delegated)'. Live runs record the name the approver types.",
+    "A person approved the final cut": "Pocket FM welcomed review at critical stages. On the five samples, Dipti delegated the approvals to the build assistant, with permission to send work back. The files are signed 'dipti (delegated)'. Live runs record the name the approver types.",
 }
 SPEC = "The storyboard specifies it, so the video should carry it."
 

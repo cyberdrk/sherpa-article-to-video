@@ -61,7 +61,8 @@ jobs:
         run: |
           git config user.name "run-bot"; git config user.email "actions@users.noreply.github.com"
           find runs -name 'cache' -prune -o -name '*.wav' -print | xargs -r rm -f
-          git add runs .cache/llm data/brand 2>/dev/null || true   # library.json is rebuilt from runs, so parallel runs never conflict on it
+          python scripts/rebuild_library.py || true   # rebuilt from runs, so parallel runs never conflict on it
+          git add runs .cache/llm data/brand data/library.json 2>/dev/null || true
           git commit -m "Run outputs" || echo "nothing new"
           git stash --include-untracked || true
           # parallel runs touch different run folders; on any clash keep this run's own files

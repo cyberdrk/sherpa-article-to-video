@@ -252,7 +252,16 @@ def _open_issue(ctx: RunContext, reason: str):
         return
     owner = val(ctx.brief.get("owner_content", "")) or ""
     body = f"Run `{ctx.run_id}` on {ctx.url} was held.\n\nReason: {reason}\n\nSee runs/{ctx.run_id}/events.jsonl."
+    # The label must exist or GitHub refuses the whole issue. Before 6 Dec it did not, so no hold opened one.
+    subprocess.run(["gh", "label", "create", "held", "--color", "E51A4D", "--description", "A run stopped with a reason",
+                    "--force"], check=False, capture_output=True)
     cmd = ["gh", "issue", "create", "--title", f"Held: {ctx.slug}", "--body", body, "--label", "held"]
     if owner and "/" not in owner and "-" not in owner[:1]:
         cmd += ["--assignee", owner]
-    subprocess.run(cmd, check=False)
+    r = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if r.returncode != 0 and "--assignee" in cmd:  # the owner may not be a valid GitHub login: open it unassigned
+        r = subprocess.run(cmd[:cmd.index("--assignee")], check=False, capture_output=True, text=True)
+    if r.returncode == 0:
+        ctx.log.emit("hold", "decision", f"Opened a GitHub issue for this hold: {r.stdout.strip()}", {"issue": r.stdout.strip()})
+    else:
+        ctx.log.emit("hold", "fallback", f"Could not open a GitHub issue for this hold: {(r.stderr or '').strip()[:200]}")

@@ -4,7 +4,7 @@
 # future video changes. Rules files are hashed at run start; a run whose rules change mid-run is invalid.
 version: 5.2
 updated: 2026-12-03   # 5.2: Pocket FM's answers of 3 Dec applied
-owner_content: content-team          # GitHub assignee for held articles (a person outside the pipeline)
+owner_content: cyberdrk              # GitHub login that gets held articles. Pocket FM would set its content lead here
 
 format:
   aspect: {value: "16:9", source: dipti, owner: dipti, note: "verticals rebuilt from scenes, never cropped"}

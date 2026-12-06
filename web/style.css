@@ -63,7 +63,7 @@ main table{display:block;overflow-x:auto;max-width:100%}
  .side{transform:translateX(-102%);transition:transform .2s;width:min(300px,86vw);visibility:hidden}
  body.side-open .side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.4)}
  header nav{display:none}#menubtn{display:inline-block}
- header .logo em{display:none}
+ header .logo em,header em.org{display:none}
 }
 main p>.btn{display:inline-block;margin:0 6px 8px 0}
 @media (max-width:700px){h1{font-size:30px}.pdfbtn span{display:none}main{padding:22px 16px 80px}header{gap:8px;padding:10px 12px}#tourbtn{display:none}header .logo{font-size:15px}}
@@ -107,3 +107,4 @@ main p>.btn{display:inline-block;margin:0 6px 8px 0}
 
 .card video.thumb{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;margin:0 0 10px}
 .flow{margin:14px 0 6px}.flow svg{display:block;width:100%;height:auto;max-width:1100px}
+header em.org{font-style:normal;color:var(--muted);font-size:13.5px;white-space:nowrap;margin-left:auto}header em.org a{color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}header em.org a:hover{color:var(--accent)}

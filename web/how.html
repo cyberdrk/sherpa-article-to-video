@@ -115,7 +115,9 @@
 <li><b>Two videos use a free voice.</b> The voice account ran out of credit partway through.</li>
 <li><b>The speech-to-text check did not run.</b> A library update broke the audio decoding, so captions come from the timed script. The fix is in the code for the next run.</li>
 <li><b>The local fact-checker is a general model.</b> MiniCheck, the planned checker, did not load on the build machine, so nli-deberta-v3-base ran instead.</li>
-<li><b>The sample approvals were recorded by the build assistant.</b> Dipti approved each step; the files are signed "dipti (delegated)". Approvals on the run page record the name the approver types.</li>
+<li><b>The build assistant made the sample approvals.</b> Dipti delegated them, with permission to send work back, and three scripts were sent back. The files are signed "dipti (delegated)". Dipti approved the live run herself on the run page, which now records the approver's name.</li>
+<li><b>No hold opened a GitHub issue.</b> The "held" label did not exist, so GitHub refused each one and the error was not logged. The next run creates the label and logs the outcome.</li>
+<li><b>The library file was never saved.</b> The workflow saved only the run folders. It is now rebuilt from them after each run, so each video's article fingerprint is kept.</li>
 <li><b>Music is a simple generated bed.</b> The licensed music service is not connected yet.</li>
 <li><b>The renderer is newer than the videos.</b> Later fixes are in the code but not in these renders. Examples: a transparent logo, no repeated "Step 1".</li>
 <li><b>Public pages only.</b> Signed-in Sherpa screens need a demo account. English only, as asked.</li>
