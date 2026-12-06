@@ -1,0 +1,73 @@
+```json
+{
+  "hook_question": "What should my title, cover, and description say so people actually start Episode 1?",
+  "chapters": [
+    {
+      "title": "One package, one promise",
+      "point": "Your title, cover, description, and genre are the first story a listener hears, and they decide whether anyone reaches Episode 1. All four must promise the same kind of story and the same feeling. A vague package brings in nobody. A misleading one brings in people who leave after Episode 1. In Sherpa you set all four when you create a series. The hook is one sentence ('Your package is your premise, made small enough to fit on a phone screen'), then this chapter starts at once.",
+      "example": "Weakest Beast Tamer side by side: the title names the low point ('weakest'), the cover is an anime-style red-haired boy in a forest with TAMER in the biggest letters, and the first line of the description is about the failure's egg. Together they promise that the weakest kid will climb.",
+      "cites": ["b06", "b09", "b11", "b13", "b14"]
+    },
+    {
+      "title": "Pick a title pattern",
+      "point": "Use one of four patterns: a role plus a twist word, a contradiction, a secret, or a genre signal. In a role-and-twist title, the second word is where the story lives. Avoid vague titles like 'Destiny'. Keep the title within 25 characters and settle it early. Sherpa gives you one title change, and only before your series reaches 10,000 words. The title locks when you sign a contract.",
+      "example": "The Duke's Masked Bride: 'Masked' is the twist word, and the title fits the 25-character limit with two characters to spare. Show the character count on screen. Also flash one title for each of the other patterns: Weakest Beast Tamer (contradiction), Heir in Hiding (secret), My Vampire System (genre signal).",
+      "cites": ["b12", "b17", "b19", "b45"]
+    },
+    {
+      "title": "Cover shows the twist",
+      "point": "The cover should show the title's twist word. Center one face or one couple, close up. Make the title large and part of the art. Use an art style that signals the genre. On a small square a face reads clearly, but a wide scene or a crowd turns to mush.",
+      "example": "A lace mask on the bride (The Duke's Masked Bride) and a small crown on the 'R' of Royal (The Royal Accident). Then one quick genre contrast: gothic letters for the vampire, an elegant serif for the duke.",
+      "cites": ["b21", "b22"]
+    },
+    {
+      "title": "First line: lead and hook",
+      "point": "Most listeners see only the first line or two of the description before it cuts off at 'More'. Put your lead and your hook there: a name, a situation, and the trope. What sinks a first line is a world with no person and no trope in it. Even 'In a world...' works if the same sentence names the lead and the trope.",
+      "example": "The first lines of Weakest Beast Tamer and The Alpha's Bride. Show them on a phone mock-up cut off at 'More', and set them against the weak line 'In a world where magic is dying...'.",
+      "cites": ["b06", "b12", "b31", "b32", "b33", "b38", "b45"]
+    },
+    {
+      "title": "Turn, promise, deliver",
+      "point": "Use the next lines for the turn: what changes for your lead and what they're up against. End on what the listener gets for staying: a climb, a romance, a fall. Promise only what the first few episodes deliver. Give away a reveal only if that reveal is the reason the show exists. Short descriptions can win too. The description can be up to 4,000 characters, but it doesn't need to use them.",
+      "example": "The Royal Accident's short description is about a single mom whose child's father turns out to be the crown prince of Spain. It gives away the reveal from the last line of Episode 4 on purpose, because the title already promises royalty.",
+      "cites": ["b12", "b34", "b35", "b36", "b38"]
+    },
+    {
+      "title": "Write for the cover",
+      "point": "Before you're contracted, Sherpa makes your cover from the details you've entered, once your first episode is published. So your series description should name your lead, their look, the setting, and your twist object. If you write a regeneration prompt, include a person, a place, and an object, not just a mood like 'Dark, mysterious, epic'. Also add the genre, the mood, key visual details, and anything to avoid. The prompt must be 200 to 1,000 characters, and Pocket Studio shows how many attempts you have left. Show the Sherpa cover-prompt screen here.",
+      "example": "A made-up cover prompt for a modern billionaire romance: a woman with a torn veil holding a gold contract pen, a man in a suit at a penthouse window, large faces, a simple background, no text other than the title, no logos. The contract pen is the twist object. Say on screen that this example was written for the article.",
+      "cites": ["b24", "b25", "b26", "b27", "b28", "b38", "b45"]
+    },
+    {
+      "title": "Genre you deliver now",
+      "point": "Your genre is your shelf and also the chart you compete on, because Pocket FM ranks shows within each genre (for example, '#1 in Fantasy'). Choose the genre your first episodes deliver, not the one you hope to reach by Episode 100. You can change it until you're contracted. After that it locks, along with your title and description.",
+      "example": null,
+      "cites": ["b40"]
+    },
+    {
+      "title": "Synopsis tells everything",
+      "point": "A description teases, but a synopsis tells. The synopsis is for editors. Give the setup, the main turns, and where the story is heading, including the ending if you know it. Name the engine that keeps producing episodes: a secret, a contract, a power system, a revenge list. Use short, plain sentences, no cliffhangers, and no 'you'll have to find out.' It must match the episodes you've actually published.",
+      "example": null,
+      "cites": ["b06", "b42", "b43"]
+    },
+    {
+      "title": "Test it tonight",
+      "point": "Before publishing, shrink your cover to a thumbnail and read only the first line of your description. Ask what a stranger would expect. If their answer isn't your story, change one word. Don't keep changing things: Sherpa limits title and cover changes, and repeated changes confuse listeners who already found you.",
+      "example": null,
+      "cites": ["b45", "b46"]
+    }
+  ],
+  "covers_in_short": [
+    {"item": 1, "chapter": 1},
+    {"item": 2, "chapter": 1},
+    {"item": 2, "chapter": 3},
+    {"item": 3, "chapter": 4},
+    {"item": 4, "chapter": 6},
+    {"item": 5, "chapter": 8}
+  ],
+  "cuts": [
+    {"what": "Earnings claims: Weakest Beast Tamer earning millions, and the 60+ shows that each earned over a million dollars", "why": "Relevance: this is not a money video, and the figures don't help the writer fix their package. The patterns are taught without them."},
+    {"what": "Short, moody titles (The Return, Shadow Slave, Super Gene) and the disclaimer that they lean on the cover and description", "why": "Time: the four patterns already give tired writers a clear choice. The exception would add a branch without a new action."},
+    {"what": "Rules for after the contract: uploading your own cover (rights, no logos, square, 1,000×1,000 px or more, under 5 MB, review), requesting a designer (live within 48 hours), and the 'few months' wait before another request", "why": "Relevance: the audience is mid-episode and mostly not yet contracted. These details serve a different stage."},
+    {"what": "The full genre list and the subgenres", "why": "Time: the video's point is to choose the genre your first episodes deliver. Reading out seven genres adds length, not understanding."},
+    {"what": "The rest of the genre-style list (manga boy, candlelit couples, armored figure, sunny couple with palm trees)", "why": "Repetition: two cont

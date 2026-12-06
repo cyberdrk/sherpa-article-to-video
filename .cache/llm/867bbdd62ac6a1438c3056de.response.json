@@ -1,0 +1,3 @@
+```json
+{"scenes": [{"id": 24, "role": "step", "chapter": "Test it tonight", "vo": "Before you publish, shrink your cover to a thumbnail. Read only your first line. What would a stranger expect? If it isn't your story, change one word. Don't keep changing your title and cover. \"Sherpa limits how often you can do it.\"", "on_screen": "Thumbnail + first line\n= what a stranger expects", "visual_note": "Two fingers pinch a cover down to thumbnail size. Only the description's first line stays lit. A question mark appears, then one word in the line is swapped.", "bgm": "Gentle, resolving.", "sfx": "Pinch swish", "cites": ["b45", "b46"], "illustrative": false}]}
+```

@@ -1,0 +1,10 @@
+{
+  "run": "live_202612061024_titles_blurbs_and_synops",
+  "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/titles-blurbs-and-synopsis",
+  "status": "held",
+  "reason": "Scene(s) [1] still fail after 5 repairs: Reviewer anthropic_review (same company as writer) objected.",
+  "resume_at": null,
+  "cost_usd": 3.9396,
+  "stack": "premium",
+  "model_mode": "api"
+}

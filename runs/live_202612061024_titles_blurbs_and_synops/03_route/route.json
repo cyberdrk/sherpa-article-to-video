@@ -1,0 +1,14 @@
+{
+  "format": "explainer",
+  "reason": "9-minute read: explainer, length set by its module",
+  "runtime_s": [
+    172,
+    240
+  ],
+  "read_min": 9,
+  "topic": "grow-your-audience",
+  "module_band_why": "how the platform works",
+  "needs_sherpa_ui": true,
+  "money_article": false,
+  "inventory_notes": "Cover prompt UI, 25-char title, 4,000-char description."
+}

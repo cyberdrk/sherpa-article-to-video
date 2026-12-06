@@ -1,0 +1,276 @@
+```json
+{
+  "title": "Title, Cover, Description: Get Them to Press Play",
+  "chapters": [
+    {"title": "One package, one promise", "scene": 2},
+    {"title": "Pick a title pattern", "scene": 5},
+    {"title": "Cover shows the twist", "scene": 8},
+    {"title": "First line: lead and hook", "scene": 11},
+    {"title": "Turn, promise, deliver", "scene": 14},
+    {"title": "Write for the cover", "scene": 17},
+    {"title": "Genre you deliver now", "scene": 20},
+    {"title": "Synopsis tells everything", "scene": 22},
+    {"title": "Test it tonight", "scene": 24}
+  ],
+  "scenes": [
+    {
+      "id": 1, "role": "hook", "chapter": "Hook",
+      "vo": "What should your title, cover, and description say so people actually start Episode 1? \"Your package is your premise, made small enough to fit on a phone screen.\"",
+      "on_screen": "Will they press play\non Episode 1?",
+      "visual_note": "A phone in a hand at night. A thumb scrolls a grid of show covers, slows, and hovers over one without tapping.",
+      "bgm": "Soft, low piano. Calm and unhurried.",
+      "sfx": "Quiet scroll tick",
+      "cites": ["b06", "b14"], "illustrative": false
+    },
+    {
+      "id": 2, "role": "step", "chapter": "One package, one promise",
+      "vo": "Listeners meet your story in four pieces: title, cover, description, genre. You set all four in Sherpa when you create a series. They must make the same promise. A misleading package brings in people who leave after Episode 1.",
+      "on_screen": "Title · Cover · Description · Genre\nSame story, same feeling",
+      "visual_note": "Four cards slide in and lock together into one show page. A brief Sherpa create-series screen with the four fields highlighted.",
+      "bgm": "Piano continues, light pulse added.",
+      "sfx": "Soft click as each card locks",
+      "cites": ["b06", "b11", "b13"], "illustrative": false
+    },
+    {
+      "id": 3, "role": "example", "chapter": "One package, one promise",
+      "vo": "Take Weakest Beast Tamer. Title, cover, and first line all point one way. The weakest kid will climb.",
+      "on_screen": "WEAKEST + TAMER + failure's egg\n= the climb",
+      "visual_note": "Three panels side by side. The title with 'Weakest' underlined. An anime-style red-haired boy in a forest, TAMER in the biggest letters. The description's first line ending on 'failure's egg', then 'More'. An arrow rises across all three.",
+      "bgm": "Same bed, slightly brighter.",
+      "sfx": "",
+      "cites": ["b07", "b08", "b09"], "illustrative": false
+    },
+    {
+      "id": 4, "role": "recap", "chapter": "One package, one promise",
+      "vo": "So: four pieces, one promise.",
+      "on_screen": "Everything points the same way",
+      "visual_note": "The four cards stack into one card.",
+      "bgm": "Brief pause in the pulse.",
+      "sfx": "Soft chime",
+      "cites": ["b06", "b11"], "illustrative": false
+    },
+    {
+      "id": 5, "role": "step", "chapter": "Pick a title pattern",
+      "vo": "Pick a title pattern. A role plus a twist word. A contradiction. A secret. Or a genre signal. Skip vague titles like \"Destiny\". Keep it within 25 characters. Settle it early. Sherpa allows one change before 10,000 words. It locks at contract.",
+      "on_screen": "Role + twist · Contradiction\nSecret · Genre signal",
+      "visual_note": "Four labelled boxes appear one by one. The word 'Destiny' fades out grey. A character counter caps at 25. A small lock icon closes over the title field.",
+      "bgm": "Steady, light rhythm.",
+      "sfx": "Tick as each box appears",
+      "cites": ["b12", "b17", "b19", "b45"], "illustrative": false
+    },
+    {
+      "id": 6, "role": "example", "chapter": "Pick a title pattern",
+      "vo": "In The Duke's Masked Bride, the twist word is Masked. It fits with two characters to spare.",
+      "on_screen": "Masked = the story\nHeir in Hiding · My Vampire System",
+      "visual_note": "'The Duke's Masked Bride' typed into a title field, 'Masked' highlighted. A counter shows two characters to spare. Then three titles flash under their pattern labels: Weakest Beast Tamer (contradiction), Heir in Hiding (secret), My Vampire System (genre signal).",
+      "bgm": "Same rhythm.",
+      "sfx": "Keyboard taps",
+      "cites": ["b17", "b19"], "illustrative": false
+    },
+    {
+      "id": 7, "role": "recap", "chapter": "Pick a title pattern",
+      "vo": "One twist word, settled early.",
+      "on_screen": "Pick the pattern. Count. Commit.",
+      "visual_note": "The title field with a checkmark beside it.",
+      "bgm": "Rhythm drops out briefly.",
+      "sfx": "Soft chime",
+      "cites": ["b17", "b19"], "illustrative": false
+    },
+    {
+      "id": 8, "role": "step", "chapter": "Cover shows the twist",
+      "vo": "Your cover should show the title's twist word. Center one face, or one couple, close up. Make the title big, part of the art. On a small square, a face reads. A crowd turns to mush.",
+      "on_screen": "Twist word · one face\nBig title · genre style",
+      "visual_note": "A square cover shrinks to thumbnail size twice. First a close-up face that stays clear. Then a wide crowd scene that blurs into noise.",
+      "bgm": "Warmer pad under the piano.",
+      "sfx": "Gentle whoosh on each shrink",
+      "cites": ["b21", "b22"], "illustrative": false
+    },
+    {
+      "id": 9, "role": "example", "chapter": "Cover shows the twist",
+      "vo": "The Duke's Masked Bride puts a lace mask on the bride. The Royal Accident sets a small crown on its R.",
+      "on_screen": "Lace mask · crown on the R\nGothic or serif to match genre",
+      "visual_note": "Close-up on a lace mask over a face. Then a small crown sitting on the 'R' of Royal. A quick split: gothic letters for a vampire title, an elegant serif for a duke title.",
+      "bgm": "Same pad.",
+      "sfx": "",
+      "cites": ["b22"], "illustrative": false
+    },
+    {
+      "id": 10, "role": "recap", "chapter": "Cover shows the twist",
+      "vo": "Show the twist on one face.",
+      "on_screen": "Readable at thumbnail size",
+      "visual_note": "A clear thumbnail with a face and a large title.",
+      "bgm": "Pad fades slightly.",
+      "sfx": "Soft chime",
+      "cites": ["b22"], "illustrative": false
+    },
+    {
+      "id": 11, "role": "step", "chapter": "First line: lead and hook",
+      "vo": "Most listeners see only the first line or two. Then it cuts off at \"More\". Put your lead and hook there. A name, a situation, and the trope.",
+      "on_screen": "Name + situation + trope\nbefore \"More\"",
+      "visual_note": "A phone mock-up of a show page. The description shows one and a half lines, then 'More'. Everything below is greyed out.",
+      "bgm": "Light, focused rhythm.",
+      "sfx": "",
+      "cites": ["b12", "b31", "b38"], "illustrative": false
+    },
+    {
+      "id": 12, "role": "example", "chapter": "First line: lead and hook",
+      "vo": "Compare \"In a world where magic is dying...\" No person, no trope. The Alpha's Bride names Alpha Damon in its first sentence.",
+      "on_screen": "Even \"In a world\" works\nif it names a lead",
+      "visual_note": "Two phone mock-ups cut off at 'More'. Left: the weak line, with no names highlighted. Right: The Alpha's Bride first line, with 'Alpha Damon' highlighted. A third quick card shows Weakest Beast Tamer's first line ending on 'failure's egg'.",
+      "bgm": "Same rhythm.",
+      "sfx": "Soft buzz on the weak line, soft ding on the strong one",
+      "cites": ["b32", "b33", "b45"], "illustrative": false
+    },
+    {
+      "id": 13, "role": "recap", "chapter": "First line: lead and hook",
+      "vo": "Name your lead and trope before the cut.",
+      "on_screen": "Who + trope, above the fold",
+      "visual_note": "The 'More' button pulses once.",
+      "bgm": "Rhythm pauses.",
+      "sfx": "Soft chime",
+      "cites": ["b45"], "illustrative": false
+    },
+    {
+      "id": 14, "role": "step", "chapter": "Turn, promise, deliver",
+      "vo": "Use the next lines for the turn. What changes, and what your lead is up against. End on the promise: a climb, a romance, a fall. Promise only what your first episodes deliver.",
+      "on_screen": "Turn → promise → deliver early",
+      "visual_note": "A description expands below 'More' in three coloured bands: turn, promise, and a small tag linking it to the early episodes.",
+      "bgm": "Gentle build.",
+      "sfx": "",
+      "cites": ["b38"], "illustrative": false
+    },
+    {
+      "id": 15, "role": "example", "chapter": "Turn, promise, deliver",
+      "vo": "The Royal Accident gives away its prince on purpose. That reveal is why the show exists.",
+      "on_screen": "Reveal: end of Episode 4\nTitle already promises royalty",
+      "visual_note": "The Royal Accident's short description on screen, the phrase 'crown prince of Spain' highlighted. An episode timeline marks the reveal at the end of Episode 4.",
+      "bgm": "Same build, held.",
+      "sfx": "",
+      "cites": ["b34", "b35", "b36"], "illustrative": false
+    },
+    {
+      "id": 16, "role": "recap", "chapter": "Turn, promise, deliver",
+      "vo": "Promise only what you deliver.",
+      "on_screen": "No promises you can't keep",
+      "visual_note": "A promise tag snaps onto Episode 1 to 3 on a timeline, not on a later episode.",
+      "bgm": "Build releases.",
+      "sfx": "Soft chime",
+      "cites": ["b38"], "illustrative": false
+    },
+    {
+      "id": 17, "role": "step", "chapter": "Write for the cover",
+      "vo": "Before your contract, Sherpa makes your cover from your description. So name your lead, their look, the setting, and your twist object.",
+      "on_screen": "Lead · look · setting · twist object",
+      "visual_note": "The Sherpa description box with the hint 'Write what your series is all about and we'll create a cover for you.' Words from the description flow into a cover that assembles itself.",
+      "bgm": "Soft, curious tone.",
+      "sfx": "Light shimmer as the cover forms",
+      "cites": ["b24", "b38"], "illustrative": false
+    },
+    {
+      "id": 18, "role": "example", "chapter": "Write for the cover",
+      "vo": "For example, a prompt might show a torn veil and a gold contract pen. The pen is the twist object. Avoid a mood alone, like \"Dark, mysterious, epic\".",
+      "on_screen": "Made-up example\nPrompt: 200 to 1,000 characters",
+      "visual_note": "The Sherpa cover-prompt screen in Pocket Studio, with the attempts-left counter visible. The made-up prompt types in: torn veil, gold contract pen, man in a suit at a penthouse window, large faces, simple background, no text but the title, no logos. 'Contract pen' highlights. Then 'Dark, mysterious, epic' appears alone and greys out.",
+      "bgm": "Same tone.",
+      "sfx": "Keyboard taps",
+      "cites": ["b25", "b26", "b27", "b28", "b45"], "illustrative": true
+    },
+    {
+      "id": 19, "role": "recap", "chapter": "Write for the cover",
+      "vo": "Describe a person, a place, an object.",
+      "on_screen": "Person + place + object",
+      "visual_note": "Three icons: a face, a building, a pen.",
+      "bgm": "Tone settles.",
+      "sfx": "Soft chime",
+      "cites": ["b45"], "illustrative": false
+    },
+    {
+      "id": 20, "role": "step", "chapter": "Genre you deliver now",
+      "vo": "Your genre is your shelf and your chart. Pick the genre your first episodes deliver. It locks once you're contracted.",
+      "on_screen": "#1 in Fantasy = a genre chart\nNot your Episode 100",
+      "visual_note": "A show page with a '#1 in Fantasy' badge. A shelf labelled by genre. A small lock icon closes over the genre field.",
+      "bgm": "Steady, plain rhythm.",
+      "sfx": "",
+      "cites": ["b40"], "illustrative": false
+    },
+    {
+      "id": 21, "role": "recap", "chapter": "Genre you deliver now",
+      "vo": "Today's story picks the shelf.",
+      "on_screen": "Genre = what you deliver now",
+      "visual_note": "A show slides onto one shelf.",
+      "bgm": "Rhythm pauses.",
+      "sfx": "Soft chime",
+      "cites": ["b40"], "illustrative": false
+    },
+    {
+      "id": 22, "role": "step", "chapter": "Synopsis tells everything",
+      "vo": "A description teases. A synopsis tells, and it's for editors. Give the setup, the turns, and the ending if you know it. Name the engine: a secret, a contract, a power system. Match your published episodes.",
+      "on_screen": "Setup · turns · ending · engine\nPlain, and true to your episodes",
+      "visual_note": "A plain document titled 'Synopsis' with short lines. A simple story map runs from start to end, with an engine icon in the middle.",
+      "bgm": "Calm, even piano.",
+      "sfx": "",
+      "cites": ["b42", "b43"], "illustrative": false
+    },
+    {
+      "id": 23, "role": "recap", "chapter": "Synopsis tells everything",
+      "vo": "Editors want the whole map.",
+      "on_screen": "No cliffhangers for editors",
+      "visual_note": "The full story map, no question marks.",
+      "bgm": "Same.",
+      "sfx": "Soft chime",
+      "cites": ["b43"], "illustrative": false
+    },
+    {
+      "id": 24, "role": "step", "chapter": "Test it tonight",
+      "vo": "Before you publish, shrink your cover to a thumbnail. Read only your first line. What would a stranger expect? If it isn't your story, change one word. Sherpa limits title and cover changes.",
+      "on_screen": "Thumbnail + first line\n= what a stranger expects",
+      "visual_note": "Two fingers pinch a cover down to thumbnail size. Only the description's first line stays lit. A question mark appears, then one word in the line is swapped.",
+      "bgm": "Gentle, resolving.",
+      "sfx": "Pinch swish",
+      "cites": ["b45", "b46"], "illustrative": false
+    },
+    {
+      "id": 25, "role": "recap", "chapter": "Test it tonight",
+      "vo": "Small view, one word, then stop.",
+      "on_screen": "Fix once. Then leave it.",
+      "visual_note": "The thumbnail and first line, with a checkmark.",
+      "bgm": "Resolving.",
+      "sfx": "Soft chime",
+      "cites": ["b45", "b46"], "illustrative": false
+    },
+    {
+      "id": 26, "role": "end", "chapter": "End",
+      "vo": "Open your series in Sherpa tonight, and run that test.",
+      "on_screen": "Sherpa → your series → test tonight",
+      "visual_note": "A Sherpa series page opens on a phone. The cover sits at thumbnail size next to the first line of the description.",
+      "bgm": "Piano resolves to a soft final chord.",
+      "sfx": "",
+      "cites": ["b11", "b46"], "illustrative": false
+    }
+  ],
+  "cut_log": [
+    {"what": "Earnings claims: Weakest Beast Tamer earning millions, and the 60+ shows that each earned over a million dollars (b09, b16)", "why": "Relevance: this is not a money video. The patterns are taught without the figures."},
+    {"what": "Short, moody titles (The Return, Shadow Slave, Super Gene) and the note that they lean on the cover and description (b18)", "why": "Time: the four patterns already give a clear choice. The exception adds a branch without a new action."},
+    {"what": "Post-contract cover rules: own upload (rights, no logos, square, 1,000 by 1,000 pixels or more, under 5 MB, review), designer requests live within 48 hours, the 'few months' wait (b29)", "why": "Relevance: the audience is mostly not yet contracted."},
+    {"what": "The full genre list and subgenres (b12)", "why": "Time: the point is to choose the genre your first episodes deliver."},
+    {"what": "The rest of the genre-style list: manga boy, candlelit couples, armored figure, sunny couple with palm trees (b22)", "why": "Repetition: two font contrasts on screen make the point. The plan's reason was cut off mid-sentence, so this reason is reconstructed."},
+    {"what": "Description limit of up to 4,000 characters (b12)", "why": "Word budget: 'short can win' is shown through The Royal Accident instead."},
+    {"what": "Regeneration timing (10 to 15 minutes) and more cover options at 10,000 words (b25)", "why": "Time: not needed to write a better prompt."},
+    {"what": "Full prompt checklist read aloud: genre, mood, key details, things to avoid (b26)", "why": "Word budget: the visual shows the full made-up prompt. The voiceover keeps person, place, object."},
+    {"what": "Writer Support as the only route to change a locked genre (b40)", "why": "Relevance: post-contract detail."},
+    {"what": "Spoken examples for the other three title patterns", "why": "Word budget: shown on screen in scene 6 instead."},
+    {"what": "'Keep it plain' and 'no you'll have to find out' as spoken lines in the synopsis chapter (b43)", "why": "Word budget: covered by the on-screen text in scenes 22 and 23."}
+  ],
+  "flags": [
+    "The plan asks to show the character count for The Duke's Masked Bride. The exact count (23) does not appear in any block, so the screen shows only 'two to spare' and the 25 cap. Please confirm this is acceptable.",
+    "b24 says Sherpa generates the cover after you publish your 'first chapter'. b25 says you can change it once your 'first episode' is out. The plan says 'first episode'. The voiceover avoids the timing. Please confirm the correct term.",
+    "Scene 18 uses the made-up prompt from b26/b27 (b26 is flagged illustrative). It is framed with 'For example' and labelled 'Made-up example' on screen. The 'like a weapon' detail is not read aloud.",
+    "Scene 18 needs a real screenshot of the Pocket Studio cover-prompt screen, with the attempts-left counter.",
+    "No cited block carries the 'indicative / your contract governs' disclaimer, so no scene includes it. Contract mentions are limited to title and genre locks (b19, b40).",
+    "Each chapter's one-line recap is a separate 'recap' scene. If the checker expects the recap inside the step scene, merge scenes 4, 7, 10, 13, 16, 19, 21, 23 and 25 into the scenes before them.",
+    "b09 is tagged 'money'. It is cited only for the packaging description, and no earnings figure is spoken or shown.",
+    "Scene 16's visual note mentions 'Episode 1 to 3' on a timeline. Drop that label in production: the range is not in a cited block. Show an unlabelled early section instead.",
+    "Total voiceover is about 501 words by my count, near the 515 ceiling. Check the checker's counting of '10,000', 'Duke's' and quoted lines."
+  ]
+}
+```
