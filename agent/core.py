@@ -143,3 +143,36 @@ WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’,.-]*")
 
 def words(text: str) -> list[str]:
     return [w for w in WORD.findall(text or "")]
+
+
+# Corrections a person writes when sending a cut back, one per line: "Sherpa = SHER-pah".
+# Voice fixes change only what is spoken; caption fixes change only the caption text.
+FIX_LINE = re.compile(r"^\s*(.{1,60}?)\s*(?:=|->)\s*(.{1,80}?)\s*$")
+
+
+def parse_fixes(note: str) -> list[dict]:
+    out = []
+    for line in (note or "").splitlines():
+        m = FIX_LINE.match(line)
+        if m and m.group(1).strip() and m.group(2).strip():
+            out.append({"from": m.group(1).strip().strip("\"'"), "to": m.group(2).strip().strip("\"'")})
+    return out
+
+
+def load_fixes(run_dir: Path, kind: str) -> list[dict]:
+    f = Path(run_dir) / "fixes.json"
+    return (json.loads(f.read_text()).get(kind) or []) if f.exists() else []
+
+
+def add_fixes(run_dir: Path, kind: str, fixes: list[dict]) -> None:
+    f = Path(run_dir) / "fixes.json"
+    data = json.loads(f.read_text()) if f.exists() else {}
+    have = {(x["from"].lower(), x["to"]) for x in data.get(kind, [])}
+    data[kind] = data.get(kind, []) + [x for x in fixes if (x["from"].lower(), x["to"]) not in have]
+    f.write_text(json.dumps(data, indent=2))
+
+
+def apply_fixes(text: str, fixes: list[dict]) -> str:
+    for x in fixes:
+        text = re.sub(r"(?<!\w)" + re.escape(x["from"]) + r"(?!\w)", x["to"], text, flags=re.I)
+    return text

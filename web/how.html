@@ -118,7 +118,7 @@
 <li><b>The build assistant made the sample approvals.</b> Dipti delegated them, with permission to send work back, and three scripts were sent back. The files are signed "dipti (delegated)". Dipti approved the live run herself on the run page, which now records the approver's name.</li>
 <li><b>No hold opened a GitHub issue.</b> The "held" label did not exist, so GitHub refused each one and the error was not logged. The next run creates the label and logs the outcome.</li>
 <li><b>The library file was never saved.</b> The workflow saved only the run folders. It is now rebuilt from them after each run, so each video's article fingerprint is kept.</li>
-<li><b>Every rejection returns to the screenplay.</b> Only steps 5 and 6 read a reviewer's note. Next, the approver picks the step at fault (6, 8, 9 or 11), and that step reads the note, such as a pronunciation fix for the voice.</li>
+<li><b>Sending a cut back to the step at fault is new.</b> The approver picks step 6, 8, 9 or 11, and that step reads the note. Tests run it on every push, but no live run has used it yet. A manual smoke test does, for about $1 to $4.</li>
 <li><b>Music is a simple generated bed.</b> The licensed music service is not connected yet.</li>
 <li><b>The renderer is newer than the videos.</b> Later fixes are in the code but not in these renders. Examples: a transparent logo, no repeated "Step 1".</li>
 <li><b>Public pages only.</b> Signed-in Sherpa screens need a demo account. English only, as asked.</li>

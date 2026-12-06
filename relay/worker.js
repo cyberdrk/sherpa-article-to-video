@@ -49,7 +49,8 @@ export default {
       if (!passOk(b.passcode, env.PASSCODE)) return json({error: "wrong passcode"}, 403);
       if (!/^[a-z0-9_]+$/.test(b.run_id || "") || !URLRE.test(b.url || "")) return json({error: "bad request"}, 400);
       const approve = JSON.stringify([{gate: String(b.gate || ""), approved: !!b.approved,
-                                      note: String(b.note || "").slice(0, 1000), by: String(b.by || "reviewer (run page)")}]);
+                                      note: String(b.note || "").slice(0, 1000), by: String(b.by || "reviewer (run page)"),
+                                      back_to: /^[0-9a-z_]{2,20}$/.test(b.back_to || "") ? b.back_to : ""}]);
       const ok = await dispatch(env, {url: b.url, stack: "premium", run_id: b.run_id, approvals: "required", approve});
       return ok ? json({ok: true}) : json({error: "GitHub would not resume the run"}, 502);
     }

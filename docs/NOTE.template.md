@@ -91,7 +91,7 @@
 - **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers inside the video.
 - **Cut long frames into shots of 4 to 6 seconds.** This closes the main gap in the report cards.
 - **Name an owner at Pocket FM.** Today I approve each video, or delegate it, and get held runs as GitHub issues. A content editor would take both, and re-run a video when its article changes.
-- **Send a rejected cut to the step that caused it.** Today every rejection returns to the screenplay, even when only the voice was wrong. The approver would pick the step at fault. That is 6 for the script, 8 for the storyboard, 9 for the voice and 11 for captions. That step would read the note and act on it, such as a pronunciation fix. Today only steps 5 and 6 read notes.
+- **Run the send-back smoke test once.** A rejected cut now returns to the step at fault: 6, 8, 9 or 11, as the approver picks. That step reads the note, and word fixes such as Sherpa = SHER-pah change only the voice or the captions. Tests cover it on every push; one real run would prove it end to end.
 - **Require an outside reviewer.** The switch exists and is off. Turn it on once Google or OpenAI has credit, so a run holds without one.
 - **Move the videos out of the repo.** 192 MB of the 195 MB under `runs/` is 7 video files. At 55 videos the repo becomes slow to clone.
 

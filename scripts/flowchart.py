@@ -9,7 +9,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "web" / "flowchart.svg"
 
-W, H = 1100, 820
+W, H = 1100, 840
 DY = 150  # room for the reference band above the per-article pipeline
 BW, BH = 184, 50
 C = {"code": "#7FA6E8", "model": "#8B5CF6", "person": "#E51A4D", "hold": "#8A8F98", "ref": "#14A39A"}
@@ -102,7 +102,7 @@ r3 = [box(xs[0], y3, ["8b  Capture live", "Sherpa screens"], "code"),
 arrow([gate1["b"], (gate1["b"][0], y3 - 18), (r3[0]["t"][0], y3 - 18), r3[0]["t"]], "yes", (gate1["b"][0] + 16, y3 - 30), anchor="start")
 ys = yl + 42
 arrow([gate1["l"], (12, gate1["l"][1]), (12, ys), (write["b"][0] - 40, ys), (write["b"][0] - 40, write["b"][1])], dashed=True)
-text(140, ys + 13, ["no: sent back with a note, to step 6"], size=11.5, anchor="start")
+text(140, ys + 13, ["no: back to step 6 or 8, as the approver picks, with a note"], size=11.5, anchor="start")
 for a, b in zip(r3, r3[1:]):
     arrow([a["r"], b["l"]])
 
@@ -110,14 +110,14 @@ for a, b in zip(r3, r3[1:]):
 y4 = 530 + DY
 pack = box(890, y4, ["12  Package: video,", "captions, scorecard"], "code")
 gate2 = diamond(700, y4 + BH / 2, ["Person approves", "the final cut?"], "person", w=200, h=86)
-pub = box(360, y4, ["13  Publish to the", "library"], "code")
+pub = box(360, y4, ["13  Add to the", "video library"], "code")
 hold = box(30, y4, ["Hold: stop, say why,", "open an issue"], "hold")
 arrow([r3[4]["b"], pack["t"]])
 arrow([pack["l"], gate2["r"]])
 arrow([gate2["l"], pub["r"]], "yes", ((gate2["l"][0] + pub["r"][0]) / 2, gate2["l"][1] - 12))
-yb = gate2["b"][1] + 16
-arrow([gate2["b"], (gate2["b"][0], yb), (W - 12, yb), (W - 12, write["r"][1]), write["r"]], dashed=True)
-text(gate2["b"][0] + 12, yb + 13, ["no: sent back with a note, to step 6"], size=11.5, anchor="start")
+yb = gate2["b"][1] + 18
+arrow([gate2["b"], (gate2["b"][0], yb), (gate2["b"][0] + 70, yb)], dashed=True)
+back = box(gate2["b"][0] + 72, yb - 20, ["no: back to the step at fault, 6, 8,", "9 or 11, which reads the note"], "person", w=300, h=40)
 text(hold["b"][0] + 2, y4 + BH + 18, ["Any step that runs out of repairs or fallbacks"], size=11, anchor="middle")
 
 # legend

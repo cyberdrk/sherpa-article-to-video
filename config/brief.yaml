@@ -98,7 +98,7 @@ source_of_truth:
 approvals:   # Pocket FM, 3 Dec: "very happy to have this reviewed by a human, especially if it will save unnecessary or wasted expenses"
   mode: {value: required, options: [required, auto], source: pocket_fm, owner: dipti, note: "APPROVALS=auto for unattended or demo runs"}
   gates:
-    - {id: script_and_storyboard, before: 08b_capture, why: "approve the screenplay and storyboard before paying for screens, images, voice, music and render: the last cheap point to change your mind"}
-    - {id: money_facts, before: 08b_capture, when: money_article, why: "Earn and contract videos: a person confirms every figure against the article"}
-    - {id: final_cut, before: 13_library, why: "watch the finished video before it is published"}
+    - {id: script_and_storyboard, before: 08b_capture, back_to: [06_screenplay, 08_storyboard], why: "approve the screenplay and storyboard before paying for screens, images, voice, music and render: the last cheap point to change your mind"}
+    - {id: money_facts, before: 08b_capture, when: money_article, back_to: [06_screenplay], why: "Earn and contract videos: a person confirms every figure against the article"}
+    - {id: final_cut, before: 13_library, back_to: [06_screenplay, 08_storyboard, 09_voice, 11_master], why: "watch the rendered video before it goes in the library"}
 

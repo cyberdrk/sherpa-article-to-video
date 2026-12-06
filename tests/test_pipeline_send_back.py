@@ -1,0 +1,143 @@
+"""The whole run loop, with every stage replaced by a stand-in: no model calls, no voice, no render.
+
+Checks the path a person takes: pause at each approval, approve the script, send the final cut back to a
+chosen step with a note, and confirm the run returns to that step only, with the note's fixes applied.
+"""
+import json
+import shutil
+import types
+
+import pytest
+
+from agent import orchestrator as orch
+from agent.core import EventLog, load_fixes
+
+URL = "https://sherpa.pocketfm.com/academy/test-module/test-article"
+
+
+def stub_stages(calls, seen):
+    drafts = [0]   # counts screenplay drafts across attempts; never cleared
+
+    def make(name):
+        def run(ctx):
+            calls.append(name)
+            d = ctx.stage_dir(name)
+            if name == "02_structure":
+                (d / "article_ir.json").write_text("{}")
+            if name == "03_route":
+                (d / "route.json").write_text(json.dumps({"format": "explainer", "money_article": False}))
+            if name == "06_screenplay":
+                drafts[0] += 1   # each rewrite is a new script, as in a real run
+                (d / "screenplay.json").write_text(json.dumps({"scenes": [{"id": 1, "vo": f"Open Sherpa. Draft {drafts[0]}."}]}))
+            if name in ("08_storyboard", "09_voice", "11_master"):
+                seen[name] = {"note": ctx.state.get("rewind_notes", {}).get(name),
+                              "voice_fixes": load_fixes(ctx.run_dir, "voice"),
+                              "caption_fixes": load_fixes(ctx.run_dir, "captions")}
+        return types.SimpleNamespace(run=run, START=f"stand-in {name}")
+    return {n: make(n) for n in orch.ORDER}
+
+
+@pytest.fixture
+def pipeline(tmp_path, monkeypatch):
+    calls, seen = [], {}
+    stages = stub_stages(calls, seen)
+    monkeypatch.setattr(orch, "_stage", lambda name: stages[name])
+    monkeypatch.delenv("APPROVALS", raising=False)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("RELAY_URL", raising=False)
+    real_new = orch.RunContext.new
+
+    def new(url, stack=None, model_mode=None, run_id=None):
+        ctx = real_new(url, stack=stack, model_mode=model_mode, run_id=run_id)
+        if ctx.run_dir != tmp_path / ctx.run_id:
+            shutil.rmtree(ctx.run_dir, ignore_errors=True)      # keep the repo's runs/ folder untouched
+            ctx.run_dir = tmp_path / ctx.run_id
+            ctx.run_dir.mkdir(parents=True, exist_ok=True)
+            ctx.log = EventLog(ctx.run_dir, ctx.run_id)
+        return ctx
+    monkeypatch.setattr(orch.RunContext, "new", staticmethod(new))
+    return types.SimpleNamespace(calls=calls, seen=seen, root=tmp_path)
+
+
+def decide(rd, gate, approved, note="", back_to=""):
+    d = rd / "approvals"
+    d.mkdir(exist_ok=True)
+    (d / f"{gate}.json").write_text(json.dumps({"gate": gate, "approved": approved, "note": note, "by": "ci",
+                                                "back_to": back_to, "script_sha": orch._script_sha(rd)}))
+
+
+def status(rd):
+    return json.loads((rd / "status.json").read_text())
+
+
+def run_to_final_cut(p, rid):
+    orch.run(URL, run_id=rid)
+    rd = p.root / rid
+    assert status(rd)["status"] == "awaiting_approval" and status(rd)["reason"] == "script_and_storyboard"
+    decide(rd, "script_and_storyboard", True)
+    orch.run(URL, run_id=rid)
+    assert status(rd)["reason"] == "final_cut"
+    return rd
+
+
+def test_final_cut_sent_back_to_voice_reruns_only_from_voice(pipeline):
+    rd = run_to_final_cut(pipeline, "ci_send_back_voice")
+    decide(rd, "final_cut", False, note="Say the app name right.\nSherpa = SHER-pah", back_to="09_voice")
+    pipeline.calls.clear()
+    orch.run(URL, run_id="ci_send_back_voice")
+    assert pipeline.calls == ["09_voice", "10_render", "11_master", "12_package"]
+    assert pipeline.seen["09_voice"]["voice_fixes"] == [{"from": "Sherpa", "to": "SHER-pah"}]
+    assert pipeline.seen["11_master"]["caption_fixes"] == []          # a voice fix never changes the captions
+    assert (rd / "approvals" / "script_and_storyboard.json").exists()  # the script did not change, so its approval stands
+    assert status(rd)["reason"] == "final_cut"                         # the new cut waits for a person again
+
+
+def test_final_cut_sent_back_to_storyboard_hands_it_the_note(pipeline):
+    rd = run_to_final_cut(pipeline, "ci_send_back_board")
+    decide(rd, "final_cut", False, note="Scene 3 needs the step card.", back_to="08_storyboard")
+    pipeline.calls.clear()
+    orch.run(URL, run_id="ci_send_back_board")
+    assert pipeline.calls[0] == "08_storyboard" and "06_screenplay" not in pipeline.calls
+    assert pipeline.seen["08_storyboard"]["note"]["reason"] == "Scene 3 needs the step card."
+
+
+def test_a_step_the_gate_does_not_allow_falls_back_to_the_screenplay(pipeline):
+    rd = run_to_final_cut(pipeline, "ci_send_back_bad")
+    decide(rd, "final_cut", False, note="Start again.", back_to="13_library")
+    pipeline.calls.clear()
+    orch.run(URL, run_id="ci_send_back_bad")
+    assert pipeline.calls[0] == "06_screenplay"
+    assert status(rd)["reason"] == "script_and_storyboard"            # a new script needs a new script approval
+
+
+def test_caption_fixes_reach_only_the_captions(pipeline):
+    rd = run_to_final_cut(pipeline, "ci_send_back_captions")
+    decide(rd, "final_cut", False, note="pocket fm = Pocket FM", back_to="11_master")
+    pipeline.calls.clear()
+    orch.run(URL, run_id="ci_send_back_captions")
+    assert pipeline.calls[0] == "11_master"
+    assert pipeline.seen["11_master"]["caption_fixes"] == [{"from": "pocket fm", "to": "Pocket FM"}]
+    assert load_fixes(rd, "voice") == []
+
+
+def test_fix_lines_are_parsed_and_applied_whole_word():
+    from agent.core import apply_fixes, parse_fixes
+    fixes = parse_fixes("Please fix these.\nSherpa = SHER-pah\nWBP -> Platinum\n = nothing\n")
+    assert fixes == [{"from": "Sherpa", "to": "SHER-pah"}, {"from": "WBP", "to": "Platinum"}]
+    assert apply_fixes("Open sherpa, not Sherpas.", fixes[:1]) == "Open SHER-pah, not Sherpas."
+
+
+def test_smoke_script_passes_on_the_stand_in_pipeline(tmp_path, monkeypatch, capsys):
+    """The manual smoke-test workflow's script, run against the stand-in stages, so a broken script fails here first."""
+    import runpy
+    from pathlib import Path
+    import agent.core as core
+    calls, seen = [], {}
+    stages = stub_stages(calls, seen)
+    monkeypatch.setattr(orch, "_stage", lambda name: stages[name])
+    monkeypatch.setattr(core, "ROOT", tmp_path)
+    for k in ("APPROVALS", "GITHUB_ACTIONS", "RELAY_URL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("SMOKE_BACK_TO", "09_voice")
+    runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts" / "smoke_send_back.py"), run_name="__main__")
+    assert "SMOKE TEST PASSED" in capsys.readouterr().out

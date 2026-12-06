@@ -13,8 +13,11 @@ def run(ctx):
     sp = ctx.read_json("06_screenplay", "screenplay.json")
     style = load_yaml("style_bible.yaml")
     types = style["scene_types"]
+    user = "SCREENPLAY:\n" + json.dumps(sp, ensure_ascii=False)
+    if "08_storyboard" in ctx.state.get("rewind_notes", {}):   # a person sent the storyboard back with a note
+        user += "\n\nA PERSON SENT THIS BACK. FIX WHAT THEY ASK: " + json.dumps(ctx.state["rewind_notes"]["08_storyboard"])
     out = llm.ask(ctx, "08_storyboard", "storyboard", prompt("08_storyboard.v1", scene_types=", ".join(types),
-                  style=style["illustration"]["style"]), "SCREENPLAY:\n" + json.dumps(sp, ensure_ascii=False), max_tokens=6000)
+                  style=style["illustration"]["style"]), user, max_tokens=6000)
     frames = {f["scene"]: f for f in out.get("frames", [])}
     lo, hi = val(ctx.brief["pace"]["wpm"])
     wpm = (lo + hi) / 2

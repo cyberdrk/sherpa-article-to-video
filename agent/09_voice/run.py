@@ -8,7 +8,7 @@ from pathlib import Path
 
 import requests
 
-from ..core import ROOT, StageFailed, cache_get, cache_key, cache_put, val
+from ..core import ROOT, StageFailed, apply_fixes, cache_get, cache_key, cache_put, load_fixes, val
 
 START = "Recording the voiceover, after measuring the voice's natural pace."
 CAL_TEXT = ("A cliffhanger ends your episode just before an answer the listener wants. Name the question. "
@@ -111,8 +111,9 @@ def _record(ctx, sp, route, name, fn):
     speed = calibrate(ctx, name, fn)
     d = ctx.stage_dir("09_voice")
     lines, total = [], 0.0
+    fixes = load_fixes(ctx.run_dir, "voice")   # pronunciation fixes from a person's note; the script is unchanged
     for s in sp["scenes"]:
-        text = s.get("vo", "").strip()
+        text = apply_fixes(s.get("vo", "").strip(), fixes)
         if not text:
             lines.append({"scene": s["id"], "file": None, "seconds": 1.5}); total += 1.5; continue
         key = cache_key("voice", name, speed, text)

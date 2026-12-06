@@ -10,7 +10,8 @@ if run_id and not re.match(r"^[a-z0-9_]+$", run_id):
 if os.environ.get("IN_APPROVE"):
     from agent.orchestrator import approve
     for a in json.loads(os.environ["IN_APPROVE"]):
-        approve(run_id, str(a["gate"]), bool(a.get("approved", True)), str(a.get("note", ""))[:1000], str(a.get("by", "reviewer"))[:80])
+        approve(run_id, str(a["gate"]), bool(a.get("approved", True)), str(a.get("note", ""))[:1000], str(a.get("by", "reviewer"))[:80],
+                back_to=str(a.get("back_to", ""))[:20])
 env = dict(os.environ, APPROVALS=os.environ.get("IN_APPROVALS") or "required")
 args = [sys.executable, "-m", "agent", "run", url, "--stack", os.environ.get("IN_STACK") or "premium"]
 if run_id: args += ["--run-id", run_id]

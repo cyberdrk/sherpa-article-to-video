@@ -9,7 +9,8 @@ r = json.load(open(sys.argv[1]))
 if r.get("approve"):
     from agent.orchestrator import approve
     for a in r["approve"]:
-        approve(r["run_id"], a["gate"], approved=a.get("approved", True), note=a.get("note", ""), by=a.get("by", "reviewer"))
+        approve(r["run_id"], a["gate"], approved=a.get("approved", True), note=a.get("note", ""), by=a.get("by", "reviewer"),
+                back_to=a.get("back_to", ""))
 if r.get("from_stage"):   # re-run from a stage on the script already written (e.g. 07_verify to check it afresh)
     st = os.path.join("runs", r["run_id"], "status.json")
     os.makedirs(os.path.dirname(st), exist_ok=True)

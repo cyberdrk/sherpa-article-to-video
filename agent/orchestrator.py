@@ -7,7 +7,7 @@ from __future__ import annotations
 import importlib, json, os, subprocess, time, traceback
 from pathlib import Path
 
-from .core import Hold, RunContext, StageFailed, rules_fingerprint, val
+from .core import Hold, RunContext, StageFailed, add_fixes, parse_fixes, rules_fingerprint, val
 from .llm import HandoffPending
 
 
@@ -17,6 +17,32 @@ class ApprovalPending(Exception):
     def __init__(self, gate: dict):
         super().__init__(gate["id"])
         self.gate = gate
+
+
+FIX_KIND = {"09_voice": "voice", "11_master": "captions"}
+
+
+def send_back_target(gate: dict, asked: str | None, order: list[str]) -> str:
+    """The step a rejected approval returns to: the one the approver picked, if this gate allows it.
+    Otherwise the gate's first allowed step, which is the screenplay unless the config says otherwise."""
+    allowed = [s for s in (gate.get("back_to") or ["06_screenplay"]) if s in order] or ["06_screenplay"]
+    return asked if asked in allowed else allowed[0]
+
+
+def record_send_back(ctx, target: str, gate_id: str, note: str) -> None:
+    """Hand the note to the step it returns to. Voice and caption steps take word fixes from it."""
+    ctx.state.setdefault("rewind_notes", {})[target] = {"from": gate_id, "reason": note}
+    kind = FIX_KIND.get(target)
+    if not kind:
+        return
+    fixes = parse_fixes(note)
+    if fixes:
+        add_fixes(ctx.run_dir, kind, fixes)
+        ctx.log.emit(target, "decision", f"Recorded {len(fixes)} {kind} fix(es) from the note: "
+                     + "; ".join(f"{x['from']} = {x['to']}" for x in fixes[:5]), {"fixes": fixes})
+    else:
+        ctx.log.emit(target, "fallback", f"The note has no 'word = replacement' lines, so {target} may give the same result. "
+                     "Write one fix per line, such as: Sherpa = SHER-pah.")
 
 
 def load_ledger(ctx) -> None:
@@ -55,14 +81,16 @@ def _script_sha(run_dir: Path) -> str | None:
     return hashlib.sha256(f.read_bytes()).hexdigest()[:16] if f.exists() else None
 
 
-def approve(run_id: str, gate_id: str, approved: bool = True, note: str = "", by: str = "reviewer") -> Path:
+def approve(run_id: str, gate_id: str, approved: bool = True, note: str = "", by: str = "reviewer",
+            back_to: str = "") -> Path:
     """Records a decision, tied to the exact script it was made on: if the script changes later, it is asked again."""
     from .core import ROOT
     rd = ROOT / "runs" / run_id
     d = rd / "approvals"
     d.mkdir(parents=True, exist_ok=True)
     f = d / f"{gate_id}.json"
-    f.write_text(json.dumps({"gate": gate_id, "approved": approved, "note": note, "by": by, "script_sha": _script_sha(rd),
+    f.write_text(json.dumps({"gate": gate_id, "approved": approved, "note": note, "by": by, "back_to": back_to,
+                             "script_sha": _script_sha(rd),
                              "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=2))
     return f
 
@@ -146,11 +174,12 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
                     if rewinds > max_rewinds:
                         raise Hold(f"Sent back by the reviewer {rewinds - 1} times already; holding.")
                     note = ok.get("note", "")
-                    log.emit(name, "rewind", f"The reviewer sent it back: {note or 'no note'}. Going back to 06_screenplay.",
-                             {"gate": gate["id"], "note": note})
-                    ctx.state.setdefault("rewind_notes", {})["06_screenplay"] = {"from": gate["id"], "reason": note}
+                    target = send_back_target(gate, ok.get("back_to"), order)
+                    log.emit(name, "rewind", f"The reviewer sent it back: {note or 'no note'}. Going back to {target}.",
+                             {"gate": gate["id"], "note": note, "to": target})
+                    record_send_back(ctx, target, gate["id"], note)
                     (ctx.run_dir / "approvals" / f"{gate['id']}.json").unlink()
-                    i = order.index("06_screenplay")
+                    i = order.index(target)
                     break
                 log.emit(name, "decision", f"Approved by {ok.get('by', 'reviewer')} at the '{gate['id']}' step."
                          + (f" Note: {ok['note']}" if ok.get("note") else ""), {"gate": gate["id"]})
@@ -209,7 +238,8 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
         log.emit("orchestrator", "approval_requested",
                  f"Waiting for a person to approve: {g.get('why', g['id'])}",
                  {"gate": g["id"], "before": g["before"], "cost_so_far": ctx.total_cost(),
-                  "how": f"python -m agent approve {ctx.run_id} {g['id']}  (or --reject 'note')"})
+                  "how": f"python -m agent approve {ctx.run_id} {g['id']}  (or --reject 'note' --back-to 09_voice)",
+                  "back_to": g.get("back_to") or ["06_screenplay"]})
         _write_status(ctx, "awaiting_approval", g["id"], resume_at=g["before"])
     except HandoffPending as hp:
         log.emit("orchestrator", "decision", f"Paused: {hp} Re-run with the same run id once it is answered.",

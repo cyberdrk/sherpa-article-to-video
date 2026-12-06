@@ -141,7 +141,7 @@
      "what": "A person reads the script and storyboard before the voice, images and render are made. Articles with money figures add a third approval: a person checks every figure against the article.",
      "why": "A change after this point means recording and rendering again.",
      "check": "The approval is tied to the exact script. If the script changes, it is asked again.",
-     "fail": "Sent back with a note, it returns to 06. Three scripts were sent back."
+     "fail": "Sent back with a note, it returns to the script (6) or the storyboard (8), as the approver picks. Three scripts were sent back."
     }
    ]
   },
@@ -213,7 +213,7 @@
      "what": "A person watches the rendered video.",
      "why": "Nothing a check can't see ships unseen.",
      "check": "Tied to the exact script.",
-     "fail": "Sent back, or held."
+     "fail": "Sent back with a note to the step at fault: the script (6), storyboard (8), voice (9) or captions (11). Voice and caption notes carry word fixes, such as Sherpa = SHER-pah. Or held."
     },
     {
      "id": "12_package",
@@ -250,7 +250,7 @@
   {
    "b": "pfm",
    "h": "A person approves the script, then the final cut",
-   "c": "The script and storyboard, before voice, images and rendering. Articles with money figures add an approval for every figure. Then the final cut.",
+   "c": "The script and storyboard, before voice, images and rendering. Articles with money figures add an approval for every figure. Then the final cut. A rejected cut goes back to the step the approver picks, with the note.",
    "x": "Full automation, or a review at every stage.",
    "y": "Review where a mistake is expensive, without slowing every step. Each approval is tied to the exact script version.",
    "w": "approvals.gates"

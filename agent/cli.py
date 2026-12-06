@@ -19,10 +19,11 @@ def main(argv=None):
     ap.add_argument("gate")
     ap.add_argument("--reject", default=None, metavar="NOTE", help="send it back with this note")
     ap.add_argument("--by", default="reviewer")
+    ap.add_argument("--back-to", default="", help="when sending back: the step to return to, such as 09_voice")
     a = p.parse_args(argv)
     if a.cmd == "approve":
         from .orchestrator import approve
-        f = approve(a.run_id, a.gate, approved=a.reject is None, note=a.reject or "", by=a.by)
+        f = approve(a.run_id, a.gate, approved=a.reject is None, note=a.reject or "", by=a.by, back_to=a.back_to)
         print(f"Recorded at {f}. Resume with: python -m agent run <url> --run-id {a.run_id}")
         return 0
     if a.cmd == "run":

@@ -1,0 +1,43 @@
+name: Smoke test, send-back
+# Started by hand only. One real run that sends the final cut back to a chosen step and checks the result.
+# Costs about $1 to $4 and 45 minutes (estimate). The run folder is uploaded as an artifact, never committed.
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "Sherpa academy article URL", default: "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers"}
+      back_to: {description: "step to send the final cut back to: 06_screenplay, 08_storyboard, 09_voice or 11_master", default: "09_voice"}
+      note: {description: "the note; for the voice or captions, one fix per line such as: Sherpa = SHER-pah", default: "Sherpa = SHER-pah"}
+permissions: {contents: read, issues: write}
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      APPROVALS: required
+      SMOKE_URL: ${{ github.event.inputs.url }}
+      SMOKE_BACK_TO: ${{ github.event.inputs.back_to }}
+      SMOKE_NOTE: ${{ github.event.inputs.note }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install pyyaml beautifulsoup4 lxml jsonschema rapidfuzz requests playwright jiwer json-repair
+          python -m playwright install --with-deps chromium
+          pip install kokoro soundfile faster-whisper || echo "optional voice and speech-to-text packages unavailable"
+          pip install transformers torch --index-url https://download.pytorch.org/whl/cpu || true
+      - name: smoke test
+        run: python scripts/smoke_send_back.py
+      - name: keep the run folder
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: smoke-run, path: runs/smoke_*, retention-days: 14}
