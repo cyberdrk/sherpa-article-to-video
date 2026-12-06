@@ -8,7 +8,7 @@ from pathlib import Path
 
 import requests
 
-from ..core import ROOT, StageFailed, apply_fixes, cache_get, cache_key, cache_put, load_fixes, val
+from ..core import ROOT, StageFailed, apply_fixes, cache_get, cache_key, cache_put, load_fixes, report_fixes, val
 
 START = "Recording the voiceover, after measuring the voice's natural pace."
 CAL_TEXT = ("A cliffhanger ends your episode just before an answer the listener wants. Name the question. "
@@ -111,9 +111,9 @@ def _record(ctx, sp, route, name, fn):
     speed = calibrate(ctx, name, fn)
     d = ctx.stage_dir("09_voice")
     lines, total = [], 0.0
-    fixes = load_fixes(ctx.run_dir, "voice")   # pronunciation fixes from a person's note; the script is unchanged
+    fixes, counts = load_fixes(ctx.run_dir, "voice"), {}   # pronunciation fixes from a person's note; the script is unchanged
     for s in sp["scenes"]:
-        text = apply_fixes(s.get("vo", "").strip(), fixes)
+        text = apply_fixes(s.get("vo", "").strip(), fixes, counts)
         if not text:
             lines.append({"scene": s["id"], "file": None, "seconds": 1.5}); total += 1.5; continue
         key = cache_key("voice", name, speed, text)
@@ -130,6 +130,7 @@ def _record(ctx, sp, route, name, fn):
         sec = dur(out)
         lines.append({"scene": s["id"], "file": str(out.relative_to(ctx.run_dir)), "seconds": round(sec, 2)})
         total += sec + 0.35
+    report_fixes(ctx, "09_voice", "voice", fixes, counts)
     words = sum(len(s.get("vo", "").split()) for s in sp["scenes"])
     real_wpm = words / max(1, sum(l["seconds"] for l in lines if l["file"])) * 60
     ctx.write_json("09_voice", "voice.json", {"engine": name, "speed": speed, "lines": lines, "total_s": round(total, 1),

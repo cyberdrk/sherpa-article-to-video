@@ -35,6 +35,7 @@
 | 7 | Narration at 135 to 145 words a minute | The voice's default, up to 170 | Measured: TED-Ed narrates at 137 |
 | 8 | Product screens are captured live, or replaced by a designed text card | Mocked screens | Risk control |
 
+- **A rejected cut goes back to the step at fault.** The approver picks the script, storyboard, voice or captions, and that step reads the note. A voice fix such as Sherpa = SHER-pah changes only the spoken word. Tests check the whole loop on every push.
 - **Four further decisions are on the site.** On-screen words come from the script. The article is the source of truth. Short reads get an image. Premium models run by default.
 - **Brand and music follow Pocket FM's rules.** Only the Sherpa logo is used, and music must have clear rights.
 - **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
@@ -97,7 +98,6 @@
 - **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers inside the video.
 - **Cut long frames into shots of 4 to 6 seconds.** This closes the main gap in the report cards.
 - **Name an owner at Pocket FM.** Today I approve each video, or delegate it, and get held runs as GitHub issues. A content editor would take both, and re-run a video when its article changes.
-- **Run the send-back smoke test once.** A rejected cut now returns to the step at fault: 6, 8, 9 or 11, as the approver picks. That step reads the note, and word fixes such as Sherpa = SHER-pah change only the voice or the captions. Tests cover it on every push; one real run would prove it end to end.
 - **Require an outside reviewer.** The switch exists and is off. Turn it on once Google or OpenAI has credit, so a run holds without one.
 - **Move the videos out of the repo.** 192 MB of the 195 MB under `runs/` is 7 video files. At 55 videos the repo becomes slow to clone.
 

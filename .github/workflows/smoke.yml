@@ -34,7 +34,7 @@ jobs:
           pip install pyyaml beautifulsoup4 lxml jsonschema rapidfuzz requests playwright jiwer json-repair
           python -m playwright install --with-deps chromium
           pip install kokoro soundfile faster-whisper || echo "optional voice and speech-to-text packages unavailable"
-          pip install transformers torch --index-url https://download.pytorch.org/whl/cpu || true
+          pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main" || pip install transformers torch --index-url https://download.pytorch.org/whl/cpu || true
       - name: smoke test
         run: python scripts/smoke_send_back.py
       - name: keep the run folder

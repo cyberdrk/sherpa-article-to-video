@@ -3,7 +3,7 @@ timed script, and our own audio transcribed and compared with the script when a 
 from __future__ import annotations
 import json, re, subprocess
 
-from ..core import apply_fixes, load_fixes, val
+from ..core import apply_fixes, load_fixes, report_fixes, val
 
 START = "Mastering sound to -14 LUFS, writing captions and chapters, and checking the voice against the script."
 
@@ -27,10 +27,10 @@ def ts(s):
     return f"{h:02d}:{m:02d}:{s % 60:06.3f}".replace(".", ",")
 
 
-def captions(sb, fixes=()):
+def captions(sb, fixes=(), counts=None):
     out, n = [], 1
     for f in sb["frames"]:
-        words = apply_fixes(f.get("vo") or "", list(fixes)).split()
+        words = apply_fixes(f.get("vo") or "", list(fixes), counts).split()
         if not words:
             continue
         start, dur = f["render_start_s"] + 0.15, f["render_duration_s"] - 0.35
@@ -61,7 +61,9 @@ def run(ctx):
     ok = abs(i - target) <= ctx.thresholds["loudness_tolerance_lu"] and peak <= tp + 0.5
     ctx.log.emit("11_master", "check_pass" if ok else "check_fail", f"Loudness {i:.1f} LUFS, true peak {peak:.1f} dB (target {target}, {tp}).",
                  {"lufs": i, "true_peak": peak})
-    (d / "captions.srt").write_text(captions(sb, load_fixes(ctx.run_dir, "captions")), encoding="utf-8")
+    cfix, ccount = load_fixes(ctx.run_dir, "captions"), {}
+    (d / "captions.srt").write_text(captions(sb, cfix, ccount), encoding="utf-8")
+    report_fixes(ctx, "11_master", "caption", cfix, ccount)
     (d / "chapters.txt").write_text(chapters(sb), encoding="utf-8")
     report = {"lufs": i, "true_peak": peak, "asr": "not run"}
     try:

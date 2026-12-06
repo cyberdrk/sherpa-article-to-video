@@ -148,13 +148,15 @@ def words(text: str) -> list[str]:
 # Corrections a person writes when sending a cut back, one per line: "Sherpa = SHER-pah".
 # Voice fixes change only what is spoken; caption fixes change only the caption text.
 FIX_LINE = re.compile(r"^\s*(.{1,60}?)\s*(?:=|->)\s*(.{1,80}?)\s*$")
+FIX_MAX_WORDS = (4, 6)   # a fix replaces up to 4 words with up to 6; longer lines are read as comments
 
 
 def parse_fixes(note: str) -> list[dict]:
     out = []
     for line in (note or "").splitlines():
         m = FIX_LINE.match(line)
-        if m and m.group(1).strip() and m.group(2).strip():
+        if (m and m.group(1).strip() and m.group(2).strip() and not line.rstrip().endswith("?")
+                and len(m.group(1).split()) <= FIX_MAX_WORDS[0] and len(m.group(2).split()) <= FIX_MAX_WORDS[1]):
             out.append({"from": m.group(1).strip().strip("\"'"), "to": m.group(2).strip().strip("\"'")})
     return out
 
@@ -172,7 +174,21 @@ def add_fixes(run_dir: Path, kind: str, fixes: list[dict]) -> None:
     f.write_text(json.dumps(data, indent=2))
 
 
-def apply_fixes(text: str, fixes: list[dict]) -> str:
+def apply_fixes(text: str, fixes: list[dict], counts: dict | None = None) -> str:
     for x in fixes:
-        text = re.sub(r"(?<!\w)" + re.escape(x["from"]) + r"(?!\w)", x["to"], text, flags=re.I)
+        text, n = re.subn(r"(?<!\w)" + re.escape(x["from"]) + r"(?!\w)", x["to"], text, flags=re.I)
+        if counts is not None:
+            counts[x["from"]] = counts.get(x["from"], 0) + n
     return text
+
+
+def report_fixes(ctx, stage: str, kind: str, fixes: list[dict], counts: dict) -> None:
+    """Log what each fix changed, and warn about a fix that matched nothing."""
+    if not fixes:
+        return
+    used = [f"{k} ({v}x)" for k, v in counts.items() if v]
+    unused = [k for k, v in counts.items() if not v]
+    if used:
+        ctx.log.emit(stage, "decision", f"Applied {kind} fixes: " + ", ".join(used), {"counts": counts})
+    if unused:
+        ctx.log.emit(stage, "fallback", f"These {kind} fixes matched nothing in the narration: " + ", ".join(unused))

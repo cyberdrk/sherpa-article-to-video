@@ -141,3 +141,20 @@ def test_smoke_script_passes_on_the_stand_in_pipeline(tmp_path, monkeypatch, cap
     monkeypatch.setenv("SMOKE_BACK_TO", "09_voice")
     runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts" / "smoke_send_back.py"), run_name="__main__")
     assert "SMOKE TEST PASSED" in capsys.readouterr().out
+
+
+def test_ordinary_sentences_are_not_read_as_fixes():
+    from agent.core import parse_fixes
+    note = "The pace in scene three = far too fast for a tired writer at night\nIs Gold = Platinum?\nSherpa = SHER-pah"
+    assert parse_fixes(note) == [{"from": "Sherpa", "to": "SHER-pah"}]
+
+
+def test_script_approval_sent_back_to_storyboard_asks_again(pipeline):
+    orch.run(URL, run_id="ci_script_to_board")
+    rd = pipeline.root / "ci_script_to_board"
+    decide(rd, "script_and_storyboard", False, note="Use the step card in scene 2.", back_to="08_storyboard")
+    pipeline.calls.clear()
+    orch.run(URL, run_id="ci_script_to_board")
+    assert pipeline.calls == ["08_storyboard"]
+    assert pipeline.seen["08_storyboard"]["note"]["reason"] == "Use the step card in scene 2."
+    assert status(rd)["reason"] == "script_and_storyboard"
