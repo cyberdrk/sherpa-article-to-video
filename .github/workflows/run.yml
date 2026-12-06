@@ -11,6 +11,7 @@ on:
   push:
     paths: [requests/*.json]
 permissions: {contents: write, issues: write, actions: write}
+concurrency: {group: "run-${{ github.event.inputs.run_id || github.run_id }}", cancel-in-progress: false}   # two presses on one run queue up
 jobs:
   run:
     runs-on: ubuntu-latest

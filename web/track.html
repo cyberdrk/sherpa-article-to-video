@@ -35,6 +35,7 @@
 <p class="muted" id="intro" style="max-width:760px">A real run, replayed step by step. Each step says what the agent did, why, and what it wrote down. Use Next and Previous, or the arrow keys. The stage rail shows where the run is.</p>
 <p class="muted" id="sub"></p>
 <p><span class="stat" id="st-elapsed"></span><span class="stat" id="st-cost"></span><span class="stat" id="st-status"></span></p>
+<div id="resume" class="card hidden" style="margin:8px 0"></div>
 <div class="rail" id="rail"></div>
 <div class="wrap">
  <section><div class="guide" id="guide" aria-live="polite"><p class="muted">Loading the run…</p></div>
@@ -49,13 +50,24 @@ const NAMES={"01_fetch":"Fetch","02_structure":"Structure","03_route":"Route","0
 const q=new URLSearchParams(location.search), RUN=q.get('run'), LIVE=q.get('live')==='1', base='runs/'+RUN;
 let all=[], shown=0, playing=!LIVE, notes={}, state={}, filter=null;
 const esc=s=>(s||'').toString().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// A held live run can be resumed from here. The relay checks the passcode and that the run is held.
+function showResume(reason){const el=document.getElementById('resume');if(!el||!LIVE||!A2V.RELAY_URL||el.dataset.on)return;el.dataset.on='1';el.classList.remove('hidden');
+ el.innerHTML=`<b>This run is held.</b> ${reason?esc(reason)+' ':''}Once the cause is fixed, resume it here. Steps that already ran reuse their saved answers, so only new work costs money.<div style="margin-top:6px"><input id="rs-pass" type="password" placeholder="passcode" aria-label="Passcode"> <button id="rs-go">Resume this run</button> <span id="rs-msg" class="muted"></span></div>`;
+ document.getElementById('rs-go').onclick=resume}
+function hideResume(){const el=document.getElementById('resume');if(el){el.classList.add('hidden');el.dataset.on=''}}
+async function resume(){const btn=document.getElementById('rs-go'),msg=document.getElementById('rs-msg'),pass=document.getElementById('rs-pass').value;
+ if(!pass.trim()){msg.textContent='Enter the passcode.';return}
+ btn.disabled=true;msg.textContent='Sending…';
+ try{const r=await fetch(A2V.RELAY_URL+'/resume',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({run_id:RUN,passcode:pass})});const j=await r.json();
+  if(r.ok){msg.textContent='Resumed. New steps appear below in about a minute.';setTimeout(poll,20000)}else{msg.textContent='Could not resume: '+(j.error||r.status);btn.disabled=false}}
+ catch(err){msg.textContent='Could not resume: '+err.message;btn.disabled=false}}
 function rail(){document.getElementById('rail').innerHTML=STAGES.map(s=>{const st=state[s]||'waiting';const icon={waiting:'○',running:'◐',passed:'✓',repaired:'↺',held:'■'}[st];return `<span class="pill ${st}" data-s="${s}">${icon} ${s.slice(0,3)} ${NAMES[s]} · ${st}</span>`}).join('');
  document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{filter=filter===p.dataset.s?null:p.dataset.s;redraw()})}
 function card(e){if(e.type==='approval_requested')return approvalCard(e);return `<div class="ev ${e.type}"><div class="meta"><span class="tag">${e.type.replace('_',' ')}</span>${e.stage} · ${Math.floor(e.elapsed_s/60)}:${String(Math.floor(e.elapsed_s%60)).padStart(2,'0')}</div><div class="say">${esc(e.say)}</div>${Object.keys(e.detail||{}).length?`<details><summary class="muted">Details</summary><pre>${esc(JSON.stringify(e.detail,null,1)).slice(0,4000)}</pre></details>`:''}</div>`}
 // Before the fix of 2 Dec 22:57 UTC, a reviewer that failed was logged as agreeing. Mark those lines.
 const FAILOPEN_FIX='2026-12-02T22:57';
 function failOpen(e){return e.type==='check_pass'&&/^Reviewer (google|openai) agrees/.test(e.say)&&e.ts<FAILOPEN_FIX}
-function apply(e){if(e.type==='run_start'){for(const k in state)if(state[k]!=='passed'&&state[k]!=='repaired')delete state[k];document.getElementById('st-status').textContent=''}if(e.type==='stage_start')state[e.stage]='running';if(e.type==='stage_end'&&state[e.stage]!=='repaired')state[e.stage]='passed';if(e.type==='repair'){state['07_verify']='repaired';state['06_screenplay']='repaired'}if(e.type==='hold')Object.keys(state).forEach(k=>{if(state[k]==='running')state[k]='held'});
+function apply(e){if(e.type==='run_start'){for(const k in state)if(state[k]!=='passed'&&state[k]!=='repaired')delete state[k];document.getElementById('st-status').textContent=''}if(e.type==='stage_start')state[e.stage]='running';if(e.type==='stage_end'&&state[e.stage]!=='repaired')state[e.stage]='passed';if(e.type==='repair'){state['07_verify']='repaired';state['06_screenplay']='repaired'}if(e.type==='hold'){Object.keys(state).forEach(k=>{if(state[k]==='running')state[k]='held'});showResume(e.say)}if(e.type==='run_start')hideResume();
  document.getElementById('st-elapsed').textContent='Elapsed '+Math.floor(e.elapsed_s/60)+'m '+Math.floor(e.elapsed_s%60)+'s';
  const cost=all.slice(0,shown).reduce((a,x)=>a+(x.cost_usd||0),0);document.getElementById('st-cost').textContent='Cost $'+cost.toFixed(2);
  if(e.type==='run_end')document.getElementById('st-status').textContent='Done';if(e.type==='hold')document.getElementById('st-status').textContent='Held';}
@@ -234,7 +246,7 @@ async function tab(t){curTab=t;const p=document.getElementById('panel');try{
  }catch(e){p.innerHTML='<p class="muted">Not available for this run yet.</p>'}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 (async()=>{notes=await (await fetch('tour_notes.json')).json();
- try{const st=await (await fetch(base+'/status.json')).json();const slugT=(st.url||'').split('/').pop().replace(/-/g,' ');document.getElementById('title').textContent=slugT.charAt(0).toUpperCase()+slugT.slice(1);fetch(base+'/package/screenplay.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.title){document.getElementById('title').textContent=j.title;document.title=j.title+' · Watch a run'}}).catch(()=>{});document.getElementById('sub').innerHTML='<a href="'+st.url+'">'+st.url+'</a> · '+st.stack+' stack · '+st.model_mode+' mode';}catch(e){if(!LIVE)document.getElementById('title').textContent=RUN}
+ try{const st=await (await fetch(base+'/status.json')).json();const slugT=(st.url||'').split('/').pop().replace(/-/g,' ');document.getElementById('title').textContent=slugT.charAt(0).toUpperCase()+slugT.slice(1);fetch(base+'/package/screenplay.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.title){document.getElementById('title').textContent=j.title;document.title=j.title+' · Watch a run'}}).catch(()=>{});document.getElementById('sub').innerHTML='<a href="'+st.url+'">'+st.url+'</a> · '+st.stack+' stack · '+st.model_mode+' mode';if(st.status==='held')showResume(st.reason);}catch(e){if(!LIVE)document.getElementById('title').textContent=RUN}
  if(LIVE&&A2V.RELAY_URL){const ls=(RUN||'').replace(/^live_\d+_/,'').replace(/_/g,' ');document.getElementById('title').textContent='Live run: '+ls;document.getElementById('intro').textContent='A live run on GitHub. Each step appears as it happens, with what the agent did and why. It pauses twice for a person to approve.';document.getElementById('livectl').classList.remove('hidden');document.getElementById('guide').classList.add('hidden');document.getElementById('feed').classList.remove('hidden');document.getElementById('showall').parentNode.classList.add('hidden');poll()}
  else{playing=false;await loadReplay();buildSteps();const st=+(q.get('step')||1);showStep(st-1)}
  if(q.get('tab'))setTimeout(()=>tab(q.get('tab')),400)})();

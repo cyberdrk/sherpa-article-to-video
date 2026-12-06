@@ -141,6 +141,9 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
     prev = ctx.run_dir / "status.json"
     if prev.exists():
         st = json.loads(prev.read_text())
+        if st.get("status") == "held":
+            log.emit("orchestrator", "decision", "Resuming a held run from the start. Steps that already ran reuse their saved answers.",
+                     {"held_for": st.get("reason", "")[:300]})
         if st.get("status") == "awaiting_approval" and st.get("resume_at") in order:
             # A fresh machine has no article text (it is never committed): re-run the free code stages.
             try:

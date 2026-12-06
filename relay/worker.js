@@ -54,6 +54,19 @@ export default {
       const ok = await dispatch(env, {url: b.url, stack: "premium", run_id: b.run_id, approvals: "required", approve});
       return ok ? json({ok: true}) : json({error: "GitHub would not resume the run"}, 502);
     }
+    if (u.pathname === "/resume" && req.method === "POST") {   // start a held run again under the same name
+      const b = await req.json().catch(() => ({}));
+      if (!passOk(b.passcode, env.PASSCODE)) return json({error: "wrong passcode"}, 403);
+      if (!/^[a-z0-9_]+$/.test(b.run_id || "")) return json({error: "bad request"}, 400);
+      // The article link and stack come from the run's own record, so only a held run of a Sherpa article can restart.
+      const st = await fetch(`https://raw.githubusercontent.com/${env.REPO}/main/runs/${b.run_id}/status.json`, {cf: {cacheTtl: 0}})
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!st || st.status !== "held") return json({error: "this run is not held. If it held in the last few minutes, try again shortly"}, 409);
+      if (!URLRE.test(st.url || "")) return json({error: "the run's article link is not a Sherpa academy article"}, 400);
+      if (!(await allowRun(env))) return json({error: "too many runs this hour"}, 429);
+      const ok = await dispatch(env, {url: st.url, stack: st.stack === "lean" ? "lean" : "premium", run_id: b.run_id, approvals: "required"});
+      return ok ? json({ok: true}) : json({error: "GitHub would not resume the run"}, 502);
+    }
     const m = u.pathname.match(/^\/events\/([a-z0-9_]+)$/);
     if (m && req.method === "POST") {           // a batch of event lines from the GitHub job, signed
       const body = await req.text();
