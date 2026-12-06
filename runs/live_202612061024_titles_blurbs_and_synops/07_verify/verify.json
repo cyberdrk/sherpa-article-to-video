@@ -2,19 +2,46 @@
   "layers": {
     "provenance_and_code": {
       "checks": 15,
-      "problems": 2
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 34,
+      "supported_share": 0.912,
+      "contradicts": 0,
+      "escalated": [
+        "In The Duke's Masked Bride, the twist word is Masked.",
+        "Your cover should show the title's twist word.",
+        "Describe a person, a place, an object."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "status": "failed",
+        "reason": "HTTP 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#pre"
+      },
+      "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
+        "objections": 0
+      },
+      "completed": [
+        "anthropic_review"
+      ]
+    },
+    "registry": {
+      "flags": []
     }
   },
-  "problems": [
-    {
-      "rule": "on_screen_limit",
-      "scene": 9,
-      "say": "Scene 9 has 13 words on screen; the limit is 12 words, 2 lines."
-    },
-    {
-      "rule": "on_screen_limit",
-      "scene": 22,
-      "say": "Scene 22 has 13 words on screen; the limit is 12 words, 2 lines."
-    }
-  ]
+  "problems": [],
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 251,
+    "vo_words": 550,
+    "mean_sentence_words": 7.6,
+    "scenes": 26,
+    "chapters": 9
+  }
 }
