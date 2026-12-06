@@ -1,0 +1,68 @@
+{
+  "run": "live_202612061024_titles_blurbs_and_synops",
+  "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/titles-blurbs-and-synopsis",
+  "format": "explainer",
+  "runtime_s": 254.9,
+  "first_step_s": 12.1,
+  "chapters": 9,
+  "scenes": 26,
+  "gates": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 34,
+      "supported_share": 0.912,
+      "contradicts": 0,
+      "escalated": [
+        "In The Duke's Masked Bride, the twist word is Masked.",
+        "Your cover should show the title's twist word.",
+        "Describe a person, a place, an object."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "status": "failed",
+        "reason": "HTTP 402: Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#pre"
+      },
+      "openai": {
+        "status": "failed",
+        "reason": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+      },
+      "anthropic_review (same company as writer)": {
+        "objections": 0
+      },
+      "completed": [
+        "anthropic_review"
+      ]
+    },
+    "registry": {
+      "flags": []
+    }
+  },
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 251,
+    "vo_words": 550,
+    "mean_sentence_words": 7.6,
+    "scenes": 26,
+    "chapters": 9
+  },
+  "voice": {
+    "engine": "kokoro",
+    "measured_wpm": 137.6,
+    "speed": 0.813
+  },
+  "master": {
+    "lufs": -14.02,
+    "true_peak": -0.79,
+    "asr": "faster-whisper small.en",
+    "word_error": 0.007
+  },
+  "repairs": 0,
+  "cost_usd": 5.3491,
+  "stack": "premium",
+  "model_mode": "api"
+}

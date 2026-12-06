@@ -11,12 +11,14 @@
       "visual_note": "A phone in a hand at night. A thumb scrolls a grid of show covers, slows, and hovers over one without tapping.",
       "bgm": "Soft, low piano. Calm and unhurried.",
       "sfx": "Quiet scroll tick",
-      "scene_type": "cold_open",
+      "scene_type": "kinetic_type",
       "image_prompt": "A cinematic digital painting of a hand holding a glowing phone at night. The thumb hovers over a grid of blank, softly coloured square tiles. Warm rim light on the fingers, deep blue dusk room, painterly texture, no text, no logos.",
       "highlight": "press play",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 0.0,
+      "render_duration_s": 12.1
     },
     {
       "scene": 2,
@@ -34,7 +36,9 @@
       "highlight": "Same story",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 12.1,
+      "render_duration_s": 19.13
     },
     {
       "scene": 3,
@@ -47,12 +51,14 @@
       "visual_note": "Three panels side by side. The title with 'Weakest' underlined. An anime-style red-haired boy in a forest, TAMER in the biggest letters. The description's first line ending on 'failure's egg', then 'More'. An arrow rises across all three.",
       "bgm": "Same bed, slightly brighter.",
       "sfx": "",
-      "scene_type": "excerpt_card",
+      "scene_type": "kinetic_type",
       "image_prompt": "A small cracked egg glowing faintly on mossy ground in a dark forest at dusk. Warm light leaks from the crack, a path rises behind it toward a lit ridge. Painterly texture, no people, no text, no logos.",
       "highlight": "the climb",
       "transition": "crossfade",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 31.23,
+      "render_duration_s": 8.5
     },
     {
       "scene": 4,
@@ -70,7 +76,9 @@
       "highlight": "same way",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 39.73,
+      "render_duration_s": 3.35
     },
     {
       "scene": 5,
@@ -88,7 +96,9 @@
       "highlight": "Contradiction",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 43.08,
+      "render_duration_s": 21.97
     },
     {
       "scene": 6,
@@ -106,7 +116,9 @@
       "highlight": "Masked",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 65.05,
+      "render_duration_s": 7.13
     },
     {
       "scene": 7,
@@ -124,7 +136,9 @@
       "highlight": "Commit",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 72.18,
+      "render_duration_s": 3.47
     },
     {
       "scene": 8,
@@ -142,7 +156,9 @@
       "highlight": "one face",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 75.65,
+      "render_duration_s": 15.23
     },
     {
       "scene": 9,
@@ -155,12 +171,14 @@
       "visual_note": "Close-up on a lace mask over a face. Then a small crown sitting on the 'R' of Royal. A quick split: gothic letters for a vampire title, an elegant serif for a duke title.",
       "bgm": "Same pad.",
       "sfx": "",
-      "scene_type": "motion_shot",
+      "scene_type": "kinetic_type",
       "image_prompt": "Extreme close-up of an ornate lace mask resting over a woman's eyes. Candle-warm rim light, deep night background, gold glints on the lace threads. Face partly hidden and not a recognisable real person, painterly texture, no text, no logos.",
       "highlight": "Lace mask",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 90.88,
+      "render_duration_s": 7.95
     },
     {
       "scene": 10,
@@ -178,7 +196,9 @@
       "highlight": "thumbnail",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 98.83,
+      "render_duration_s": 3.0
     },
     {
       "scene": 11,
@@ -196,7 +216,9 @@
       "highlight": "before \"More\"",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 101.83,
+      "render_duration_s": 11.4
     },
     {
       "scene": 12,
@@ -214,7 +236,9 @@
       "highlight": "names a lead",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 113.23,
+      "render_duration_s": 9.88
     },
     {
       "scene": 13,
@@ -232,7 +256,9 @@
       "highlight": "Who + trope",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 123.11,
+      "render_duration_s": 3.6
     },
     {
       "scene": 14,
@@ -250,7 +276,9 @@
       "highlight": "promise",
       "transition": "cut",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 126.71,
+      "render_duration_s": 14.57
     },
     {
       "scene": 15,
@@ -263,12 +291,14 @@
       "visual_note": "The Royal Accident's short description on screen, the phrase 'crown prince of Spain' highlighted. An episode timeline marks the reveal at the end of Episode 4.",
       "bgm": "Same build, held.",
       "sfx": "",
-      "scene_type": "excerpt_card",
+      "scene_type": "kinetic_type",
       "image_prompt": "A small gold crown on a velvet cushion, half in shadow in a quiet palace corridor at dusk. Warm rim light, deep night tones, painterly texture, no people, no text, no logos.",
       "highlight": "Episode 4",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 141.28,
+      "render_duration_s": 12.3
     },
     {
       "scene": 16,
@@ -286,7 +316,9 @@
       "highlight": "can't keep",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 153.58,
+      "render_duration_s": 3.1
     },
     {
       "scene": 17,
@@ -304,7 +336,9 @@
       "highlight": "twist object",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 156.68,
+      "render_duration_s": 20.35
     },
     {
       "scene": 18,
@@ -322,7 +356,11 @@
       "highlight": "Made-up example",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": "series"
+      "sherpa_page": "series",
+      "screen": "08b_capture/scene_18_series.png",
+      "screen_date": "2026-12-06",
+      "render_start_s": 177.03,
+      "render_duration_s": 12.53
     },
     {
       "scene": 19,
@@ -340,7 +378,9 @@
       "highlight": "object",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 189.56,
+      "render_duration_s": 3.95
     },
     {
       "scene": 20,
@@ -358,7 +398,9 @@
       "highlight": "genre chart",
       "transition": "cut",
       "camera": "drift left",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 193.51,
+      "render_duration_s": 9.95
     },
     {
       "scene": 21,
@@ -376,7 +418,9 @@
       "highlight": "deliver now",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 203.46,
+      "render_duration_s": 3.0
     },
     {
       "scene": 22,
@@ -394,7 +438,9 @@
       "highlight": "ending",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 206.46,
+      "render_duration_s": 16.85
     },
     {
       "scene": 23,
@@ -412,7 +458,9 @@
       "highlight": "No cliffhangers",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 223.31,
+      "render_duration_s": 2.73
     },
     {
       "scene": 24,
@@ -430,7 +478,9 @@
       "highlight": "stranger expects",
       "transition": "cut",
       "camera": "slow push",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 226.04,
+      "render_duration_s": 20.25
     },
     {
       "scene": 25,
@@ -448,7 +498,9 @@
       "highlight": "One small fix",
       "transition": "cut",
       "camera": "static",
-      "sherpa_page": null
+      "sherpa_page": null,
+      "render_start_s": 246.29,
+      "render_duration_s": 3.35
     },
     {
       "scene": 26,
@@ -466,7 +518,9 @@
       "highlight": "test tonight",
       "transition": "crossfade",
       "camera": "slow push",
-      "sherpa_page": "series"
+      "sherpa_page": "series",
+      "render_start_s": 249.64,
+      "render_duration_s": 5.25
     }
   ],
   "total_s": 251.3

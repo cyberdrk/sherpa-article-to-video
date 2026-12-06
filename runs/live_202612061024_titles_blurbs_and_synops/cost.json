@@ -358,5 +358,239 @@
     "unit_price": 0.45625499999999997,
     "usd": 0.4563,
     "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 1",
+    "units": 162,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 2",
+    "units": 232,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 3",
+    "units": 101,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 4",
+    "units": 29,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 5",
+    "units": 242,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 6",
+    "units": 91,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 7",
+    "units": 30,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 8",
+    "units": 181,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 9",
+    "units": 102,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 10",
+    "units": 27,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 11",
+    "units": 140,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 12",
+    "units": 124,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 13",
+    "units": 40,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 14",
+    "units": 175,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 15",
+    "units": 154,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 16",
+    "units": 30,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 17",
+    "units": 277,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 18",
+    "units": 149,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 19",
+    "units": 38,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 20",
+    "units": 117,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 21",
+    "units": 30,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 22",
+    "units": 205,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 23",
+    "units": 27,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 24",
+    "units": 270,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 25",
+    "units": 32,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
+  },
+  {
+    "stage": "09_voice",
+    "provider": "kokoro",
+    "what": "scene 26",
+    "units": 54,
+    "unit_price": 0,
+    "usd": 0,
+    "cache_hit": false
   }
 ]

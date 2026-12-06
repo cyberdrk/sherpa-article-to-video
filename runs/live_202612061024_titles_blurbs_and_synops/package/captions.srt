@@ -1,0 +1,287 @@
+1
+00:00:00,150 --> 00:00:03,087
+What should your title, cover, and description say so
+
+2
+00:00:03,087 --> 00:00:06,025
+people actually start Episode 1? "Your package is your
+
+3
+00:00:06,025 --> 00:00:08,963
+premise, made small enough to fit on a phone
+
+4
+00:00:08,963 --> 00:00:11,900
+screen."
+
+5
+00:00:12,250 --> 00:00:16,006
+Listeners meet your story in four pieces: title, cover,
+
+6
+00:00:16,006 --> 00:00:19,762
+description, genre. You set all four in Sherpa when
+
+7
+00:00:19,762 --> 00:00:23,518
+you create a series. All four should make the
+
+8
+00:00:23,518 --> 00:00:27,274
+same promise. A misleading package brings in people who
+
+9
+00:00:27,274 --> 00:00:31,030
+leave after Episode 1.
+
+10
+00:00:31,380 --> 00:00:35,455
+Take Weakest Beast Tamer. Title, cover, and first line
+
+11
+00:00:35,455 --> 00:00:39,530
+all point one way. The weakest kid will climb.
+
+12
+00:00:39,880 --> 00:00:42,880
+So: four pieces, one promise.
+
+13
+00:00:43,230 --> 00:00:47,554
+Pick a title pattern. A role plus a twist
+
+14
+00:00:47,554 --> 00:00:51,878
+word. A contradiction. A secret. Or a genre signal.
+
+15
+00:00:51,878 --> 00:00:56,202
+Skip vague titles like "Destiny". Keep it within 25
+
+16
+00:00:56,202 --> 00:01:00,526
+characters. Settle it early. Sherpa allows one change before
+
+17
+00:01:00,526 --> 00:01:04,850
+10,000 words. It locks at contract.
+
+18
+00:01:05,200 --> 00:01:08,590
+In The Duke's Masked Bride, the twist word is
+
+19
+00:01:08,590 --> 00:01:11,980
+Masked. It fits with two characters to spare.
+
+20
+00:01:12,330 --> 00:01:15,450
+One twist word, settled early.
+
+21
+00:01:15,800 --> 00:01:19,520
+Your cover should show the title's twist word. Center
+
+22
+00:01:19,520 --> 00:01:23,240
+one face, or one couple, close up. Make the
+
+23
+00:01:23,240 --> 00:01:26,960
+title big, part of the art. On a small
+
+24
+00:01:26,960 --> 00:01:30,680
+square, a face reads. A crowd turns to mush.
+
+25
+00:01:31,030 --> 00:01:33,563
+The Duke's Masked Bride puts a lace mask on
+
+26
+00:01:33,563 --> 00:01:36,097
+the bride. The Royal Accident sets a small crown
+
+27
+00:01:36,097 --> 00:01:38,630
+on its R.
+
+28
+00:01:38,980 --> 00:01:41,630
+Show the twist on one face.
+
+29
+00:01:41,980 --> 00:01:44,743
+Most listeners see only the first line or two.
+
+30
+00:01:44,743 --> 00:01:47,505
+Then it cuts off at "More". Put your lead
+
+31
+00:01:47,505 --> 00:01:50,268
+and hook there. A name, a situation, and the
+
+32
+00:01:50,268 --> 00:01:53,030
+trope.
+
+33
+00:01:53,380 --> 00:01:56,557
+Compare "In a world where magic is dying..." No
+
+34
+00:01:56,557 --> 00:01:59,733
+person, no trope. The Alpha's Bride names Alpha Damon
+
+35
+00:01:59,733 --> 00:02:02,910
+in its first sentence.
+
+36
+00:02:03,260 --> 00:02:06,510
+Name your lead and trope before the cut.
+
+37
+00:02:06,860 --> 00:02:10,415
+Use the next lines for the turn. What changes,
+
+38
+00:02:10,415 --> 00:02:13,970
+and what your lead is up against. End on
+
+39
+00:02:13,970 --> 00:02:17,525
+the promise: a climb, a romance, a fall. Promise
+
+40
+00:02:17,525 --> 00:02:21,080
+only what your first episodes deliver.
+
+41
+00:02:21,430 --> 00:02:25,413
+The Royal Accident gives away its prince, on purpose.
+
+42
+00:02:25,413 --> 00:02:29,397
+The title promises royalty. A listener who wants a
+
+43
+00:02:29,397 --> 00:02:33,380
+royal romance needs to know the prince is coming.
+
+44
+00:02:33,730 --> 00:02:36,480
+Promise only what you deliver.
+
+45
+00:02:36,830 --> 00:02:40,830
+Before your contract, Sherpa makes your cover. After you
+
+46
+00:02:40,830 --> 00:02:44,830
+publish your first chapter, it generates a cover from
+
+47
+00:02:44,830 --> 00:02:48,830
+the details you've entered. So your description has two
+
+48
+00:02:48,830 --> 00:02:52,830
+readers: the listener and the cover generator. Name your
+
+49
+00:02:52,830 --> 00:02:56,830
+lead, their look, the setting, and your twist object.
+
+50
+00:02:57,180 --> 00:03:00,225
+For example, a prompt might show a torn veil
+
+51
+00:03:00,225 --> 00:03:03,270
+and a gold contract pen. The pen is the
+
+52
+00:03:03,270 --> 00:03:06,315
+twist object. Avoid a mood alone, like "Dark, mysterious,
+
+53
+00:03:06,315 --> 00:03:09,360
+epic".
+
+54
+00:03:09,710 --> 00:03:13,310
+Describe a person, a place, an object.
+
+55
+00:03:13,660 --> 00:03:16,860
+Your genre is your shelf and your chart. Pick
+
+56
+00:03:16,860 --> 00:03:20,060
+the genre your first episodes deliver. It locks once
+
+57
+00:03:20,060 --> 00:03:23,260
+you're contracted.
+
+58
+00:03:23,610 --> 00:03:26,260
+Today's story picks the shelf.
+
+59
+00:03:26,610 --> 00:03:30,735
+A description teases. A synopsis tells, and it's for
+
+60
+00:03:30,735 --> 00:03:34,860
+editors. Give the setup, the turns, and the ending
+
+61
+00:03:34,860 --> 00:03:38,985
+if you know it. Name the engine: a secret,
+
+62
+00:03:38,985 --> 00:03:43,110
+a contract, a power system. Match your published episodes.
+
+63
+00:03:43,460 --> 00:03:45,840
+Editors want the whole map.
+
+64
+00:03:46,190 --> 00:03:49,507
+Before you publish, shrink your cover to a thumbnail.
+
+65
+00:03:49,507 --> 00:03:52,823
+Read only your first line. Ask what a stranger
+
+66
+00:03:52,823 --> 00:03:56,140
+would expect from those two things. If their answer
+
+67
+00:03:56,140 --> 00:03:59,457
+isn't your story, change one word. Don't keep changing
+
+68
+00:03:59,457 --> 00:04:02,773
+your title and cover. "Sherpa limits how often you
+
+69
+00:04:02,773 --> 00:04:06,090
+can do it."
+
+70
+00:04:06,440 --> 00:04:09,440
+Thumbnail, first line, one word.
+
+71
+00:04:09,790 --> 00:04:12,240
+Open your series in Sherpa tonight, and run that
+
+72
+00:04:12,240 --> 00:04:14,690
+test.
