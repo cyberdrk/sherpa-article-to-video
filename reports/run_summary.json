@@ -39,9 +39,9 @@
   },
   {
    "run": "live_202612061024_titles_blurbs_and_synops",
-   "status": "awaiting_approval",
-   "attempts": 4,
-   "machine_minutes": 26.5,
+   "status": "done",
+   "attempts": 5,
+   "machine_minutes": 26.6,
    "spend_usd": 5.35,
    "runtime_s": 254.9,
    "usd_per_minute": 1.26,
@@ -56,6 +56,7 @@
    ],
    "sent_back_by_person": 1,
    "approved_by": {
+    "final_cut": "tester (run page)",
     "script_and_storyboard": "tester (run page)"
    }
   },

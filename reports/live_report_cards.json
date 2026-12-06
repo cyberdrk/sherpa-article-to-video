@@ -519,8 +519,8 @@
     },
     {
      "name": "A person approved the final cut",
-     "status": "Not run",
-     "value": "waiting for a person",
+     "status": "Pass",
+     "value": "approved by tester (run page), tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
      "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti delegated the approvals to the build assistant, with permission to send work back. The files are signed 'dipti (delegated)'. Live runs record the name the approver types."
@@ -535,10 +535,10 @@
    "spent_usd": 5.35
   },
   "tally": {
-   "Pass": 16,
+   "Pass": 17,
    "Partial": 4,
    "Fail": 4,
-   "Not run": 5
+   "Not run": 4
   },
   "probe": {
    "width": 1920,

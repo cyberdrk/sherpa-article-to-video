@@ -9,7 +9,7 @@
      "status": ""
     },
     "live_202612061024_titles_blurbs_and_synops": {
-     "value": "16",
+     "value": "17",
      "status": ""
     }
    },
@@ -54,7 +54,7 @@
      "status": ""
     },
     "live_202612061024_titles_blurbs_and_synops": {
-     "value": "5",
+     "value": "4",
      "status": ""
     }
    },
@@ -189,8 +189,8 @@
      "status": "Pass"
     },
     "live_202612061024_titles_blurbs_and_synops": {
-     "value": "waiting for a person",
-     "status": "Not run"
+     "value": "approved by tester (run page), tied to this exact script",
+     "status": "Pass"
     }
    },
    "target": "approved, same script"
@@ -208,7 +208,7 @@
      "status": ""
     }
    },
-   "target": "shown, not graded"
+   "target": "no grade"
   },
   {
    "measure": "Spend per finished minute",
@@ -223,7 +223,7 @@
      "status": ""
     }
    },
-   "target": "shown, not graded"
+   "target": "no grade"
   },
   {
    "measure": "Machine minutes",
@@ -234,11 +234,11 @@
      "status": ""
     },
     "live_202612061024_titles_blurbs_and_synops": {
-     "value": "26.5",
+     "value": "26.6",
      "status": ""
     }
    },
-   "target": "shown, not graded"
+   "target": "no grade"
   },
   {
    "measure": "Attempts",
@@ -249,11 +249,11 @@
      "status": ""
     },
     "live_202612061024_titles_blurbs_and_synops": {
-     "value": "4",
+     "value": "5",
      "status": ""
     }
    },
-   "target": "shown, not graded"
+   "target": "no grade"
   },
   {
    "measure": "Holds",
@@ -268,7 +268,7 @@
      "status": ""
     }
    },
-   "target": "shown, not graded"
+   "target": "no grade"
   },
   {
    "measure": "Sent back by a person",
@@ -283,7 +283,7 @@
      "status": ""
     }
    },
-   "target": "shown, not graded"
+   "target": "no grade"
   }
  ],
  "runs": [

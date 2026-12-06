@@ -404,7 +404,7 @@ def compare(sample_cards, live_cards, summary):
         vals = [s[key] for s in samples if s.get(key) is not None]
         out.append({"measure": label, "samples": (f.format(statistics.median(vals)) + " median") if vals else "n/a",
                     "live": {c["run"]: {"value": f.format(runs[c["run"]][key]) if runs.get(c["run"], {}).get(key) is not None else "", "status": ""}
-                             for c in live_cards}, "target": "shown, not graded"})
+                             for c in live_cards}, "target": "no grade"})
     return out
 
 
