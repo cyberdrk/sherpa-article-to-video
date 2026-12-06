@@ -34,6 +34,9 @@
 <p class="muted" style="font-size:13px">Click a sample to show only its column. Click any result to see its source and why the target is that number. Built by <code>scripts/report_card.py</code> from the run files.</p>
 <div style="overflow-x:auto"><table class="mx" id="mx"></table></div>
 <div id="srcbox" class="card" style="display:none;margin-top:12px"></div>
+<section id="live" style="margin-top:34px"><h2 data-nav="Live runs against the samples">Live runs against the five samples</h2>
+<p class="muted">Each run started from the Run it tab gets the same 29-check card. The samples column is the median of the five, or how many of them pass. A run waiting for its final cut shows that check as not run. The outputs of each run are on the <a href="index.html#live">home page</a>.</p>
+<div style="overflow-x:auto"><table class="mx" id="live-mx"><tr><td class="muted">Loading…</td></tr></table></div></section>
 <section id="kpi" style="margin-top:34px"><h2 data-nav="What the card does not measure">What the card does not measure yet</h2>
 <p class="muted">The card grades each video. These numbers describe the pipeline as a whole. The first five come from the run logs of the five samples, through <code>scripts/run_summary.py</code>. The last four need data this build does not have.</p>
 <div id="kpi-now"><p class="muted">Loading…</p></div>
@@ -83,6 +86,10 @@ fetch('run_summary.json').then(function(r){return r.json()}).then(function(s){va
  '<tr><td>Cost per finished minute</td><td>$'+k.usd_per_minute.toFixed(2)+'</td><td>Spend divided by video length. $5.66 a video at an average of 4:12.</td></tr>'+
  '<tr><td>Machine minutes</td><td>'+k.machine_minutes.toFixed(1)+' a video</td><td>Time the agent worked, summed over attempts. Approval waits are excluded.</td></tr>'+
  '<tr><td>Attempts</td><td>'+k.attempts+' for '+n+' videos</td><td>Each approval pause, hold or fix starts a new attempt. Work already done is reused.</td></tr></table>'}).catch(function(){});
+fetch('live_compare.json').then(function(r){return r.json()}).then(function(d){var runs=d.runs;if(!runs.length){document.getElementById('live-mx').innerHTML='<tr><td class="muted">No live run has a finished package.</td></tr>';return}
+ var dot=function(s){return s?'<i class="s-'+cls(s)+'" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px" title="'+esc(s)+'"></i>':''};
+ var head='<tr><th>Measure</th><th>Five samples</th>'+runs.map(function(r){var b='runs/'+r.run+'/package';return '<th>'+esc(r.title)+'<div class="muted" style="font-weight:400;font-size:12.5px">'+esc(r.module)+' · <a href="'+b+'/video.mp4">video</a> · <a href="'+b+'/screenplay.html">script</a> · <a href="track.html?run='+r.run+'">run</a></div></th>'}).join('')+'<th>Target</th></tr>';
+ document.getElementById('live-mx').innerHTML=head+d.measures.map(function(m){return '<tr><td>'+esc(m.measure)+'</td><td>'+esc(m.samples)+'</td>'+runs.map(function(r){var v=m.live[r.run]||{};return '<td>'+dot(v.status)+esc(v.value)+'</td>'}).join('')+'<td class="muted">'+esc(m.target)+'</td></tr>'}).join('')}).catch(function(){document.getElementById('live-mx').innerHTML='<tr><td class="muted">The live comparison could not load.</td></tr>'});
 fetch('report_cards.json').then(function(r){return r.json()}).then(function(j){cards=j;var h=location.hash.slice(1);if(h&&cards.some(function(c){return c.run===h}))only=h;render()})
  .catch(function(){document.getElementById('mx').innerHTML='<tr><td>Report cards are not built yet.</td></tr>'});
 })();

@@ -63,7 +63,8 @@ jobs:
           git config user.name "run-bot"; git config user.email "actions@users.noreply.github.com"
           find runs -name 'cache' -prune -o -name '*.wav' -print | xargs -r rm -f
           python scripts/rebuild_library.py || true   # rebuilt from runs, so parallel runs never conflict on it
-          git add runs .cache/llm data/brand data/library.json 2>/dev/null || true
+          (python scripts/run_summary.py && python scripts/report_card.py --live) || true   # live report cards, with the video probed here
+          git add runs .cache/llm data/brand data/library.json reports/run_summary.json reports/live_report_cards.json reports/live_compare.json 2>/dev/null || true
           git commit -m "Run outputs" || echo "nothing new"
           git stash --include-untracked || true
           # parallel runs touch different run folders; on any clash keep this run's own files

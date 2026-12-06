@@ -83,6 +83,33 @@ def voice_spent(run_dir):
     return sum(x.get("usd", 0) for x in json.loads(c.read_text()) if x.get("stage") == "09_voice") if c.exists() else 0.0
 
 
+def live_runs():
+    """Every run started from the Run it tab, newest first, for the Live runs list on the home page.
+    Spend, machine time and approvals come from reports/run_summary.json. Approval notes are left out:
+    a note can quote the article, and the article text stays out of the public site."""
+    rs = ROOT / "reports" / "run_summary.json"
+    rows = {r["run"]: r for r in json.loads(rs.read_text())["runs"]} if rs.exists() else {}
+    out = []
+    for d in sorted((ROOT / "runs").glob("live_*"), reverse=True):
+        st = json.loads((d / "status.json").read_text()) if (d / "status.json").exists() else {}
+        r, pk = rows.get(d.name, {}), d / "package"
+        sp = json.loads((pk / "screenplay.json").read_text()) if (pk / "screenplay.json").exists() else {}
+        apps = []
+        for f in sorted((d / "approvals").glob("*.json"), key=lambda p: json.loads(p.read_text()).get("at", "")) if (d / "approvals").exists() else []:
+            a = json.loads(f.read_text())
+            apps.append({"gate": a.get("gate"), "approved": a.get("approved"), "by": str(a.get("by", "")).replace(" (run page)", ""), "at": a.get("at", "")})
+        stamp = d.name.split("_")[1]
+        out.append({"run": d.name, "title": sp.get("title") or d.name.split("_", 2)[-1].replace("_", " ").capitalize(),
+                    "url": st.get("url", ""), "started": f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]} {stamp[8:10]}:{stamp[10:12]} UTC",
+                    "status": st.get("status", ""), "reason": st.get("reason", ""), "base": f"runs/{d.name}/package",
+                    "has_video": (pk / "video.mp4").exists(), "has_script": (pk / "screenplay.md").exists(),
+                    "has_board": (pk / "storyboard.html").exists(), "runtime": fmt_t(r.get("runtime_s")),
+                    "spend_usd": r.get("spend_usd"), "machine_minutes": r.get("machine_minutes"), "attempts": r.get("attempts"),
+                    "holds": r.get("holds", 0), "sent_back": r.get("sent_back_by_person", 0), "approvals": apps,
+                    "reviewers": r.get("final_reviewers", [])})
+    return out
+
+
 def fmt_t(s):
     return f"{int(s // 60)}:{int(s % 60):02d}" if s is not None else "n/a"
 
@@ -211,6 +238,7 @@ def main():
                           "runtime": fmt_t(c.get("runtime_s")), "first_step": fmt_t(c.get("first_step_s")),
                           "chapters": c.get("chapters"), "gates": gate_txt, "tally": tallies.get(s["run"], {}), "voice": {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}.get(c.get("voice", {}).get("engine", ""), c.get("voice", {}).get("engine", ""))})
     (SITE / "samples.json").write_text(json.dumps(published, indent=1))
+    (SITE / "live_runs.json").write_text(json.dumps(live_runs(), indent=1))
     prem = [c for s, c in costs if s == "premium" and c > 0]
     summary = {"premium_per_video": round(sum(prem) / len(prem), 2) if prem else 45, "lean_per_video": 2.03,
                "per_vertical": 1.2, "rerender_changed_scene": 0.6,
@@ -224,6 +252,8 @@ def main():
         shutil.copy(ROOT / "reports" / "report_cards.json", SITE / "report_cards.json")
     if (ROOT / "reports" / "run_summary.json").exists():
         shutil.copy(ROOT / "reports" / "run_summary.json", SITE / "run_summary.json")
+    if (ROOT / "reports" / "live_compare.json").exists():
+        shutil.copy(ROOT / "reports" / "live_compare.json", SITE / "live_compare.json")
     if (ROOT / "docs" / "note.pdf").exists():
         shutil.copy(ROOT / "docs" / "note.pdf", SITE / "note.pdf")
     if (ROOT / "docs" / "img").exists():

@@ -264,7 +264,10 @@ def card(sample, old=None):
     sha = hashlib.sha256((d / "06_screenplay" / "screenplay.json").read_bytes()).hexdigest()[:16]
     fc = d / "approvals" / "final_cut.json"
     fa = json.loads(fc.read_text()) if fc.exists() else {}
-    V.append(line("A person approved the final cut", "Pass" if fa.get("approved") and fa.get("script_sha") == sha else "Fail",
+    stf = d / "status.json"
+    waiting = (json.loads(stf.read_text()) if stf.exists() else {}).get("reason") == "final_cut" and not fa
+    V.append(line("A person approved the final cut", "Not run" if waiting else ("Pass" if fa.get("approved") and fa.get("script_sha") == sha else "Fail"),
+                  "waiting for a person" if waiting else
                   f"approved by {fa.get('by', 'nobody')}" + (", tied to this exact script" if fa.get("script_sha") == sha else ""), "approved, same script",
                   "runs/<id>/approvals/final_cut.json"))
 
@@ -347,8 +350,92 @@ def markdown(cards):
     return "\n".join(out)
 
 
+# Live runs: the same card, plus a table against the five samples. Measures and how each sample baseline is summarised.
+COMPARE = [("Length", "time"), ("First step", "time"), ("Pace", "num"), ("Facts confirmed by the local checker", "pct"),
+           ("Chapters", "num"), ("Pacing: average time on one frame", "num"), ("Reviewer", "count"),
+           ("Speech-to-text check", "count"), ("A person approved the final cut", "count")]
+PROCESS = [("Spend", "spend_usd", "${:.2f}"), ("Spend per finished minute", "usd_per_minute", "${:.2f}"),
+           ("Machine minutes", "machine_minutes", "{:.1f}"), ("Attempts", "attempts", "{:.0f}"), ("Holds", "holds", "{:.0f}"),
+           ("Sent back by a person", "sent_back_by_person", "{:.0f}")]
+
+
+def _rows(card_):
+    return {r["name"]: r for rows in card_["sections"].values() for r in rows}
+
+
+def _num(v, kind):
+    v = str(v)
+    m = re.search(r"(\d+):(\d\d)", v) if kind == "time" else re.search(r"\d+(?:\.\d+)?", v)
+    return None if not m else (int(m.group(1)) * 60 + int(m.group(2)) if kind == "time" else float(m.group(0)))
+
+
+def _fmt(x, kind, unit=""):
+    if kind == "time":
+        return f"{int(x) // 60}:{int(round(x)) % 60:02d}"
+    if kind == "pct":
+        return f"{x:.0f}%"
+    return (f"{x:.1f}" if x != int(x) else f"{x:.0f}") + unit
+
+
+def compare(sample_cards, live_cards, summary):
+    srow = [_rows(c) for c in sample_cards]
+    runs = {r["run"]: r for r in summary.get("runs", [])}
+    out = []
+    for key in ("Pass", "Partial", "Fail", "Not run"):
+        vals = [c["tally"].get(key, 0) for c in sample_cards]
+        out.append({"measure": f"Report card: {key}", "samples": f"{statistics.median(vals):.0f} (range {min(vals)} to {max(vals)})",
+                    "live": {c["run"]: {"value": str(c["tally"].get(key, 0)), "status": ""} for c in live_cards}, "target": "of 29 checks"})
+    for name, kind in COMPARE:
+        rows = [r[name] for r in srow if name in r]
+        if kind == "count":
+            base = f"Pass on {sum(r['status'] == 'Pass' for r in rows)} of {len(rows)}"
+        else:
+            nums = [n for n in (_num(r["value"], kind) for r in rows) if n is not None]
+            unit = " s" if "frame" in name else (" words a minute" if name == "Pace" else "")
+            base = f"{_fmt(statistics.median(nums), kind, unit)} median" if nums else "n/a"
+        live = {}
+        for c in live_cards:
+            r = _rows(c).get(name, {})
+            live[c["run"]] = {"value": str(r.get("value", "")), "status": r.get("status", "")}
+        target = "the article's module band, +/-15%" if name == "Length" else (rows[0]["target"] if rows else "")   # bands differ by article
+        out.append({"measure": name, "samples": base, "live": live, "target": target})
+    samples = [runs[c["run"]] for c in sample_cards if c["run"] in runs]
+    for label, key, f in PROCESS:
+        vals = [s[key] for s in samples if s.get(key) is not None]
+        out.append({"measure": label, "samples": (f.format(statistics.median(vals)) + " median") if vals else "n/a",
+                    "live": {c["run"]: {"value": f.format(runs[c["run"]][key]) if runs.get(c["run"], {}).get(key) is not None else "", "status": ""}
+                             for c in live_cards}, "target": "shown, not graded"})
+    return out
+
+
+def live_cards_and_compare(rep, sample_cards):
+    """Report cards for every run started from the Run it tab that has a package, and a table against the samples."""
+    old = {}
+    if (rep / "live_report_cards.json").exists():
+        old = {c["run"]: c for c in json.loads((rep / "live_report_cards.json").read_text())}
+    cards = []
+    for d in sorted((ROOT / "runs").glob("live_*")):
+        if not (d / "package" / "scorecard.json").exists():
+            continue
+        url = (json.loads((d / "status.json").read_text()) if (d / "status.json").exists() else {}).get("url", "")
+        module = url.rstrip("/").split("/")[-2].replace("-", " ").capitalize() if url.count("/") > 4 else "Live run"
+        try:
+            cards.append(card({"run": d.name, "module": module}, old.get(d.name)))
+        except Exception as e:          # one broken run never stops the others
+            print(d.name, "skipped:", type(e).__name__, e)
+    summary = json.loads((rep / "run_summary.json").read_text()) if (rep / "run_summary.json").exists() else {}
+    (rep / "live_report_cards.json").write_text(json.dumps(cards, indent=1))
+    (rep / "live_compare.json").write_text(json.dumps({"measures": compare(sample_cards, cards, summary),
+                                                       "runs": [{"run": c["run"], "title": c["title"], "module": c["module"]} for c in cards]}, indent=1))
+    for c in cards:
+        print(c["run"], c["tally"])
+
+
 def main():
     rep = ROOT / "reports"
+    if "--live" in sys.argv:          # the site build refreshes live runs only; the sample cards stay as committed
+        live_cards_and_compare(rep, json.loads((rep / "report_cards.json").read_text()))
+        return
     rep.mkdir(exist_ok=True)
     old = {}
     if (rep / "report_cards.json").exists():
@@ -358,6 +445,7 @@ def main():
     (rep / "REPORT_CARDS.md").write_text(markdown(cards) + "\n")
     for c in cards:
         print(c["run"], c["tally"])
+    live_cards_and_compare(rep, cards)
 
 
 if __name__ == "__main__":

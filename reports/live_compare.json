@@ -1,0 +1,301 @@
+{
+ "measures": [
+  {
+   "measure": "Report card: Pass",
+   "samples": "15 (range 13 to 17)",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "15",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "16",
+     "status": ""
+    }
+   },
+   "target": "of 29 checks"
+  },
+  {
+   "measure": "Report card: Partial",
+   "samples": "6 (range 3 to 6)",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "6",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "4",
+     "status": ""
+    }
+   },
+   "target": "of 29 checks"
+  },
+  {
+   "measure": "Report card: Fail",
+   "samples": "4 (range 3 to 5)",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "4",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "4",
+     "status": ""
+    }
+   },
+   "target": "of 29 checks"
+  },
+  {
+   "measure": "Report card: Not run",
+   "samples": "5 (range 5 to 5)",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "4",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "5",
+     "status": ""
+    }
+   },
+   "target": "of 29 checks"
+  },
+  {
+   "measure": "Length",
+   "samples": "3:50 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "4:24 (10% over the band, inside the 15% tolerance)",
+     "status": "Pass"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "4:14 (6% over the band, inside the 15% tolerance)",
+     "status": "Pass"
+    }
+   },
+   "target": "the article's module band, +/-15%"
+  },
+  {
+   "measure": "First step",
+   "samples": "0:10 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "0:12",
+     "status": "Pass"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "0:12",
+     "status": "Pass"
+    }
+   },
+   "target": "by 0:30"
+  },
+  {
+   "measure": "Pace",
+   "samples": "140 words a minute median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "132 words a minute",
+     "status": "Partial"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "138 words a minute",
+     "status": "Pass"
+    }
+   },
+   "target": "135 to 145"
+  },
+  {
+   "measure": "Facts confirmed by the local checker",
+   "samples": "88% median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "78% of 36 factual sentences",
+     "status": "Partial"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "91% of 34 factual sentences",
+     "status": "Pass"
+    }
+   },
+   "target": "90% or more; the rest go to the reviewer"
+  },
+  {
+   "measure": "Chapters",
+   "samples": "6 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "6",
+     "status": "Pass"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "9",
+     "status": "Pass"
+    }
+   },
+   "target": "3 or more"
+  },
+  {
+   "measure": "Pacing: average time on one frame",
+   "samples": "16.1 s median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "10.6 s (longest 20.7 s); one frame is one scene, with no cuts inside it",
+     "status": "Fail"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "9.8 s (longest 22.0 s); one frame is one scene, with no cuts inside it",
+     "status": "Fail"
+    }
+   },
+   "target": "4 to 6 s; up to 9 s is Partial"
+  },
+  {
+   "measure": "Reviewer",
+   "samples": "Pass on 0 of 5",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "same-company model only (outside reviewers out of quota)",
+     "status": "Partial"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "same-company model only (outside reviewers out of quota)",
+     "status": "Partial"
+    }
+   },
+   "target": "two outside reviewers"
+  },
+  {
+   "measure": "Speech-to-text check",
+   "samples": "Pass on 0 of 5",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "not run",
+     "status": "Not run"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "faster-whisper small.en",
+     "status": "Pass"
+    }
+   },
+   "target": "word error 9% or less"
+  },
+  {
+   "measure": "A person approved the final cut",
+   "samples": "Pass on 5 of 5",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "approved by reviewer (run page), tied to this exact script",
+     "status": "Pass"
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "waiting for a person",
+     "status": "Not run"
+    }
+   },
+   "target": "approved, same script"
+  },
+  {
+   "measure": "Spend",
+   "samples": "$5.31 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "$3.89",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "$5.35",
+     "status": ""
+    }
+   },
+   "target": "shown, not graded"
+  },
+  {
+   "measure": "Spend per finished minute",
+   "samples": "$1.31 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "$0.88",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "$1.26",
+     "status": ""
+    }
+   },
+   "target": "shown, not graded"
+  },
+  {
+   "measure": "Machine minutes",
+   "samples": "45.9 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "40.2",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "26.5",
+     "status": ""
+    }
+   },
+   "target": "shown, not graded"
+  },
+  {
+   "measure": "Attempts",
+   "samples": "9 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "3",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "4",
+     "status": ""
+    }
+   },
+   "target": "shown, not graded"
+  },
+  {
+   "measure": "Holds",
+   "samples": "2 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "0",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "1",
+     "status": ""
+    }
+   },
+   "target": "shown, not graded"
+  },
+  {
+   "measure": "Sent back by a person",
+   "samples": "1 median",
+   "live": {
+    "live_202612030816_pick_your_genre_subgenre": {
+     "value": "0",
+     "status": ""
+    },
+    "live_202612061024_titles_blurbs_and_synops": {
+     "value": "1",
+     "status": ""
+    }
+   },
+   "target": "shown, not graded"
+  }
+ ],
+ "runs": [
+  {
+   "run": "live_202612030816_pick_your_genre_subgenre",
+   "title": "Pick your genre, subgenre and trope, and keep your promise",
+   "module": "Plan your story"
+  },
+  {
+   "run": "live_202612061024_titles_blurbs_and_synops",
+   "title": "Title, Cover, Description: Get Them to Press Play",
+   "module": "Grow your audience"
+  }
+ ]
+}
