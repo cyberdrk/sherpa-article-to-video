@@ -6,6 +6,13 @@
     "edit_distance": 0.068,
     "finished_at": "2026-12-03T12:05:32.408Z"
   },
+  "titles-blurbs-and-synopsis": {
+    "run": "live_202612061024_titles_blurbs_and_synops",
+    "source_hash": "feaa3c3c4c1d37d6",
+    "fetched_at": "2026-12-06T11:51:09.165Z",
+    "edit_distance": 0.068,
+    "finished_at": "2026-12-06T11:51:10.159Z"
+  },
   "test-article": {
     "run": "r_test",
     "source_hash": "8a8994388bc14c79",
