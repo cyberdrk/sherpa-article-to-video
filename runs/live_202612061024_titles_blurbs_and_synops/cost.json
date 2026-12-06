@@ -349,5 +349,14 @@
     "unit_price": 0.515205,
     "usd": 0.5152,
     "cache_hit": false
+  },
+  {
+    "stage": "08_storyboard",
+    "provider": "anthropic:claude-opus-5-5",
+    "what": "storyboard",
+    "units": 1,
+    "unit_price": 0.45625499999999997,
+    "usd": 0.4563,
+    "cache_hit": false
   }
 ]
