@@ -181,3 +181,11 @@ def test_recap_check_counts_and_length():
     assert "1 recap scenes for 2 steps" in sp.recap_problems(scenes, 15)[0]
     scenes.append({"id": 5, "role": "recap", "vo": " ".join(["word"] * 16)})
     assert sp.recap_problems(scenes, 15) == ["Recap scenes [5] run over 15 spoken words. Keep each recap to one line of 15 words or fewer."]
+
+
+def test_a_question_is_never_sent_to_the_reviewer_even_with_a_number():
+    import importlib
+    v = importlib.import_module("agent.07_verify.run")
+    assert not v._is_claim("Does anyone reach Episode 1?")
+    assert not v._is_claim("What should your title, cover, and description say so people actually start Episode 1?")
+    assert v._is_claim("Sherpa pays $500 for every story that passes Episode 15.")

@@ -31,12 +31,16 @@ IMPERATIVE = {"open", "read", "try", "say", "now", "name", "let", "cut", "start"
 
 
 def _is_claim(sent: str) -> bool:
-    """Instructions, questions and short transitions are not factual claims; numbers always are."""
-    t = sent.strip()
+    """Instructions, questions and short transitions are not factual claims; other sentences with numbers always are.
+    A question asserts nothing, so a reviewer can only reject it. Its numbers are still checked in code (numbers_cited).
+    Held run live_202612061024: "Does anyone reach Episode 1?" was sent to the reviewer because of the 1, and failed 5 times."""
+    t = sent.strip().strip('"\u201c\u201d\'')
+    if t.endswith("?"):
+        return False
     if any(ch.isdigit() for ch in t):
         return True
     words = t.split()
-    if t.endswith("?") or len(words) < 6:
+    if len(words) < 6:
         return False
     return words[0].lower().strip(",.:;\"'") not in IMPERATIVE
 
