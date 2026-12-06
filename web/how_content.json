@@ -210,7 +210,7 @@
      "n": "✓",
      "name": "Final cut",
      "own": "person",
-     "what": "A person watches the finished video.",
+     "what": "A person watches the rendered video.",
      "why": "Nothing a check can't see ships unseen.",
      "check": "Tied to the exact script.",
      "fail": "Sent back, or held."
@@ -484,7 +484,7 @@
     ],
     [
      "build",
-     "Five finished videos",
+     "Five sample videos",
      "Gold 3:12, Cliffhangers 6:14, Sherpa in five minutes 3:07, Villains 4:33, Listeners 3:50. All 1920 by 1080, loudness on target."
     ],
     [
@@ -532,11 +532,18 @@
    "w": "agent/llm.py"
   },
   {
-   "h": "Finished videos are committed to the repo",
+   "h": "Rendered videos are committed to the repo",
    "c": "Each sample's MP4 sits next to its screenplay and storyboard.",
    "x": "A separate video host.",
    "y": "The videos play straight from the site with no extra account. The cost is a repo of about 480 MB.",
    "w": "runs/*/package/"
+  },
+  {
+   "h": "One named person owns the queue",
+   "c": "Today Dipti approves each video, or delegates it, and receives held runs as GitHub issues. At Pocket FM, a content editor would do both, and would re-run a video when its article changes. The owner is one setting: owner_content in config/brief.yaml.",
+   "x": "A shared team inbox, or no owner.",
+   "y": "A held article or a stale video needs someone whose job it is. A shared inbox gets read by nobody.",
+   "w": "config/brief.yaml"
   }
  ]
 }

@@ -122,7 +122,8 @@ function readout(){
   });
   if(!picked) acc=0;
   var n=55;
-  var tot=price*n, hrs=human*n/60;
+  var APPROVE=10; // estimate: read the script and storyboard, then watch the cut. Not yet timed.
+  var tot=price*n, hrs=(human+APPROVE)*n/60;
   function meter(label,v,max,txt){
     return '<div class="meter"><span class="mn">'+label+'</span><span class="mt"><i style="width:'+Math.round(100*v/max)+'%"></i></span><span class="mv">'+txt+'</span></div>';
   }
@@ -130,12 +131,13 @@ function readout(){
    '<div><b>$'+(price<10?price.toFixed(2):price.toFixed(0))+'</b><span>per video (calibrated estimate)</span></div>'+
    '<div><b>$'+(tot<1000?tot.toFixed(0):(tot/1000).toFixed(1)+'k')+'</b><span>for 55 videos</span></div>'+
    '<div><b>'+setup.toFixed(1)+'h</b><span>one-off setup</span></div>'+
-   '<div><b>'+hrs.toFixed(0)+'h</b><span>human time, 55 videos</span></div>'+
+   '<div><b>'+hrs.toFixed(0)+'h</b><span>human time, 55 videos (estimate)</span></div>'+
    '</div>'+
    (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured on the five runs: <b>$'+MEAS.toFixed(2)+' a video</b>, every retry included. &quot;As the samples ran&quot; lands within 3% of it; the gap is two videos using the free voice. Other presets add steps that did not run on the samples, such as the visual critic and licensed music, at list prices. Image generation is not in this panel; at $0.15 an image it would add about $2.50 a video.</p>':'')+
    meter('weakest link',acc,5,acc+'/5')+
    meter('lock-in',lock,5,lock+'/5')+
-   meter('human per video',Math.min(human,45),45,human+'m')+
+   meter('human per video',Math.min(human+APPROVE,45),45,(human+APPROVE)+'m')+
+   '<p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">Human time includes about '+APPROVE+' minutes of approvals a video: reading the script and storyboard, then watching the cut. That is an estimate; approvals are not timed yet.</p>'+
    '<p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Stages chosen: '+picked+' of 12. Weakest link is the minimum across stages, because truthfulness does not average.</p>';
   if(flags.length){
     html+='<div class="flags">';

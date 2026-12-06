@@ -8,7 +8,7 @@
 
 ## The answer
 
-- **Five finished videos, one per module.** They run 3:07 to 6:14 and reach the first useful step at 0:10, the median.
+- **Five sample videos, one per module.** They are voiced animatics: narrated, with designed frames. They run 3:07 to 6:14 and reach the first useful step at 0:10, the median.
 - **Every scene cites the article.** Code and a second model check each sentence. A person approves the script before the voice and the render.
 - **$5.66 a video, every retry included.** A freelancer charges at least $3,500 for a 3.5-minute video.
 - **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. The storyboard also specifies camera moves, sound effects and illustrations, which the renderer does not make yet.

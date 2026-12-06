@@ -188,7 +188,7 @@ def main():
         f'<a href="{S}/report.html">Report cards</a> · <a href="{REPO}">Code</a></p></div>'
         + sec(1, "The answer", f"{S}/note.html#the-answer", md(N["The answer"]), True)
         + sec(2, "The context", f"{S}/note.html#the-context", context, True)
-        + sec(3, "Five finished videos, one per module", f"{S}/#samples", samples_table(), True)
+        + sec(3, "Five sample videos, one per module", f"{S}/#samples", samples_table(), True)
         + sec(4, "The pipeline, stage by stage", f"{S}/how.html#pipeline", '<div class="flow">' + (ROOT / "web" / "flowchart.svg").read_text() + '</div>', True)
         + sec(5, "How I went about it", f"{S}/how.html#journey", journey(content["days"], content["kind"]))
         + sec(6, "Key decisions, ranked by impact", f"{S}/how.html#decisions", decisions(content["decisions"], content["basis"]))

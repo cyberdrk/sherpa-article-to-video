@@ -126,7 +126,7 @@
 </section>
 
 <section class="sec" id="journey"><h2 data-nav="How I went about it">How I went about it</h2>
-<p class="sub">Three days, from the brief to five finished videos. Errors and course changes are listed alongside what was built.</p>
+<p class="sub">Three days, from the brief to five sample videos. Errors and course changes are listed alongside what was built.</p>
 <div class="chips" id="tlf" role="group" aria-label="Filter by kind"></div>
 <div class="tabs" id="tabs" role="tablist" aria-label="Day"></div>
 <div class="tl" id="tl"></div>
@@ -233,7 +233,7 @@ function renderTL(){
 }
 
 function renderHero(){var T=D.totals,n=Object.keys(D.runs).length||5;
- var K=[[n,"finished videos, one per module"],["15","stages; 2 approvals, 3 with money figures"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds, each with a reason"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
+ var K=[[n,"sample videos, one per module"],["15","stages; 2 approvals, 3 with money figures"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds, each with a reason"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
  $('hero').innerHTML=K.filter(function(k){return k[0]!==undefined&&k[0]!==""}).map(function(k){return '<div class="k"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join('');
 }
 
