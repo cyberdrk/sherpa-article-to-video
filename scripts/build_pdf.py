@@ -141,7 +141,7 @@ def decisions(dec, basis):
                    for i, d in enumerate(dec, 1))
     return ('<p style="margin:2px 0 4px">Ranked by effect on what Pocket FM gets: trust first, then the writer\'s outcome, then cost.</p>'
             '<table><tr><th>#</th><th>Decision, and what was chosen</th><th>Instead of</th><th>Why</th><th>Basis</th></tr>' + rows + '</table>'
-            '<p class="muted" style="margin:2px 0 0">Rules set by Pocket FM: only the Sherpa logo is used, and music must have clear rights. '
+            '<p class="muted" style="margin:2px 0 0">Rules set by Pocket FM: only the Sherpa logo is used. Music was left to me, and I chose a service licensed for commercial use. '
             'Every setting lives in <code>config/brief.yaml</code> with its source.</p>')
 
 
