@@ -63,7 +63,7 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 - **Decisions are ranked by impact.** Fact checks by code and a second model come first, then approval before production, then building for the article page. The full list is in the [note](https://cyberdrk.github.io/sherpa-article-to-video/note.html).
 - **Six reference videos set the numbers.** I measured them once with vidIQ, before the build. They fix the pace, the first-step target and the chapter structure as 15 rules in the brief. Runs never call YouTube. They are on the [reference videos page](https://cyberdrk.github.io/sherpa-article-to-video/references.html).
 - **Where it runs is a decision too.** GitHub Actions does the heavy work. A small Cloudflare relay holds the GitHub key and checks the passcode. The site is static. The reasons are on the [How it works page](https://cyberdrk.github.io/sherpa-article-to-video/how.html#infra).
-- **A rejected cut goes back to the step at fault.** The approver picks the script, storyboard, voice or captions, and that step reads the note. A voice fix such as Sherpa = SHER-pah changes only the spoken word. Tests check the whole loop on every push.
+- **A rejected cut goes back to the step at fault.** The approver picks the script, storyboard, voice or captions, and that step reads the note. A voice fix such as Sherpa = SHER-pah changes only the spoken word. A person can send one run back 3 times; the fourth time it holds for the owner. Tests check the whole loop on every push.
 - **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
 - **One file holds every setting.** `config/brief.yaml` gives each setting its source.
 - **Product screens are captured live or replaced by a designed text card.** They are never mocked.
@@ -89,5 +89,5 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 - **On the web:** paste an article URL on the [site](https://cyberdrk.github.io/sherpa-article-to-video/). Live runs need the demo passcode.
 - **On GitHub:** Actions, then *Run on an article*.
 - **On your machine:** Python 3.11 and `uv`, then `make setup` and `make run URL=<article>`.
-- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 82 tests run in about a second. They include the whole run loop with stand-in stages, so a send-back is tested on every push.
+- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 84 tests run in about a second. They include the whole run loop with stand-in stages, so a send-back is tested on every push.
 - **Smoke test:** Actions, then **Smoke test, send-back**. One real run sends the final cut back to a step you choose and checks the result. About $1 to $4 and 45 minutes (estimate). Nothing is committed.

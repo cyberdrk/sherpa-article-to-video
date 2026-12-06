@@ -179,6 +179,8 @@ def main():
                 shutil.copy(f, out / "package" / f.name)
             if (pk / "screenplay.md").exists():
                 html = markdown.markdown((pk / "screenplay.md").read_text(), extensions=["tables"])
+                html = ('<p class="muted">Each scene cites numbered blocks of the article, such as b37. The public repo stores no article text, '
+                        'so check a line against the live article.</p>\n' + html)
                 spt = json.loads((pk / "screenplay.json").read_text()).get("title", d.name) if (pk / "screenplay.json").exists() else d.name
                 (out / "package" / "screenplay.html").write_text(page(f"Screenplay: {spt} · Article to Video", html).replace('href="style.css"', 'href="../../../style.css"')
                                                                   .replace('src="config.js"', 'src="../../../config.js"').replace('src="theme.js"', 'src="../../../theme.js"')

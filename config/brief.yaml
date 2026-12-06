@@ -35,6 +35,7 @@ structure:
   chapters: {value: "one per step, always", source: reference, owner: measured, evidence: "high performers 4-10 chapters; baseline 0"}
   example_placement: {value: "inside each step", source: reference, owner: measured}
   chapter_recap_line: {value: true, source: reference, owner: measured, evidence: "StudioBinder ends each section with a one-line recap"}
+  recap_words_max: {value: 15, source: judgement, owner: dipti, note: "one line on screen. Step 6 checks one recap per step and this length from 6 Dec; 2 of the 5 samples have fewer recaps than steps"}
   ending: {value: "one call to action: the article's next step, or Sherpa; never like-and-subscribe on the article page", source: judgement, owner: dipti}
 
 on_screen:
@@ -80,6 +81,7 @@ budget:
 recovery:
   repairs_per_scene: {value: 5, source: judgement, owner: dipti}
   rewinds_per_run: {value: 3, source: judgement, owner: dipti, note: "per attempt: stops a loop inside one attempt; each pause starts a new attempt and a new count"}
+  send_backs_per_run: {value: 3, source: judgement, owner: dipti, note: "whole run: a person can send one run back 3 times, then it holds. Three script rewrites cost about $15 (estimate)"}
   run_minutes_max: {value: 45, source: judgement, owner: dipti, note: "per attempt: stops a stuck attempt. Whole-run machine time, 46.4 minutes on average, is in reports/run_summary.json"}
 
 brand:

@@ -29,9 +29,17 @@ def send_back_target(gate: dict, asked: str | None, order: list[str]) -> str:
     return asked if asked in allowed else allowed[0]
 
 
+def send_backs(run_dir: Path) -> list[dict]:
+    """Every time a person sent this run back. Kept in the run folder, so the count survives each pause."""
+    p = run_dir / "send_backs.json"
+    return json.loads(p.read_text()) if p.exists() else []
+
+
 def record_send_back(ctx, target: str, gate_id: str, note: str) -> None:
     """Hand the note to the step it returns to. Voice and caption steps take word fixes from it."""
     ctx.state.setdefault("rewind_notes", {})[target] = {"from": gate_id, "reason": note}
+    log = send_backs(ctx.run_dir) + [{"gate": gate_id, "to": target, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}]
+    (ctx.run_dir / "send_backs.json").write_text(json.dumps(log, indent=1))
     kind = FIX_KIND.get(target)
     if not kind:
         return
@@ -124,6 +132,7 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
     rules = rules_fingerprint()
     rec = ctx.brief["recovery"]
     max_rewinds, max_minutes = val(rec["rewinds_per_run"]), val(rec["run_minutes_max"])
+    max_send_backs = int(val(rec.get("send_backs_per_run", {"value": 3})))
     log.emit("orchestrator", "run_start", f"Starting a run on {ctx.slug}.",
              {"url": url, "stack": ctx.stack, "model_mode": ctx.model_mode, "rules": rules})
     load_ledger(ctx)
@@ -170,9 +179,10 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
                 if ok is None:
                     raise ApprovalPending(gate)
                 if not ok.get("approved"):
-                    rewinds += 1
-                    if rewinds > max_rewinds:
-                        raise Hold(f"Sent back by the reviewer {rewinds - 1} times already; holding.")
+                    sent = len(send_backs(ctx.run_dir))
+                    if sent >= max_send_backs:     # counts across every pause, so a person cannot loop a run without a limit
+                        raise Hold(f"A person has sent this run back {sent} times, the limit for one run. "
+                                   "Holding it for the owner. To allow more, raise send_backs_per_run in config/brief.yaml.")
                     note = ok.get("note", "")
                     target = send_back_target(gate, ok.get("back_to"), order)
                     log.emit(name, "rewind", f"The reviewer sent it back: {note or 'no note'}. Going back to {target}.",

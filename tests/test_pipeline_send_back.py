@@ -158,3 +158,26 @@ def test_script_approval_sent_back_to_storyboard_asks_again(pipeline):
     assert pipeline.calls == ["08_storyboard"]
     assert pipeline.seen["08_storyboard"]["note"]["reason"] == "Use the step card in scene 2."
     assert status(rd)["reason"] == "script_and_storyboard"
+
+
+def test_a_person_can_send_one_run_back_three_times_then_it_holds(pipeline):
+    rd = pipeline.root / "ci_limit"
+    orch.run(URL, run_id="ci_limit")
+    for n in range(3):
+        decide(rd, "script_and_storyboard", False, note=f"Try {n}.", back_to="08_storyboard")
+        orch.run(URL, run_id="ci_limit")
+        assert status(rd)["reason"] == "script_and_storyboard"
+    decide(rd, "script_and_storyboard", False, note="Once more.", back_to="08_storyboard")
+    orch.run(URL, run_id="ci_limit")
+    assert status(rd)["status"] == "held"
+    assert len(orch.send_backs(rd)) == 3
+
+
+def test_recap_check_counts_and_length():
+    import importlib
+    sp = importlib.import_module("agent.06_screenplay.run")
+    scenes = [{"id": 1, "role": "step"}, {"id": 2, "role": "recap", "vo": "So: one short line."},
+              {"id": 3, "role": "step"}, {"id": 4, "role": "example"}]
+    assert "1 recap scenes for 2 steps" in sp.recap_problems(scenes, 15)[0]
+    scenes.append({"id": 5, "role": "recap", "vo": " ".join(["word"] * 16)})
+    assert sp.recap_problems(scenes, 15) == ["Recap scenes [5] run over 15 spoken words. Keep each recap to one line of 15 words or fewer."]

@@ -14,6 +14,19 @@ def _wpm(ctx):
     return (lo + hi) / 2
 
 
+def recap_problems(scenes: list[dict], max_words: int) -> list[str]:
+    """The brief asks for one recap line at the end of each step's chapter. Return what the draft gets wrong."""
+    steps = sum(1 for s in scenes if s.get("role") == "step")
+    recaps = [s for s in scenes if s.get("role") == "recap"]
+    out = []
+    if steps and len(recaps) != steps:
+        out.append(f"The draft has {len(recaps)} recap scenes for {steps} steps. End each step's chapter with exactly one recap scene.")
+    long = [s.get("id") for s in recaps if len((s.get("vo") or "").split()) > max_words]
+    if long:
+        out.append(f"Recap scenes {long} run over {max_words} spoken words. Keep each recap to one line of {max_words} words or fewer.")
+    return out
+
+
 def run(ctx):
     ir = ctx.read_json("02_structure", "article_ir.json")
     plan = ctx.read_json("05_plan", "plan.json")
@@ -32,14 +45,22 @@ def run(ctx):
     if not sp.get("scenes"):
         raise StageFailed("The screenplay came back with no scenes.")
     words = sum(len(s.get("vo", "").split()) for s in sp["scenes"])
-    if words < words_lo * 0.85 or words > words_hi * 1.1:   # fix the length here, before the checks
-        ctx.log.emit("06_screenplay", "repair", f"The draft has {words} spoken words; the band needs {words_lo} to {words_hi}. "
-                     "Asking for a draft of the right length.", {"words": words, "band": [words_lo, words_hi]})
-        user2 = user + (f"\n\nYOUR LAST DRAFT HAD {words} SPOKEN WORDS. Write {words_lo} to {words_hi} spoken words in total. "
-                        "Use more of the article's own steps and examples to fill it; do not pad, repeat or invent.")
-        sp2 = llm.ask(ctx, "06_screenplay", "screenplay draft (length fix)", system, user2, max_tokens=32000, require=("scenes",))
+    fix = []                                                 # fix the length and the recaps here, before the checks: one extra call at most
+    if words < words_lo * 0.85 or words > words_hi * 1.1:
+        fix.append(f"YOUR LAST DRAFT HAD {words} SPOKEN WORDS. Write {words_lo} to {words_hi} spoken words in total. "
+                   "Use more of the article's own steps and examples to fill it; do not pad, repeat or invent.")
+    recap = recap_problems(sp["scenes"], int(val((ctx.brief.get("structure") or {}).get("recap_words_max", {"value": 15}))))
+    fix += recap
+    if fix:
+        ctx.log.emit("06_screenplay", "repair", f"The draft has {words} spoken words (band {words_lo} to {words_hi}). "
+                     + (" ".join(recap) + " " if recap else "") + "Asking for one corrected draft.",
+                     {"words": words, "band": [words_lo, words_hi], "recap": recap})
+        sp2 = llm.ask(ctx, "06_screenplay", "screenplay draft (fix)", system, user + "\n\n" + "\n".join(fix),
+                      max_tokens=32000, require=("scenes",))
         if sp2.get("scenes"):
             sp = sp2
+            for p in recap_problems(sp["scenes"], int(val((ctx.brief.get("structure") or {}).get("recap_words_max", {"value": 15})))):
+                ctx.log.emit("06_screenplay", "fallback", f"Still after the fix: {p} The person approving the script sees this.")
     ctx.write_json("06_screenplay", "screenplay_first_draft.json", sp) if not (ctx.run_dir / "06_screenplay" / "screenplay_first_draft.json").exists() else None
     ctx.write_json("06_screenplay", "screenplay.json", sp)
     words = sum(len(s.get("vo", "").split()) for s in sp["scenes"])

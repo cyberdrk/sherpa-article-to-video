@@ -5,7 +5,7 @@
 ## The answer
 
 - **The agent turns any Sherpa academy article into a cited screenplay, a storyboard and a video.** Five samples are complete, one per module, from 3:07 to 6:14.
-- **It does not invent facts.** Every scene cites the article. Code and a second model check each sentence. A person approves the script before the voice and the render.
+- **It does not invent facts.** Every scene cites the article. Code and a second model check each sentence. A person approves the script before the voice and the render. The public repo stores no article text, so a citation such as b37 is checked against the live article.
 - **It costs ${COST_PER_VIDEO} a video, every retry included.** A freelancer charges at least $3,500 for a 3.5-minute video.
 - **The first useful step arrives at {FIRST_STEP_MEDIAN}, the median of the five.** Pocket FM's current cliffhanger video takes 3:24.
 - **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. The storyboard also specifies camera moves, sound effects and illustrations, which the renderer does not make yet.
@@ -36,6 +36,8 @@
 | 8 | Product screens are captured live, or replaced by a designed text card | Mocked screens | Risk control |
 
 - **A rejected cut goes back to the step at fault.** The approver picks the script, storyboard, voice or captions, and that step reads the note. A voice fix such as Sherpa = SHER-pah changes only the spoken word. Tests check the whole loop on every push.
+- **Step 6 checks the recap rule on new drafts.** The brief asks for one recap line, of 15 words or fewer, at the end of each step. Three samples have one per step. Cliffhangers has 2 for 6 steps and Listeners 1 for 6. A draft that misses the rule is asked for again once.
+- **A person can send one run back 3 times.** The fourth time, the run holds for its owner. The count is kept in the run folder, so it covers every pause.
 - **Four further decisions are on the site.** On-screen words come from the script. The article is the source of truth. Short reads get an image. Premium models run by default.
 - **Brand and music follow Pocket FM's rules.** Only the Sherpa logo is used, and music must have clear rights.
 - **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
@@ -90,7 +92,7 @@
 
 - **Restore credit, then re-run.** Images, outside reviewers and the professional voice switch back on with no code change.
 - **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers inside the video.
-- **Cut long frames into shots of 4 to 6 seconds.** This closes the main gap in the report cards.
+- **Split long scenes into shots of 4 to 6 seconds, in the storyboard (step 8).** Step 8 makes one frame per scene today: 85 scenes, 85 frames. 37 frames hold 15 seconds or more. 26 of them already ask for a camera move, which the line above renders. Splitting in step 8 gives each shot its own picture and keeps the checked script as it is. Splitting in the renderer would repeat one picture.
 - **Name an owner at Pocket FM.** Today I approve each video, or delegate it, and get held runs as GitHub issues. A content editor would take both, and re-run a video when its article changes.
 - **Require an outside reviewer.** The switch exists and is off. Turn it on once Google or OpenAI has credit, so a run holds without one.
 - **Move the videos out of the repo.** 192 MB of the 195 MB under `runs/` is 7 video files. At 55 videos the repo becomes slow to clone.

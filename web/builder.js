@@ -56,7 +56,7 @@ var STAGES=[
   {id:"p5",label:"FFmpeg text drawing only",price:0,setup:1.5,human:0,acc:2,lock:1},
   {id:"p6",label:"Generative video (Sora / Veo class)",price:2.4,setup:0.5,human:0,acc:1,lock:4,flag:["r|Measured: the best model in a 2025 on-screen-text benchmark averaged 0.37. These videos rely on exact text, so this is the one thing it cannot do."]},
   {id:"p7",label:"Avatar presenter (HeyGen / Synthesia)",price:0.8,setup:0.5,human:0,acc:3,lock:4,flag:["w|A synthetic human teaching writers, to an audience already uneasy about AI. Also commits you to that face in every language."]}]},
- {n:"10",name:"Music and sound",hint:"Mostly a licensing decision",opts:[
+ {n:"10",name:"Music and sound, mixed in step 10",hint:"Mostly a licensing decision",opts:[
   {id:"m0",label:"Epidemic Sound API (direct licence)",price:0.2,setup:0.5,human:0,acc:5,lock:3},
   {id:"m1",label:"Artlist API",price:0.2,setup:0.5,human:0,acc:4,lock:3},
   {id:"m2",label:"Free library, mixed terms",price:0,setup:0.3,human:0,acc:2,lock:1,flag:["w|Licence varies by track. Fine for a demo, risky on a company channel at 55 videos."]},
