@@ -31,7 +31,9 @@ for s in samples:
 def mmss(x): return f"{int(x // 60)}:{int(x % 60):02d}" if x is not None else "n/a"
 
 brief = yaml.safe_load((ROOT / "config" / "brief.yaml").read_text())
-n_settings = sum(len(v) for v in brief.values() if isinstance(v, dict))
+def _count(x):   # a setting is a dict with a value and a source
+    return 1 if isinstance(x, dict) and 'value' in x and 'source' in x else (sum(_count(v) for v in x.values()) if isinstance(x, dict) else 0)
+n_settings = _count(brief)
 sys.path.insert(0, str(ROOT / "tests")); sys.path.insert(0, str(ROOT))
 try:
     import test_truth_gates; planted = len(test_truth_gates.PLANTED)
@@ -81,7 +83,7 @@ out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))
 # the rule checker
 errs = []
 heads = re.findall(r"^## (.+)$", out, re.M)
-if heads[:4] != ["The answer", "The context", "What I did", "How it worked"]:
+if heads[:4] != ["Summary", "Context", "Pipeline", "Decisions"]:
     errs.append(f"headings out of order: {heads}")
 for line in out.splitlines():
     if line.startswith("- ") and not line.startswith("- **"):

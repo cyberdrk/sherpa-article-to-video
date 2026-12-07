@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["The answer", "The context", "What I did", "How it worked"]
+ORDER = ["Summary", "Context", "Next steps"]   # the note answers first and ends with what happens next
 HYPE = ["revolutionary", "game-changing", "cutting-edge", "seamless", "world-class", "unparalleled", "best-in-class",
         "incredible", "amazing", "groundbreaking", "state-of-the-art", "supercharge", "effortless"]
 

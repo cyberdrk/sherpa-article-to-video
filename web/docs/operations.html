@@ -77,11 +77,13 @@
 
     <h3>Approve</h3>
 
-<pre><code>python -m agent approve &lt;run_id&gt; script_and_storyboard --by dipti</code></pre>
+<p>From the repository root:</p>
+    <pre><code>python -m agent approve &lt;run_id&gt; script_and_storyboard --by dipti</code></pre>
 
     <h3>Send it back</h3>
 
-<pre><code>python -m agent approve &lt;run_id&gt; final_cut --reject "Sherpa = SHER-pah" --back-to 09_voice</code></pre>
+<p>From the repository root:</p>
+    <pre><code>python -m agent approve &lt;run_id&gt; final_cut --reject "Sherpa = SHER-pah" --back-to 09_voice</code></pre>
 
     <p>Then resume the run, which the approve command prints for you:</p>
 
@@ -111,7 +113,8 @@
 
     <h3>Turning the gates off</h3>
 
-<pre><code>APPROVALS=auto python -m agent run &lt;url&gt;</code></pre>
+<p>From the repository root:</p>
+    <pre><code>APPROVALS=auto python -m agent run &lt;url&gt;</code></pre>
 
     <p>Use this for unattended runs and demos. It skips all three gates.</p>
 

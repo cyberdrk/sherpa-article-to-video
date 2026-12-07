@@ -152,7 +152,7 @@ var WHY=[
  {pick:"b1",why:"The renderer can draw each of the 11 layouts exactly, so the storyboard always matches the video."},
  {pick:"t1",why:"Pocket FM asked for any professional-sounding voice. Kokoro is the free fallback, used on two samples when the credit ran out."},
  {pick:"p0",why:"Free and open source, and its frames are HTML and CSS, which suits a design built on text."},
- {pick:"m5",ran:"m4",why:"Pocket FM said to pick any relevant music. I chose Eleven Music, whose paid plans allow commercial use, and a licensed library as the fallback. It is not connected yet, so the samples use a simple generated bed."},
+ {pick:"m5",ran:"m4",why:"Pocket FM said to pick any relevant music. Eleven Music was chosen, whose paid plans allow commercial use, and a licensed library as the fallback. It is not connected yet, so the samples use a simple generated bed."},
  {pick:"c2",ran:"c1",why:"Captions from a transcript also check the voice. The speech-to-text check hit a library error on the samples, so their captions came from the script."},
  {pick:"q2",ran:"q1",why:"Machines check every line between approvals, and a person approves at the costly points. The picture critic needs images, which did not run, so the samples used hard gates and holds."}
 ];
@@ -166,11 +166,11 @@ function render(){
     var d=document.createElement('div'); d.className='slot'; d.dataset.si=si;
     // Folded by default: the header shows the chosen option; "Change" opens the options and the reason.
     var W=WHY[si]||{}, picked=st.opts.filter(function(x){return x.id===sel[si]})[0]||{label:'none',price:0}, isOpen=!!OPEN[si];
-    var h='<div class="sh"><span class="sn">'+st.n+'</span><span class="st">'+st.name+'</span><span class="sw">'+picked.label+' &middot; $'+picked.price.toFixed(picked.price<1?3:2)+(W.pick===picked.id?' &middot; our choice':'')+'</span>'+
+    var h='<div class="sh"><span class="sn">'+st.n+'</span><span class="st">'+st.name+'</span><span class="sw">'+picked.label+' &middot; $'+picked.price.toFixed(picked.price<1?3:2)+(W.pick===picked.id?' &middot; this build':'')+'</span>'+
           '<button class="btn sx" type="button" data-si="'+si+'" aria-expanded="'+isOpen+'">'+(isOpen?'Close':'Change')+'</button></div><div class="opts"'+(isOpen?'':' hidden')+'>';
     st.opts.forEach(function(o){
       var on=sel[si]===o.id?' on':'';
-      h+='<button class="opt'+on+'" draggable="true" data-si="'+si+'" data-oid="'+o.id+'" type="button" title="'+(IMP[o.id]||'').replace(/"/g,'&quot;')+'">'+o.label+(W.pick===o.id?' <em class="ours">our choice</em>':'')+'<span class="px">$'+o.price.toFixed(o.price<1?3:2)+' &middot; '+o.setup+'h setup'+(o.human?' &middot; '+o.human+'min':'')+'</span></button>';
+      h+='<button class="opt'+on+'" draggable="true" data-si="'+si+'" data-oid="'+o.id+'" type="button" title="'+(IMP[o.id]||'').replace(/"/g,'&quot;')+'">'+o.label+(W.pick===o.id?' <em class="ours">this build</em>':'')+'<span class="px">$'+o.price.toFixed(o.price<1?3:2)+' &middot; '+o.setup+'h setup'+(o.human?' &middot; '+o.human+'min':'')+'</span></button>';
     });
     h+='</div>';
     var cur=st.opts.filter(function(x){return x.id===sel[si]})[0], ours=st.opts.filter(function(x){return x.id===W.pick})[0], ran=st.opts.filter(function(x){return x.id===W.ran})[0];

@@ -208,12 +208,12 @@
         <tr><td>picture</td><td><code>long_camera_move_max_s</code></td><td>20</td><td>judgement</td><td>one deliberate move per video</td></tr>
         <tr><td>picture</td><td><code>text_in_generated_images</code></td><td>false</td><td>judgement</td><td>all words rendered by HyperFrames from the script</td></tr>
         <tr><td>picture</td><td><code>mocked_screens</code></td><td>false</td><td>dipti</td><td></td></tr>
-        <tr><td>sound</td><td><code>music_source</code></td><td>our pick: Eleven Music (licensed for commercial use); a licensed library as fallback</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: pick anything relevant</td></tr>
+        <tr><td>sound</td><td><code>music_source</code></td><td>chosen: Eleven Music (licensed for commercial use); a licensed library as fallback</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: pick anything relevant</td></tr>
         <tr><td>sound</td><td><code>music_under_vo</code></td><td>throughout, ducked</td><td>reference</td><td></td></tr>
         <tr><td>sound</td><td><code>sfx</code></td><td>one at each section change and on story beats; no constant swishes</td><td>reference</td><td></td></tr>
         <tr><td>sound</td><td><code>loudness_lufs</code></td><td>-14</td><td>judgement</td><td>platform standard; no reference was measured for it</td></tr>
         <tr><td>sound</td><td><code>true_peak_dbtp</code></td><td>-1</td><td>judgement</td><td>platform standard: leaves headroom so encoding does not clip</td></tr>
-        <tr><td>voice</td><td><code>premium</code></td><td>elevenlabs:eleven_v4</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: indifferent to the voice; any professional-sounding voice. Our pick.</td></tr>
+        <tr><td>voice</td><td><code>premium</code></td><td>elevenlabs:eleven_v4</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: indifferent to the voice; any professional-sounding voice. Chosen by the build.</td></tr>
         <tr><td>voice</td><td><code>lean</code></td><td>kokoro:af_heart</td><td>dipti</td><td></td></tr>
         <tr><td>voice</td><td><code>calibrated_speed</code></td><td>null</td><td>measured</td><td>set by stage 09a on first run</td></tr>
         <tr><td>truth</td><td><code>layers</code></td><td>[&quot;provenance&quot;, &quot;code_checks&quot;, &quot;local_grounded_checker&quot;, &quot;reviewer_models&quot;, &quot;claim_registry&quot;]</td><td>dipti</td><td></td></tr>
@@ -232,12 +232,12 @@
         <tr><td>recovery</td><td><code>send_backs_per_run</code></td><td>3</td><td>judgement</td><td>whole run: a person can send one run back 3 times, then it holds. Three script rewrites cost about $15 (estimate)</td></tr>
         <tr><td>recovery</td><td><code>run_minutes_max</code></td><td>45</td><td>judgement</td><td>per attempt: stops a stuck attempt. Whole-run machine time, 46.4 minutes on average, is in reports/run_summary.json</td></tr>
         <tr><td>brand</td><td><code>logo</code></td><td>the Sherpa logo, downloaded from sherpa.pocketfm.com during the fetch; the only brand asset used</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: the brand kit is licensed and cannot be shared; do not solve for it</td></tr>
-        <tr><td>brand</td><td><code>palette_and_type</code></td><td>our own (style_bible.yaml); Pocket FM&#x27;s brand kit is licensed and not used</td><td>pocket_fm</td><td></td></tr>
+        <tr><td>brand</td><td><code>palette_and_type</code></td><td>the build's own (style_bible.yaml); Pocket FM&#x27;s brand kit is licensed and not used</td><td>pocket_fm</td><td></td></tr>
         <tr><td>audience</td><td><code>language</code></td><td>English only</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: English-speaking audience is the priority; languages are not built for this assignment</td></tr>
         <tr><td>source_of_truth</td><td><code>article</code></td><td>the article is the source of truth</td><td>pocket_fm</td><td></td></tr>
         <tr><td>source_of_truth</td><td><code>conflicts_rule</code></td><td>the article being narrated wins; conflicts with other articles go to content_notes.md and are not resolved</td><td>pocket_fm</td><td>also applies at the money_facts gate</td></tr>
         <tr><td>source_of_truth</td><td><code>report_typos</code></td><td>true</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: &#x27;unless you find a typo, then let me know&#x27;. Stage 13 writes content_notes.md: typos and cross-article conflicts, never auto-corrected</td></tr>
-        <tr><td>source_of_truth</td><td><code>internal_feed</code></td><td>not available to us; scrape the public pages</td><td>pocket_fm</td><td>raw article files exist internally but cannot be shared; 01_fetch keeps an adapter seam for them</td></tr>
+        <tr><td>source_of_truth</td><td><code>internal_feed</code></td><td>not available; the build reads the public pages</td><td>pocket_fm</td><td>raw article files exist internally but cannot be shared; 01_fetch keeps an adapter seam for them</td></tr>
         <tr><td>approvals</td><td><code>mode</code></td><td>required</td><td>pocket_fm</td><td>APPROVALS=auto for unattended or demo runs</td></tr>
       </tbody>
     </table>

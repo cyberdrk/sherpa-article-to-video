@@ -38,10 +38,8 @@ def note_html(md_text, web=True):
            f'<h1>{title}</h1><p class="notemeta">{meta}</p></div>{pdf}</div>')
     flow = ROOT / "web" / "flowchart.svg"
     for i, (h, body) in enumerate(secs, 1):
-        if web and h == "What I did" and flow.exists():
-            body = ('<h3 id="the-pipeline">The pipeline</h3><figure class="flow">' + flow.read_text()
-                    + '</figure><p class="muted">Each step, with its checks and what happens when it fails: '
-                    '<a href="how.html#pipeline">How it works</a>.</p>' + body)
+        if web and h == "Pipeline" and flow.exists():
+            body = '<figure class="flow">' + flow.read_text() + '</figure>' + body
         body = re.sub(r"<h3>(.*?)</h3>", lambda m: f'<h3 id="{_slug(m.group(1))}">{m.group(1)}</h3>', body)
         out += (f'<section class="nsec" id="{_slug(h)}"><div class="nhead"><span class="nnum">{i}</span><h2>{h}</h2></div>'
                 f'<div class="nbody">{body}</div></section>')
@@ -249,7 +247,7 @@ def main():
     note = ROOT / "NOTE.md"
     if note.exists():
         body = note_html(note.read_text(), web=True)
-        (SITE / "note.html").write_text(page("The note · Article to Video", body + '<p class="muted" style="margin-top:20px"><a href="note.pdf" download>Download the full note as a PDF</a>. It adds the pipeline, every decision and how it runs.</p>'))
+        (SITE / "note.html").write_text(page("The note · Article to Video", body))
     if (ROOT / "reports" / "report_cards.json").exists():
         shutil.copy(ROOT / "reports" / "report_cards.json", SITE / "report_cards.json")
     if (ROOT / "reports" / "run_summary.json").exists():

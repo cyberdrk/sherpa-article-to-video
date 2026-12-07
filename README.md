@@ -1,17 +1,16 @@
 # Sherpa article to video
 
-**An agent that turns any Sherpa academy article into a cited screenplay, a storyboard and a video, without inventing facts.**
+Turns a Sherpa academy article into a cited screenplay, a storyboard and a video.
 
-[Guided tour](https://cyberdrk.github.io/sherpa-article-to-video/?tour=1) · [Site and live runs](https://cyberdrk.github.io/sherpa-article-to-video/) · [Full note as a PDF](docs/note.pdf) · [Decision note](https://cyberdrk.github.io/sherpa-article-to-video/note.html) · [Report cards](https://cyberdrk.github.io/sherpa-article-to-video/report.html) · [Reference videos](https://cyberdrk.github.io/sherpa-article-to-video/references.html)
+[Site and live runs](https://cyberdrk.github.io/sherpa-article-to-video/) · [Decision note](https://cyberdrk.github.io/sherpa-article-to-video/note.html) · [Note as a PDF](docs/note.pdf) · [Report cards](https://cyberdrk.github.io/sherpa-article-to-video/report.html) · [Reference videos](https://cyberdrk.github.io/sherpa-article-to-video/references.html) · [Developer docs](https://cyberdrk.github.io/sherpa-article-to-video/docs/index.html)
 
-*By Dipti Kulkarni ([@cyberdrk](https://github.com/cyberdrk)), for Pocket FM. Updated 7 December 2026.*
+*Dipti Kulkarni ([@cyberdrk](https://github.com/cyberdrk)), for Pocket FM. Updated 7 December 2026.*
 
-## The answer
+## Summary
 
-- **Five sample videos, one per module.** They are voiced animatics: narrated, with designed frames. They run 3:07 to 6:14 and reach the first useful step at 0:10, the median.
-- **Every scene cites the article.** Code and a second model check each sentence. A person approves the script before the voice and the render.
-- **$5.66 a video, every retry included.** A freelancer charges at least $3,500 for a 3.5-minute video.
-- **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. The storyboard also specifies camera moves, sound effects and illustrations, which the renderer does not make yet.
+- **Five sample videos, one per module.** Voiced animatics, 3:07 to 6:14. First useful step at 0:10, the median.
+- **Every scene cites the article.** Code and a second model check each sentence. A person approves the script before voice and render.
+- **$5.66 a video, every retry included.** Summed from the five run folders' cost files.
 
 <!-- RESULTS -->
 | Module | Video (links to the article) | Format | Runtime | First step | Chapters | Rewrite rounds | Voice | Spent, all attempts | Watch |
@@ -23,15 +22,21 @@
 | Grow your audience | [How Pocket FM Decides Who Hears Your Series](https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story) | explainer | 3:50 | 0:10 | 6 | 12 | Kokoro (free) | $4.95 | [video](https://cyberdrk.github.io/sherpa-article-to-video/runs/s05_listeners/package/video.mp4) · [screenplay](runs/s05_listeners/package/screenplay.md) · [storyboard](https://cyberdrk.github.io/sherpa-article-to-video/runs/s05_listeners/package/storyboard.html) · [run](https://cyberdrk.github.io/sherpa-article-to-video/track.html?run=s05_listeners) · [report card](https://cyberdrk.github.io/sherpa-article-to-video/report.html#s05_listeners) |
 <!-- /RESULTS -->
 
-## The context
+## Context
 
-- **For many Sherpa writers, writing is an after-work hustle.** They look for help at the end of the day, tired.
-- **They lack the time and bandwidth to read an article.** A video is easier to take in, so they would rather watch.
-- **The video supplements the article.** It sits on the article page and points back to it.
-- **The current videos do not reach them.** Pocket FM's cliffhanger video gives its first tip at 3:24 and had 411 views in 15 months.
-- **The academy has 58 articles and needs 55 videos.** Four short reads get an image, and one long article runs in two parts. Reads run 2 to 14 minutes, so each module gets its own video length.
+- **Writers watch at the end of the day, so the video sits on the article page.** It supplements the article and links back to it.
+- **The academy has 58 articles and needs 55 videos.** Four short reads get an image; one long article runs in two parts.
 
-## What I did
+## Limits
+
+- **Voiced animatics.** The storyboard specifies camera moves, sound effects and illustrations; the renderer does not draw them yet.
+- **Provider credit ran out on the samples.** A second Claude model reviewed, no images were made, and two videos use the free voice.
+- **Music is a generated bed.** Eleven Music is chosen and not connected.
+- **Public pages only.** Signed-in Sherpa screens need a demo account.
+- **English only.**
+- **The repo is about 500 MB.** The videos are committed so they play from the site.
+
+## Pipeline
 
 ```mermaid
 flowchart TB
@@ -58,38 +63,49 @@ flowchart TB
   style M fill:transparent,stroke:#E51A4D
 ```
 
-Blue is code, purple is a model, orange is the fact check, pink is a person.
-
-- **Decisions are ranked by impact.** Fact checks by code and a second model come first, then approval before production, then building for the article page. The full list is in the [note](https://cyberdrk.github.io/sherpa-article-to-video/note.html).
-- **Six reference videos set the numbers.** I measured them once with vidIQ, before the build. They fix the pace, the first-step target and the chapter structure as 15 rules in the brief. Runs never call YouTube. They are on the [reference videos page](https://cyberdrk.github.io/sherpa-article-to-video/references.html).
-- **Where it runs is a decision too.** GitHub Actions does the heavy work. A small Cloudflare relay holds the GitHub key and checks the passcode. The site is static. The reasons are on the [How it works page](https://cyberdrk.github.io/sherpa-article-to-video/how.html#infra).
-- **A rejected cut goes back to the step at fault.** The approver picks the script, storyboard, voice or captions, and that step reads the note. A voice fix such as Sherpa = SHER-pah changes only the spoken word. A person can send one run back 3 times; the fourth time it holds for the owner. Tests check the whole loop on every push.
-- **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
-- **One file holds every setting.** `config/brief.yaml` gives each setting its source.
-- **Product screens are captured live or replaced by a designed text card.** They are never mocked.
-
-## How it worked
-
-- **The scripts meet the brief.** Every scene cites the article, and every length is within its band plus the 15% allowed.
-- **The reviewer raised 105 objections.** One caught an invented clause about contracts, which was cut.
-- **Pacing is the main gap.** Frames hold 10 to 18 seconds on average, against 4 to 6 in the references.
-- **Three provider accounts ran out of credit.** So a second Anthropic model reviewed, there are no illustrations, and two videos use a free voice.
-- **Each video has a [report card](https://cyberdrk.github.io/sherpa-article-to-video/report.html).** It grades the screenplay, storyboard and video against the brief.
-
-## Limits
-
-- **No signed-in Sherpa screens.** The editor needs a demo account.
-- **English only, as asked.**
-- **Two steps did not run on the samples.** The speech-to-text check hit a library error, so captions come from the script. The fix is in the code for the next run. The licensed music service is not connected, so music is a simple generated bed.
-- **The renderer is ahead of the videos.** Later renderer fixes are in the code. These five videos were rendered before them.
-- **The repo is about 480 MB.** The videos are committed so they play from the site.
+Blue is code, purple a model, orange the fact check, pink a person. Step details: [How it works](https://cyberdrk.github.io/sherpa-article-to-video/how.html).
 
 ## Run it
 
-- **On the web:** paste an article URL on the [site](https://cyberdrk.github.io/sherpa-article-to-video/). Live runs need the demo passcode.
-- **On GitHub:** Actions, then *Run on an article*.
-- **On your machine:** Python 3.11 and `uv`, then `make setup` and `make run URL=<article>`.
-- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 93 tests run in about a second. They include the whole run loop with stand-in stages, so a send-back is tested on every push.
-- **Smoke test:** Actions, then **Smoke test, send-back**. One real run sends the final cut back to a step you choose and checks the result. About $1 to $4 and 45 minutes (estimate). Nothing is committed.
-- **Regression gate:** Actions, then **Regression gate**. Re-runs the 7 approved articles through step 7 and compares each with `reports/golden_baseline.json`. About $4.60 an article where no saved answer applies (estimate). `python scripts/regression_gate.py --dry-run` checks it for free.
-- **Learning loop:** Actions, then **Learn from feedback**. Collects send-backs, word fixes, failed checks and weak report rows. One model call proposes changes and code sorts them. The gate runs, then a pull request goes to the owner.
+Set up, from the repository root:
+
+```sh
+cp .env.example .env
+make setup
+```
+
+Then set `ANTHROPIC_API_KEY` in `.env`. Other keys are optional; each missing key moves one step to its fallback.
+
+Run one article, from the repository root:
+
+```sh
+make run URL=https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers
+```
+
+The run writes to `runs/<run_id>/`. It pauses for approval; approve from the run page or with `python -m agent approve`.
+
+Run the tests, from the repository root:
+
+```sh
+make test
+```
+
+93 tests, about 2 seconds. They include the whole run loop with stand-in stages.
+
+## Workflows
+
+| Workflow | Starts | Does | Cost |
+|---|---|---|---|
+| Run on an article | Run it tab, or Actions | Runs the pipeline, pauses for approvals, commits the run | $5.66 a video, measured |
+| Regression gate | Actions, manual | Re-runs the 7 approved articles to step 7 and compares each with `reports/golden_baseline.json` | About $4.60 an article when no saved answer applies (estimate) |
+| Learn from feedback | Actions, manual | Digests feedback, one model call proposes changes, code sorts them, the gate runs, a pull request goes to the owner | Cents, plus the gate |
+| Smoke test, send-back | Actions, manual | One real run sends the final cut back to a chosen step | About $1 to $4 (estimate) |
+| Tests | Every push | `pytest` | $0 |
+
+Check the gate for free, from the repository root: `python scripts/regression_gate.py --dry-run`.
+
+## Next steps
+
+- **Restore provider credit**, then turn on the outside reviewer switch, `truth.require_independent_review` in `config/brief.yaml`.
+- **Split long scenes into 4 to 6 second shots** in `agent/08_storyboard/run.py`.
+- **Move the videos out of the repo.**

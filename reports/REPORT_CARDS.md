@@ -2,7 +2,7 @@
 
 *Built by `scripts/report_card.py` from the run files. Each line shows the measured value, the target and where the target comes from.*
 
-## The answer
+## Summary
 
 - **Earn: 17 pass, 3 partial, 4 fail, 5 not run.** How do I apply for a Gold contract?
 - **Write your episodes: 16 pass, 4 partial, 4 fail, 5 not run.** How to End an Episode So Listeners Tap the Next One
@@ -10,19 +10,19 @@
 - **Build characters: 15 pass, 6 partial, 3 fail, 5 not run.** How to write a villain listeners love to hate
 - **Grow your audience: 14 pass, 6 partial, 4 fail, 5 not run.** How Pocket FM Decides Who Hears Your Series
 
-## The context
+## Context
 
-- **Every target has a stated source and reason.** Click any result on the site to see both. Some come from delivery standards or measured references. Others are my own calls, and the card says which.
+- **Every target has a stated source and reason.** Click any result on the site to see both. Some come from delivery standards or measured references. Others are judgement calls, and the card says which.
 - **Partial means it works, below the standard set.** Three partials appear on all five: the reviewer, music and true peak. A second Anthropic model stood in as reviewer, and music is a generated bed.
 - **Not run means the step did not run, or the renderer does not make it yet.** Images and the speech-to-text check did not run. Camera moves and transitions are not rendered yet.
 - **Three fails appear on all five: pacing, sound effects and chapter markers inside the video.** Pacing is the first thing to fix on the next render.
 
-## What I did
+## Method
 
-- **I graded each sample in four parts.** The screenplay, the storyboard, the video, and what the storyboard specifies but the renderer does not make.
-- **I counted the process separately.** Rewrites, send-backs, holds and spend are shown without a grade.
+- **Four parts a sample.** The screenplay, the storyboard, the video, and what the storyboard specifies but the renderer does not make.
+- **Process counted separately.** Rewrites, send-backs, holds and spend, shown without a grade.
 
-## How it worked
+## Cards
 
 ### Earn: How do I apply for a Gold contract?
 

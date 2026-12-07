@@ -1,26 +1,28 @@
-# Article to Video: decision note
+# Article to Video
 
-*About seven minutes to read. Figures come from the run files. Estimates are labelled.*
+*Prepared for Pocket FM by Dipti Kulkarni. Updated 7 December 2026. About six minutes to read. Figures are counted from the run folders; estimates are labelled.*
 
-## The answer
+## Summary
 
-- **The agent turns any Sherpa academy article into a cited screenplay, a storyboard and a video.** Five samples are complete, one per module, from 3:07 to 6:14.
-- **Every fact is checked against the article.** Every scene cites a numbered block of the article. Code and a second model check each sentence. A person approves the script before any voice or picture is made.
-- **It costs $5.66 a video, every retry included.** A freelancer charges at least $3,500 for a 3.5-minute video.
-- **The first useful step arrives at 0:10, the median of the five.** Pocket FM's current cliffhanger video takes 3:24.
-- **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. Camera moves, sound effects and illustrations are planned in the storyboard and not rendered yet.
+- **Turns any Sherpa academy article into a cited script, a storyboard and a video.** Five samples, one per module, 3:07 to 6:14.
+- **Every fact is checked against the article.** Each scene cites numbered blocks of the article. Code and a second model check each sentence. A person approves the script before any voice or picture is made.
+- **$5.66 a video, every retry included.** A freelancer charges at least $3,500 for 3.5 minutes.
+- **First useful step at 0:10, the median of the five.** Pocket FM's current cliffhanger video takes 3:24.
+- **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. Camera moves, sound effects and illustrations are planned in the storyboard and not yet rendered.
 
-## The context
+## Context
 
-- **Sherpa writers often write after work, tired, and many prefer to watch.** So the video sits on the article page. "How to write a cliffhanger" draws under 750 YouTube searches a month.
-- **The current videos do not reach them.** Pocket FM's cliffhanger video had 411 views in 15 months.
-- **The academy needs 55 videos.** Its 58 articles take 2 to 14 minutes to read. Four short reads get an image, and one long article runs in two parts.
+- **Writers watch at the end of the day, so the video sits on the article page.** Search will not bring them: "how to write a cliffhanger" draws under 750 YouTube searches a month.
+- **Current videos do not reach them.** Pocket FM's cliffhanger video had 411 views in 15 months.
+- **The academy needs 55 videos.** 58 articles: four short reads get an image, one long article runs in two parts.
 
-## What I did
+## Pipeline
 
-### Ten decisions
+Step details: [How it works](how.html#pipeline).
 
-A one-way door is hard to undo, so those four got the most thought. The How page shows each decision's context and its good consequences.
+## Decisions
+
+A one-way door is hard to undo; four of the ten are one-way.
 
 | # | Decision | Door | Instead of | What it cost |
 |---|---|---|---|---|
@@ -35,16 +37,16 @@ A one-way door is hard to undo, so those four got the most thought. The How page
 | 9 | Show real product screens and typeset every word on screen | Two-way | Mocked-up screens, and text drawn inside generated images | Signed-in Sherpa screens need a demo account, so only public pages appear |
 | 10 | Keep run state in files, in plain Python | One-way | A database, and an agent framework such as LangChain | The repo is about 500 MB with the videos and slows down near 55 videos |
 
-- **Rules come from measured videos.** Six reference videos, measured with vidIQ, set 15 of the 65 settings in `config/brief.yaml`. The appendix lists them.
-- **Brand and music.** Only the Sherpa logo is used, as Pocket FM asked. Pocket FM left music to me. I chose Eleven Music; it is not connected yet, so the videos use a generated bed.
+- **Rules come from six measured reference videos.** They set 15 of the 64 settings in `config/brief.yaml`. Listed in the appendix.
+- **Brand and music.** Only the Sherpa logo, as Pocket FM asked. Eleven Music was chosen and is not connected, so videos use a generated bed.
 
-### How it learns
+## Learning loop
 
-- **No model is trained.** Feedback changes the rules, the prompts or the word list in `config/pronunciations.yaml`.
-- **Code collects the feedback, a model proposes, code sorts.** Word fixes are applied. Notes about one article are dropped. Changes to code, checks, approvals, limits or budgets are refused.
-- **A regression gate tests each rule change.** It re-runs the 7 approved articles through step 7 and compares each with its baseline. One article worse fails the gate. A person starts it, at about $4.60 an article where no saved answer applies (estimate).
+- **Nothing is trained.** Feedback changes rules, prompts or the word list in `config/pronunciations.yaml`.
+- **Code collects feedback, a model proposes changes, code sorts them.** Word fixes are applied. Article notes are dropped. Changes to code, checks, approvals, limits or budgets are refused.
+- **A regression gate tests each change.** It re-runs the 7 approved articles through step 7 and compares each with its baseline. One article worse fails the gate. A person starts it.
 
-## How it worked
+## Results
 
 | Module | Video | Length | First step | Voice | Report card | Spent, all attempts |
 |---|---|---|---|---|---|---|
@@ -54,42 +56,40 @@ A one-way door is hard to undo, so those four got the most thought. The How page
 | Build characters | How to write a villain listeners love to hate | 4:33 | 0:06 | ElevenLabs | 15 pass, 6 partial, 3 fail, 5 not run | $4.54 |
 | Grow your audience | How Pocket FM Decides Who Hears Your Series | 3:50 | 0:10 | Kokoro (free) | 14 pass, 6 partial, 4 fail, 5 not run | $4.95 |
 
-- **The scripts meet the brief.** Every scene cites the article and first steps land by 0:18. Every length is inside its band plus the 15% allowed.
-- **The checks did real work.** The reviewer raised 105 objections, and each was rewritten. One caught an invented clause about contracts.
+- **Scripts meet the brief.** Every scene cites the article. First steps land by 0:18. Every length is inside its band plus 15%.
+- **The checks did work.** The reviewer raised 105 objections; each was rewritten. One caught an invented clause about contracts.
 - **Pacing is the main gap.** Frames hold 10 to 18 seconds against 4 to 6 in the references. Step 8 makes one frame per scene.
 
-### Cost and time against the market
+## Cost
 
-| Option | Price for a 3.5-minute video | Turnaround |
+| Option | 3.5-minute video | Turnaround |
 |---|---|---|
 | This agent, measured on five runs | $5.66 | About 45 minutes, plus approvals |
 | Freelancer, $1,000 to $3,000 a finished minute | $3,500 to $10,500 | Not published |
 
-- **Across the 55 videos, the agent costs about $311.** A freelancer at the low end costs at least $192,500.
-- **The comparison flatters the agent somewhat.** The samples are voiced animatics, and a freelance quote buys a finished film.
+- **55 videos cost about $311.** A freelancer at the low end: at least $192,500.
+- **The samples are animatics; a freelance quote buys a finished film.**
 
-<!-- COST_SLIDER -->
+## Objections
 
-## Three objections, answered
-
-- **"You graded your own homework."** A script reads the run files and grades each video. It publishes fails and not-run checks on every sample, including a fail on my own pacing target.
-- **"Fifteen steps is over-engineered."** Each step has one input and one output. So a failure goes back to the step that caused it. A bad sentence rewrites one scene, and a wrong length goes back to planning.
+- **"The build graded its own homework."** A script reads the run files and grades each video. It publishes fails on every sample, including the build's own pacing target.
+- **"Fifteen steps is over-engineered."** Each step has one input and one output. A failure returns to the step that caused it. A bad sentence rewrites one scene; a wrong length goes back to planning.
 - **"Why trust a machine with Pocket FM's content?"** The article stays the source of truth. Every line cites it, and a person approves the script and the final cut. Figures that differ across articles go to the content team.
 
 ## Next steps
 
-- **Restore credit, then turn on the outside reviewer switch.** Images, outside reviewers and the professional voice return with no code change.
-- **Split long scenes into shots of 4 to 6 seconds, in step 8.** 37 of 85 frames hold 15 seconds or more. 26 of those already ask for a camera move, which the renderer should draw.
-- **Name an owner at Pocket FM.** A content editor would approve videos, clear held runs and re-run a video when its article changes.
+- **Restore provider credit and turn on the outside reviewer switch.** Images, outside reviewers and the professional voice return with no code change.
+- **Split long scenes into 4 to 6 second shots in step 8.** 37 of 85 frames hold 15 seconds or more; 26 already ask for a camera move.
+- **Name an owner at Pocket FM.** A content editor approves videos, clears held runs and re-runs a video when its article changes.
 - **Connect viewer data.** Watch time and writers who start a story after watching decide which rules stay.
-- **Move the videos out of the repo.** 7 video files are most of its size, and it slows down near 55 videos.
+- **Move the videos out of the repo.** 7 video files are most of its size.
 
 ## Sources
 
 - **Freelance rates.** [Maverickframe, 2026](https://maverickframe.com/blog/explainer-video-cost/): $1,000 to $3,000 a minute. [ContentBeta, 2026](https://www.contentbeta.com/blog/explainer-video-cost/): $950 to $2,500.
 - **Studio quotes.** [Yum Yum Videos, July 2026](https://www.yumyumvideos.com/how-much-does-animation-cost-per-minute-of-video): 61 quotes, median $9,680 and 7 weeks.
 - **Hourly rates.** [Upwork, motion graphics designers](https://www.upwork.com/hire/motion-graphics-designer/cost/): $18 to $35 an hour, median.
-- **Reference measures.** Transcripts and vidIQ estimates, on the site's References page.
+- **Reference measures.** Transcripts and vidIQ estimates: [References](references.html).
 
 ## Appendix
 
@@ -104,26 +104,25 @@ A one-way door is hard to undo, so those four got the most thought. The How page
 | House style | [Pocket Creators, "Writing a Fantasy to Hook Listeners"](https://www.youtube.com/watch?v=2Z9cOi6c-ms) | Palette, and key words highlighted |
 | Baseline | [Pocket Creators, "8 Tips for Writing Cliffhangers"](https://www.youtube.com/watch?v=Vx8M3kjQVpY) | First tip at 3:24, after 453 words |
 
-### How I got here
+### History
 
-| Day | What happened |
+| Date | Event |
 |---|---|
-| 1 December | Read the brief, audited all 58 articles, built prototypes side by side. The rough cuts ran at 170 words a minute, which set the pace rule. |
-| 2 December | Scored each decision against its alternatives, measured the references, and sent Pocket FM seven questions. First commit at 20:17 UTC. |
-| 3 December | Pocket FM's answers changed the build. Provider credit ran out. Five sample videos shipped, each script reviewed by a second model. |
-| 6 to 7 December | Live runs, send-back to the step at fault, a Resume button, the learning loop and the regression gate. |
+| 1 December | Brief read; 58 articles audited; prototypes compared. Rough cuts at 170 words a minute set the pace rule. |
+| 2 December | Decisions scored against alternatives; references measured; seven questions sent to Pocket FM. |
+| 3 December | Pocket FM's answers changed the build. Provider credit ran out. Five samples shipped. |
+| 6 to 7 December | Live runs, send-back to the step at fault, Resume button, learning loop, regression gate. |
 
-### Where I held firm, and where I changed course
+### Reversals
 
-- **Held firm on accuracy.** No mocked product screens and no words drawn by image models, even where a mock-up was faster.
-- **Held firm on one video per article.** Short reads get an image and are never merged.
-- **Changed course on review.** From no human anywhere to two approvals, three on money articles, after Pocket FM welcomed review at critical stages.
-- **Changed course on visuals.** From plain on purpose to an agent that art-directs, because no designer works downstream.
-- **Changed course on budget.** From unlimited to a priced stack with a cap of $75 a run.
+- **Review.** No human at first; now two approvals, three on money articles, after Pocket FM asked for review at critical stages.
+- **Visuals.** Plain at first; now art-directed, because no designer works downstream.
+- **Budget.** Unlimited at first; now a priced stack capped at $75 a run.
+- **Kept.** No mocked screens, no words drawn by image models, one video per article.
 
-### Gaps in the samples that later runs closed
+### Gaps closed after the samples
 
-- **The speech-to-text check did not run on the samples.** It passed on the 6 December live run.
-- **No hold opened a GitHub issue.** The "held" label was missing. The 6 December hold opened issue #1.
-- **The library file was never saved.** It is now rebuilt from the runs after each run.
-- **The build assistant made the sample approvals.** Dipti delegated them. She approved the live runs on the run page, which records the name.
+- **Speech-to-text check.** Broken on the samples; passed on the 6 December live run.
+- **Hold issues.** The "held" label was missing; the 6 December hold opened issue #1.
+- **Library file.** Never saved; now rebuilt from the runs after each run.
+- **Approvals.** The build assistant approved the samples on Dipti's behalf. Dipti approved the live runs on the run page.

@@ -162,9 +162,9 @@ def limits():
 def main():
     N = note_sections()
     content = json.loads((ROOT / "web" / "how_content.json").read_text())
-    context = md(N["The context"])
-    how_worked = N["How it worked"].split("### ")[0]
-    cost = N["Cost and time against the market"].replace("<!-- COST_SLIDER -->", "")
+    context = md(N["Context"])
+    how_worked = N["Results"].split("### ")[0]
+    cost = N["Cost"].replace("<!-- COST_SLIDER -->", "")
     refs_table = "\n".join(l for l in N["Reference videos"].splitlines() if l.startswith("|"))
     compare = ('<table><tr><th>Measure</th><th>Target</th><th>This build</th><th>References</th><th>Pocket FM today</th></tr>'
                '<tr><td>Time to the first useful step</td><td>By 0:30</td><td>0:10 median</td><td>0:14 to 1:41</td><td>3:24</td></tr>'
@@ -186,14 +186,14 @@ def main():
         '<h1>Article to Video</h1><p class="sub">An agent that turns any Sherpa academy article into a cited screenplay, a storyboard and a video.</p>'
         f'<p class="links"><a href="{S}/?tour=1">Guided tour</a> · <a href="{S}/">Site and live runs</a> · <a href="{S}/note.html">The note</a> · '
         f'<a href="{S}/report.html">Report cards</a> · <a href="{REPO}">Code</a></p></div>'
-        + sec(1, "The answer", f"{S}/note.html#the-answer", md(N["The answer"]), True)
-        + sec(2, "The context", f"{S}/note.html#the-context", context, True)
+        + sec(1, "Summary", f"{S}/note.html#summary", md(N["Summary"]), True)
+        + sec(2, "Context", f"{S}/note.html#context", context, True)
         + sec(3, "Five sample videos, one per module", f"{S}/#samples", samples_table(), True)
         + sec(4, "The pipeline, stage by stage", f"{S}/how.html#pipeline", '<div class="flow">' + (ROOT / "web" / "flowchart.svg").read_text() + '</div>', True)
         + sec(5, "Ten decisions", f"{S}/how.html#decisions", decisions(content["decisions"], content["basis"]))
-        + sec(6, "How it learns", f"{S}/how.html#learning", md(N["How it learns"]), True)
+        + sec(6, "Learning loop", f"{S}/how.html#learning", md(N["Learning loop"]), True)
         + sec("6b", "Where it runs", f"{S}/how.html#infra", infra(content.get("infra_short", [])), True)
-        + sec(7, "What it does not do yet", f"{S}/how.html#limits", limits() + "<h3>Next steps</h3>" + md(N["Next steps"]), True)
+        + sec(7, "Limits and next steps", f"{S}/how.html#limits", limits() + "<h3>Next steps</h3>" + md(N["Next steps"]), True)
         + sec(8, "Try it yourself", f"{S}/#run", try_it, True)
         + sec(9, "What the numbers show", f"{S}/references.html#numbers", numbers)
     )

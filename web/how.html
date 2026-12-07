@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How it works, and how I got here · Article to Video</title><link rel="stylesheet" href="style.css">
+<title>How it works · Article to Video</title><link rel="stylesheet" href="style.css">
 <style>
 .hero-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
 @media (max-width:760px){.hero-k{grid-template-columns:repeat(2,1fr)}}
@@ -76,16 +76,16 @@
 <nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
 <main>
 <p class="kicker">Built 1 to 3 December 2026, updated 7 December</p>
-<h1>How it works, and how I got here</h1>
-<p class="lede">What each step does and which tools it uses, how a sentence is checked, what happens when something fails, and the decisions behind the build.</p>
+<h1>How it works</h1>
+<p class="lede">Steps, tools and checks; failure handling; the learning loop; the decisions.</p>
 <div class="hero-k" id="hero"></div>
 <p><a class="btn primary" href="track.html?run=s02_gold" style="text-decoration:none">Replay a real run, decision by decision</a> <a class="btn" href="note.html" style="text-decoration:none">Read the note</a> <a class="btn" href="index.html#samples" style="text-decoration:none">Watch the five videos</a></p>
 
 <section class="sec" id="pipeline"><h2 data-nav="The pipeline">The pipeline, stage by stage</h2>
-<p class="sub">Code does what must be exact. A model does what needs judgement. A person approves where a mistake is expensive. Click a step to see what it does, its tools, its check and what happens if it fails.</p>
+<p class="sub">Code does what must be exact. A model does what needs judgement. A person approves where a mistake is expensive.</p>
 <div class="chips" role="group" aria-label="View"><button class="chip" id="t-runs" aria-pressed="false">Show what went wrong in the five runs</button></div>
 <figure class="flow" id="flow" aria-label="Pipeline flowchart"></figure>
-<p class="sub" style="margin-top:4px">The same steps, grouped by owner.</p>
+<p class="sub" style="margin-top:4px">Step details: click a step.</p>
 <div class="lanes" id="lanes"></div>
 <div class="legend"><span><i style="background:var(--blue)"></i>Code: same answer every time</span><span><i style="background:var(--violet)"></i>Model: judgement</span><span><i style="background:var(--accent-fill)"></i>A person decides</span></div>
 <div class="detail" id="detail" aria-live="polite"></div>
@@ -126,7 +126,7 @@
 <tr><td><b>4. Test</b></td><td>The regression gate re-runs the 7 approved articles through step 7 and compares each with its baseline. One article worse fails the gate.</td><td>Code</td></tr>
 <tr><td><b>5. Merge</b></td><td>Rule and prompt changes arrive as a pull request with the gate report.</td><td>The owner</td></tr>
 </tbody></table></div>
-<p class="rules">Built and tested on stand-ins. A person starts it from GitHub Actions ("Learn from feedback"), because the gate costs about $4.60 an article where no saved answer applies (estimate). Viewer data, such as watch time, is the next input to add.</p>
+<p class="rules">Built and tested. A person starts it in GitHub Actions ("Learn from feedback"); the gate costs about $4.60 an article when no saved answer applies (estimate). Next input: viewer data.</p>
 </section>
 
 <section class="sec" id="decisions"><h2 data-nav="Key decisions">Key decisions</h2>
@@ -181,7 +181,7 @@ function open(id,btn){
  var c=stageCounts(id),b=c.b,runs=[];
  var L={repair:['scene rewrite','scene rewrites'],rewind:['rewind','rewinds'],fallback:['fallback','fallbacks'],check_fail:['failed check','failed checks'],hold:['hold','holds']};
  ['repair','rewind','fallback','check_fail','hold'].forEach(function(k){if(b[k])runs.push(b[k]+' '+L[k][b[k]===1?0:1])});
- if(id==='gate1')runs.push(D.totals.sent_back+' scripts sent back by a person');
+ if(id==='gate1')runs.push(D.totals.sent_back+' scripts sent back at this gate');
  var calls=(b.calls||0),reused=(b.reused||0);
  var callTxt=calls||reused?'<div><b>Model calls in the five runs</b>'+calls+' sent, '+reused+' reused from earlier answers at $0. <a href="track.html?run=s02_gold&amp;tab=calls">See every request and response in the Gold run</a>.</div>':'';
  d.innerHTML='<div class="muted mono">'+esc(s.n)+' · owner: '+esc(s.sub||s.own)+'</div><h3>'+esc(s.name)+'</h3><p style="margin:6px 0 0">'+esc(s.what)+'</p>'+
@@ -204,7 +204,7 @@ function renderSteps(i){
  $('slist').innerHTML=STEPS.map(function(s,k){return '<button role="tab" aria-selected="'+(k===i)+'" aria-current="'+(k===i)+'" data-k="'+k+'">'+esc(s.t)+'</button>'}).join('');
  Array.prototype.forEach.call($('slist').children,function(b){b.onclick=function(){renderSteps(+b.dataset.k)}});
  var s=STEPS[i],h=s.h;
- if(i===STEPS.length-1){var T=D.totals;h='<p>The same path ran on every line of all five scripts.</p><div class="hero-k" style="margin:10px 0"><div class="k"><b>'+(T.reviewer_objections||0)+'</b><span>reviewer objections, every one rewritten</span></div><div class="k"><b>'+(T.repair||0)+'</b><span>scene rewrites</span></div><div class="k"><b>'+(T.check_fail||0)+'</b><span>failed checks along the way</span></div></div><p class="muted">Counts include every attempt, so a scene that needed three tries counts three times.</p>'}
+ if(i===STEPS.length-1){var T=D.totals;h='<p>The same path ran on every line of all five scripts.</p><div class="hero-k" style="margin:10px 0"><div class="k"><b>'+(T.reviewer_objections||0)+'</b><span>reviewer objections, every one rewritten</span></div><div class="k"><b>'+(T.repair||0)+'</b><span>scenes rewritten after a failed check</span></div><div class="k"><b>'+(T.check_fail||0)+'</b><span>failed checks along the way</span></div></div><p class="muted">Counts include every attempt, so a scene that needed three tries counts three times.</p>'}
  $('spanel').innerHTML=(s.v[1]?'<span class="verdict '+s.v[0]+'">'+esc(s.v[1])+'</span>':'')+'<h3 style="margin:0 0 6px">'+esc(s.t)+'</h3>'+h+
   '<p style="margin-top:14px">'+(i>0?'<button class="btn" id="sb">Back</button> ':'')+(i<STEPS.length-1?'<button class="btn primary" id="sn">Next</button>':'')+'</p>';
  if($('sb'))$('sb').onclick=function(){renderSteps(i-1)};if($('sn'))$('sn').onclick=function(){renderSteps(i+1)};
@@ -237,7 +237,7 @@ function renderTL(){
 }
 
 function renderHero(){var T=D.totals,n=Object.keys(D.runs).length||5;
- var K=[[n,"sample videos, one per module"],["15","stages; 2 approvals, 3 with money figures"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.repair,"scene rewrites"],[T.rewind,"rewinds"],[T.hold,"holds, each with a reason"],[T.sent_back,"scripts sent back by a person"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"]];
+ var K=[[n,"sample videos, one per module"],[T.spent?"$"+(T.spent/n).toFixed(2):"","per video, every attempt counted"],[T.reviewer_objections,"reviewer objections, all rewritten"],[T.hold,"holds, each with a reason"]];
  $('hero').innerHTML=K.filter(function(k){return k[0]!==undefined&&k[0]!==""}).map(function(k){return '<div class="k"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join('');
 }
 

@@ -50,7 +50,7 @@ def mmss(s):
 # Why each target is that number. Standing: a delivery standard, measured from the references,
 # a Pocket FM rule, or my own call. Shown beside the source on the report card page.
 WHY = {
-    "Length": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side.",
+    "Length": "Measured, then a judgement call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is assumed from read times, with 15% either side.",
     "First step": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24.",
     "Pace": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132.",
     "Every scene cites the article": "Pocket FM rule. The article is the source of truth.",
@@ -58,10 +58,10 @@ WHY = {
     "Reviewer": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots.",
     "Coverage of the article's key points": "My call. A soft score that flags a missing key point.",
     "Chapters": "Measured. The structure reference uses one chapter per tip.",
-    "Longest sentence": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener.",
+    "Longest sentence": "Measured, then a judgement call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener.",
     "Every frame maps to a script scene": "Rule. The storyboard must follow the approved script.",
     "Variety of scene types": "My call, from the style bible. No outside basis.",
-    "Pacing: average time on one frame": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end.",
+    "Pacing: average time on one frame": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end.",
     "Real Sherpa screens": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked.",
     "Generated pictures": "Design choice. A critic picks the best of several images.",
     "Format": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform.",
@@ -330,17 +330,17 @@ def common_lines(cards):
 def markdown(cards):
     out = ["# Report cards", "",
            "*Built by `scripts/report_card.py` from the run files. Each line shows the measured value, the target and where the target comes from.*", "",
-           "## The answer", ""]
+           "## Summary", ""]
     for c in cards:
         t = c["tally"]
         out.append(f"- **{c['module']}: {t['Pass']} pass, {t['Partial']} partial, {t['Fail']} fail, {t['Not run']} not run.** {c['title']}")
-    out += ["", "## The context", "",
-            "- **Every target has a stated source and reason.** Click any result on the site to see both. Some come from delivery standards or measured references. Others are my own calls, and the card says which.",
+    out += ["", "## Context", "",
+            "- **Every target has a stated source and reason.** Click any result on the site to see both. Some come from delivery standards or measured references. Others are judgement calls, and the card says which.",
             *common_lines(cards), "",
-            "## What I did", "",
-            "- **I graded each sample in four parts.** The screenplay, the storyboard, the video, and what the storyboard specifies but the renderer does not make.",
-            "- **I counted the process separately.** Rewrites, send-backs, holds and spend are shown without a grade.", "",
-            "## How it worked", ""]
+            "## Method", "",
+            "- **Four parts a sample.** The screenplay, the storyboard, the video, and what the storyboard specifies but the renderer does not make.",
+            "- **Process counted separately.** Rewrites, send-backs, holds and spend, shown without a grade.", "",
+            "## Cards", ""]
     for c in cards:
         out += [f"### {c['module']}: {c['title']}", ""]
         for sec, rows in c["sections"].items():

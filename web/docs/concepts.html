@@ -106,7 +106,7 @@
     <ul class="b">
       <li><b>Any stage re-runs alone.</b> A stage whose output already exists reuses it.</li>
       <li><b>A run survives being stopped.</b> Restart with the same <code>--run-id</code> and it reads <code>resume_at</code> from <code>status.json</code>.</li>
-      <li><b>Nothing is hidden.</b> Every intermediate decision is a file you can open.</li>
+      <li><b>Nothing is hidden.</b> Every intermediate decision is a file under <code>runs/&lt;run_id&gt;/</code>.</li>
       <li><b>Article text is never committed.</b> <code>raw.json</code> and <code>article_ir.json</code> are git-ignored, because the repository is public. A resume re-runs the two free code stages to rebuild them.</li>
     </ul>
 

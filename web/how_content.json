@@ -10,9 +10,9 @@
      "own": "ref",
      "sub": "3 December",
      "what": "Pocket FM answered seven questions on 3 December. Their answers became 14 settings in the brief, such as 3 to 4 minutes for most articles and English only.",
-     "why": "Pocket FM owns the brand and the audience, so their answers outrank my assumptions.",
+     "why": "Pocket FM owns the brand and the audience, so their answers outrank assumptions.",
      "check": "Each setting names its source: pocket_fm, reference, judgement and so on.",
-     "fail": "Where Pocket FM gave no number, the setting is marked as my assumption.",
+     "fail": "Where Pocket FM gave no number, the setting is marked as an assumption.",
      "tools": "None. A document, then config/brief.yaml."
     },
     {
@@ -21,7 +21,7 @@
      "name": "Article audit",
      "own": "ref",
      "sub": "58 articles",
-     "what": "I logged all 58 academy articles once: module, read time, format, product screens and money content.",
+     "what": "All 58 academy articles were logged once: module, read time, format, product screens and money content.",
      "why": "It decides each video's format, its length band and whether money figures need an extra approval.",
      "check": "A test checks that routing gives every row the format the audit records.",
      "fail": "It is a snapshot of 2 December. A new article needs a new row before its run.",
@@ -33,7 +33,7 @@
      "name": "Reference videos",
      "own": "ref",
      "sub": "person, with vidIQ data",
-     "what": "Before the build, I measured six reference videos chosen from a shortlist of 17. Fifteen settings in the brief come from them, each with its evidence.",
+     "what": "Before the build, six reference videos were measured, chosen from a shortlist of 17. Fifteen settings in the brief come from them, each with its evidence.",
      "why": "Every number in the brief needs a source a reviewer can check. Runs read the brief and never call YouTube.",
      "check": "Pace, first step, chapters and recaps were counted from real transcripts. Shot length and on-screen text share are vidIQ model estimates, labelled as such.",
      "fail": "Frame-accurate measurement with yt-dlp and PySceneDetect was planned. YouTube blocks GitHub's machines, so it did not run.",
@@ -330,9 +330,9 @@
    "door": "one",
    "ctx": "A content editor should be able to read and change a rule without reading code.",
    "x": "Numbers written into the code.",
-   "y": "64 settings each say who set them: Pocket FM, a reference video or my judgement.",
+   "y": "64 settings each say who set them: Pocket FM, a reference video or judgement.",
    "cons": [
-    "Good: 22 settings, 34.4%, are my judgement, and the file says so.",
+    "Good: 22 settings, 34.4%, are judgement calls, and the file says so.",
     "Good: a run holds if the rules change while it runs.",
     "Cost: nothing validates the file, so a typo can change a video quietly."
    ],

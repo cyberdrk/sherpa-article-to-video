@@ -86,7 +86,7 @@ python -m playwright install chromium</code></pre>
         <tr><td><code>api</code></td><td>anthropic</td><td>The premium stack's writer model</td></tr>
         <tr><td><code>check</code></td><td>transformers, torch, sentencepiece</td><td>The local grounded checker in stage 07</td></tr>
         <tr><td><code>voice</code></td><td>kokoro, soundfile, faster-whisper, jiwer</td><td>Free speech, and transcribing your own audio back</td></tr>
-        <tr><td><code>dev</code></td><td>pytest</td><td>The 50 tests</td></tr>
+        <tr><td><code>dev</code></td><td>pytest</td><td>The 93 tests</td></tr>
       </tbody>
     </table>
     </div>
@@ -95,7 +95,8 @@ python -m playwright install chromium</code></pre>
 
     <p>Run the tests. They need no keys and no network.</p>
 
-<pre><code>make test</code></pre>
+<p>From the repository root:</p>
+    <pre><code>make test</code></pre>
 
     <p>Then ask the repository what it can reach:</p>
 
@@ -110,7 +111,8 @@ python -m playwright install chromium</code></pre>
     <p>The lean stack uses no paid model. It has no reviewers, no image generation and no
     music, so it exercises the structure of the pipeline and produces a plain video.</p>
 
-<pre><code>make lean URL=https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers</code></pre>
+<p>From the repository root:</p>
+    <pre><code>make lean URL=https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers</code></pre>
 
     <p>That expands to:</p>
 
@@ -131,7 +133,8 @@ python -m playwright install chromium</code></pre>
     <p>Copy the example file and fill it in. Never commit <code>.env</code>; it is already in
     <code>.gitignore</code>.</p>
 
-<pre><code>cp .env.example .env</code></pre>
+<p>From the repository root:</p>
+    <pre><code>cp .env.example .env</code></pre>
 
     <div class="tw">
     <table>

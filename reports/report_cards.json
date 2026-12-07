@@ -11,7 +11,7 @@
      "value": "3:12 (9% over the band, inside the 15% tolerance)",
      "target": "2:00 to 2:56, +/-15%",
      "source": "config/routing.yaml module band, brief format.runtime_tolerance",
-     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
+     "why": "Measured, then a judgement call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is assumed from read times, with 15% either side."
     },
     {
      "name": "First step",
@@ -75,7 +75,7 @@
      "value": "15 words (mean 7.8)",
      "target": "20 words or fewer",
      "source": "code check sentence_length",
-     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
+     "why": "Measured, then a judgement call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -101,7 +101,7 @@
      "value": "12.8 s (longest 28.5 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
      "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
-     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end."
     },
     {
      "name": "Real Sherpa screens",
@@ -293,7 +293,7 @@
      "value": "6:14 (inside the band)",
      "target": "4:00 to 7:00, +/-15%",
      "source": "config/routing.yaml module band, brief format.runtime_tolerance",
-     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
+     "why": "Measured, then a judgement call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is assumed from read times, with 15% either side."
     },
     {
      "name": "First step",
@@ -357,7 +357,7 @@
      "value": "18 words (mean 7.9)",
      "target": "20 words or fewer",
      "source": "code check sentence_length",
-     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
+     "why": "Measured, then a judgement call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -383,7 +383,7 @@
      "value": "17.0 s (longest 37.3 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
      "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
-     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end."
     },
     {
      "name": "Real Sherpa screens",
@@ -575,7 +575,7 @@
      "value": "3:07 (6% over the band, inside the 15% tolerance)",
      "target": "2:00 to 2:56, +/-15%",
      "source": "config/routing.yaml module band, brief format.runtime_tolerance",
-     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
+     "why": "Measured, then a judgement call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is assumed from read times, with 15% either side."
     },
     {
      "name": "First step",
@@ -639,7 +639,7 @@
      "value": "15 words (mean 6.9)",
      "target": "20 words or fewer",
      "source": "code check sentence_length",
-     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
+     "why": "Measured, then a judgement call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -665,7 +665,7 @@
      "value": "10.4 s (longest 33.6 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
      "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
-     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end."
     },
     {
      "name": "Real Sherpa screens",
@@ -857,7 +857,7 @@
      "value": "4:33 (1% over the band, inside the 15% tolerance)",
      "target": "3:45 to 4:30, +/-15%",
      "source": "config/routing.yaml module band, brief format.runtime_tolerance",
-     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
+     "why": "Measured, then a judgement call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is assumed from read times, with 15% either side."
     },
     {
      "name": "First step",
@@ -921,7 +921,7 @@
      "value": "17 words (mean 8.5)",
      "target": "20 words or fewer",
      "source": "code check sentence_length",
-     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
+     "why": "Measured, then a judgement call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -947,7 +947,7 @@
      "value": "16.1 s (longest 33.1 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
      "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
-     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end."
     },
     {
      "name": "Real Sherpa screens",
@@ -1139,7 +1139,7 @@
      "value": "3:50 (6% over the band, inside the 15% tolerance)",
      "target": "2:30 to 3:37, +/-15%",
      "source": "config/routing.yaml module band, brief format.runtime_tolerance",
-     "why": "Measured, then my call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is my assumption from read times, with 15% either side."
+     "why": "Measured, then a judgement call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is assumed from read times, with 15% either side."
     },
     {
      "name": "First step",
@@ -1203,7 +1203,7 @@
      "value": "17 words (mean 9.2)",
      "target": "20 words or fewer",
      "source": "code check sentence_length",
-     "why": "Measured, then my call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
+     "why": "Measured, then a judgement call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener."
     }
    ],
    "Storyboard": [
@@ -1229,7 +1229,7 @@
      "value": "17.7 s (longest 36.8 s); one frame is one scene, with no cuts inside it",
      "target": "4 to 6 s; up to 9 s is Partial",
      "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
-     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). I took the tighter end."
+     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end."
     },
     {
      "name": "Real Sherpa screens",
