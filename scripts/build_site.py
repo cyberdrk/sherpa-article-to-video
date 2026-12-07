@@ -17,7 +17,7 @@ def page(title, body):
             f'<title>{title}</title><link rel="stylesheet" href="style.css"></head><body><header><div class="logo">'
             f'<a href="index.html">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>{NAV}'
             f'<button id="theme">Light</button></header><main>{body}</main><script src="config.js"></script><script src="theme.js"></script>'
-            f'<script src="nav.js"></script><script src="cost.js"></script><script src="tour.js"></script></body></html>')
+            f'<script src="nav.js"></script><script src="tour.js"></script></body></html>')
 
 
 def _slug(s):

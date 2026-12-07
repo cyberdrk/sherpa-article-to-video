@@ -62,6 +62,7 @@ var STAGES=[
   {id:"m2",label:"Free library, mixed terms",price:0,setup:0.3,human:0,acc:2,lock:1,flag:["w|Licence varies by track. Fine for a demo, risky on a company channel at 55 videos."]},
   {id:"m3",label:"Other AI music generators",price:0.05,setup:0.5,human:0,acc:2,lock:3,flag:["w|Licence terms vary by service and by plan. Check them before a company channel uses the track."]},
   {id:"m4",label:"No music",price:0,setup:0,human:0,acc:3,lock:1},
+  {id:"m6",label:"Plain background tone, made by code",price:0,setup:0.2,human:0,acc:2,lock:1},
   {id:"m5",label:"Eleven Music (AI, licensed)",price:2,setup:0.5,human:0,acc:4,lock:3}]},
  {n:"11",name:"Captions and master",hint:"For sound-off viewers and second-language listeners",opts:[
   {id:"c0",label:"No captions",price:0,setup:0,human:0,acc:1,lock:1,flag:["r|Loses viewers with the sound off, and fails basic accessibility."]},
@@ -70,11 +71,11 @@ var STAGES=[
  {n:"12",name:"Gates and publish",hint:"Gates, critic, hold, and a person at the cheap points",opts:[
   {id:"q0",label:"Publish with no gates",price:0,setup:0,human:0,acc:1,lock:1,flag:["r|One wrong line about contract terms costs more than every video saved."]},
   {id:"q1",label:"Hard gates + hold on failure",price:0.0,setup:2,human:0,acc:4,lock:1},
-  {id:"q2",label:"Hard gates + visual critic + self-healing + hold, edit distance tracked",price:1.5,setup:3,human:0,acc:5,lock:1,flag:["g|Machines enforce quality between gates; a person approves before production. Pocket FM welcomed review at critical stages."]},
+  {id:"q2",label:"Hard gates + picture critic + automatic rewrites + hold",price:1.5,setup:3,human:0,acc:5,lock:1,flag:["g|Machines enforce quality between gates; a person approves before production. Pocket FM welcomed review at critical stages."]},
   {id:"q3",label:"Human review queue",price:0,setup:0,human:15,acc:5,lock:1,flag:["w|Reviewing every line by hand is where scale breaks. Approve at gates instead."]}]}
 ];
 var PRESETS={
- ran:["r4","i2","s1","e1","w1","v4","b1","t1","p0","m4","c1","q1"],
+ ran:["r4","i2","s1","e1","w1","v4","b1","t1","p0","m6","c1","q1"],
  mine:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m5","c2","q2"],
  cheap:["r1","i5","s1","e1","w2","v1","b1","t0","p0","m4","c2","q1"],
  quality:["r2","i2","s1","e1","w1","v4","b1","t1","p0","m5","c2","q2"],
@@ -132,13 +133,14 @@ var IMP={
  m2:"Free. Licence terms vary by track.",
  m3:"Cheap and endless. Licence terms vary by service and plan.",
  m4:"No cost and no rights risk. The video feels flatter.",
+ m6:"Four quiet notes held under the voice, made by FFmpeg. Free and rights-free. It does not follow the mood of the scene.",
  m5:"Music written to each video's mood. Paid plans allow commercial use. About $2 a video (estimate).",
  c0:"Nothing to build. Viewers with the sound off get nothing.",
  c1:"Free and always in step with the script. Misses places where the voice said something else.",
  c2:"Captions plus an automatic check that the voice said the script.",
  q0:"Fastest. Nothing stops a wrong line.",
  q1:"A wrong line stops the run with a reason. Nothing judges the pictures.",
- q2:"Adds a critic for the pictures and tracks how much the checks changed the script.",
+ q2:"Adds a critic that scores each picture, and rewrites failing scenes before holding.",
  q3:"A person checks every line, about 15 minutes a video."
 };
 // pick: the build's choice. ran: what the samples used, where different. why: the reason.
@@ -152,9 +154,9 @@ var WHY=[
  {pick:"b1",why:"The renderer can draw each of the 11 layouts exactly, so the storyboard always matches the video."},
  {pick:"t1",why:"Pocket FM asked for any professional-sounding voice. Kokoro is the free fallback, used on two samples when the credit ran out."},
  {pick:"p0",why:"Free and open source, and its frames are HTML and CSS, which suits a design built on text."},
- {pick:"m5",ran:"m4",why:"Pocket FM said to pick any relevant music. Eleven Music was chosen, whose paid plans allow commercial use, and a licensed library as the fallback. It is not connected yet, so the samples use a simple generated bed."},
- {pick:"c2",ran:"c1",why:"Captions from a transcript also check the voice. The speech-to-text check hit a library error on the samples, so their captions came from the script."},
- {pick:"q2",ran:"q1",why:"Machines check every line between approvals, and a person approves at the costly points. The picture critic needs images, which did not run, so the samples used hard gates and holds."}
+ {pick:"m5",ran:"m6",why:"Pocket FM said any relevant music. Its paid plans allow commercial use. Not used on the samples: it is not connected yet, so the render falls back to a plain tone made by code."},
+ {pick:"c2",ran:"c1",why:"A transcript of the voice also checks it against the script. Not used on the samples: the speech-to-text library failed to load, so captions came from the script. Fixed; the 6 December run used it."},
+ {pick:"q2",ran:"q1",why:"Code checks every line; a person approves at the costly points. Not fully used on the samples: no images were made, because the image accounts had no credit, so the picture critic had nothing to score."}
 ];
 var sel={};
 function esc(s){return s}
@@ -176,7 +178,7 @@ function render(){
     var cur=st.opts.filter(function(x){return x.id===sel[si]})[0], ours=st.opts.filter(function(x){return x.id===W.pick})[0], ran=st.opts.filter(function(x){return x.id===W.ran})[0];
     // One line when the reader's pick is this build's choice; two when it differs.
     h+='<div class="why"'+(isOpen?'':' hidden')+'>'+(cur&&cur!==ours?'<p><b>'+cur.label+':</b> '+(IMP[cur.id]||'')+'</p>':'')+
-       (ours?'<p class="'+(cur===ours?'':'muted')+'"><b>'+(cur===ours?'This build\'s choice':'This build chose '+ours.label)+'.</b> '+W.why+(ran&&ran!==ours?' The samples ran with: '+ran.label+'.':'')+'</p>':'')+'</div>';
+       (ours?'<p class="'+(cur===ours?'':'muted')+'"><b>'+(cur===ours?'This build\'s choice':'This build\'s choice: '+ours.label)+'.</b> '+W.why+(ran&&ran!==ours?' <b>Samples used:</b> '+ran.label+'.':'')+'</p>':'')+'</div>';
     d.innerHTML=h; sl.appendChild(d);
   });
   sl.querySelectorAll('.sx').forEach(function(b){ b.addEventListener('click',function(){ var k=+b.dataset.si; window.__builderOpen[k]=!window.__builderOpen[k]; render(); }); });
@@ -218,12 +220,12 @@ function readout(){
    '<div><b>'+setup.toFixed(1)+'h</b><span>one-off setup</span></div>'+
    '<div><b>'+hrs.toFixed(0)+'h</b><span>human time, 55 videos (estimate)</span></div>'+
    '</div>'+
-   (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured on the five runs: <b>$'+MEAS.toFixed(2)+' a video</b>, every retry included. &quot;As the samples ran&quot; lands within 3% of it; the gap is two videos using the free voice. Other presets add steps that did not run on the samples, such as the visual critic and licensed music, at list prices. Image generation is not in this panel; at $0.15 an image it would add about $2.50 a video.</p>':'')+
+   (MEAS?'<p style="font-size:13px;margin:0 0 10px">Measured: <b>$'+MEAS.toFixed(2)+' a video</b>. Images are not included; at $0.15 an image they add about $2.50 a video (estimate).</p>':'')+
    meter('weakest link',acc,5,acc+'/5')+
    meter('lock-in',lock,5,lock+'/5')+
    meter('human per video',Math.min(human+APPROVE,45),45,(human+APPROVE)+'m')+
-   '<p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">Human time includes about '+APPROVE+' minutes of approvals a video: reading the script and storyboard, then watching the cut. That is an estimate; approvals are not timed yet.</p>'+
-   '<p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Stages chosen: '+picked+' of 12. Weakest link is the minimum across stages, because truthfulness does not average.</p>';
+   '<p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">Human time: about '+APPROVE+' minutes of approvals a video (estimate; not timed yet).</p>'+
+   '<p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Weakest link: the lowest-scoring step, out of 5.</p>';
   if(flags.length){
     html+='<div class="flags">';
     ['r','w','g'].forEach(function(k){

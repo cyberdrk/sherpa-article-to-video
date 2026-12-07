@@ -14,7 +14,7 @@
 .pill2{display:inline-block;font:600 11px var(--mono);padding:3px 8px;border-radius:999px;white-space:nowrap}
 .p-Pass{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}.p-Partial{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}
 .p-Fail{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red)}.p-Not{background:var(--panel2);color:var(--muted)}
-.cell{cursor:pointer}.cell small{display:block;color:var(--muted);margin-top:3px;font-size:12px;line-height:1.35}
+.why-c{font-size:12px;color:var(--muted);min-width:190px;max-width:260px;line-height:1.4}.cell{cursor:pointer}.cell small{display:block;color:var(--muted);margin-top:3px;font-size:12px;line-height:1.35}
 .sec-h td{padding-top:20px;font-weight:700;font-size:15px;color:var(--accent);border-bottom:2px solid var(--accent-fill)}
 .proc{font-size:13px;color:var(--muted)}
 </style></head><body>
@@ -38,12 +38,21 @@
 <section id="kpi" style="margin-top:34px"><h2 data-nav="Pipeline measures">Pipeline measures</h2>
 <p class="muted">Pipeline numbers from the five samples' run logs, through <code>scripts/run_summary.py</code>.</p>
 <div id="kpi-now"><p class="muted">Loading…</p></div>
-<details style="margin-top:14px"><summary><b>Four measures that need more data</b></summary><ul>
-<li><b>Human minutes a video.</b> Needs a timer on each approval.</li>
-<li><b>Freshness.</b> The share of videos whose article is unchanged. Each run logs the article's fingerprint.</li>
-<li><b>Completion and chapter jumps.</b> Needs the video player's data.</li>
-<li><b>Episodes published within 7 days of watching</b>, against writers who only read the article. The outcome the videos exist for. Needs Sherpa product data.</li>
-</ul></details></section>
+<h3 style="margin-top:26px">Product and growth metrics</h3>
+<p class="muted">What decides whether the videos are worth making. None is measured yet; each needs the data source named.</p>
+<table class="mx"><tr><th>#</th><th>Metric</th><th>Definition</th><th>Why it matters</th><th>Data needed</th></tr>
+<tr><td>1</td><td><b>Activation</b></td><td>Writers who publish a first episode within 7 days of watching, against writers who only read the article</td><td>The outcome the academy exists for</td><td>Sherpa product events</td></tr>
+<tr><td>2</td><td>Time to first episode</td><td>Days from sign-up to first published episode, watchers against readers</td><td>Faster activation means more supply sooner</td><td>Sherpa product events</td></tr>
+<tr><td>3</td><td>30-day writer retention</td><td>Writers still publishing 30 days after watching, against readers</td><td>Shows whether the video builds a habit or only a first try</td><td>Sherpa product events</td></tr>
+<tr><td>4</td><td>Play rate</td><td>Article visitors who press play</td><td>Tests whether the article page is the right place for the video</td><td>Page analytics</td></tr>
+<tr><td>5</td><td>Completion</td><td>Viewers who reach the last chapter</td><td>Shows whether the length and pacing hold attention</td><td>Video player data</td></tr>
+<tr><td>6</td><td>Chapter jumps and replays</td><td>Where viewers skip ahead or rewatch</td><td>Points to the steps that confuse, so the script rules can change</td><td>Video player data</td></tr>
+<tr><td>7</td><td>Support questions</td><td>Tickets on the article's topic, before and after the video</td><td>A drop means the video answers the question</td><td>Support tool</td></tr>
+<tr><td>8</td><td>Cost per activated writer</td><td>Video cost divided by the extra writers activated</td><td>Compares the academy with paid acquisition</td><td>Metric 1</td></tr>
+<tr><td>9</td><td>Human minutes a video</td><td>Time spent on approvals</td><td>Sets how many videos one editor can ship a week</td><td>A timer on the run page</td></tr>
+<tr><td>10</td><td>Freshness</td><td>Videos whose article is unchanged since the render</td><td>A stale video teaches an old rule</td><td>Already logged: each run records the article's fingerprint</td></tr>
+</table>
+<p><b>Test design.</b> Show the video to half of an article's visitors for four weeks. Compare activation (metric 1) between the two halves.</p></section>
 </main>
 <script src="config.js"></script><script src="theme.js"></script><script src="nav.js"></script><script src="tour.js"></script>
 <script>
@@ -59,20 +68,21 @@ function render(){
   '<div class="counts">'+t.Pass+' pass · '+t.Partial+' partial · '+t.Fail+' fail · '+t['Not run']+' not run</div></button>'}).join('');
  Array.prototype.forEach.call(document.querySelectorAll('.tc'),function(b){b.onclick=function(){only=only===b.dataset.r?null:b.dataset.r;render()}});
  var cs=only?cards.filter(function(c){return c.run===only}):cards;
- var h='<tr><th>Check</th><th>Target</th>'+cs.map(function(c){return '<th>'+esc(c.module)+'</th>'}).join('')+'</tr>';
+ var NUM={},k=0;Object.keys(cards[0].sections).forEach(function(s){cards[0].sections[s].forEach(function(r,i){NUM[s+'|'+i]=++k})});
+ var h='<tr><th>#</th><th>Check</th><th>Target</th><th>Why this target</th>'+cs.map(function(c){return '<th>'+esc(c.module)+'</th>'}).join('')+'</tr>';
  Object.keys(cards[0].sections).forEach(function(sec){
-  h+='<tr class="sec-h"><td colspan="'+(2+cs.length)+'">'+esc(sec)+'</td></tr>';
+  h+='<tr class="sec-h"><td colspan="'+(4+cs.length)+'">'+esc(sec)+'</td></tr>';
   var rowsHere=cards[0].sections[sec].map(function(row,i){return i}).filter(function(i){return showAll||cards.some(function(c){var s=c.sections[sec][i].status;return s==='Fail'||s==='Partial'})});
   if(!rowsHere.length){h=h.slice(0,h.lastIndexOf('<tr class="sec-h">'));return}
   cards[0].sections[sec].forEach(function(row,i){
    if(rowsHere.indexOf(i)<0)return;
    var same=cards.every(function(c){return c.sections[sec][i].target===row.target});
-   h+='<tr><td>'+esc(row.name)+'</td><td class="muted">'+(same?esc(row.target):'differs by module; shown in each cell')+'</td>'+cs.map(function(c){var r=c.sections[sec][i];
-    return '<td class="cell" data-r="'+c.run+'" data-s="'+esc(sec)+'" data-i="'+i+'"><span class="pill2 p-'+cls(r.status)+'">'+esc(r.status)+'</span><small>'+esc(showAll?r.value:String(r.value).split(/[;(]/)[0])+(same||!showAll?'':'<br>Target: '+esc(r.target))+'</small></td>'}).join('')+'</tr>'})});
- if(showAll){h+='<tr class="sec-h"><td colspan="'+(2+cs.length)+'">Process, shown without a grade</td></tr>';
- [['rewrite_rounds','Rewrite rounds'],['sent_back_by_a_person','Sent back by a person'],['holds','Holds'],['reviewer_objections','Reviewer objections'],['spent_usd','Spent, every attempt ($)']].forEach(function(k){
-  h+='<tr><td>'+k[1]+'</td><td class="muted">information</td>'+cs.map(function(c){var v=c.process[k[0]];return '<td class="proc">'+(k[0]==='spent_usd'?v.toFixed(2):v)+'</td>'}).join('')+'</tr>'});}
- h+='<tr><td>Watch</td><td></td>'+cs.map(function(c){var b='runs/'+c.run+'/package/';return '<td class="proc"><a href="'+b+'video.mp4">Video</a> · <a href="'+b+'screenplay.html">Screenplay</a> · <a href="'+b+'storyboard.html">Storyboard</a> · <a href="track.html?run='+c.run+'">Run</a></td>'}).join('')+'</tr>';
+   h+='<tr><td class="muted">'+NUM[sec+'|'+i]+'</td><td>'+esc(row.name)+'</td><td class="muted">'+(same?esc(row.target):'differs by module; shown in each cell')+'</td><td class="why-c">'+esc(row.why)+'</td>'+cs.map(function(c){var r=c.sections[sec][i];
+    return '<td class="cell" data-r="'+c.run+'" data-s="'+esc(sec)+'" data-i="'+i+'"><span class="pill2 p-'+cls(r.status)+'">'+esc(r.status)+'</span><small>'+esc(showAll||r.status==='Fail'||r.status==='Not run'?r.value:String(r.value).split(/[;(]/)[0])+(same||!showAll?'':'<br>Target: '+esc(r.target))+'</small></td>'}).join('')+'</tr>'})});
+ if(showAll){h+='<tr class="sec-h"><td colspan="'+(4+cs.length)+'">Process, shown without a grade</td></tr>';
+ [['rewrite_rounds','Rewrite rounds'],['sent_back_by_a_person','Sent back at approval (samples: by the build assistant for Dipti)'],['holds','Holds'],['reviewer_objections','Reviewer objections'],['spent_usd','Spent, every attempt ($)']].forEach(function(k){
+  h+='<tr><td></td><td>'+k[1]+'</td><td class="muted">no grade</td><td></td>'+cs.map(function(c){var v=c.process[k[0]];return '<td class="proc">'+(k[0]==='spent_usd'?v.toFixed(2):v)+'</td>'}).join('')+'</tr>'});}
+ h+='<tr><td></td><td>Watch</td><td></td><td></td>'+cs.map(function(c){var b='runs/'+c.run+'/package/';return '<td class="proc"><a href="'+b+'video.mp4">Video</a> · <a href="'+b+'screenplay.html">Screenplay</a> · <a href="'+b+'storyboard.html">Storyboard</a> · <a href="track.html?run='+c.run+'">Run</a></td>'}).join('')+'</tr>';
  var mx=document.getElementById('mx');mx.innerHTML=h;
  Array.prototype.forEach.call(mx.querySelectorAll('.cell'),function(td){td.onclick=function(){var c=cards.filter(function(x){return x.run===td.dataset.r})[0],r=c.sections[td.dataset.s][+td.dataset.i];
   var b=document.getElementById('srcbox');b.style.display='block';b.innerHTML='<b>'+esc(c.module)+' · '+esc(r.name)+': '+esc(r.status)+'</b><p style="margin:6px 0 0">Measured: '+esc(r.value)+'. Target: '+esc(r.target)+'.</p>'+(r.why?'<p style="margin:4px 0 0">Why this target: '+esc(r.why)+'</p>':'')+'<p class="muted" style="margin:4px 0 0">Source: <code>'+esc(r.source)+'</code></p>'}});
@@ -91,7 +101,7 @@ fetch('live_compare.json').then(function(r){return r.json()}).then(function(d){v
  var dot=function(s){return s?'<i class="s-'+cls(s)+'" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px" title="'+esc(s)+'"></i>':''};
  var head='<tr><th>Measure</th><th>Five samples</th>'+runs.map(function(r){var b='runs/'+r.run+'/package';return '<th>'+esc(r.title)+'<div class="muted" style="font-weight:400;font-size:12.5px">'+esc(r.module)+' · <a href="'+b+'/video.mp4">video</a> · <a href="'+b+'/screenplay.html">script</a> · <a href="track.html?run='+r.run+'">run</a></div></th>'}).join('')+'<th>Target</th></tr>';
  var KEY=['Report card: Pass','Report card: Fail','Length','First step','Facts confirmed by the local checker','Pacing: average time on one frame','Spend'];
- var drawLive=function(all){document.getElementById('live-mx').innerHTML=head+d.measures.filter(function(m){return all||KEY.indexOf(m.measure)>=0}).map(function(m){return '<tr><td>'+esc(m.measure)+'</td><td>'+esc(m.samples)+'</td>'+runs.map(function(r){var v=m.live[r.run]||{};return '<td>'+dot(v.status)+esc(v.value)+'</td>'}).join('')+'<td class="muted">'+esc(m.target)+'</td></tr>'}).join('')};
+ var drawLive=function(all){document.getElementById('live-mx').innerHTML=head+d.measures.filter(function(m){return all||KEY.indexOf(m.measure)>=0}).map(function(m){return '<tr><td>'+esc(m.measure)+'</td><td>'+esc(m.samples)+'</td>'+runs.map(function(r){var v=m.live[r.run]||{};return '<td class="cell">'+(v.status?'<span class="pill2 p-'+cls(v.status)+'">'+esc(v.status)+'</span>':'')+'<small>'+esc(v.value)+'</small></td>'}).join('')+'<td class="muted">'+esc(m.target)+'</td></tr>'}).join('')};
  drawLive(false);var lb=document.getElementById('allive');if(lb)lb.onclick=function(){var on=lb.getAttribute('aria-pressed')!=='true';lb.setAttribute('aria-pressed',on);lb.textContent=on?'Show the key measures':'Show all measures';drawLive(on)}}).catch(function(){document.getElementById('live-mx').innerHTML='<tr><td class="muted">The live comparison could not load.</td></tr>'});
 var ab=document.getElementById('allrows');if(ab)ab.onclick=function(){showAll=!showAll;ab.setAttribute('aria-pressed',showAll);ab.textContent=showAll?'Show only the gaps':'Show all 29 checks';render()};
 fetch('report_cards.json').then(function(r){return r.json()}).then(function(j){cards=j;var h=location.hash.slice(1);if(h&&cards.some(function(c){return c.run===h}))only=h;render()})

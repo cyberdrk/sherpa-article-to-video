@@ -34,6 +34,19 @@ brief = yaml.safe_load((ROOT / "config" / "brief.yaml").read_text())
 def _count(x):   # a setting is a dict with a value and a source
     return 1 if isinstance(x, dict) and 'value' in x and 'source' in x else (sum(_count(v) for v in x.values()) if isinstance(x, dict) else 0)
 n_settings = _count(brief)
+def _sources(x, acc):
+    if isinstance(x, dict):
+        if 'value' in x and 'source' in x: acc[x['source']] = acc.get(x['source'], 0) + 1
+        else: [_sources(v, acc) for v in x.values()]
+    return acc
+SRC_N = _sources(brief, {})
+SRC_ROWS = [("reference", "Measured from the six reference videos", "Pace of 135 to 145 words a minute"),
+            ("pocket_fm", "Pocket FM's written answers, 3 December", "3 to 4 minutes for most articles"),
+            ("judgement", "Chosen by the build where nobody gave a number; each states its reason", "30 frames a second, because 24 judders on moving text"),
+            ("dipti", "Product calls by Dipti", "No mocked-up product screens"),
+            ("audience", "Rules for the writers watching", "No talk of money in the first 30 seconds, except Earn videos"),
+            ("article", "Taken from the articles' own wording", "Words that mark a made-up example, such as \"imagine\""),
+            ("measured", "Measured by the first run", "The voice's calibrated speed")]
 sys.path.insert(0, str(ROOT / "tests")); sys.path.insert(0, str(ROOT))
 try:
     import test_truth_gates; planted = len(test_truth_gates.PLANTED)
@@ -73,8 +86,10 @@ fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": g
 }
 hc = json.loads((ROOT / "web" / "how_content.json").read_text())   # one home for the decisions: the How page's records
 _cost = lambda d: next((c.split(": ", 1)[1][:1].upper() + c.split(": ", 1)[1][1:] for c in d.get("cons", []) if c.startswith("Cost")), "")
-fill["DECISIONS_TABLE"] = "\n".join(["| # | Decision | Door | Instead of | What it cost |", "|---|---|---|---|---|"] + [
-    f"| {i} | {d['h']} | {'One-way' if d.get('door') == 'one' else 'Two-way'} | {d['x'].rstrip('.')} | {_cost(d).rstrip('.')} |"
+fill["SETTINGS_TABLE"] = "\n".join(["| Source | Settings | What it means | Example |", "|---|---|---|---|"] + [
+    f"| {s.replace('_', ' ')} | {SRC_N.get(s, 0)} | {m} | {e} |" for s, m, e in SRC_ROWS if SRC_N.get(s)])
+fill["DECISIONS_TABLE"] = "\n".join(["| # | Decision | Undo | Instead of | What it cost |", "|---|---|---|---|---|"] + [
+    f"| {i} | {d['h']} | {'Hard' if d.get('door') == 'one' else 'Easy'} | {d['x'].rstrip('.')} | {_cost(d).rstrip('.')} |"
     for i, d in enumerate(hc["decisions"], 1)])
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()
 out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))), tpl)

@@ -22,35 +22,52 @@ Step details: [How it works](how.html#pipeline).
 
 ## Decisions
 
-A one-way door is hard to undo; four of the ten are one-way.
+Ten decisions. "Undo" says how hard each is to reverse later: four are hard, so they got the most thought.
 
 {DECISIONS_TABLE}
 
-- **Rules come from six measured reference videos.** They set 15 of the {N_SETTINGS} settings in `config/brief.yaml`. Listed in the appendix.
-- **Brand and music.** Only the Sherpa logo, as Pocket FM asked. Eleven Music was chosen and is not connected, so videos use a generated bed.
+**Settings.** Every rule a video follows is one of {N_SETTINGS} settings in `config/brief.yaml`. Each names its source and reason.
+
+{SETTINGS_TABLE}
+
+- **Brand.** Only the Sherpa logo, as Pocket FM asked.
+- **Music.** Eleven Music is chosen and not connected yet. The samples carry a plain background tone made by code.
 
 ## Learning loop
 
-- **Nothing is trained.** Feedback changes rules, prompts or the word list in `config/pronunciations.yaml`.
-- **Code collects feedback, a model proposes changes, code sorts them.** Word fixes are applied. Article notes are dropped. Changes to code, checks, approvals, limits or budgets are refused.
-- **A regression gate tests each change.** It re-runs the 7 approved articles through step 7 and compares each with its baseline. One article worse fails the gate. A person starts it.
+The agent improves by changing its written rules. No model's weights are retrained; the build calls Claude and the others as they are.
+
+| Source | What it changes | Example |
+|---|---|---|
+| Reference videos, before the build | 15 settings | Pace of 135 to 145 words a minute |
+| A person's send-back notes, after each run | Rules, prompts, the word list | "Sherpa = SHER-pah" goes into `config/pronunciations.yaml` |
+| Failed checks and report cards | Rules and prompts | A check that fails on every video becomes a proposed rule change |
+
+1. **Collect.** Code gathers every note, word fix, failed check and weak report card row.
+2. **Propose.** One model call suggests up to six changes, each with its evidence.
+3. **Sort.** Code applies word fixes and refuses any change to checks, approvals, limits or budgets.
+4. **Test.** The regression gate re-writes the 7 approved scripts under the new rules and checks them. One script worse blocks the change.
+5. **Merge.** The owner reads the test report and merges, or closes it.
 
 ## Results
 
 {RESULTS_TABLE}
 
 - **Scripts meet the brief.** Every scene cites the article. First steps land by 0:18. Every length is inside its band plus 15%.
-- **The checks did work.** The reviewer raised {REVIEW_OBJECTIONS} objections; each was rewritten. One caught an invented clause about contracts.
-- **Pacing is the main gap.** Frames hold 10 to 18 seconds against 4 to 6 in the references. Step 8 makes one frame per scene.
+- **The fact checks caught errors.** Code rules, a local fact-checker and a second model test each sentence. The second model raised {REVIEW_OBJECTIONS} objections, and each scene was rewritten. One caught an invented clause about contracts.
+- **None of the fails is about facts or approvals.** 3 checks fail on all five videos: pacing, sound effects and chapter markers inside the video. All three are features not built yet.
+- **Not run: 5 checks a video.** Images and the speech-to-text check need accounts or a library that failed; camera moves and transitions are not built yet.
+- **Pacing fails on all five.** Each frame holds 10 to 18 seconds; the references cut every 4 to 6. Step 8 makes one frame per scene.
 
 ## Cost
 
 | Option | 3.5-minute video | Turnaround |
 |---|---|---|
 | This agent, measured on five runs | ${COST_PER_VIDEO} | About 45 minutes, plus approvals |
-| Freelancer, $1,000 to $3,000 a finished minute | $3,500 to $10,500 | Not published |
+| Upwork freelancer, $18 to $35 an hour at 20 to 30 hours a minute (estimate) | $1,260 to $3,675 | Not published |
+| Freelance agency, $1,000 to $3,000 a finished minute | $3,500 to $10,500 | Not published |
 
-- **55 videos cost about ${COST_55}.** A freelancer at the low end: at least $192,500.
+- **55 videos cost about ${COST_55}.** An Upwork freelancer at the low end: about $69,300 (estimate). An agency: at least $192,500.
 - **The samples are animatics; a freelance quote buys a finished film.**
 
 ## Objections
@@ -64,7 +81,7 @@ A one-way door is hard to undo; four of the ten are one-way.
 - **Restore provider credit and turn on the outside reviewer switch.** Images, outside reviewers and the professional voice return with no code change.
 - **Split long scenes into 4 to 6 second shots in step 8.** 37 of 85 frames hold 15 seconds or more; 26 already ask for a camera move.
 - **Name an owner at Pocket FM.** A content editor approves videos, clears held runs and re-runs a video when its article changes.
-- **Connect viewer data.** Watch time and writers who start a story after watching decide which rules stay.
+- **Measure what the videos change.** Show the video to half of an article's visitors. Compare first episodes published within 7 days, 30-day retention, play rate and completion. Metrics: [Report cards](report.html#kpi).
 - **Move the videos out of the repo.** 7 video files are most of its size.
 
 ## Sources
@@ -72,6 +89,7 @@ A one-way door is hard to undo; four of the ten are one-way.
 - **Freelance rates.** [Maverickframe, 2026](https://maverickframe.com/blog/explainer-video-cost/): $1,000 to $3,000 a minute. [ContentBeta, 2026](https://www.contentbeta.com/blog/explainer-video-cost/): $950 to $2,500.
 - **Studio quotes.** [Yum Yum Videos, July 2026](https://www.yumyumvideos.com/how-much-does-animation-cost-per-minute-of-video): 61 quotes, median $9,680 and 7 weeks.
 - **Hourly rates.** [Upwork, motion graphics designers](https://www.upwork.com/hire/motion-graphics-designer/cost/): $18 to $35 an hour, median.
+- **Hours a minute.** [Contra, animation service listing](https://contra.com/s/ccPNllEO-animation): 20 to 30 hours of work a finished minute of text animation.
 - **Reference measures.** Transcripts and vidIQ estimates: [References](references.html).
 
 ## Appendix

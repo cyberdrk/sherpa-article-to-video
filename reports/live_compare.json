@@ -140,11 +140,11 @@
    "samples": "16.1 s median",
    "live": {
     "live_202612030816_pick_your_genre_subgenre": {
-     "value": "10.6 s (longest 20.7 s); one frame is one scene, with no cuts inside it",
+     "value": "10.6 s (longest 20.7 s); one frame is one scene, with no cuts inside it (not built yet)",
      "status": "Fail"
     },
     "live_202612061024_titles_blurbs_and_synops": {
-     "value": "9.8 s (longest 22.0 s); one frame is one scene, with no cuts inside it",
+     "value": "9.8 s (longest 22.0 s); one frame is one scene, with no cuts inside it (not built yet)",
      "status": "Fail"
     }
    },
@@ -170,7 +170,7 @@
    "samples": "Pass on 0 of 5",
    "live": {
     "live_202612030816_pick_your_genre_subgenre": {
-     "value": "not run",
+     "value": "the speech-to-text library failed to load; fixed after the samples",
      "status": "Not run"
     },
     "live_202612061024_titles_blurbs_and_synops": {
@@ -271,7 +271,7 @@
    "target": "no grade"
   },
   {
-   "measure": "Sent back by a person",
+   "measure": "Sent back at approval",
    "samples": "1 median",
    "live": {
     "live_202612030816_pick_your_genre_subgenre": {

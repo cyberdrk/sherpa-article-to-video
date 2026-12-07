@@ -5,14 +5,14 @@ var el=document.getElementById('cost'); if(!el) return;
 function m(x){return x<10?'$'+x.toFixed(2):x<1e4?'$'+Math.round(x).toLocaleString():'$'+(x/1000).toFixed(1)+'k'}
 var NAMES={"04_extract":"Listing the claims","05_plan":"Planning","06_screenplay":"Screenplay, with rewrites","07_verify":"Reviewer checks","08_storyboard":"Storyboard (08)","09_voice":"Voice (09)","08c_imagery":"Images (08c)","10_render":"Render (10)"};
 var PROV={"anthropic":"Anthropic (writing)","anthropic_review":"Anthropic (review)","elevenlabs":"ElevenLabs (voice)","openai":"OpenAI","google":"Google"};
- var SRC='Freelance rates: <a href="https://maverickframe.com/blog/explainer-video-cost/" target="_blank" rel="noopener">Maverickframe, 2026</a> ($1,000 to $3,000 a minute) and <a href="https://www.contentbeta.com/blog/explainer-video-cost/" target="_blank" rel="noopener">ContentBeta, 2026</a> ($950 to $2,500). Studios: <a href="https://www.yumyumvideos.com/how-much-does-animation-cost-per-minute-of-video" target="_blank" rel="noopener">Yum Yum Videos, July 2026</a> (median $9,680 for 60 seconds, 61 quotes). Hourly: <a href="https://www.upwork.com/hire/motion-graphics-designer/cost/" target="_blank" rel="noopener">Upwork</a> ($18 to $35, median).';
+ var SRC='Freelance rates: <a href="https://maverickframe.com/blog/explainer-video-cost/" target="_blank" rel="noopener">Maverickframe, 2026</a> ($1,000 to $3,000 a minute) and <a href="https://www.contentbeta.com/blog/explainer-video-cost/" target="_blank" rel="noopener">ContentBeta, 2026</a> ($950 to $2,500). Studios: <a href="https://www.yumyumvideos.com/how-much-does-animation-cost-per-minute-of-video" target="_blank" rel="noopener">Yum Yum Videos, July 2026</a> (median $9,680 for 60 seconds, 61 quotes). Upwork: <a href="https://www.upwork.com/hire/motion-graphics-designer/cost/" target="_blank" rel="noopener">$18 to $35 an hour</a>, median. At <a href="https://contra.com/s/ccPNllEO-animation" target="_blank" rel="noopener">20 to 30 hours</a> of work a finished minute of text animation, that is $360 to $1,050 a minute (estimate).';
 Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch(function(){return {}}),
              fetch('how_data.json').then(function(r){return r.json()}).catch(function(){return {totals:{}}})]).then(function(a){
  var cs=a[0], T=(a[1]||{}).totals||{};
  var P={premium:cs.premium_per_video||0, lean:cs.lean_per_video||2.03, perVertical:cs.per_vertical||1.2};
  var MIN=3.5; // minutes in a typical video
  var S=[["n","Videos (55 cover the academy)",5,600,1,55],["lang","Languages (each extra one is priced as a full extra run)",1,6,1,1],
-        ["vert","Vertical cutdowns per video (estimate)",0,6,1,0],["rate","Freelance price per finished minute (2026 range: $1,000 to $3,000)",500,5000,100,1000]];
+        ["vert","Vertical cutdowns per video (estimate)",0,6,1,0],["rate","Freelance price per finished minute ($360 on Upwork to $3,000 at an agency)",300,5000,20,1000]];
  var V={stack:"premium"};
  var h='<div class="chips" role="group" aria-label="Stack" style="display:flex;gap:8px;margin-bottom:12px">'+
    '<button type="button" data-s="premium" class="btn primary" aria-pressed="true">Premium: measured</button>'+
@@ -27,7 +27,7 @@ Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch
     '<span>'+(NAMES[k]||k)+'</span><span style="background:var(--panel2);border-radius:5px;height:12px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(1,Math.round(100*v/tot))+'%;background:var(--accent-fill)"></i></span><span class="mono" style="text-align:right">'+m(v)+'</span></div>'}).join('');
   var pv=T.spend_by_provider||{};
   h+='<p class="muted" style="font-size:13px;margin-top:10px">By provider: '+Object.keys(pv).sort(function(x,y){return pv[y]-pv[x]}).map(function(k){return (PROV[k]||k)+' '+m(pv[k])}).join(' · ')+
-     '. Images and the outside reviewers cost $0 here because those accounts were out of credit. Music used a generated bed at $0. Rewrites are most of the screenplay figure.</p>';
+     '. Images and the outside reviewers cost $0 because those accounts had no credit. Rewrites are most of the screenplay figure.</p>';
  }
  el.innerHTML=h;
  function calc(){S.forEach(function(s){var v=V[s[0]];document.getElementById('o_'+s[0]).textContent=s[0]==='rate'?'$'+v.toLocaleString():v});

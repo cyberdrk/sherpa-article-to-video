@@ -118,7 +118,7 @@
 </section>
 
 <section class="sec" id="learning"><h2 data-nav="How feedback is used">How feedback is used</h2>
-<p class="sub">No model is trained. Feedback changes the rules, the prompts or the word list, and a test runs before any change reaches every video.</p>
+<p class="sub">The agent improves by changing its written rules: reference videos set them before the build, and feedback updates them after each run. No model's weights are retrained. A test runs before any change reaches every video.</p>
 <div class="tw"><table class="tbl"><thead><tr><th>Step</th><th>What happens</th><th>Who decides</th></tr></thead><tbody>
 <tr><td><b>1. Collect</b></td><td>Code gathers every send-back note, every word fix, every failed check and every weak report card row. Free.</td><td>Code</td></tr>
 <tr><td><b>2. Propose</b></td><td>One model call reads that digest and proposes up to six changes, each with its evidence and its door type.</td><td>A model</td></tr>
@@ -130,7 +130,7 @@
 </section>
 
 <section class="sec" id="decisions"><h2 data-nav="Key decisions">Key decisions</h2>
-<p class="sub">Ten decisions. A one-way door is hard to undo, so those four got the most thought. Click a row for the context, the option not taken and the consequences, good and bad.</p>
+<p class="sub">Ten decisions. Four are hard to undo later, so they got the most thought. Click a row for the context, the option not taken, and the gains and costs.</p>
 <div class="tw"><table class="tbl dtbl" id="dec"></table></div>
 </section>
 
@@ -144,7 +144,7 @@
 <ul class="limits">
 <li><b>Pacing fails on every video.</b> Sample frames average 10.4 to 17.7 seconds against 4 to 6, because step 8 makes one frame per scene.</li>
 <li><b>No outside reviewer, and no generated pictures.</b> The Google and OpenAI accounts are out of credit. A second Claude model reviews instead.</li>
-<li><b>Music is a generated bed.</b> Eleven Music is chosen and not connected.</li>
+<li><b>Music is a plain background tone made by code.</b> Eleven Music is chosen and not connected.</li>
 <li><b>The local fact-checker is a general model.</b> MiniCheck, the specialist fact-checker, does not load on GitHub's machines.</li>
 <li><b>The golden set holds 7 articles</b>, the approved runs, from 6 modules.</li>
 <li><b>No viewer data.</b> Writers publishing within 7 days of watching is the test that matters.</li>
@@ -217,8 +217,8 @@ var BASIS={};
 var BCLS={risk:"b-risk",pfm:"b-pfm",meas:"b-meas",cost:"b-cost",judge:"b-judge"};
 var decSel="All";
 function renderDec(){
- var door=function(d){return '<span class="door door-'+d+'">'+(d==='one'?'one-way':'two-way')+'</span>'};
- $('dec').innerHTML='<thead><tr><th>#</th><th>Decision</th><th>Door</th><th>Why</th></tr></thead><tbody>'+DEC.map(function(d,i){var n=i+1;
+ var door=function(d){return '<span class="door door-'+d+'">'+(d==='one'?'hard to undo':'easy to change')+'</span>'};
+ $('dec').innerHTML='<thead><tr><th>#</th><th>Decision</th><th>Undo</th><th>Why</th></tr></thead><tbody>'+DEC.map(function(d,i){var n=i+1;
   return '<tr class="dr" data-i="'+n+'" tabindex="0" aria-expanded="false"><td class="rk">'+n+'</td><td><b>'+esc(d.h)+'</b></td><td>'+door(d.door)+'</td><td>'+esc(d.y)+'</td></tr>'+
    '<tr class="dx" id="dx'+n+'" hidden><td></td><td colspan="3"><p><b>Context.</b> '+esc(d.ctx)+'</p><p><b>Instead of.</b> '+esc(d.x)+'</p><ul>'+d.cons.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>'+(d.w?'<p class="muted">Setting or file: <code>'+esc(d.w)+'</code></p>':'')+'</td></tr>'}).join('')+'</tbody>';
  Array.prototype.forEach.call(document.querySelectorAll('#dec tr.dr'),function(r){var tg=function(){var x=$('dx'+r.dataset.i),on=x.hidden;x.hidden=!on;r.setAttribute('aria-expanded',on)};r.onclick=tg;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}});

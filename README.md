@@ -31,7 +31,7 @@ Turns a Sherpa academy article into a cited screenplay, a storyboard and a video
 
 - **Voiced animatics.** The storyboard specifies camera moves, sound effects and illustrations; the renderer does not draw them yet.
 - **Provider credit ran out on the samples.** A second Claude model reviewed, no images were made, and two videos use the free voice.
-- **Music is a generated bed.** Eleven Music is chosen and not connected.
+- **Music is a plain background tone made by code.** Eleven Music is chosen and not connected.
 - **Public pages only.** Signed-in Sherpa screens need a demo account.
 - **English only.**
 - **The repo is about 500 MB.** The videos are committed so they play from the site.

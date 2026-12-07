@@ -12,8 +12,8 @@
      "what": "Pocket FM answered seven questions on 3 December. Their answers became 14 settings in the brief, such as 3 to 4 minutes for most articles and English only.",
      "why": "Pocket FM owns the brand and the audience, so their answers outrank assumptions.",
      "check": "Each setting names its source: pocket_fm, reference, judgement and so on.",
-     "fail": "Where Pocket FM gave no number, the setting is marked as an assumption.",
-     "tools": "None. A document, then config/brief.yaml."
+     "fail": "A question Pocket FM did not answer gets a value chosen by the build, labelled judgement in the file.",
+     "tools": "Seven questions by email. The answers are stored in config/brief.yaml."
     },
     {
      "id": "00_audit",

@@ -22,29 +22,51 @@ Step details: [How it works](how.html#pipeline).
 
 ## Decisions
 
-A one-way door is hard to undo; four of the ten are one-way.
+Ten decisions. "Undo" says how hard each is to reverse later: four are hard, so they got the most thought.
 
-| # | Decision | Door | Instead of | What it cost |
+| # | Decision | Undo | Instead of | What it cost |
 |---|---|---|---|---|
-| 1 | Let the model write and code check | One-way | The writing model reviewing its own work | Checking and rewrites take most of the run time and most of the screenplay spend |
-| 2 | Number every block of the article and cite it in every scene | One-way | Telling the model in the prompt not to invent facts | Text planted in an article becomes a citable block |
-| 3 | Ask a person to approve the script, then the final cut | Two-way | Full automation, or a review at every step | A run waits for a person, and nothing measures those minutes yet |
-| 4 | Give code every job with one right answer | Two-way | A model at every step | The screenplay step carries 68.9% of the spend |
-| 5 | Hold an article before shipping it wrong | Two-way | Shipping the best attempt with warnings | 7 of the 10 holds were outside problems, such as an account out of credit |
-| 6 | Keep every rule in one file, with its source | One-way | Numbers written into the code | Nothing validates the file, so a typo can change a video quietly |
-| 7 | Use a reviewer from a different company | Two-way | A second model from the same company, cheaper and always available | The outside reviewers never ran, because both accounts had no credit |
-| 8 | Build for the article page, with the first step by 0:30 | Two-way | Building for YouTube search, with a greeting and context first | YouTube discovery is not served |
-| 9 | Show real product screens and typeset every word on screen | Two-way | Mocked-up screens, and text drawn inside generated images | Signed-in Sherpa screens need a demo account, so only public pages appear |
-| 10 | Keep run state in files, in plain Python | One-way | A database, and an agent framework such as LangChain | The repo is about 500 MB with the videos and slows down near 55 videos |
+| 1 | Let the model write and code check | Hard | The writing model reviewing its own work | Checking and rewrites take most of the run time and most of the screenplay spend |
+| 2 | Number every block of the article and cite it in every scene | Hard | Telling the model in the prompt not to invent facts | Text planted in an article becomes a citable block |
+| 3 | Ask a person to approve the script, then the final cut | Easy | Full automation, or a review at every step | A run waits for a person, and nothing measures those minutes yet |
+| 4 | Give code every job with one right answer | Easy | A model at every step | The screenplay step carries 68.9% of the spend |
+| 5 | Hold an article before shipping it wrong | Easy | Shipping the best attempt with warnings | 7 of the 10 holds were outside problems, such as an account out of credit |
+| 6 | Keep every rule in one file, with its source | Hard | Numbers written into the code | Nothing validates the file, so a typo can change a video quietly |
+| 7 | Use a reviewer from a different company | Easy | A second model from the same company, cheaper and always available | The outside reviewers never ran, because both accounts had no credit |
+| 8 | Build for the article page, with the first step by 0:30 | Easy | Building for YouTube search, with a greeting and context first | YouTube discovery is not served |
+| 9 | Show real product screens and typeset every word on screen | Easy | Mocked-up screens, and text drawn inside generated images | Signed-in Sherpa screens need a demo account, so only public pages appear |
+| 10 | Keep run state in files, in plain Python | Hard | A database, and an agent framework such as LangChain | The repo is about 500 MB with the videos and slows down near 55 videos |
 
-- **Rules come from six measured reference videos.** They set 15 of the 64 settings in `config/brief.yaml`. Listed in the appendix.
-- **Brand and music.** Only the Sherpa logo, as Pocket FM asked. Eleven Music was chosen and is not connected, so videos use a generated bed.
+**Settings.** Every rule a video follows is one of 64 settings in `config/brief.yaml`. Each names its source and reason.
+
+| Source | Settings | What it means | Example |
+|---|---|---|---|
+| reference | 15 | Measured from the six reference videos | Pace of 135 to 145 words a minute |
+| pocket fm | 14 | Pocket FM's written answers, 3 December | 3 to 4 minutes for most articles |
+| judgement | 22 | Chosen by the build where nobody gave a number; each states its reason | 30 frames a second, because 24 judders on moving text |
+| dipti | 9 | Product calls by Dipti | No mocked-up product screens |
+| audience | 2 | Rules for the writers watching | No talk of money in the first 30 seconds, except Earn videos |
+| article | 1 | Taken from the articles' own wording | Words that mark a made-up example, such as "imagine" |
+| measured | 1 | Measured by the first run | The voice's calibrated speed |
+
+- **Brand.** Only the Sherpa logo, as Pocket FM asked.
+- **Music.** Eleven Music is chosen and not connected yet. The samples carry a plain background tone made by code.
 
 ## Learning loop
 
-- **Nothing is trained.** Feedback changes rules, prompts or the word list in `config/pronunciations.yaml`.
-- **Code collects feedback, a model proposes changes, code sorts them.** Word fixes are applied. Article notes are dropped. Changes to code, checks, approvals, limits or budgets are refused.
-- **A regression gate tests each change.** It re-runs the 7 approved articles through step 7 and compares each with its baseline. One article worse fails the gate. A person starts it.
+The agent improves by changing its written rules. No model's weights are retrained; the build calls Claude and the others as they are.
+
+| Source | What it changes | Example |
+|---|---|---|
+| Reference videos, before the build | 15 settings | Pace of 135 to 145 words a minute |
+| A person's send-back notes, after each run | Rules, prompts, the word list | "Sherpa = SHER-pah" goes into `config/pronunciations.yaml` |
+| Failed checks and report cards | Rules and prompts | A check that fails on every video becomes a proposed rule change |
+
+1. **Collect.** Code gathers every note, word fix, failed check and weak report card row.
+2. **Propose.** One model call suggests up to six changes, each with its evidence.
+3. **Sort.** Code applies word fixes and refuses any change to checks, approvals, limits or budgets.
+4. **Test.** The regression gate re-writes the 7 approved scripts under the new rules and checks them. One script worse blocks the change.
+5. **Merge.** The owner reads the test report and merges, or closes it.
 
 ## Results
 
@@ -57,17 +79,20 @@ A one-way door is hard to undo; four of the ten are one-way.
 | Grow your audience | How Pocket FM Decides Who Hears Your Series | 3:50 | 0:10 | Kokoro (free) | 14 pass, 6 partial, 4 fail, 5 not run | $4.95 |
 
 - **Scripts meet the brief.** Every scene cites the article. First steps land by 0:18. Every length is inside its band plus 15%.
-- **The checks did work.** The reviewer raised 105 objections; each was rewritten. One caught an invented clause about contracts.
-- **Pacing is the main gap.** Frames hold 10 to 18 seconds against 4 to 6 in the references. Step 8 makes one frame per scene.
+- **The fact checks caught errors.** Code rules, a local fact-checker and a second model test each sentence. The second model raised 105 objections, and each scene was rewritten. One caught an invented clause about contracts.
+- **None of the fails is about facts or approvals.** 3 checks fail on all five videos: pacing, sound effects and chapter markers inside the video. All three are features not built yet.
+- **Not run: 5 checks a video.** Images and the speech-to-text check need accounts or a library that failed; camera moves and transitions are not built yet.
+- **Pacing fails on all five.** Each frame holds 10 to 18 seconds; the references cut every 4 to 6. Step 8 makes one frame per scene.
 
 ## Cost
 
 | Option | 3.5-minute video | Turnaround |
 |---|---|---|
 | This agent, measured on five runs | $5.66 | About 45 minutes, plus approvals |
-| Freelancer, $1,000 to $3,000 a finished minute | $3,500 to $10,500 | Not published |
+| Upwork freelancer, $18 to $35 an hour at 20 to 30 hours a minute (estimate) | $1,260 to $3,675 | Not published |
+| Freelance agency, $1,000 to $3,000 a finished minute | $3,500 to $10,500 | Not published |
 
-- **55 videos cost about $311.** A freelancer at the low end: at least $192,500.
+- **55 videos cost about $311.** An Upwork freelancer at the low end: about $69,300 (estimate). An agency: at least $192,500.
 - **The samples are animatics; a freelance quote buys a finished film.**
 
 ## Objections
@@ -81,7 +106,7 @@ A one-way door is hard to undo; four of the ten are one-way.
 - **Restore provider credit and turn on the outside reviewer switch.** Images, outside reviewers and the professional voice return with no code change.
 - **Split long scenes into 4 to 6 second shots in step 8.** 37 of 85 frames hold 15 seconds or more; 26 already ask for a camera move.
 - **Name an owner at Pocket FM.** A content editor approves videos, clears held runs and re-runs a video when its article changes.
-- **Connect viewer data.** Watch time and writers who start a story after watching decide which rules stay.
+- **Measure what the videos change.** Show the video to half of an article's visitors. Compare first episodes published within 7 days, 30-day retention, play rate and completion. Metrics: [Report cards](report.html#kpi).
 - **Move the videos out of the repo.** 7 video files are most of its size.
 
 ## Sources
@@ -89,6 +114,7 @@ A one-way door is hard to undo; four of the ten are one-way.
 - **Freelance rates.** [Maverickframe, 2026](https://maverickframe.com/blog/explainer-video-cost/): $1,000 to $3,000 a minute. [ContentBeta, 2026](https://www.contentbeta.com/blog/explainer-video-cost/): $950 to $2,500.
 - **Studio quotes.** [Yum Yum Videos, July 2026](https://www.yumyumvideos.com/how-much-does-animation-cost-per-minute-of-video): 61 quotes, median $9,680 and 7 weeks.
 - **Hourly rates.** [Upwork, motion graphics designers](https://www.upwork.com/hire/motion-graphics-designer/cost/): $18 to $35 an hour, median.
+- **Hours a minute.** [Contra, animation service listing](https://contra.com/s/ccPNllEO-animation): 20 to 30 hours of work a finished minute of text animation.
 - **Reference measures.** Transcripts and vidIQ estimates: [References](references.html).
 
 ## Appendix

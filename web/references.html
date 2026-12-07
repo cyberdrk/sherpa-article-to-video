@@ -89,25 +89,23 @@ table.t td a{font-weight:600}.br span a{color:inherit}.yt{font:600 11px var(--mo
 <tr><td>Shot length, text on screen, music, sound effects</td><td>vidIQ's video-watch model</td><td>Estimated</td></tr>
 <tr><td>Search demand, views, outlier score</td><td>vidIQ keyword research and video stats</td><td>Reported by vidIQ</td></tr>
 </table>
-<p>Frame-accurate measurement with yt-dlp and PySceneDetect was planned for the shot numbers. Both need to download from YouTube, which blocks GitHub's machines, so neither ran on the reference videos. The stub is <code>agent/00_references/run.py</code>, 16 lines.</p>
-<p>FFmpeg and faster-whisper do run, on this build's own videos. FFmpeg renders and measures them. faster-whisper listens back to the voice in step 11.</p>
+<h3 style="margin-top:18px">Other tools</h3>
+<table class="t"><tr><th>Tool</th><th>Used on</th><th>What it does</th></tr>
+<tr><td>yt-dlp and PySceneDetect</td><td>Not used</td><td>Would download each reference video and time every shot. YouTube blocks downloads from GitHub's machines, so shot lengths are vidIQ estimates.</td></tr>
+<tr><td>FFmpeg</td><td>This build's videos, steps 9 to 11</td><td>Measures each voice clip, renders the fallback video, adds the background tone, sets loudness to -14 LUFS and writes the captions file.</td></tr>
+<tr><td>faster-whisper</td><td>This build's videos, step 11</td><td>Transcribes the finished voice and compares it with the script. Above 9% of words different, the report card flags it.</td></tr>
+</table>
+<p>Runs read the rules from <code>config/brief.yaml</code> and never call YouTube, so a YouTube outage cannot stop a run.</p></section>
 
-<ul style="margin-top:14px">
-
-<li><b>One claim was withdrawn.</b> Automatic captions suggested Pocket FM's narrator mispronounced a word. vidIQ's watch found no error, so the claim was dropped.</li>
-<li><b>The rules are stored in the brief.</b> Runs read <code>config/brief.yaml</code> and never call YouTube, so a YouTube outage cannot stop a run. Refreshing the rules is a manual step today.</li>
-</ul></section>
-
-<section class="sec" id="approaches"><h2 data-nav="Approaches considered">Approaches considered, and why not</h2>
-<p class="sub">The reference step ran once, on 2 and 3 December, at no cost. The other ways to set the rules:</p>
-<table class="t"><tr><th>Approach</th><th>Used?</th><th>Why, or why not</th></tr>
-<tr><td>vidIQ: keyword research, outlier scores, transcripts and its video-watch model</td><td>Yes</td><td>Demand, transcripts and visual estimates, with no download.</td></tr>
-<tr><td>Frame-accurate code: yt-dlp, faster-whisper, PySceneDetect, FFmpeg</td><td>Planned, blocked</td><td>Most exact. YouTube blocks GitHub's machines from downloading.</td></tr>
-<tr><td>YouTube Data API</td><td>No</td><td>No transcripts of other channels, so no pace or first step.</td></tr>
-<tr><td>Copy Pocket FM's current video</td><td>No, it is the baseline</td><td>First tip at 3:24, 411 views in 15 months. It is what to beat.</td></tr>
-<tr><td>Write from taste, with no references</td><td>No</td><td>Nobody could check the numbers.</td></tr>
-<tr><td>Look up references during each run</td><td>No</td><td>A YouTube block would stop runs, and 55 videos could drift in style.</td></tr>
-<tr><td>Watch each video and take notes by hand</td><td>Partly</td><td>Used to judge audience fit. Too slow and subjective for counts.</td></tr>
+<section class="sec" id="approaches"><h2 data-nav="Options considered">Options considered</h2>
+<p class="sub">The reference step ran once, on 2 and 3 December, at no cost.</p>
+<table class="t"><tr><th>Option</th><th>Used</th><th>Reason</th></tr>
+<tr><td>vidIQ</td><td>Yes</td><td>Gives search demand, transcripts and shot estimates without downloading the video.</td></tr>
+<tr><td>Download and time every shot (yt-dlp, PySceneDetect)</td><td>No</td><td>YouTube blocks downloads from GitHub's machines.</td></tr>
+<tr><td>YouTube Data API</td><td>No</td><td>Gives no transcripts of other channels, so no pace or first step.</td></tr>
+<tr><td>Pick the rules by taste</td><td>No</td><td>Nobody could check them.</td></tr>
+<tr><td>Look up references in every run</td><td>No</td><td>A YouTube outage would stop runs, and 55 videos could drift in style.</td></tr>
+<tr><td>Watch and take notes by hand</td><td>Partly</td><td>Used to judge audience fit only.</td></tr>
 </table>
 <h3 style="margin-top:18px">Where the results went</h3>
 <p>15 settings in <a href="https://github.com/cyberdrk/sherpa-article-to-video/blob/main/config/brief.yaml"><code>config/brief.yaml</code></a> carry <code>source: reference</code> with their evidence. They reach the videos three ways:</p>

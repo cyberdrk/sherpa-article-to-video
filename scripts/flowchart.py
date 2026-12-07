@@ -129,7 +129,7 @@ text(hold["b"][0] + 2, y4 + BH + 18, ["Any step that runs out of repairs or fall
 
 # What ran in the samples, so the diagram does not overstate the design
 text(30, H - 34, ["\u2020 In the 5 samples this step fell back, because provider accounts ran out of credit: 7, a second Claude model reviewed in place of Gemini and OpenAI;",
-                  "8c, no images were made; 9, Kokoro voiced 2 of 5 videos; 10, the music is a generated bed. The video is a voiced animatic: no camera moves or sound effects."],
+                  "8c, no images were made; 9, Kokoro voiced 2 of 5 videos; 10, the music is a plain tone made by code. The video is a voiced animatic: no camera moves or sound effects."],
      size=11, anchor="start")
 # legend
 lx, ly = 30, H - 72

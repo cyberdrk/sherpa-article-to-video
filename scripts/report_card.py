@@ -51,17 +51,17 @@ def mmss(s):
 # a Pocket FM rule, or my own call. Shown beside the source on the report card page.
 WHY = {
     "Length": "Measured, then a judgement call. Pocket FM said 3 to 4 minutes for most articles and that modules differ. The band per module is assumed from read times, with 15% either side.",
-    "First step": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24.",
-    "Pace": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132.",
+    "First step": "Measured from vidIQ transcripts. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24.",
+    "Pace": "Measured from vidIQ transcripts: words divided by length. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132.",
     "Every scene cites the article": "Pocket FM rule. The article is the source of truth.",
-    "Facts confirmed by the local checker": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model.",
+    "Facts confirmed by the local checker": "Judgement call, provisional. 90% is not yet calibrated on a test set. Sentences below it go to the reviewer model.",
     "Reviewer": "Design choice. A reviewer from another provider is less likely to share the writer's blind spots.",
-    "Coverage of the article's key points": "My call. A soft score that flags a missing key point.",
+    "Coverage of the article's key points": "Judgement call. A soft score that flags a missing key point.",
     "Chapters": "Measured. The structure reference uses one chapter per tip.",
     "Longest sentence": "Measured, then a judgement call. TED-Ed sentences average about 10 words. 20 is the ceiling for a tired listener.",
     "Every frame maps to a script scene": "Rule. The storyboard must follow the approved script.",
-    "Variety of scene types": "My call, from the style bible. No outside basis.",
-    "Pacing: average time on one frame": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end.",
+    "Variety of scene types": "Judgement call, from the style bible. No outside basis.",
+    "Pacing: average time on one frame": "Estimated by vidIQ's video-watch model: the references hold a shot for 3.5 to 8.6 seconds. The target takes the tighter end.",
     "Real Sherpa screens": "Risk control. A wrong product screen in a how-to video misleads, so screens are never mocked.",
     "Generated pictures": "Design choice. A critic picks the best of several images.",
     "Format": "Delivery standard. 1080p with H.264 video and AAC audio plays on every platform.",
@@ -70,8 +70,9 @@ WHY = {
     "Captions file": "Access. Captions help viewers with the sound off or listening in a second language.",
     "Chapters file": "Lets the player list the chapters.",
     "Chapter markers inside the video": "Lets a viewer jump to a chapter in any player.",
+    "Screens described but not shown": "Rule. A frame that asks for a product screen should show a real one, or the storyboard should not ask for it.",
     "Voice": "Design choice. A professional voice at the calibrated pace.",
-    "Speech-to-text check": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3.",
+    "Speech-to-text check": "Judgement call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3.",
     "A person approved the final cut": "Pocket FM welcomed review at critical stages. On the five samples, Dipti delegated the approvals to the build assistant, with permission to send work back. The files are signed 'dipti (delegated)'. Live runs record the name the approver types.",
 }
 SPEC = "The storyboard specifies it, so the video should carry it."
@@ -191,7 +192,7 @@ def card(sample, old=None):
     durs = [f.get("render_duration_s") or f.get("duration_s") for f in sb["frames"]]
     mean = statistics.mean(durs)
     lo_s, hi_s = val(BRIEF["picture"]["mean_shot_s"]) if "picture" in BRIEF and "mean_shot_s" in BRIEF["picture"] else (4, 6)
-    B.append(line("Pacing: average time on one frame", grade_at_most(mean, hi_s, 9), f"{mean:.1f} s (longest {max(durs):.1f} s); one frame is one scene, with no cuts inside it",
+    B.append(line("Pacing: average time on one frame", grade_at_most(mean, hi_s, 9), f"{mean:.1f} s (longest {max(durs):.1f} s); one frame is one scene, with no cuts inside it (not built yet)",
                   f"{lo_s} to {hi_s} s; up to 9 s is Partial", "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)"))
     planned = [f for f in sb["frames"] if f.get("scene_type") == "sherpa_screen"]
     used = [f for f in planned if f.get("screen")]
@@ -214,11 +215,11 @@ def card(sample, old=None):
     bed = any("Eleven Music is not wired" in e["say"] for e in ev)
     cues = sum(1 for f in fr if (f.get("bgm") or "").strip())
     R.append(line("Music", "Partial" if bed else "Pass",
-                  (f"one generated bed at a steady level; {cues} of {n} frames specify a music cue" if bed else "provider score"),
+                  (f"one plain tone made by code, at a steady level; {cues} of {n} frames specify a music cue" if bed else "provider score"),
                   "a scored track that follows the cues", "events: 'Eleven Music is not wired'; renderer plays one music.wav"))
     sfx = sum(1 for f in fr if (f.get("sfx") or "").strip())
     R.append(line("Sound effects", "Pass" if "sfx" in rs else ("Fail" if sfx else "Pass"),
-                  f"{sfx} of {n} frames specify one; " + ("rendered" if "sfx" in rs else "the renderer has no sound-effect path"),
+                  f"{sfx} of {n} frames specify one; " + ("rendered" if "sfx" in rs else "not built yet: the renderer has no sound-effect step"),
                   "each specified effect is heard", "agent/10_render/run.py read-set"))
     cam = sum(1 for f in fr if (f.get("camera") or "").strip())
     R.append(line("Camera moves", "Pass" if "camera" in rs else "Not run",
@@ -230,8 +231,8 @@ def card(sample, old=None):
                   "each specified transition is used", "agent/10_render/run.py read-set"))
     ui = [f for f in fr if PROD_UI.search(f.get("visual_note") or "") and not f.get("screen")]
     share = len(ui) / max(1, n)
-    R.append(line("Visual notes the frame cannot draw", "Pass" if not ui else ("Partial" if share <= 0.25 else "Fail"),
-                  f"{len(ui)} of {n} frames ({round(share * 100)}%) describe a phone, app or product screen, drawn as a designed card instead",
+    R.append(line("Screens described but not shown", "Pass" if not ui else ("Partial" if share <= 0.25 else "Fail"),
+                  f"{len(ui)} of {n} frames ({round(share * 100)}%) ask for a phone or app screen; a text card was shown instead",
                   "none", "storyboard visual_note against scene type"))
     ip = sum(1 for f in fr if (f.get("image_prompt") or "").strip() and not f.get("image"))
     R.append(line("Imagery prompts without a picture", "Pass" if not ip else "Not run", f"{ip} of {n} frames carry a prompt with no picture made",
@@ -257,7 +258,7 @@ def card(sample, old=None):
                   "present", "package/"))
     if p and p.get("chapters") is not None:
         V.append(line("Chapter markers inside the video", "Pass" if p["chapters"] else "Fail",
-                      f"{p['chapters']} markers" + ("" if p["chapters"] else "; the chapters are a separate file, so a viewer cannot jump to a section"),
+                      f"{p['chapters']} markers" + ("" if p["chapters"] else "; not built yet: step 11 writes chapters to a separate file and does not embed them in the video"),
                       "one marker per chapter", "ffprobe -show_chapters"))
     else:
         V.append(line("Chapter markers inside the video", "Not run", "ffprobe not available here", "one marker per chapter", "ffprobe -show_chapters"))
@@ -265,7 +266,7 @@ def card(sample, old=None):
     V.append(line("Voice", "Pass" if eng == "elevenlabs" else "Partial", eng + (" (professional voice, calibrated)" if eng == "elevenlabs" else
                   " (free voice; the professional voice account ran out)"), "professional voice, calibrated pace", "brief voice"))
     asr = m.get("asr", "not run")
-    V.append(line("Speech-to-text check", "Not run" if asr == "not run" else "Pass", asr, "word error 9% or less", "stage 11"))
+    V.append(line("Speech-to-text check", "Not run" if asr == "not run" else "Pass", "the speech-to-text library failed to load; fixed after the samples" if asr == "not run" else asr, "word error 9% or less", "stage 11"))
     import hashlib
     sha = hashlib.sha256((d / "06_screenplay" / "screenplay.json").read_bytes()).hexdigest()[:16]
     fc = d / "approvals" / "final_cut.json"
@@ -321,7 +322,7 @@ def common_lines(cards):
     parts, pt = common(cards, "Partial")
     words = {1: "One", 2: "Two", 3: "Three", 4: "Four"}
     return [f"- **Partial means it works, below the standard set.** {words.get(len(parts), len(parts))} partials appear on {where(pt, n)}: {listed(parts)}."
-            + (" A second Anthropic model stood in as reviewer, and music is a generated bed." if {"the reviewer", "music"} <= set(parts) else ""),
+            + (" A second Anthropic model stood in as reviewer, and music is a plain tone made by code." if {"the reviewer", "music"} <= set(parts) else ""),
             "- **Not run means the step did not run, or the renderer does not make it yet.** Images and the speech-to-text check did not run. Camera moves and transitions are not rendered yet.",
             f"- **{words.get(len(fails), len(fails))} fails appear on {where(ft, n)}: {listed(fails)}.**"
             + (" Pacing is the first thing to fix on the next render." if "pacing" in fails else "")]
@@ -350,7 +351,7 @@ def markdown(cards):
             out += [f"| {r['name']} | {r['status']} | {r['value']} | {r['target']} | `{r['source']}` |" for r in rows]
             out.append("")
         p = c["process"]
-        out += [f"- **Process, shown without a grade.** {p['rewrite_rounds']} rewrite rounds. {p['sent_back_by_a_person']} sent back by a person. "
+        out += [f"- **Process, shown without a grade.** {p['rewrite_rounds']} rewrite rounds. {p['sent_back_by_a_person']} sent back at approval. "
                 f"{p['holds']} holds. {p['reviewer_objections']} reviewer objections.",
                 f"- **Spent: ${p['spent_usd']:.2f}.** Every attempt is counted.", ""]
     return "\n".join(out)
@@ -362,7 +363,7 @@ COMPARE = [("Length", "time"), ("First step", "time"), ("Pace", "num"), ("Facts 
            ("Speech-to-text check", "count"), ("A person approved the final cut", "count")]
 PROCESS = [("Spend", "spend_usd", "${:.2f}"), ("Spend per finished minute", "usd_per_minute", "${:.2f}"),
            ("Machine minutes", "machine_minutes", "{:.1f}"), ("Attempts", "attempts", "{:.0f}"), ("Holds", "holds", "{:.0f}"),
-           ("Sent back by a person", "sent_back_by_person", "{:.0f}")]
+           ("Sent back at approval", "sent_back_by_person", "{:.0f}")]
 
 
 def _rows(card_):

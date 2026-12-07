@@ -19,7 +19,7 @@
      "value": "0:12",
      "target": "by 0:30",
      "source": "brief structure.first_step_by_s",
-     "why": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
+     "why": "Measured from vidIQ transcripts. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
     },
     {
      "name": "Pace",
@@ -27,7 +27,7 @@
      "value": "132 words a minute",
      "target": "135 to 145",
      "source": "brief pace.wpm (measured references)",
-     "why": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
+     "why": "Measured from vidIQ transcripts: words divided by length. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
     },
     {
      "name": "Every scene cites the article",
@@ -43,7 +43,7 @@
      "value": "78% of 36 factual sentences",
      "target": "90% or more; the rest go to the reviewer",
      "source": "config/thresholds.yaml",
-     "why": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model."
+     "why": "Judgement call, provisional. 90% is not yet calibrated on a test set. Sentences below it go to the reviewer model."
     },
     {
      "name": "Reviewer",
@@ -59,7 +59,7 @@
      "value": "100%",
      "target": "80% or more (measured; it does not stop a run)",
      "source": "agent/07_verify/checks.coverage",
-     "why": "My call. A soft score that flags a missing key point."
+     "why": "Judgement call. A soft score that flags a missing key point."
     },
     {
      "name": "Chapters",
@@ -93,15 +93,15 @@
      "value": "7: before after, chart, cold open, diagram, end card, kinetic type, step card",
      "target": "4 or more",
      "source": "style_bible.yaml scene types",
-     "why": "My call, from the style bible. No outside basis."
+     "why": "Judgement call, from the style bible. No outside basis."
     },
     {
      "name": "Pacing: average time on one frame",
      "status": "Fail",
-     "value": "10.6 s (longest 20.7 s); one frame is one scene, with no cuts inside it",
+     "value": "10.6 s (longest 20.7 s); one frame is one scene, with no cuts inside it (not built yet)",
      "target": "4 to 6 s; up to 9 s is Partial",
      "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
-     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end."
+     "why": "Estimated by vidIQ's video-watch model: the references hold a shot for 3.5 to 8.6 seconds. The target takes the tighter end."
     },
     {
      "name": "Real Sherpa screens",
@@ -124,7 +124,7 @@
     {
      "name": "Music",
      "status": "Partial",
-     "value": "one generated bed at a steady level; 25 of 25 frames specify a music cue",
+     "value": "one plain tone made by code, at a steady level; 25 of 25 frames specify a music cue",
      "target": "a scored track that follows the cues",
      "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav",
      "why": "The storyboard specifies it, so the video should carry it."
@@ -132,7 +132,7 @@
     {
      "name": "Sound effects",
      "status": "Fail",
-     "value": "21 of 25 frames specify one; the renderer has no sound-effect path",
+     "value": "21 of 25 frames specify one; not built yet: the renderer has no sound-effect step",
      "target": "each specified effect is heard",
      "source": "agent/10_render/run.py read-set",
      "why": "The storyboard specifies it, so the video should carry it."
@@ -154,12 +154,12 @@
      "why": "The storyboard specifies it, so the video should carry it."
     },
     {
-     "name": "Visual notes the frame cannot draw",
+     "name": "Screens described but not shown",
      "status": "Fail",
-     "value": "7 of 25 frames (28%) describe a phone, app or product screen, drawn as a designed card instead",
+     "value": "7 of 25 frames (28%) ask for a phone or app screen; a text card was shown instead",
      "target": "none",
      "source": "storyboard visual_note against scene type",
-     "why": "The storyboard specifies it, so the video should carry it."
+     "why": "Rule. A frame that asks for a product screen should show a real one, or the storyboard should not ask for it."
     },
     {
      "name": "Imagery prompts without a picture",
@@ -214,7 +214,7 @@
     {
      "name": "Chapter markers inside the video",
      "status": "Fail",
-     "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
+     "value": "0 markers; not built yet: step 11 writes chapters to a separate file and does not embed them in the video",
      "target": "one marker per chapter",
      "source": "ffprobe -show_chapters",
      "why": "Lets a viewer jump to a chapter in any player."
@@ -230,10 +230,10 @@
     {
      "name": "Speech-to-text check",
      "status": "Not run",
-     "value": "not run",
+     "value": "the speech-to-text library failed to load; fixed after the samples",
      "target": "word error 9% or less",
      "source": "stage 11",
-     "why": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
+     "why": "Judgement call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
     },
     {
      "name": "A person approved the final cut",
@@ -301,7 +301,7 @@
      "value": "0:12",
      "target": "by 0:30",
      "source": "brief structure.first_step_by_s",
-     "why": "Measured. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
+     "why": "Measured from vidIQ transcripts. The best references give their first step at 0:14 to 0:16. Pocket FM's cliffhanger video takes 3:24."
     },
     {
      "name": "Pace",
@@ -309,7 +309,7 @@
      "value": "138 words a minute",
      "target": "135 to 145",
      "source": "brief pace.wpm (measured references)",
-     "why": "Measured. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
+     "why": "Measured from vidIQ transcripts: words divided by length. TED-Ed narrates at 137 words a minute and Pocket FM's own video at 132."
     },
     {
      "name": "Every scene cites the article",
@@ -325,7 +325,7 @@
      "value": "91% of 34 factual sentences",
      "target": "90% or more; the rest go to the reviewer",
      "source": "config/thresholds.yaml",
-     "why": "My call, provisional. 90% was chosen and has not been calibrated on a test set. Sentences below it go to the reviewer model."
+     "why": "Judgement call, provisional. 90% is not yet calibrated on a test set. Sentences below it go to the reviewer model."
     },
     {
      "name": "Reviewer",
@@ -341,7 +341,7 @@
      "value": "100%",
      "target": "80% or more (measured; it does not stop a run)",
      "source": "agent/07_verify/checks.coverage",
-     "why": "My call. A soft score that flags a missing key point."
+     "why": "Judgement call. A soft score that flags a missing key point."
     },
     {
      "name": "Chapters",
@@ -375,15 +375,15 @@
      "value": "6: before after, diagram, end card, kinetic type, sherpa screen, step card",
      "target": "4 or more",
      "source": "style_bible.yaml scene types",
-     "why": "My call, from the style bible. No outside basis."
+     "why": "Judgement call, from the style bible. No outside basis."
     },
     {
      "name": "Pacing: average time on one frame",
      "status": "Fail",
-     "value": "9.8 s (longest 22.0 s); one frame is one scene, with no cuts inside it",
+     "value": "9.8 s (longest 22.0 s); one frame is one scene, with no cuts inside it (not built yet)",
      "target": "4 to 6 s; up to 9 s is Partial",
      "source": "brief mean_shot_s (references 3.5 to 8.6 s, vidIQ estimates)",
-     "why": "Measured. The references hold a shot for 3.5 to 8.6 seconds (vidIQ estimates). The target takes the tighter end."
+     "why": "Estimated by vidIQ's video-watch model: the references hold a shot for 3.5 to 8.6 seconds. The target takes the tighter end."
     },
     {
      "name": "Real Sherpa screens",
@@ -406,7 +406,7 @@
     {
      "name": "Music",
      "status": "Partial",
-     "value": "one generated bed at a steady level; 26 of 26 frames specify a music cue",
+     "value": "one plain tone made by code, at a steady level; 26 of 26 frames specify a music cue",
      "target": "a scored track that follows the cues",
      "source": "events: 'Eleven Music is not wired'; renderer plays one music.wav",
      "why": "The storyboard specifies it, so the video should carry it."
@@ -414,7 +414,7 @@
     {
      "name": "Sound effects",
      "status": "Fail",
-     "value": "18 of 26 frames specify one; the renderer has no sound-effect path",
+     "value": "18 of 26 frames specify one; not built yet: the renderer has no sound-effect step",
      "target": "each specified effect is heard",
      "source": "agent/10_render/run.py read-set",
      "why": "The storyboard specifies it, so the video should carry it."
@@ -436,12 +436,12 @@
      "why": "The storyboard specifies it, so the video should carry it."
     },
     {
-     "name": "Visual notes the frame cannot draw",
+     "name": "Screens described but not shown",
      "status": "Fail",
-     "value": "7 of 26 frames (27%) describe a phone, app or product screen, drawn as a designed card instead",
+     "value": "7 of 26 frames (27%) ask for a phone or app screen; a text card was shown instead",
      "target": "none",
      "source": "storyboard visual_note against scene type",
-     "why": "The storyboard specifies it, so the video should carry it."
+     "why": "Rule. A frame that asks for a product screen should show a real one, or the storyboard should not ask for it."
     },
     {
      "name": "Imagery prompts without a picture",
@@ -496,7 +496,7 @@
     {
      "name": "Chapter markers inside the video",
      "status": "Fail",
-     "value": "0 markers; the chapters are a separate file, so a viewer cannot jump to a section",
+     "value": "0 markers; not built yet: step 11 writes chapters to a separate file and does not embed them in the video",
      "target": "one marker per chapter",
      "source": "ffprobe -show_chapters",
      "why": "Lets a viewer jump to a chapter in any player."
@@ -515,7 +515,7 @@
      "value": "faster-whisper small.en",
      "target": "word error 9% or less",
      "source": "stage 11",
-     "why": "My call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
+     "why": "Judgement call. The code allows 9% word error: the config file lists 3% and the check multiplies it by 3."
     },
     {
      "name": "A person approved the final cut",
