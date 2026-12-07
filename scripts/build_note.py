@@ -85,10 +85,10 @@ fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": g
         "UPWORK_MIN_LO": round(cpv / 35 * 60), "UPWORK_MIN_HI": round(cpv / 18 * 60), "COST_55": f"{cpv * 55:,.0f}",
 }
 hc = json.loads((ROOT / "web" / "how_content.json").read_text())   # one home for the decisions: the How page's records
-_cost = lambda d: next((c.split(": ", 1)[1][:1].upper() + c.split(": ", 1)[1][1:] for c in d.get("cons", []) if c.startswith("Cost")), "")
+_cost = lambda d: next((c.split(": ", 1)[1][:1].upper() + c.split(": ", 1)[1][1:] for c in d.get("cons", []) if c.startswith("Trade-off")), "")
 fill["SETTINGS_TABLE"] = "\n".join(["| Source | Settings | What it means | Example |", "|---|---|---|---|"] + [
     f"| {s.replace('_', ' ')} | {SRC_N.get(s, 0)} | {m} | {e} |" for s, m, e in SRC_ROWS if SRC_N.get(s)])
-fill["DECISIONS_TABLE"] = "\n".join(["| # | Decision | Undo | Instead of | What it cost |", "|---|---|---|---|---|"] + [
+fill["DECISIONS_TABLE"] = "\n".join(["| # | Decision | Undo | Instead of | Trade-off |", "|---|---|---|---|---|"] + [
     f"| {i} | {d['h']} | {'Hard' if d.get('door') == 'one' else 'Easy'} | {d['x'].rstrip('.')} | {_cost(d).rstrip('.')} |"
     for i, d in enumerate(hc["decisions"], 1)])
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()

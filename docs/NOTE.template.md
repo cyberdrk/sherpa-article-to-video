@@ -114,16 +114,21 @@ The agent improves by changing its written rules. No model's weights are retrain
 | 3 December | Pocket FM's answers changed the build. Provider credit ran out. Five samples shipped. |
 | 6 to 7 December | Live runs, send-back to the step at fault, Resume button, learning loop, regression gate. |
 
-### Reversals
+### Changes to the plan
 
-- **Review.** No human at first; now two approvals, three on money articles, after Pocket FM asked for review at critical stages.
-- **Visuals.** Plain at first; now art-directed, because no designer works downstream.
-- **Budget.** Unlimited at first; now a priced stack capped at $75 a run.
-- **Kept.** No mocked screens, no words drawn by image models, one video per article.
+| Area | First plan | Now | Reason |
+|---|---|---|---|
+| Review | No person | Two approvals; three on money articles | Pocket FM asked for review at critical stages |
+| Visuals | Plain frames | Art-directed frames | No designer works after the agent |
+| Budget | No cap | $75 a run | Set by Dipti so one run cannot overspend |
 
-### Gaps closed after the samples
+Unchanged: no mocked screens, no text drawn by image models, one video per article.
 
-- **Speech-to-text check.** Broken on the samples; passed on the 6 December live run.
-- **Hold issues.** The "held" label was missing; the 6 December hold opened issue #1.
-- **Library file.** Never saved; now rebuilt from the runs after each run.
-- **Approvals.** The build assistant approved the samples on Dipti's behalf. Dipti approved the live runs on the run page.
+### Fixes after the five samples
+
+| Problem on the samples | Fix | Checked on |
+|---|---|---|
+| The speech-to-text library failed to load | Loading fixed | Passed on the 6 December live run |
+| A held run opened no GitHub issue: the "held" label was missing | Label added | The 6 December hold opened issue #1 |
+| The list of finished videos, `data/library.json`, was never saved | Rebuilt from the run folders after each run | `scripts/rebuild_library.py` |
+| The build assistant approved the samples for Dipti | Dipti approves on the run page | Both live runs |

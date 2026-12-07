@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stages &middot; sherpa-article-to-video docs</title>
-<meta name="description" content="All 16 stage folders: inputs, outputs, owner, model use and failure behaviour.">
+<meta name="description" content="All 16 stage folders: inputs, outputs, owner, model use and failure behavior.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/docs.css">
 </head>
@@ -104,7 +104,7 @@
         <tr><td><code>09_voice</code></td><td>ElevenLabs eleven_v4, then Kokoro, then espeak-ng</td><td>records each line</td><td>paid, then free</td></tr>
         <tr><td><code>09_voice</code></td><td>FFmpeg, ffprobe, numpy</td><td>measures and trims each clip</td><td>free</td></tr>
         <tr><td><code>10_render</code></td><td>HyperFrames 0.10.10 through npx</td><td>renders HTML scenes to MP4</td><td>free</td></tr>
-        <tr><td><code>10_render</code></td><td>FFmpeg</td><td>fallback text render and the synthesised music bed</td><td>free</td></tr>
+        <tr><td><code>10_render</code></td><td>FFmpeg</td><td>fallback text render and the synthesized music bed</td><td>free</td></tr>
         <tr><td><code>11_master</code></td><td>FFmpeg loudnorm</td><td>sets loudness to -14 LUFS</td><td>free</td></tr>
         <tr><td><code>11_master</code></td><td>faster-whisper small.en, jiwer</td><td>transcribes the voice and scores word error</td><td>free</td></tr>
         <tr><td><code>13_library</code></td><td>rapidfuzz</td><td>finds figures that differ across articles</td><td>free</td></tr>
@@ -145,7 +145,7 @@
     <h3>04_extract</h3>
     <p>A model lists every claim, step and example, each tied to the block ids it came from.
     Code then checks that every cited id exists and fails the stage if not. Owner is a model,
-    because recognising a claim, its certainty and its risk is reading comprehension.</p>
+    because recognizing a claim, its certainty and its risk is reading comprehension.</p>
 
     <h3>05_plan</h3>
     <p>A model decides what survives into chapters and logs every cut with a reason. Two code
@@ -211,7 +211,7 @@
     <h2 id="finish">11 to 13, finishing</h2>
 
     <h3>11_master</h3>
-    <p>Two-pass loudness normalisation to &minus;14 LUFS, captions and chapters from the timed
+    <p>Two-pass loudness normalization to &minus;14 LUFS, captions and chapters from the timed
     script, then transcribes the finished audio with faster-whisper and compares it with the
     script. The word error rate is capped at 9% in <code>config/thresholds.yaml</code>.</p>
 

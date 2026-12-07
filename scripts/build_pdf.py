@@ -136,12 +136,12 @@ def journey(days, kind):
 
 
 def decisions(dec, basis):
-    bad = lambda d: next((c.split(": ", 1)[1] for c in d.get("cons", []) if c.startswith("Cost")), "")
+    bad = lambda d: next((c.split(": ", 1)[1] for c in d.get("cons", []) if c.startswith("Trade-off")), "")
     rows = "".join(f'<tr><td class="rk">{i}</td><td><b>{H.escape(d["h"])}</b><br><span class="muted">{"hard to undo" if d.get("door") == "one" else "easy to change"}</span></td>'
                    f'<td>{H.escape(d["x"])}</td><td>{H.escape(d["y"])}</td><td>{H.escape(bad(d))}</td></tr>'
                    for i, d in enumerate(dec, 1))
     return ('<p style="margin:2px 0 4px">Four of the ten are hard to undo later, so they got the most thought.</p>'
-            '<table><tr><th>#</th><th>Decision</th><th>Instead of</th><th>Why</th><th>What it cost</th></tr>' + rows + '</table>'
+            '<table><tr><th>#</th><th>Decision</th><th>Instead of</th><th>Why</th><th>Trade-off</th></tr>' + rows + '</table>'
             '<p class="muted" style="margin:2px 0 0">Every setting lives in <code>config/brief.yaml</code> with its source.</p>')
 
 

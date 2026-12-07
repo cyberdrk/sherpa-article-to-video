@@ -130,7 +130,7 @@
 </section>
 
 <section class="sec" id="decisions"><h2 data-nav="Key decisions">Key decisions</h2>
-<p class="sub">Ten decisions. Four are hard to undo later, so they got the most thought. Click a row for the context, the option not taken, and the gains and costs.</p>
+<p class="sub">Ten decisions. Four are hard to undo later, so they got the most thought. Click a row for the context, the option not taken, the gains and the trade-offs.</p>
 <div class="tw"><table class="tbl dtbl" id="dec"></table></div>
 </section>
 
@@ -220,7 +220,7 @@ function renderDec(){
  var door=function(d){return '<span class="door door-'+d+'">'+(d==='one'?'hard to undo':'easy to change')+'</span>'};
  $('dec').innerHTML='<thead><tr><th>#</th><th>Decision</th><th>Undo</th><th>Why</th></tr></thead><tbody>'+DEC.map(function(d,i){var n=i+1;
   return '<tr class="dr" data-i="'+n+'" tabindex="0" aria-expanded="false"><td class="rk">'+n+'</td><td><b>'+esc(d.h)+'</b></td><td>'+door(d.door)+'</td><td>'+esc(d.y)+'</td></tr>'+
-   '<tr class="dx" id="dx'+n+'" hidden><td></td><td colspan="3"><p><b>Context.</b> '+esc(d.ctx)+'</p><p><b>Instead of.</b> '+esc(d.x)+'</p><ul>'+d.cons.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>'+(d.w?'<p class="muted">Setting or file: <code>'+esc(d.w)+'</code></p>':'')+'</td></tr>'}).join('')+'</tbody>';
+   '<tr class="dx" id="dx'+n+'" hidden><td></td><td colspan="3"><p><b>Context.</b> '+esc(d.ctx)+'</p><p><b>Instead of.</b> '+esc(d.x)+'</p>'+(function(){var L=function(k,n){var a=d.cons.filter(function(c){return c.indexOf(k+': ')===0});return a.length?'<p><b>'+n+'.</b></p><ul>'+a.map(function(c){var s=c.slice(k.length+2);return '<li>'+esc(s.charAt(0).toUpperCase()+s.slice(1))+'</li>'}).join('')+'</ul>':''};return L('Gain','Gains')+L('Trade-off','Trade-offs')})()+(d.w?'<p class="muted">Setting or file: <code>'+esc(d.w)+'</code></p>':'')+'</td></tr>'}).join('')+'</tbody>';
  Array.prototype.forEach.call(document.querySelectorAll('#dec tr.dr'),function(r){var tg=function(){var x=$('dx'+r.dataset.i),on=x.hidden;x.hidden=!on;r.setAttribute('aria-expanded',on)};r.onclick=tg;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}});
 }
 

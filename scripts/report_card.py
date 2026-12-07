@@ -357,7 +357,7 @@ def markdown(cards):
     return "\n".join(out)
 
 
-# Live runs: the same card, plus a table against the five samples. Measures and how each sample baseline is summarised.
+# Live runs: the same card, plus a table against the five samples. Measures and how each sample baseline is summarized.
 COMPARE = [("Length", "time"), ("First step", "time"), ("Pace", "num"), ("Facts confirmed by the local checker", "pct"),
            ("Chapters", "num"), ("Pacing: average time on one frame", "num"), ("Reviewer", "count"),
            ("Speech-to-text check", "count"), ("A person approved the final cut", "count")]

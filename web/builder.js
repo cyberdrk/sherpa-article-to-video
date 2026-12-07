@@ -6,7 +6,7 @@ var STAGES=[
  {n:"0",name:"Reference analysis",hint:"How you decide what good looks like",opts:[
   {id:"r0",label:"Watch and take notes",price:0,setup:2,human:0,acc:1,lock:1,flag:["r|Fails the brief's own tip: it asks for video <b>analysis</b> and references to <b>replicate</b>. Both words mean numbers."]},
   {id:"r1",label:"yt-dlp + faster-whisper + FFmpeg",price:0,setup:1.5,human:0,acc:4,lock:1},
-  {id:"r2",label:"+ replay heatmaps (data-driven picks)",price:0.01,setup:2,human:0,acc:5,lock:2,flag:["g|Strongest differentiator available: references chosen on measured watch behaviour."]},
+  {id:"r2",label:"+ replay heatmaps (data-driven picks)",price:0.01,setup:2,human:0,acc:5,lock:2,flag:["g|Strongest differentiator available: references chosen on measured watch behavior."]},
   {id:"r3",label:"Paid transcription service",price:0.02,setup:0.4,human:0,acc:4,lock:3},
   {id:"r4",label:"vidIQ: demand, transcripts, watch estimates",price:0,setup:1,human:0,acc:4,lock:3,flag:["w|Shot lengths are model estimates, so they are labelled as estimates. YouTube blocks frame-accurate tools on GitHub's machines."]}]},
  {n:"1",name:"Ingest",hint:"Getting the whole article, tabs included",opts:[
@@ -86,7 +86,7 @@ var PRESETS={
 var IMP={
  r0:"Free, but the numbers are impressions, so no rule in the brief could cite a source.",
  r1:"Exact pace, shots and loudness, free. Needs a machine YouTube does not block.",
- r2:"Adds the moments viewers replay, so picks rest on watch behaviour. Same YouTube block.",
+ r2:"Adds the moments viewers replay, so picks rest on watch behavior. Same YouTube block.",
  r3:"Accurate transcripts with no download work, for a small fee. Words only, no shots.",
  r4:"Demand, transcripts and visual estimates with no download. Shot counts are estimates, labelled as such.",
  i0:"Exact, but a person copies every article, and the agent cannot take any URL.",

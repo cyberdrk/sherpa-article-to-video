@@ -266,10 +266,10 @@
    "x": "The writing model reviewing its own work.",
    "y": "A separate check caught 105 objections in the five samples, and each was rewritten.",
    "cons": [
-    "Good: every sentence is tested against the block it cites.",
-    "Good: a Gold draft's invented clause, \"your contract governs\", was caught.",
-    "Cost: checking and rewrites take most of the run time and most of the screenplay spend.",
-    "Cost: the checks catch added claims better than missing ones."
+    "Gain: every sentence is tested against the block it cites.",
+    "Gain: a Gold draft's invented clause, \"your contract governs\", was caught.",
+    "Trade-off: checking and rewrites take most of the run time and most of the screenplay spend.",
+    "Trade-off: the checks catch added claims better than missing ones."
    ],
    "w": "truth.layers"
   },
@@ -280,9 +280,9 @@
    "x": "Telling the model in the prompt not to invent facts.",
    "y": "An instruction is a promise. A citation can be looked up.",
    "cons": [
-    "Good: any line traces to a block, such as b37.",
-    "Cost: text planted in an article becomes a citable block.",
-    "Cost: the public repo stores no article text, so a reader checks citations against the live article."
+    "Gain: any line traces to a block, such as b37.",
+    "Trade-off: text planted in an article becomes a citable block.",
+    "Trade-off: the public repo stores no article text, so a reader checks citations against the live article."
    ],
    "w": "02_structure"
   },
@@ -293,9 +293,9 @@
    "x": "Full automation, or a review at every step.",
    "y": "Review sits where a mistake is expensive, and nowhere else.",
    "cons": [
-    "Good: nothing costly is made before a yes; each approval is tied to the exact script.",
-    "Cost: a run waits for a person, and nothing measures those minutes yet.",
-    "Cost: the build assistant made the sample approvals on Dipti's behalf."
+    "Gain: nothing costly is made before a yes; each approval is tied to the exact script.",
+    "Trade-off: a run waits for a person, and nothing measures those minutes yet.",
+    "Trade-off: the build assistant made the sample approvals on Dipti's behalf."
    ],
    "w": "approvals.gates"
   },
@@ -306,9 +306,9 @@
    "x": "A model at every step.",
    "y": "Five steps call a language model: 4, 5, 6, 7 and 8. The rest are code or media tools.",
    "cons": [
-    "Good: the same article always gets the same route and length band.",
-    "Good: code steps cost $0.",
-    "Cost: the screenplay step carries 68.9% of the spend."
+    "Gain: the same article always gets the same route and length band.",
+    "Gain: code steps cost $0.",
+    "Trade-off: the screenplay step carries 68.9% of the spend."
    ],
    "w": "agent/orchestrator.py"
   },
@@ -319,9 +319,9 @@
    "x": "Shipping the best attempt with warnings.",
    "y": "Nobody reads a warning on a video.",
    "cons": [
-    "Good: 10 holds in the samples, each with its reason.",
-    "Cost: 7 of the 10 holds were outside problems, such as an account out of credit.",
-    "Cost: a held run needs an owner to clear it."
+    "Gain: 10 holds in the samples, each with its reason.",
+    "Trade-off: 7 of the 10 holds were outside problems, such as an account out of credit.",
+    "Trade-off: a held run needs an owner to clear it."
    ],
    "w": "recovery"
   },
@@ -332,9 +332,9 @@
    "x": "Numbers written into the code.",
    "y": "64 settings each say who set them: Pocket FM, a reference video or judgement.",
    "cons": [
-    "Good: 22 settings, 34.4%, are judgement calls, and the file says so.",
-    "Good: a run holds if the rules change while it runs.",
-    "Cost: nothing validates the file, so a typo can change a video quietly."
+    "Gain: 22 settings, 34.4%, are judgement calls, and the file says so.",
+    "Gain: a run holds if the rules change while it runs.",
+    "Trade-off: nothing validates the file, so a typo can change a video quietly."
    ],
    "w": "config/brief.yaml"
   },
@@ -345,9 +345,9 @@
    "x": "A second model from the same company, cheaper and always available.",
    "y": "A different family is a stronger check.",
    "cons": [
-    "Good: a switch can hold a run when no outside reviewer is available.",
-    "Cost: the outside reviewers never ran, because both accounts had no credit.",
-    "Cost: a second Claude model stood in, and the report cards grade that Partial."
+    "Gain: a switch can hold a run when no outside reviewer is available.",
+    "Trade-off: the outside reviewers never ran, because both accounts had no credit.",
+    "Trade-off: a second Claude model stood in, and the report cards grade that Partial."
    ],
    "w": "truth.reviewers"
   },
@@ -358,9 +358,9 @@
    "x": "Building for YouTube search, with a greeting and context first.",
    "y": "The best reference videos reach their first step at 0:14 to 0:16.",
    "cons": [
-    "Good: the samples' median first step is 0:10.",
-    "Cost: YouTube discovery is not served.",
-    "Cost: no viewer data yet shows that writers watch to the end."
+    "Gain: the samples' median first step is 0:10.",
+    "Trade-off: YouTube discovery is not served.",
+    "Trade-off: no viewer data yet shows that writers watch to the end."
    ],
    "w": "structure.first_step_by_s"
   },
@@ -371,9 +371,9 @@
    "x": "Mocked-up screens, and text drawn inside generated images.",
    "y": "A mock-up teaches the wrong click, and a misspelt word on screen looks careless.",
    "cons": [
-    "Good: every word on screen and in the captions matches the script.",
-    "Cost: signed-in Sherpa screens need a demo account, so only public pages appear.",
-    "Cost: more scenes become designed cards."
+    "Gain: every word on screen and in the captions matches the script.",
+    "Trade-off: signed-in Sherpa screens need a demo account, so only public pages appear.",
+    "Trade-off: more scenes become designed cards."
    ],
    "w": "picture.mocked_screens"
   },
@@ -384,10 +384,10 @@
    "x": "A database, and an agent framework such as LangChain.",
    "y": "The path is fixed, so a framework adds layers without adding control.",
    "cons": [
-    "Good: every number on the site comes from files in the repo.",
-    "Good: any step re-runs on its own.",
-    "Cost: the repo is about 500 MB with the videos and slows down near 55 videos.",
-    "Cost: moving to a framework later takes about two days (estimate)."
+    "Gain: every number on the site comes from files in the repo.",
+    "Gain: any step re-runs on its own.",
+    "Trade-off: the repo is about 500 MB with the videos and slows down near 55 videos.",
+    "Trade-off: moving to a framework later takes about two days (estimate)."
    ],
    "w": "agent/orchestrator.py"
   }
@@ -397,7 +397,7 @@
   "pfm": "Pocket FM guidance",
   "meas": "Measured",
   "cost": "Cost",
-  "judge": "My judgement"
+  "judge": "Judgement call"
  },
  "kind": {
   "build": "Built",
