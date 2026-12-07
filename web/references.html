@@ -47,7 +47,7 @@ table.t td a{font-weight:600}.br span a{color:inherit}.yt{font:600 11px var(--mo
 <tr><td class="role">House style</td><td><a href="https://www.youtube.com/watch?v=2Z9cOi6c-ms" target="_blank" rel="noopener">Pocket Creators, "Writing a Fantasy to Hook Listeners"</a> <span class="yt">3:24, Dec 2025</span></td><td>Pocket FM's own visual language</td><td>Deep reds, purples and blues; key words highlighted</td><td>Nothing; it is the style to match</td></tr>
 <tr><td class="role">Baseline to beat</td><td><a href="https://www.youtube.com/watch?v=Vx8M3kjQVpY" target="_blank" rel="noopener">Pocket Creators, "8 Tips for Writing Cliffhangers"</a> <span class="yt">6:43</span></td><td>The current video on the same topic</td><td>What to avoid: a greeting, money talk, and 453 words before the first tip</td><td>Everything else</td></tr>
 </table>
-<p class="muted" style="font-size:13px">Rejected: a popular character-art channel (DeeTheDot), because its audience is young artists. Sherpa writers write genre fiction.</p></section>
+</section>
 
 <section class="sec" id="numbers"><h2 data-nav="How the samples compare">What the numbers show</h2>
 <p class="sub">Blue bars are references. Orange is Pocket FM's current video. Pink is the five samples from this build.</p>
@@ -99,15 +99,15 @@ table.t td a{font-weight:600}.br span a{color:inherit}.yt{font:600 11px var(--mo
 </ul></section>
 
 <section class="sec" id="approaches"><h2 data-nav="Approaches considered">Approaches considered, and why not</h2>
-<p class="sub">The reference step ran once, on 2 and 3 December, before the build. It used 135 of vidIQ's 150 free-plan credits. These were the other ways to set the rules.</p>
+<p class="sub">The reference step ran once, on 2 and 3 December, at no cost. The other ways to set the rules:</p>
 <table class="t"><tr><th>Approach</th><th>Used?</th><th>Why, or why not</th></tr>
-<tr><td>vidIQ: keyword research, outlier scores, transcripts and its video-watch model</td><td>Yes</td><td>Gives demand, transcripts and visual estimates for any public video, without downloading it. Visual numbers are model estimates, so they are labelled.</td></tr>
-<tr><td>Frame-accurate code: yt-dlp, faster-whisper, PySceneDetect, FFmpeg</td><td>Planned, blocked</td><td>The most exact option. It needs to download from YouTube, which blocks GitHub's machines. The stub is <code>agent/00_references</code>.</td></tr>
-<tr><td>YouTube Data API</td><td>No</td><td>Gives views, lengths and chapters. It does not give transcripts of other channels' videos, so pace and first step could not be measured.</td></tr>
-<tr><td>Copy Pocket FM's current video</td><td>No, it is the baseline</td><td>Its first tip comes at 3:24, after 453 words, and it had 411 views in 15 months. It shows what to beat.</td></tr>
-<tr><td>Write from taste, with no references</td><td>No</td><td>Nobody could check the numbers. Each rule now carries its source.</td></tr>
-<tr><td>Look up references during each run</td><td>No</td><td>A YouTube block would stop runs, and each of 55 videos could follow a different style. The rules are stored once and every run reads the same ones.</td></tr>
-<tr><td>Watch each video and take notes by hand</td><td>Partly</td><td>Used to judge audience fit and reject DeeTheDot. Too slow and too subjective for pace and shot counts.</td></tr>
+<tr><td>vidIQ: keyword research, outlier scores, transcripts and its video-watch model</td><td>Yes</td><td>Demand, transcripts and visual estimates, with no download.</td></tr>
+<tr><td>Frame-accurate code: yt-dlp, faster-whisper, PySceneDetect, FFmpeg</td><td>Planned, blocked</td><td>Most exact. YouTube blocks GitHub's machines from downloading.</td></tr>
+<tr><td>YouTube Data API</td><td>No</td><td>No transcripts of other channels, so no pace or first step.</td></tr>
+<tr><td>Copy Pocket FM's current video</td><td>No, it is the baseline</td><td>First tip at 3:24, 411 views in 15 months. It is what to beat.</td></tr>
+<tr><td>Write from taste, with no references</td><td>No</td><td>Nobody could check the numbers.</td></tr>
+<tr><td>Look up references during each run</td><td>No</td><td>A YouTube block would stop runs, and 55 videos could drift in style.</td></tr>
+<tr><td>Watch each video and take notes by hand</td><td>Partly</td><td>Used to judge audience fit. Too slow and subjective for counts.</td></tr>
 </table>
 <h3 style="margin-top:18px">Where the results went</h3>
 <p>15 settings in <a href="https://github.com/cyberdrk/sherpa-article-to-video/blob/main/config/brief.yaml"><code>config/brief.yaml</code></a> carry <code>source: reference</code> with their evidence. They reach the videos three ways:</p>

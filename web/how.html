@@ -75,7 +75,7 @@
 <header><div class="logo"><a href="index.html">Article to Video</a><em><a href="https://sherpa.pocketfm.com/academy" target="_blank" rel="noopener">Sherpa Academy</a> · <a href="https://www.pocketfm.com" target="_blank" rel="noopener">Pocket FM</a></em></div>
 <nav><a href="index.html#samples">Samples</a><a href="index.html#run">Run it</a><a href="note.html">The note</a><a href="index.html#cost-sec">Cost</a><a href="how.html">How it works</a><a href="references.html">References</a><a href="report.html">Report cards</a></nav><button id="theme">Light</button></header>
 <main>
-<p class="kicker">1 to 3 December 2026</p>
+<p class="kicker">Built 1 to 3 December 2026, updated 7 December</p>
 <h1>How it works, and how I got here</h1>
 <p class="lede">What each step does and which tools it uses, how a sentence is checked, what happens when something fails, and the decisions behind the build.</p>
 <div class="hero-k" id="hero"></div>
@@ -142,10 +142,10 @@
 <section class="sec" id="limits"><h2 data-nav="Limits">Limits</h2>
 <p class="sub">Gaps that later runs closed are listed in <a href="note.html#appendix">the note</a>.</p>
 <ul class="limits">
-<li><b>Pacing fails on every video.</b> Frames hold 9.8 to 16.1 seconds against 4 to 6, because step 8 makes one frame per scene.</li>
+<li><b>Pacing fails on every video.</b> Sample frames average 10.4 to 17.7 seconds against 4 to 6, because step 8 makes one frame per scene.</li>
 <li><b>No outside reviewer, and no generated pictures.</b> The Google and OpenAI accounts are out of credit. A second Claude model reviews instead.</li>
 <li><b>Music is a generated bed.</b> Eleven Music is chosen and not connected.</li>
-<li><b>The local fact-checker is a general model,</b> nli-deberta-v3-base. MiniCheck does not load on GitHub's machines.</li>
+<li><b>The local fact-checker is a general model.</b> MiniCheck, the specialist fact-checker, does not load on GitHub's machines.</li>
 <li><b>The golden set holds 7 articles</b>, the approved runs, from 6 modules.</li>
 <li><b>No viewer data.</b> Writers publishing within 7 days of watching is the test that matters.</li>
 <li><b>Planted text in an article would pass the checks.</b> The prompts mark the article as data, and a person approves the script.</li>
@@ -185,8 +185,8 @@ function open(id,btn){
  var calls=(b.calls||0),reused=(b.reused||0);
  var callTxt=calls||reused?'<div><b>Model calls in the five runs</b>'+calls+' sent, '+reused+' reused from earlier answers at $0. <a href="track.html?run=s02_gold&amp;tab=calls">See every request and response in the Gold run</a>.</div>':'';
  d.innerHTML='<div class="muted mono">'+esc(s.n)+' · owner: '+esc(s.sub||s.own)+'</div><h3>'+esc(s.name)+'</h3><p style="margin:6px 0 0">'+esc(s.what)+'</p>'+
-  '<div class="dgrid"><div><b>Tools</b>'+esc(s.tools||'')+'</div><div><b>Checked by</b>'+esc(s.check)+'</div><div><b>If it fails</b>'+esc(s.fail)+'</div><div><b>In the five sample runs</b>'+(runs.length?esc(runs.join(' · ')):'Ran clean.')+'</div>'+callTxt+'</div>'+
-  '<p class="muted" style="margin:10px 0 0;font-size:14px"><b>Why '+esc(s.own==='person'?'a person':s.own==='ref'?'done once':s.own)+':</b> '+esc(s.why)+'</p>';
+  '<div class="dgrid"><div><b>Tools</b>'+esc(s.tools||'')+'</div><div><b>Checked by</b>'+esc(s.check)+'</div><div><b>If it fails</b>'+esc(s.fail)+'</div>'+(runs.length?'<div><b>In the five sample runs</b>'+esc(runs.join(' · '))+'</div>':'')+callTxt+'</div>'+
+  '<p class="muted" style="margin:10px 0 0;font-size:14px"><b>Why '+esc(s.own==='person'?'a person':s.own==='ref'?'this is prepared once':s.own)+':</b> '+esc(s.why)+'</p>';
  d.className='detail open';
 }
 $('t-runs').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);$('lanes').classList.toggle('showruns',on)};

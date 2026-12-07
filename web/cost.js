@@ -3,7 +3,7 @@
 (function(){
 var el=document.getElementById('cost'); if(!el) return;
 function m(x){return x<10?'$'+x.toFixed(2):x<1e4?'$'+Math.round(x).toLocaleString():'$'+(x/1000).toFixed(1)+'k'}
-var NAMES={"04_extract":"Fact list (04)","05_plan":"Plan (05)","06_screenplay":"Screenplay, including rewrites (06)","07_verify":"Reviewer checks (07)","08_storyboard":"Storyboard (08)","09_voice":"Voice (09)","08c_imagery":"Images (08c)","10_render":"Render (10)"};
+var NAMES={"04_extract":"Listing the claims","05_plan":"Planning","06_screenplay":"Screenplay, with rewrites","07_verify":"Reviewer checks","08_storyboard":"Storyboard (08)","09_voice":"Voice (09)","08c_imagery":"Images (08c)","10_render":"Render (10)"};
 var PROV={"anthropic":"Anthropic (writing)","anthropic_review":"Anthropic (review)","elevenlabs":"ElevenLabs (voice)","openai":"OpenAI","google":"Google"};
  var SRC='Freelance rates: <a href="https://maverickframe.com/blog/explainer-video-cost/" target="_blank" rel="noopener">Maverickframe, 2026</a> ($1,000 to $3,000 a minute) and <a href="https://www.contentbeta.com/blog/explainer-video-cost/" target="_blank" rel="noopener">ContentBeta, 2026</a> ($950 to $2,500). Studios: <a href="https://www.yumyumvideos.com/how-much-does-animation-cost-per-minute-of-video" target="_blank" rel="noopener">Yum Yum Videos, July 2026</a> (median $9,680 for 60 seconds, 61 quotes). Hourly: <a href="https://www.upwork.com/hire/motion-graphics-designer/cost/" target="_blank" rel="noopener">Upwork</a> ($18 to $35, median).';
 Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch(function(){return {}}),
@@ -33,9 +33,9 @@ Promise.all([fetch('cost_summary.json').then(function(r){return r.json()}).catch
  function calc(){S.forEach(function(s){var v=V[s[0]];document.getElementById('o_'+s[0]).textContent=s[0]==='rate'?'$'+v.toLocaleString():v});
   var base=V.stack==='premium'?P.premium:P.lean, per=base*V.lang+V.vert*V.lang*P.perVertical,
       all=per*V.n, hand=V.rate*MIN*V.n*V.lang*(1+0.25*V.vert);
-  var tiles=[[m(per),'per video'],[m(all),'for '+V.n+' videos'],[m(hand),'by a freelancer, same '+V.n],[(all>0?Math.round(hand/all).toLocaleString():0)+' times','cheaper than a freelancer at $'+V.rate.toLocaleString()+' a minute'+(V.rate<=1000?', the low end':'')]];
+  var tiles=[[m(per),'per video'],[m(all),'for '+V.n+' videos'],[m(hand),'by a freelancer, same '+V.n],['Animatic','these samples are voiced animatics; a freelance quote buys a finished film']];   // a multiple would compare unlike things
   document.getElementById('cost_out').innerHTML=tiles.map(function(t){return '<div class="card"><div style="font-size:24px;font-weight:700;color:var(--accent)">'+t[0]+'</div><div class="muted" style="font-size:12px">'+t[1]+'</div></div>'}).join('');
-  document.getElementById('cost_note').textContent=(V.stack==='premium'?'Premium is measured: '+m(P.premium)+' per video across the five sample runs, every attempt counted. ':'Lean is an estimate, the same as "Cheapest" in the panel below: a cheaper writing model, code checks only, the free voice, no images. ')+
+  document.getElementById('cost_note').textContent=(V.stack==='premium'?'Measured on the five sample runs. ':'Lean is an estimate, the same as "Cheapest" in the panel below: a cheaper writing model, code checks only, the free voice, no images. ')+
    'Freelance prices assume 3.5 minutes a video. Each extra language is priced as one more full run. Vertical cutdowns are estimates.';}
  el.addEventListener('input',function(e){var k=e.target.dataset.k;if(k){V[k]=+e.target.value;calc()}});
  el.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){V.stack=b.dataset.s;el.querySelectorAll('[data-s]').forEach(function(x){var on=x===b;x.className='btn'+(on?' primary':'');x.setAttribute('aria-pressed',on)});calc()}});

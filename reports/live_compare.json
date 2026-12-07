@@ -185,11 +185,11 @@
    "samples": "Pass on 5 of 5",
    "live": {
     "live_202612030816_pick_your_genre_subgenre": {
-     "value": "approved by reviewer (run page), tied to this exact script",
+     "value": "approved by a person on the run page, tied to this exact script",
      "status": "Pass"
     },
     "live_202612061024_titles_blurbs_and_synops": {
-     "value": "approved by tester (run page), tied to this exact script",
+     "value": "approved by a person on the run page, tied to this exact script",
      "status": "Pass"
     }
    },

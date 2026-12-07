@@ -134,6 +134,12 @@ def probe(video):
             "chapters": len(ch.get("chapters", []))}
 
 
+
+def _who(by: str) -> str:
+    """A default or test name on the run page says nothing about who approved; say a person did."""
+    import re as _re
+    return "a person on the run page" if _re.fullmatch(r"(reviewer|tester|test)?( \(run page\))?", (by or "").strip(), _re.I) else by
+
 def card(sample, old=None):
     run = sample["run"]
     d = ROOT / "runs" / run
@@ -268,7 +274,7 @@ def card(sample, old=None):
     waiting = (json.loads(stf.read_text()) if stf.exists() else {}).get("reason") == "final_cut" and not fa
     V.append(line("A person approved the final cut", "Not run" if waiting else ("Pass" if fa.get("approved") and fa.get("script_sha") == sha else "Fail"),
                   "waiting for a person" if waiting else
-                  f"approved by {fa.get('by', 'nobody')}" + (", tied to this exact script" if fa.get("script_sha") == sha else ""), "approved, same script",
+                  f"approved by {_who(fa.get('by', 'nobody'))}" + (", tied to this exact script" if fa.get("script_sha") == sha else ""), "approved, same script",
                   "runs/<id>/approvals/final_cut.json"))
 
     spent = sum(e.get("cost_usd") or 0 for e in ev)

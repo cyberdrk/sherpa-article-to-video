@@ -9,7 +9,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "web" / "flowchart.svg"
 
-W, H = 1100, 840
+W, H = 1100, 890
 DY = 150  # room for the reference band above the per-article pipeline
 BW, BH = 184, 50
 C = {"code": "#7FA6E8", "model": "#8B5CF6", "person": "#E51A4D", "hold": "#8A8F98", "ref": "#14A39A"}
@@ -23,15 +23,22 @@ def text(x, y, lines, size=13, weight=400, anchor="middle"):
     parts.append(f'<text class="t" text-anchor="{anchor}" dominant-baseline="middle" font-size="{size}" font-weight="{weight}">{spans}</text>')
 
 
-def box(x, y, lines, kind, w=BW, h=BH):
-    parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{C[kind]}" fill-opacity=".16" stroke="{C[kind]}" stroke-width="1.6"/>')
+def box(x, y, lines, kind, w=BW, h=BH, fell=False):
+    """fell=True: in the sample runs this step fell back to a cheaper tool. Drawn dashed, with a dagger."""
+    dash = ' stroke-dasharray="6 4"' if fell else ""
+    if fell:
+        lines = [lines[0] + " \u2020"] + lines[1:]
+    parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{C[kind]}" fill-opacity=".16" stroke="{C[kind]}" stroke-width="1.6"{dash}/>')
     text(x + w / 2, y + h / 2, lines)
     return {"l": (x, y + h / 2), "r": (x + w, y + h / 2), "t": (x + w / 2, y), "b": (x + w / 2, y + h)}
 
 
-def diamond(cx, cy, lines, kind, w=210, h=96):
+def diamond(cx, cy, lines, kind, w=210, h=96, fell=False):
     pts = f"{cx},{cy - h / 2} {cx + w / 2},{cy} {cx},{cy + h / 2} {cx - w / 2},{cy}"
-    parts.append(f'<polygon points="{pts}" fill="{C[kind]}" fill-opacity=".16" stroke="{C[kind]}" stroke-width="1.6"/>')
+    dash = ' stroke-dasharray="6 4"' if fell else ""
+    if fell:
+        lines = [lines[0] + " \u2020"] + lines[1:]
+    parts.append(f'<polygon points="{pts}" fill="{C[kind]}" fill-opacity=".16" stroke="{C[kind]}" stroke-width="1.6"{dash}/>')
     text(cx, cy, lines, size=12)
     return {"l": (cx - w / 2, cy), "r": (cx + w / 2, cy), "t": (cx, cy - h / 2), "b": (cx, cy + h / 2)}
 
@@ -76,7 +83,7 @@ text(r0[4]["b"][0] + 30, (r0[4]["b"][1] + r1[4]["t"][1]) / 2 + 14, ["every run r
 # Row 2: write and check, right to left
 y2 = 190 + DY
 write = box(890, y2, ["6  Write the screenplay,", "every line cited"], "model")
-check = diamond(650, y2 + BH / 2, ["7  Every line passes", "15 code checks, a fact-", "checker and a reviewer?"], "code", w=230, h=104)
+check = diamond(650, y2 + BH / 2, ["7  Every line passes", "15 code checks, a fact-", "checker and a reviewer?"], "code", w=230, h=104, fell=True)
 board = box(296, y2, ["8  Storyboard: one", "frame per scene"], "model")
 gate1 = diamond(115, y2 + BH / 2, ["Person approves", "script and storyboard?", "(money articles: also", "every figure)"], "person", w=200, h=112)
 arrow([r1[4]["b"], write["t"]])
@@ -86,7 +93,7 @@ arrow([board["l"], gate1["r"]])
 # repair loop below row 2
 yl = y2 + BH + 40
 arrow([check["b"], (check["b"][0], yl), (write["b"][0], yl), write["b"]],
-      "no: rewrite only the failing scene, up to 5 times", (check["b"][0] + 150, yl + 13))
+      "no: rewrite the failing scenes, 5 rewrites per script", (check["b"][0] + 150, yl + 13))
 # rewind to planning above row 2
 yr = y1 + BH + 30
 arrow([(check["t"][0], check["t"][1]), (check["t"][0], yr), (r1[4]["b"][0] - 50, yr), (r1[4]["b"][0] - 50, r1[4]["b"][1])],
@@ -95,9 +102,9 @@ arrow([(check["t"][0], check["t"][1]), (check["t"][0], yr), (r1[4]["b"][0] - 50,
 # Row 3: make the video, left to right
 y3 = 380 + DY
 r3 = [box(xs[0], y3, ["8b  Capture live", "Sherpa screens"], "code"),
-      box(xs[1], y3, ["8c  Images, picked", "by a critic"], "model"),
-      box(xs[2], y3, ["9  Record the voice,", "135 to 145 words a min"], "code"),
-      box(xs[3], y3, ["10  Render with", "HyperFrames"], "code"),
+      box(xs[1], y3, ["8c  Images, picked", "by a critic"], "model", fell=True),
+      box(xs[2], y3, ["9  Record the voice,", "135 to 145 words a min"], "code", fell=True),
+      box(xs[3], y3, ["10  Render with", "HyperFrames"], "code", fell=True),
       box(xs[4], y3, ["11  Loudness, captions,", "chapters (FFmpeg)"], "code")]
 arrow([gate1["b"], (gate1["b"][0], y3 - 18), (r3[0]["t"][0], y3 - 18), r3[0]["t"]], "yes", (gate1["b"][0] + 16, y3 - 30), anchor="start")
 ys = yl + 42
@@ -120,8 +127,12 @@ arrow([gate2["b"], (gate2["b"][0], yb), (gate2["b"][0] + 70, yb)], dashed=True)
 back = box(gate2["b"][0] + 72, yb - 20, ["no: back to the step at fault, 6, 8,", "9 or 11, which reads the note"], "person", w=300, h=40)
 text(hold["b"][0] + 2, y4 + BH + 18, ["Any step that runs out of repairs or fallbacks"], size=11, anchor="middle")
 
+# What ran in the samples, so the diagram does not overstate the design
+text(30, H - 34, ["\u2020 In the 5 samples this step fell back, because provider accounts ran out of credit: 7, a second Claude model reviewed in place of Gemini and OpenAI;",
+                  "8c, no images were made; 9, Kokoro voiced 2 of 5 videos; 10, the music is a generated bed. The video is a voiced animatic: no camera moves or sound effects."],
+     size=11, anchor="start")
 # legend
-lx, ly = 30, H - 12
+lx, ly = 30, H - 72
 for i, (k, lab) in enumerate([("code", "Code: the same answer every time"), ("model", "Model: judgement"),
                               ("person", "A person decides"), ("hold", "Hold"), ("ref", "Done once, before any run")]):
     x = lx + [0, 260, 420, 570, 660][i]

@@ -16,7 +16,7 @@ var STAGES=[
   {id:"i3",label:"Crawl4AI (self-host)",price:0,setup:1,human:0,acc:5,lock:1},
   {id:"i4",label:"Firecrawl (managed)",price:0.004,setup:0.2,human:0,acc:4,lock:3},
   {id:"i5",label:"Jina Reader prefix",price:0,setup:0.1,human:0,acc:3,lock:2}]},
- {n:"2",name:"Structure (Article IR)",hint:"Numbered, labelled blocks you can cite",opts:[
+ {n:"2",name:"Split into numbered blocks",hint:"Numbered, labelled blocks you can cite",opts:[
   {id:"s0",label:"Plain markdown, no IDs",price:0,setup:0.1,human:0,acc:1,lock:1,flag:["r|With no stable block IDs, 'no invented facts' cannot be tested."]},
   {id:"s1",label:"Custom parser, typed blocks",price:0,setup:2,human:0,acc:5,lock:1},
   {id:"s2",label:"Let the model structure it",price:0.03,setup:0.3,human:0,acc:3,lock:2,flag:["w|Block IDs can shift between runs, which breaks every citation."]}]},

@@ -146,8 +146,8 @@ def decisions(dec, basis):
 
 
 def infra(items):
-    rows = "".join(f'<tr><td><b>{H.escape(d["h"])}</b></td><td>{H.escape(d["x"])}</td><td>{H.escape(d["y"])}</td></tr>' for d in items)
-    return '<table><tr><th>Decision</th><th>Instead of</th><th>Why</th></tr>' + rows + '</table>'
+    rows = "".join(f'<tr><td><b>{H.escape(d["h"])}</b></td><td>{H.escape(d["c"])}</td><td>{H.escape(d["y"])}</td></tr>' for d in items)
+    return '<table><tr><th>Part</th><th>Choice</th><th>Why</th></tr>' + rows + '</table>'
 
 
 def limits():
@@ -182,7 +182,7 @@ def main():
                + '<p style="margin:2px 0 4px">Six videos, chosen from 17 with vidIQ data, set the numbers in the brief.</p>' + md(refs_table) + '<p style="margin:6px 0 2px"><b>How the samples compare.</b> The first step lands early; frames are held too long.</p>' + compare
                + '<h3>Sources</h3>' + md(N["Sources"]))
     body = (
-        '<div class="top"><div class="kicker">Prepared for Pocket FM by Dipti Kulkarni · 3 December 2026</div>'
+        '<div class="top"><div class="kicker">Prepared for Pocket FM by Dipti Kulkarni · Updated 7 December 2026</div>'
         '<h1>Article to Video</h1><p class="sub">An agent that turns any Sherpa academy article into a cited screenplay, a storyboard and a video.</p>'
         f'<p class="links"><a href="{S}/?tour=1">Guided tour</a> · <a href="{S}/">Site and live runs</a> · <a href="{S}/note.html">The note</a> · '
         f'<a href="{S}/report.html">Report cards</a> · <a href="{REPO}">Code</a></p></div>'
@@ -190,9 +190,9 @@ def main():
         + sec(2, "The context", f"{S}/note.html#the-context", context, True)
         + sec(3, "Five sample videos, one per module", f"{S}/#samples", samples_table(), True)
         + sec(4, "The pipeline, stage by stage", f"{S}/how.html#pipeline", '<div class="flow">' + (ROOT / "web" / "flowchart.svg").read_text() + '</div>', True)
-        + sec(5, "How I went about it", f"{S}/how.html#journey", journey(content["days"], content["kind"]))
-        + sec(6, "Key decisions, ranked by impact", f"{S}/how.html#decisions", decisions(content["decisions"], content["basis"]))
-        + sec("6b", "How it runs, and why", f"{S}/how.html#infra", infra(content.get("infra", [])), True)
+        + sec(5, "Ten decisions", f"{S}/how.html#decisions", decisions(content["decisions"], content["basis"]))
+        + sec(6, "How it learns", f"{S}/how.html#learning", md(N["How it learns"]), True)
+        + sec("6b", "Where it runs", f"{S}/how.html#infra", infra(content.get("infra_short", [])), True)
         + sec(7, "What it does not do yet", f"{S}/how.html#limits", limits() + "<h3>Next steps</h3>" + md(N["Next steps"]), True)
         + sec(8, "Try it yourself", f"{S}/#run", try_it, True)
         + sec(9, "What the numbers show", f"{S}/references.html#numbers", numbers)

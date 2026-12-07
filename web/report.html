@@ -82,7 +82,7 @@ fetch('run_summary.json').then(function(r){return r.json()}).then(function(s){va
  var mix=Object.keys(k.hold_mix).map(function(x){return k.hold_mix[x]+' '+esc(x)}).join(', ');
  document.getElementById('kpi-now').innerHTML='<table class="mx"><tr><th>Measure</th><th>Five samples</th><th>What it says</th></tr>'+
  '<tr><td>First-draft pass</td><td>'+k.first_draft_pass+' of '+n+' ('+p(k.first_draft_pass)+')</td><td>Scripts approved with no send-back. Sets how many videos one person can approve a week.</td></tr>'+
- '<tr><td>Holds</td><td>'+k.holds+' across '+k.runs_with_a_hold+' runs</td><td>Why runs stopped: '+mix+'. The checks-failing holds are the guardrails working: a script that still failed after five rewrites was stopped. The rest were outside problems. Every run resumed after the fix.</td></tr>'+
+ '<tr><td>Holds</td><td>'+k.holds+' across '+k.runs_with_a_hold+' runs</td><td>Why runs stopped: '+mix+'. The 3 checks-failing holds stopped a script after 5 rewrites. Every run resumed after the fix.</td></tr>'+
  '<tr><td>Independent review</td><td>'+k.independent_review+' of '+n+' ('+p(k.independent_review)+')</td><td>Final scripts checked by a reviewer from another provider. Both outside accounts were out of credit.</td></tr>'+
  '<tr><td>Cost per finished minute</td><td>$'+k.usd_per_minute.toFixed(2)+'</td><td>Spend divided by video length. $5.66 a video at an average of 4:12.</td></tr>'+
  '<tr><td>Machine minutes</td><td>'+k.machine_minutes.toFixed(1)+' a video</td><td>Time the agent worked, summed over attempts. Approval waits are excluded.</td></tr>'+

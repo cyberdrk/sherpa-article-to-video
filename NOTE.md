@@ -1,11 +1,11 @@
 # Article to Video: decision note
 
-*About seven minutes to read. Figures come from the run files and are rebuilt with `make note`. Estimates are labelled.*
+*About seven minutes to read. Figures come from the run files. Estimates are labelled.*
 
 ## The answer
 
 - **The agent turns any Sherpa academy article into a cited screenplay, a storyboard and a video.** Five samples are complete, one per module, from 3:07 to 6:14.
-- **It does not invent facts.** Every scene cites a numbered block of the article. Code and a second model check each sentence. A person approves the script before any voice or picture is made.
+- **Every fact is checked against the article.** Every scene cites a numbered block of the article. Code and a second model check each sentence. A person approves the script before any voice or picture is made.
 - **It costs $5.66 a video, every retry included.** A freelancer charges at least $3,500 for a 3.5-minute video.
 - **The first useful step arrives at 0:10, the median of the five.** Pocket FM's current cliffhanger video takes 3:24.
 - **The samples are voiced animatics.** Script, on-screen text and layouts are rendered. Camera moves, sound effects and illustrations are planned in the storyboard and not rendered yet.

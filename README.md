@@ -4,7 +4,7 @@
 
 [Guided tour](https://cyberdrk.github.io/sherpa-article-to-video/?tour=1) · [Site and live runs](https://cyberdrk.github.io/sherpa-article-to-video/) · [Full note as a PDF](docs/note.pdf) · [Decision note](https://cyberdrk.github.io/sherpa-article-to-video/note.html) · [Report cards](https://cyberdrk.github.io/sherpa-article-to-video/report.html) · [Reference videos](https://cyberdrk.github.io/sherpa-article-to-video/references.html)
 
-*By Dipti Kulkarni ([@cyberdrk](https://github.com/cyberdrk)), for Pocket FM, 3 December 2026.*
+*By Dipti Kulkarni ([@cyberdrk](https://github.com/cyberdrk)), for Pocket FM. Updated 7 December 2026.*
 
 ## The answer
 

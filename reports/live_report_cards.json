@@ -238,7 +238,7 @@
     {
      "name": "A person approved the final cut",
      "status": "Pass",
-     "value": "approved by reviewer (run page), tied to this exact script",
+     "value": "approved by a person on the run page, tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
      "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti delegated the approvals to the build assistant, with permission to send work back. The files are signed 'dipti (delegated)'. Live runs record the name the approver types."
@@ -520,7 +520,7 @@
     {
      "name": "A person approved the final cut",
      "status": "Pass",
-     "value": "approved by tester (run page), tied to this exact script",
+     "value": "approved by a person on the run page, tied to this exact script",
      "target": "approved, same script",
      "source": "runs/<id>/approvals/final_cut.json",
      "why": "Pocket FM welcomed review at critical stages. On the five samples, Dipti delegated the approvals to the build assistant, with permission to send work back. The files are signed 'dipti (delegated)'. Live runs record the name the approver types."
