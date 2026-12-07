@@ -173,6 +173,23 @@
     <code>canonical_terms.yaml</code> and <code>style_bible.yaml</code>. A run whose rules
     changed underneath it holds instead of finishing. The list is <code>RULE_FILES</code> in
     <code>agent/core.py</code>.</p>
+        <h2 id="where-it-runs">Where it runs</h2>
+    <p>Each part, the option chosen, the option not taken, and why.</p>
+    <div class="tw">
+    <table>
+      <thead><tr><th>Part</th><th>Chosen</th><th>Instead of</th><th>Why</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><b>Runs</b></td><td>GitHub Actions: a fresh machine per run, free for a public repo.</td><td>A rented server, or a laptop.</td><td>Nothing to pay or patch. A laptop gives reviewers no link. At steady volume, a container service with a queue.</td><td><code>.github/workflows/run.yml</code></td></tr>
+        <tr><td><b>Relay</b></td><td>A Cloudflare Worker of about 90 lines. It holds the GitHub key, checks the passcode, allows 6 runs an hour and streams progress.</td><td>The GitHub key in the web page, or a server.</td><td>A web page cannot keep a secret. The relay is free and always on.</td><td><code>relay/worker.js</code></td></tr>
+        <tr><td><b>Site</b></td><td>Static pages on GitHub Pages, rebuilt on every push and after every run.</td><td>A web app with a server and a database.</td><td>Free, and nothing to break. Live state comes from the relay.</td><td><code>scripts/build_site.py</code></td></tr>
+        <tr><td><b>Repo</b></td><td>Public, with no article text. Articles are fetched at run time.</td><td>A private repo.</td><td>Reviewers can read and run the code. Nothing Pocket FM licenses is republished.</td><td><code>.gitignore</code></td></tr>
+        <tr><td><b>Models</b></td><td>Called by API from code. Every answer is saved, so an identical request costs $0.</td><td>A person pasting prompts into a chat.</td><td>Anyone can start a run from a link, and nobody has to operate it.</td><td><code>agent/llm.py</code></td></tr>
+        <tr><td><b>Videos</b></td><td>Committed next to each script and storyboard.</td><td>A separate video host.</td><td>Videos play from the site with no extra account. The repo is about 480 MB.</td><td><code>runs/*/package/</code></td></tr>
+        <tr><td><b>Owner</b></td><td>One named person gets every approval and every held run as a GitHub issue.</td><td>A shared inbox, or no owner.</td><td>A held article needs someone whose job it is. At Pocket FM, a content editor.</td><td><code>owner_content in config/brief.yaml</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
     <nav class="pn" aria-label="Page navigation">
       <a href="quickstart.html"><span class="d">Previous</span><span class="n">Quickstart</span></a>
       <a href="verification.html" class="r"><span class="d">Next</span><span class="n">Verification</span></a>

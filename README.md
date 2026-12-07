@@ -89,5 +89,7 @@ Blue is code, purple is a model, orange is the fact check, pink is a person.
 - **On the web:** paste an article URL on the [site](https://cyberdrk.github.io/sherpa-article-to-video/). Live runs need the demo passcode.
 - **On GitHub:** Actions, then *Run on an article*.
 - **On your machine:** Python 3.11 and `uv`, then `make setup` and `make run URL=<article>`.
-- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 87 tests run in about a second. They include the whole run loop with stand-in stages, so a send-back is tested on every push.
+- **Tests only:** `pip install -e ".[dev]"`, then `pytest`. 93 tests run in about a second. They include the whole run loop with stand-in stages, so a send-back is tested on every push.
 - **Smoke test:** Actions, then **Smoke test, send-back**. One real run sends the final cut back to a step you choose and checks the result. About $1 to $4 and 45 minutes (estimate). Nothing is committed.
+- **Regression gate:** Actions, then **Regression gate**. Re-runs the 7 approved articles through step 7 and compares each with `reports/golden_baseline.json`. About $4.60 an article where no saved answer applies (estimate). `python scripts/regression_gate.py --dry-run` checks it for free.
+- **Learning loop:** Actions, then **Learn from feedback**. Collects send-backs, word fixes, failed checks and weak report rows. One model call proposes changes and code sorts them. The gate runs, then a pull request goes to the owner.

@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 /* Pocket FM palette. Accent pink #E51A4D is sampled from the Pocket FM logo; text tints are chosen for 4.5:1 contrast. */
 :root{--ground:#0B0709;--panel:#151013;--panel2:#1F171B;--line:#34262D;--ink:#F6EEF1;--muted:#B9AFB3;
 --accent:#FF5C85;--accent-fill:#E51A4D;--accent-deep:#B5123C;--accent-soft:color-mix(in srgb,#E51A4D 16%,transparent);
@@ -108,4 +109,4 @@ main p>.btn{display:inline-block;margin:0 6px 8px 0}
 .card video.thumb{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;margin:0 0 10px}
 .flow{margin:14px 0 6px}.flow svg{display:block;width:100%;height:auto;max-width:1100px}
 header em.org{font-style:normal;color:var(--muted);font-size:13.5px;white-space:nowrap;margin-left:auto}header em.org a{color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}header em.org a:hover{color:var(--accent)}
-.slot .why{margin:8px 0 2px;font-size:13px;line-height:1.45}.slot .why p{margin:3px 0}.opt em.ours{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.slot .sh .sx{margin-left:auto;font-size:12.5px;padding:3px 10px}.slot .why{margin:8px 0 2px;font-size:13px;line-height:1.45}.slot .why p{margin:3px 0}.opt em.ours{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;margin-left:6px;vertical-align:1px}

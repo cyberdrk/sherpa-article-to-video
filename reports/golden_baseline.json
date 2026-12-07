@@ -1,0 +1,128 @@
+{
+ "s02_gold": {
+  "url": "https://sherpa.pocketfm.com/academy/earn/how-to-apply-for-a-gold-contract",
+  "held": false,
+  "scenes": 15,
+  "vo_words": 427,
+  "planned_s": 192,
+  "band_s": [
+   120,
+   176
+  ],
+  "in_band": true,
+  "coverage": 1.0,
+  "local_share": 0.931,
+  "code_problems": 0,
+  "words_before_first_step": 23,
+  "steps": 6,
+  "recaps": 6
+ },
+ "s01_cliffhangers": {
+  "url": "https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers",
+  "held": false,
+  "scenes": 22,
+  "vo_words": 929,
+  "planned_s": 411,
+  "band_s": [
+   240,
+   420
+  ],
+  "in_band": true,
+  "coverage": 1.0,
+  "local_share": 0.954,
+  "code_problems": 0,
+  "words_before_first_step": 47,
+  "steps": 6,
+  "recaps": 2
+ },
+ "s03_sherpa5": {
+  "url": "https://sherpa.pocketfm.com/academy/getting-started/sherpa-in-five-minutes",
+  "held": false,
+  "scenes": 18,
+  "vo_words": 378,
+  "planned_s": 173,
+  "band_s": [
+   120,
+   176
+  ],
+  "in_band": true,
+  "coverage": 0.8,
+  "local_share": 0.821,
+  "code_problems": 0,
+  "words_before_first_step": 12,
+  "steps": 8,
+  "recaps": 8
+ },
+ "s04_villains": {
+  "url": "https://sherpa.pocketfm.com/academy/build-characters/villains-and-rivals-listeners-love-to-hate",
+  "held": false,
+  "scenes": 17,
+  "vo_words": 662,
+  "planned_s": 294,
+  "band_s": [
+   225,
+   270
+  ],
+  "in_band": true,
+  "coverage": 0.8,
+  "local_share": 0.86,
+  "code_problems": 0,
+  "words_before_first_step": 17,
+  "steps": 5,
+  "recaps": 5
+ },
+ "s05_listeners": {
+  "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/how-listeners-find-your-story",
+  "held": false,
+  "scenes": 13,
+  "vo_words": 504,
+  "planned_s": 224,
+  "band_s": [
+   150,
+   217
+  ],
+  "in_band": true,
+  "coverage": 1.0,
+  "local_share": 0.879,
+  "code_problems": 0,
+  "words_before_first_step": 24,
+  "steps": 6,
+  "recaps": 1
+ },
+ "live_202612030816_pick_your_genre_subgenre": {
+  "url": "https://sherpa.pocketfm.com/academy/plan-your-story/pick-your-genre-subgenre-and-trope",
+  "held": false,
+  "scenes": 25,
+  "vo_words": 554,
+  "planned_s": 252,
+  "band_s": [
+   180,
+   240
+  ],
+  "in_band": true,
+  "coverage": 1.0,
+  "local_share": 0.778,
+  "code_problems": 0,
+  "words_before_first_step": 27,
+  "steps": 8,
+  "recaps": 6
+ },
+ "live_202612061024_titles_blurbs_and_synops": {
+  "url": "https://sherpa.pocketfm.com/academy/grow-your-audience/titles-blurbs-and-synopsis",
+  "held": false,
+  "scenes": 26,
+  "vo_words": 550,
+  "planned_s": 251,
+  "band_s": [
+   172,
+   240
+  ],
+  "in_band": true,
+  "coverage": 1.0,
+  "local_share": 0.912,
+  "code_problems": 0,
+  "words_before_first_step": 28,
+  "steps": 9,
+  "recaps": 9
+ }
+}

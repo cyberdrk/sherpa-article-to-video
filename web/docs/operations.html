@@ -190,6 +190,23 @@
       gate, because it looks like review in the record. Deciding who approves, how often, and
       what they are told to look at is a workflow question the repository does not answer.</p>
     </div>
+        <h2 id="learning-loop">Golden set, regression gate and learning loop</h2>
+    <p>Feedback reaches future runs through rules, prompts and the word list. Nothing is trained.</p>
+    <div class="tw">
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><code>python scripts/golden.py</code></td><td>Writes <code>reports/golden_baseline.json</code> from the approved runs: the five samples and every live run approved at the final cut</td><td>Free</td></tr>
+        <tr><td><code>python scripts/regression_gate.py --dry-run</code></td><td>Compares the baseline with itself, to check the gate works</td><td>Free</td></tr>
+        <tr><td><code>python scripts/regression_gate.py</code></td><td>Re-runs each golden article through step 7 and compares it with its baseline. Exits 1 if any article regresses</td><td>About $4.60 an article where no saved answer applies (estimate)</td></tr>
+        <tr><td><code>python scripts/propose_changes.py</code></td><td>Writes <code>reports/feedback_digest.json</code>: send-backs, word fixes, failed checks, weak report rows and notes that conflict with a rule</td><td>Free</td></tr>
+        <tr><td><code>python scripts/propose_changes.py --propose --apply</code></td><td>One model call proposes changes. Code applies word fixes, drops article notes, refuses anything touching code, checks, approvals, limits or budgets, and writes the rest for a pull request</td><td>Cents</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>On GitHub, <b>Regression gate</b> and <b>Learn from feedback</b> are manual workflows. The second runs the gate inside itself and opens the pull request, because a pull request opened with the workflow token starts no other workflow.</p>
+    <p>An article regresses if it holds, its coverage falls, the local checker share falls by more than 5 points, a code check that passed now fails, the first step moves past 90 words, its planned length leaves the band, or its recaps stop matching its steps.</p>
+
     <nav class="pn" aria-label="Page navigation">
       <a href="events.html"><span class="d">Previous</span><span class="n">Event log</span></a>
       <a href="extending.html" class="r"><span class="d">Next</span><span class="n">Extending</span></a>

@@ -260,121 +260,135 @@
  ],
  "decisions": [
   {
-   "b": "risk",
-   "h": "Facts are checked by code and a second model",
-   "c": "Every scene cites article blocks. Code, a local fact-checker and a reviewer from another company check each sentence.",
-   "x": "The writing model checking its own work.",
-   "y": "A model is a poor judge of its own inventions.",
-   "e": "A Gold draft added \"your contract governs\". The reviewer caught it. On the samples a second Anthropic model reviewed, because the other accounts had no credit, and the report cards say so.",
+   "h": "Let the model write and code check",
+   "door": "one",
+   "ctx": "A model clears its own paraphrase. The first builds asked the writer to review itself.",
+   "x": "The writing model reviewing its own work.",
+   "y": "A separate check caught 105 objections in the five samples, and each was rewritten.",
+   "cons": [
+    "Good: every sentence is tested against the block it cites.",
+    "Good: a Gold draft's invented clause, \"your contract governs\", was caught.",
+    "Cost: checking and rewrites take most of the run time and most of the screenplay spend.",
+    "Cost: the checks catch added claims better than missing ones."
+   ],
    "w": "truth.layers"
   },
   {
-   "b": "pfm",
-   "h": "A person approves the script, then the final cut",
-   "c": "Approval before voice and render, an extra one for money figures, then the final cut.",
+   "h": "Number every block of the article and cite it in every scene",
+   "door": "one",
+   "ctx": "Every later step needs a stable way to point at the article.",
+   "x": "Telling the model in the prompt not to invent facts.",
+   "y": "An instruction is a promise. A citation can be looked up.",
+   "cons": [
+    "Good: any line traces to a block, such as b37.",
+    "Cost: text planted in an article becomes a citable block.",
+    "Cost: the public repo stores no article text, so a reader checks citations against the live article."
+   ],
+   "w": "02_structure"
+  },
+  {
+   "h": "Ask a person to approve the script, then the final cut",
+   "door": "two",
+   "ctx": "Pocket FM asked for review at critical stages. A change after the script means recording and rendering again.",
    "x": "Full automation, or a review at every step.",
-   "y": "Review where a mistake is expensive, without slowing every step.",
-   "e": "Each approval is tied to the exact script version. A rejected cut goes back to the step the approver picks.",
+   "y": "Review sits where a mistake is expensive, and nowhere else.",
+   "cons": [
+    "Good: nothing costly is made before a yes; each approval is tied to the exact script.",
+    "Cost: a run waits for a person, and nothing measures those minutes yet.",
+    "Cost: the build assistant made the sample approvals on Dipti's behalf."
+   ],
    "w": "approvals.gates"
   },
   {
-   "b": "meas",
-   "h": "Rules come from six measured reference videos",
-   "c": "vidIQ data on six videos from a shortlist of 17 set 15 settings, each with its evidence.",
-   "x": "Writing from taste, copying Pocket FM's current video, or looking up references during each run.",
-   "y": "A reviewer can check every number against its source.",
-   "e": "Pocket FM's video reaches its first tip at 3:24 and had 411 views in 15 months. Lookups during a run would fail when YouTube does and give 55 videos 55 styles.",
+   "h": "Give code every job with one right answer",
+   "door": "two",
+   "ctx": "Block numbers, routing and timings must come out the same on every run.",
+   "x": "A model at every step.",
+   "y": "Five steps call a language model: 4, 5, 6, 7 and 8. The rest are code or media tools.",
+   "cons": [
+    "Good: the same article always gets the same route and length band.",
+    "Good: code steps cost $0.",
+    "Cost: the screenplay step carries 68.9% of the spend."
+   ],
+   "w": "agent/orchestrator.py"
+  },
+  {
+   "h": "Hold an article before shipping it wrong",
+   "door": "two",
+   "ctx": "A wrong contract term in a video teaches a writer the wrong thing.",
+   "x": "Shipping the best attempt with warnings.",
+   "y": "Nobody reads a warning on a video.",
+   "cons": [
+    "Good: 10 holds in the samples, each with its reason.",
+    "Cost: 7 of the 10 holds were outside problems, such as an account out of credit.",
+    "Cost: a held run needs an owner to clear it."
+   ],
+   "w": "recovery"
+  },
+  {
+   "h": "Keep every rule in one file, with its source",
+   "door": "one",
+   "ctx": "A content editor should be able to read and change a rule without reading code.",
+   "x": "Numbers written into the code.",
+   "y": "64 settings each say who set them: Pocket FM, a reference video or my judgement.",
+   "cons": [
+    "Good: 22 settings, 34.4%, are my judgement, and the file says so.",
+    "Good: a run holds if the rules change while it runs.",
+    "Cost: nothing validates the file, so a typo can change a video quietly."
+   ],
    "w": "config/brief.yaml"
   },
   {
-   "b": "meas",
-   "h": "The video is built for the article page",
-   "c": "Writers meet it while reading the article. It opens with the writer's question.",
-   "x": "Building for YouTube search.",
-   "y": "Search demand is small.",
-   "e": "\"How to write a cliffhanger\" draws under 750 YouTube searches a month.",
-   "w": ""
+   "h": "Use a reviewer from a different company",
+   "door": "two",
+   "ctx": "A model from the writer's own family tends to share its blind spots.",
+   "x": "A second model from the same company, cheaper and always available.",
+   "y": "A different family is a stronger check.",
+   "cons": [
+    "Good: a switch can hold a run when no outside reviewer is available.",
+    "Cost: the outside reviewers never ran, because both accounts had no credit.",
+    "Cost: a second Claude model stood in, and the report cards grade that Partial."
+   ],
+   "w": "truth.reviewers"
   },
   {
-   "b": "meas",
-   "h": "The first useful step arrives by 0:30",
-   "c": "No greeting and no money talk in the opening.",
-   "x": "A greeting and context first.",
-   "y": "The best references reach their first step at 0:14 to 0:16.",
-   "e": "Pocket FM's current video takes 3:24 and 453 words. The samples' median is 0:10.",
+   "h": "Build for the article page, with the first step by 0:30",
+   "door": "two",
+   "ctx": "\"How to write a cliffhanger\" draws under 750 YouTube searches a month. Pocket FM's video reaches its first tip at 3:24.",
+   "x": "Building for YouTube search, with a greeting and context first.",
+   "y": "The best reference videos reach their first step at 0:14 to 0:16.",
+   "cons": [
+    "Good: the samples' median first step is 0:10.",
+    "Cost: YouTube discovery is not served.",
+    "Cost: no viewer data yet shows that writers watch to the end."
+   ],
    "w": "structure.first_step_by_s"
   },
   {
-   "b": "pfm",
-   "h": "Length follows the module, within 15%",
-   "c": "Each module has its own length band. Up to 15% either side passes.",
-   "x": "One length for every article.",
-   "y": "Pocket FM said modules differ. Content is never cut or padded to fit.",
-   "e": "Pocket FM gave 3 to 4 minutes for most articles and no band per module, so the bands are my assumption from read times.",
-   "w": "format.runtime_tolerance",
-   "bl": "Pocket FM guidance and my assumption"
-  },
-  {
-   "b": "meas",
-   "h": "Narration at 135 to 145 words a minute",
-   "c": "Each voice is calibrated to land in the band.",
-   "x": "The voice's default pace, 145 to 170.",
-   "y": "Many writers listen in a second language, and 170 was too fast.",
-   "e": "TED-Ed narrates at 137. Two of five samples landed in the band; three missed by 5 to 9 words a minute.",
-   "w": "pace.wpm"
-  },
-  {
-   "b": "risk",
-   "h": "Product screens are real, or a text card",
-   "c": "Public Sherpa pages are captured live and dated.",
-   "x": "Mocked-up screens.",
-   "y": "A writer copies what the screen shows.",
-   "e": "A mock-up teaches the wrong click.",
+   "h": "Show real product screens and typeset every word on screen",
+   "door": "two",
+   "ctx": "Writers copy what a screen shows. Image models misspell.",
+   "x": "Mocked-up screens, and text drawn inside generated images.",
+   "y": "A mock-up teaches the wrong click, and a misspelt word on screen looks careless.",
+   "cons": [
+    "Good: every word on screen and in the captions matches the script.",
+    "Cost: signed-in Sherpa screens need a demo account, so only public pages appear.",
+    "Cost: more scenes become designed cards."
+   ],
    "w": "picture.mocked_screens"
   },
   {
-   "b": "risk",
-   "h": "Every word on screen comes from the script",
-   "c": "On-screen text is typeset from the screenplay.",
-   "x": "Text drawn inside generated images.",
-   "y": "Image models misspell words.",
-   "e": "Captions and on-screen text stay exact.",
-   "w": "picture.text_in_generated_images"
-  },
-  {
-   "b": "pfm",
-   "h": "The article is the source of truth",
-   "c": "Quote the article in hand. Send conflicts between articles to the content team.",
-   "x": "Resolving conflicts between articles.",
-   "y": "Editing Pocket FM's content is the content team's job.",
-   "e": "Step 13 lists possible typos and figures that differ across articles.",
-   "w": "source_of_truth.conflicts_rule"
-  },
-  {
-   "b": "pfm",
-   "h": "Short reads get an image",
-   "c": "Articles of 2 minutes or less produce an image.",
-   "x": "Merging short articles into one video.",
-   "y": "A merged video teaches no single article well.",
-   "e": "",
-   "w": "format.short_articles"
-  },
-  {
-   "b": "cost",
-   "h": "Premium models by default, with the cost shown",
-   "c": "The most capable models run by default. A slider prices any volume.",
-   "x": "The cheapest stack, or an unpriced budget.",
-   "y": "Quality costs little next to a freelancer.",
-   "e": "$5.66 a video against at least $3,500 from a freelancer.",
-   "w": "config/prices.yaml"
-  },
-  {
-   "b": "judge",
-   "h": "No agent framework",
-   "c": "Plain Python: 15 stages run in a fixed order, talking through files.",
-   "x": "LangChain, LangGraph or a similar framework.",
+   "h": "Keep run state in files, in plain Python",
+   "door": "one",
+   "ctx": "One operator, about two videos a day, and every artefact should be readable.",
+   "x": "A database, and an agent framework such as LangChain.",
    "y": "The path is fixed, so a framework adds layers without adding control.",
-   "e": "LangChain helps when a model picks tools and steps at run time. Here code fixes the order, and every call, cost and retry is logged by about 300 lines of orchestrator. Moving later would take about two days (estimate).",
+   "cons": [
+    "Good: every number on the site comes from files in the repo.",
+    "Good: any step re-runs on its own.",
+    "Cost: the repo is about 500 MB with the videos and slows down near 55 videos.",
+    "Cost: moving to a framework later takes about two days (estimate)."
+   ],
    "w": "agent/orchestrator.py"
   }
  ],
@@ -586,6 +600,38 @@
    "x": "A shared inbox, or no owner.",
    "y": "A held article needs someone whose job it is. At Pocket FM, a content editor.",
    "w": "owner_content in config/brief.yaml"
+  }
+ ],
+ "infra_short": [
+  {
+   "h": "Runs",
+   "c": "GitHub Actions, free for a public repo",
+   "y": "Nothing to pay or patch",
+   "w": ".github/workflows/run.yml"
+  },
+  {
+   "h": "Relay",
+   "c": "A Cloudflare Worker of 89 lines",
+   "y": "Holds the GitHub key a web page cannot keep",
+   "w": "relay/worker.js"
+  },
+  {
+   "h": "Site",
+   "c": "Static pages on GitHub Pages",
+   "y": "Free, and nothing to break",
+   "w": "scripts/build_site.py"
+  },
+  {
+   "h": "Models",
+   "c": "Called by API, every answer saved",
+   "y": "An identical request costs $0",
+   "w": "agent/llm.py"
+  },
+  {
+   "h": "Owner",
+   "c": "One named person",
+   "y": "Gets every approval and every held run",
+   "w": "config/brief.yaml"
   }
  ]
 }

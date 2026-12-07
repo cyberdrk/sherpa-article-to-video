@@ -69,6 +69,11 @@ fill = {"SAMPLES_DONE": len(cards), "PLANTED": planted or "the", "GATE_SHARE": g
         "CATCH_1": catch[0], "CATCH_2": catch[1], "REVIEW_OBJECTIONS": rev_obj,
         "UPWORK_MIN_LO": round(cpv / 35 * 60), "UPWORK_MIN_HI": round(cpv / 18 * 60), "COST_55": f"{cpv * 55:,.0f}",
 }
+hc = json.loads((ROOT / "web" / "how_content.json").read_text())   # one home for the decisions: the How page's records
+_cost = lambda d: next((c.split(": ", 1)[1][:1].upper() + c.split(": ", 1)[1][1:] for c in d.get("cons", []) if c.startswith("Cost")), "")
+fill["DECISIONS_TABLE"] = "\n".join(["| # | Decision | Door | Instead of | What it cost |", "|---|---|---|---|---|"] + [
+    f"| {i} | {d['h']} | {'One-way' if d.get('door') == 'one' else 'Two-way'} | {d['x'].rstrip('.')} | {_cost(d).rstrip('.')} |"
+    for i, d in enumerate(hc["decisions"], 1)])
 tpl = (ROOT / "docs" / "NOTE.template.md").read_text()
 out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))), tpl)
 (ROOT / "NOTE.md").write_text(out)

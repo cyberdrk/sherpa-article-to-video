@@ -161,10 +161,13 @@ function esc(s){return s}
 if(!document.getElementById('slots')) return;
 function render(){
   var sl=document.getElementById('slots'); sl.innerHTML='';
+  var OPEN=window.__builderOpen||(window.__builderOpen={});
   STAGES.forEach(function(st,si){
     var d=document.createElement('div'); d.className='slot'; d.dataset.si=si;
-    var h='<div class="sh"><span class="sn">'+st.n+'</span><span class="st">'+st.name+'</span><span class="sw">'+st.hint+'</span></div><div class="opts">';
-    var W=WHY[si]||{};
+    // Folded by default: the header shows the chosen option; "Change" opens the options and the reason.
+    var W=WHY[si]||{}, picked=st.opts.filter(function(x){return x.id===sel[si]})[0]||{label:'none',price:0}, isOpen=!!OPEN[si];
+    var h='<div class="sh"><span class="sn">'+st.n+'</span><span class="st">'+st.name+'</span><span class="sw">'+picked.label+' &middot; $'+picked.price.toFixed(picked.price<1?3:2)+(W.pick===picked.id?' &middot; our choice':'')+'</span>'+
+          '<button class="btn sx" type="button" data-si="'+si+'" aria-expanded="'+isOpen+'">'+(isOpen?'Close':'Change')+'</button></div><div class="opts"'+(isOpen?'':' hidden')+'>';
     st.opts.forEach(function(o){
       var on=sel[si]===o.id?' on':'';
       h+='<button class="opt'+on+'" draggable="true" data-si="'+si+'" data-oid="'+o.id+'" type="button" title="'+(IMP[o.id]||'').replace(/"/g,'&quot;')+'">'+o.label+(W.pick===o.id?' <em class="ours">our choice</em>':'')+'<span class="px">$'+o.price.toFixed(o.price<1?3:2)+' &middot; '+o.setup+'h setup'+(o.human?' &middot; '+o.human+'min':'')+'</span></button>';
@@ -172,10 +175,11 @@ function render(){
     h+='</div>';
     var cur=st.opts.filter(function(x){return x.id===sel[si]})[0], ours=st.opts.filter(function(x){return x.id===W.pick})[0], ran=st.opts.filter(function(x){return x.id===W.ran})[0];
     // One line when the reader's pick is this build's choice; two when it differs.
-    h+='<div class="why">'+(cur&&cur!==ours?'<p><b>'+cur.label+':</b> '+(IMP[cur.id]||'')+'</p>':'')+
+    h+='<div class="why"'+(isOpen?'':' hidden')+'>'+(cur&&cur!==ours?'<p><b>'+cur.label+':</b> '+(IMP[cur.id]||'')+'</p>':'')+
        (ours?'<p class="'+(cur===ours?'':'muted')+'"><b>'+(cur===ours?'This build\'s choice':'This build chose '+ours.label)+'.</b> '+W.why+(ran&&ran!==ours?' The samples ran with: '+ran.label+'.':'')+'</p>':'')+'</div>';
     d.innerHTML=h; sl.appendChild(d);
   });
+  sl.querySelectorAll('.sx').forEach(function(b){ b.addEventListener('click',function(){ var k=+b.dataset.si; window.__builderOpen[k]=!window.__builderOpen[k]; render(); }); });
   sl.querySelectorAll('.opt').forEach(function(b){
     b.addEventListener('click',function(){ sel[+b.dataset.si]=b.dataset.oid; render(); });
     b.addEventListener('dragstart',function(ev){ ev.dataTransfer.setData('text/plain',b.dataset.si+':'+b.dataset.oid); });

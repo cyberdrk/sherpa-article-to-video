@@ -67,7 +67,7 @@
 .tbl td[data-t]{font:600 15px var(--mono);color:var(--accent)}
 .dtbl tr.dr{cursor:pointer}.dtbl tr.dr:hover td{background:var(--panel2)}.dtbl .rk{font:700 15px var(--mono);color:var(--bc)}
 .dtbl tr.dx td{background:var(--panel2);font-size:14px;color:var(--ink)}.dtbl tr.dx[hidden]{display:none}
-.dtbl .basis{margin-left:6px}
+.door{font:600 12px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap}.door-one{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}.door-two{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}.dtbl tr.dx p{margin:0 0 6px}.dtbl tr.dx ul{margin:4px 0 6px;padding-left:18px}
 .foot{margin-top:56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:760px){.lane{grid-template-columns:1fr}.stepper{grid-template-columns:1fr}.two{grid-template-columns:1fr}.st{max-width:none}}
 @media (prefers-reduced-motion:reduce){.st{transition:none}}
@@ -89,7 +89,7 @@
 <div class="lanes" id="lanes"></div>
 <div class="legend"><span><i style="background:var(--blue)"></i>Code: same answer every time</span><span><i style="background:var(--violet)"></i>Model: judgement</span><span><i style="background:var(--accent-fill)"></i>A person decides</span></div>
 <div class="detail" id="detail" aria-live="polite"></div>
-<p class="loops">If a check fails, only the failing scenes are rewritten. A script of the wrong length goes back to planning. If the limits run out, the run holds and says why. <a href="#healing">Failure handling</a> has the limits.</p>
+
 </section>
 
 <section class="sec" id="sentence"><h2 data-nav="Step 7: one sentence">Step 7: how one sentence is checked</h2>
@@ -114,77 +114,44 @@
 <tr><td>9 Voice</td><td>ElevenLabs, then Kokoro, then espeak-ng</td></tr>
 <tr><td>10 Render</td><td>HyperFrames, then an FFmpeg text render</td></tr>
 </tbody></table></div>
-<p class="rules">Two guards apply to every run. A run holds if the brief, checks or prompts change while it runs. Saved answers make a retry free, so a repeat never pays twice: <b data-t="cache_hit"></b> reuses in the samples.</p>
+<p class="rules">A run also holds if its rules change while it runs. Saved answers make a retry free: <b data-t="cache_hit"></b> reuses in the samples.</p>
 </section>
 
 <section class="sec" id="learning"><h2 data-nav="How feedback is used">How feedback is used</h2>
-<p class="sub">No model is trained. Feedback changes the rules, the prompts or the word list. Each kind of feedback has its own route.</p>
-<div class="tw"><table class="tbl"><thead><tr><th>Feedback</th><th>Example</th><th>Where it goes</th><th>Status</th></tr></thead><tbody>
-<tr><td>A word said wrong</td><td>Sherpa = SHER-pah</td><td>This run's voice at once. Add it to <code>config/pronunciations.yaml</code> and every later voice uses it</td><td>Built</td></tr>
-<tr><td>A note on this article</td><td>"Use the step card in scene 2"</td><td>The step the approver picks, for this run only</td><td>Built</td></tr>
-<tr><td>A rule for every video</td><td>"Recaps are too long"</td><td>A change to the brief or a prompt, approved by the owner and tested before it ships</td><td>Planned</td></tr>
-<tr><td>Report card patterns</td><td>Pacing fails on all 7 videos</td><td>A model reads the cards and proposes a change. The owner decides</td><td>Planned</td></tr>
-<tr><td>Viewer results</td><td>Watch time, drop-off, writers who start a story</td><td>Decide which rules stay</td><td>Needs the videos live</td></tr>
+<p class="sub">No model is trained. Feedback changes the rules, the prompts or the word list, and a test runs before any change reaches every video.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Step</th><th>What happens</th><th>Who decides</th></tr></thead><tbody>
+<tr><td><b>1. Collect</b></td><td>Code gathers every send-back note, every word fix, every failed check and every weak report card row. Free.</td><td>Code</td></tr>
+<tr><td><b>2. Propose</b></td><td>One model call reads that digest and proposes up to six changes, each with its evidence and its door type.</td><td>A model</td></tr>
+<tr><td><b>3. Sort</b></td><td>Word fixes are applied. Notes about one article are dropped. Changes to code, checks, approvals, limits or budgets are refused.</td><td>Code</td></tr>
+<tr><td><b>4. Test</b></td><td>The regression gate re-runs the 7 approved articles through step 7 and compares each with its baseline. One article worse fails the gate.</td><td>Code</td></tr>
+<tr><td><b>5. Merge</b></td><td>Rule and prompt changes arrive as a pull request with the gate report.</td><td>The owner</td></tr>
 </tbody></table></div>
-<p class="rules">The test before a rule ships is missing. It needs a golden set: about 10 articles with known-good scripts, re-run after each change and compared article by article. 16 planted errors already run on every push, and CI fails if one gets through.</p>
+<p class="rules">Built and tested on stand-ins. A person starts it from GitHub Actions ("Learn from feedback"), because the gate costs about $4.60 an article where no saved answer applies (estimate). Viewer data, such as watch time, is the next input to add.</p>
 </section>
 
 <section class="sec" id="decisions"><h2 data-nav="Key decisions">Key decisions</h2>
-<p class="sub">Ranked by effect on what Pocket FM gets: trust first, then the writer's outcome, then cost. Click a row for the evidence and the setting.</p>
-<div class="chips" id="decf" role="group" aria-label="Filter decisions by basis"></div>
+<p class="sub">Ten decisions. A one-way door is hard to undo, so those four got the most thought. Click a row for the context, the option not taken and the consequences, good and bad.</p>
 <div class="tw"><table class="tbl dtbl" id="dec"></table></div>
-<p class="rules">Pocket FM set two more rules: use only the Sherpa logo, because the brand kit is licensed, and pick any suitable music. I chose Eleven Music. It is not connected yet, so the videos use a generated music bed.</p>
 </section>
 
 <section class="sec" id="infra"><h2 data-nav="Where it runs">Where it runs</h2>
-<p class="sub">Each part, the option I chose, the one I did not, and why.</p>
+<p class="sub">The full table, with the option not taken for each part, is in the <a href="docs/concepts.html#where-it-runs">docs</a>.</p>
 <div class="tw"><table class="tbl" id="infradec"></table></div>
 </section>
 
 <section class="sec" id="limits"><h2 data-nav="Limits">Limits</h2>
-<p class="sub">Open limits first. Then gaps in the five samples that later runs closed.</p>
+<p class="sub">Gaps that later runs closed are listed in <a href="note.html#appendix">the note</a>.</p>
 <ul class="limits">
-<li><b>Pacing fails on every video.</b> Frames hold 9.8 to 16.1 seconds against a 4 to 6 second target, because step 8 makes one frame per scene. The fix is to split long scenes in step 8.</li>
-<li><b>No outside reviewer today.</b> The Google and OpenAI accounts are out of credit, so a second Claude model reviews. The report card says so.</li>
-<li><b>No generated pictures.</b> The image accounts are out of credit too. The videos use designed graphics and live Sherpa screens.</li>
+<li><b>Pacing fails on every video.</b> Frames hold 9.8 to 16.1 seconds against 4 to 6, because step 8 makes one frame per scene.</li>
+<li><b>No outside reviewer, and no generated pictures.</b> The Google and OpenAI accounts are out of credit. A second Claude model reviews instead.</li>
 <li><b>Music is a generated bed.</b> Eleven Music is chosen and not connected.</li>
-<li><b>The local fact-checker is a general model.</b> MiniCheck does not load on GitHub's machines, so nli-deberta-v3-base runs instead.</li>
-<li><b>No golden set.</b> A change to a rule or prompt cannot yet be tested on known-good scripts before it ships.</li>
-<li><b>No viewer data.</b> The test that matters, writers publishing within 7 days of watching, starts when videos go live.</li>
-<li><b>Planted text in an article would pass.</b> The prompts mark the article as data and a person approves the script. No code check can tell planted text from real text. The articles come from Pocket FM's own site, so the risk is low.</li>
-<li><b>Public pages and English only.</b> Signed-in Sherpa screens need a demo account. English was the ask.</li>
-</ul>
-<h3 style="margin-top:22px">Closed after the samples</h3>
-<ul class="limits">
-<li><b>The speech-to-text check did not run on the samples.</b> A library update broke it. It passed on the 6 December live run.</li>
-<li><b>No hold opened a GitHub issue.</b> The "held" label was missing. The 6 December hold opened issue #1.</li>
-<li><b>The library file was never saved.</b> It is now rebuilt from the runs after each run.</li>
-<li><b>The renderer is newer than the sample videos.</b> Later fixes, such as a transparent logo, are in the code and not in these five renders.</li>
-<li><b>The build assistant made the sample approvals</b>, on Dipti's behalf, and sent three scripts back. Dipti approved the live runs on the run page, which records the name.</li>
+<li><b>The local fact-checker is a general model,</b> nli-deberta-v3-base. MiniCheck does not load on GitHub's machines.</li>
+<li><b>The golden set holds 7 articles</b>, the approved runs, from 6 modules.</li>
+<li><b>No viewer data.</b> Writers publishing within 7 days of watching is the test that matters.</li>
+<li><b>Planted text in an article would pass the checks.</b> The prompts mark the article as data, and a person approves the script.</li>
+<li><b>Public pages and English only.</b> Signed-in Sherpa screens need a demo account.</li>
 </ul>
 </section>
-
-<section class="sec" id="journey"><h2 data-nav="How I went about it">How I went about it</h2>
-<p class="sub">Three days, from the brief to five sample videos. Errors and course changes are listed alongside what was built.</p>
-<div class="chips" id="tlf" role="group" aria-label="Filter by kind"></div>
-<div class="tabs" id="tabs" role="tablist" aria-label="Day"></div>
-<div class="tl" id="tl"></div>
-</section>
-
-<section class="sec" id="pushback"><h2 data-nav="Held firm, changed course">Where I held firm, and where I changed course</h2>
-<div class="two">
-<div class="card"><h3>Held firm</h3><ul>
-<li><b>Accuracy over speed.</b> No mocked product screens and no words drawn by image models, even where a mock-up would have been faster.</li>
-<li><b>Each article stands on its own.</b> Short reads get an image and are never merged. Articles that conflict are flagged for the content team.</li>
-</ul></div>
-<div class="card"><h3>Changed course</h3><ul>
-<li><b>From "no human anywhere" to two approval points, three on articles with money figures.</b> Pocket FM welcomed review at critical stages.</li>
-<li><b>From "plain on purpose" visuals to an agent that art-directs.</b> No designer works downstream.</li>
-<li><b>From an "unlimited" budget to a priced one.</b> The first cost figure was also too low; the full sum, $5.66 a video, is used throughout.</li>
-</ul></div>
-</div>
-</section>
-
 
 <p class="foot">Every count on this page is read from the sample runs' event logs at build time (<code>how_data.json</code>). The full reasoning and every number with its source are in <a href="note.html">the note</a>. The code is on <a href="https://github.com/cyberdrk/sherpa-article-to-video">GitHub</a>.</p>
 </main>
@@ -250,11 +217,10 @@ var BASIS={};
 var BCLS={risk:"b-risk",pfm:"b-pfm",meas:"b-meas",cost:"b-cost",judge:"b-judge"};
 var decSel="All";
 function renderDec(){
- $('decf').innerHTML=["All"].concat(Object.keys(BASIS)).map(function(w){return '<button class="chip '+(BCLS[w]||'')+'" aria-pressed="'+(w===decSel)+'"'+(w==="All"?'':' data-w="'+w+'"')+' data-k="'+w+'">'+(w==="All"?"All "+DEC.length:esc(BASIS[w]))+'</button>'}).join('');
- Array.prototype.forEach.call($('decf').children,function(b){b.onclick=function(){decSel=b.dataset.k;renderDec()}});
- $('dec').innerHTML='<thead><tr><th>#</th><th>Decision</th><th>Chosen</th><th>Instead of</th><th>Why</th></tr></thead><tbody>'+DEC.map(function(d,i){return [d,i+1]}).filter(function(p){return decSel==="All"||p[0].b===decSel}).map(function(p){var d=p[0];
-  return '<tr class="dr '+BCLS[d.b]+'" data-i="'+p[1]+'" tabindex="0" aria-expanded="false"><td class="rk">'+p[1]+'</td><td><b>'+esc(d.h)+'</b><br><span class="basis">'+esc(d.bl||BASIS[d.b])+'</span></td><td>'+esc(d.c)+'</td><td>'+esc(d.x)+'</td><td>'+esc(d.y)+'</td></tr>'+
-   '<tr class="dx" id="dx'+p[1]+'" hidden><td></td><td colspan="4">'+(d.e?esc(d.e)+' ':'')+(d.w?'Setting: <code>'+esc(d.w)+'</code>':'')+'</td></tr>'}).join('')+'</tbody>';
+ var door=function(d){return '<span class="door door-'+d+'">'+(d==='one'?'one-way':'two-way')+'</span>'};
+ $('dec').innerHTML='<thead><tr><th>#</th><th>Decision</th><th>Door</th><th>Why</th></tr></thead><tbody>'+DEC.map(function(d,i){var n=i+1;
+  return '<tr class="dr" data-i="'+n+'" tabindex="0" aria-expanded="false"><td class="rk">'+n+'</td><td><b>'+esc(d.h)+'</b></td><td>'+door(d.door)+'</td><td>'+esc(d.y)+'</td></tr>'+
+   '<tr class="dx" id="dx'+n+'" hidden><td></td><td colspan="3"><p><b>Context.</b> '+esc(d.ctx)+'</p><p><b>Instead of.</b> '+esc(d.x)+'</p><ul>'+d.cons.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul>'+(d.w?'<p class="muted">Setting or file: <code>'+esc(d.w)+'</code></p>':'')+'</td></tr>'}).join('')+'</tbody>';
  Array.prototype.forEach.call(document.querySelectorAll('#dec tr.dr'),function(r){var tg=function(){var x=$('dx'+r.dataset.i),on=x.hidden;x.hidden=!on;r.setAttribute('aria-expanded',on)};r.onclick=tg;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}});
 }
 
@@ -275,11 +241,11 @@ function renderHero(){var T=D.totals,n=Object.keys(D.runs).length||5;
  $('hero').innerHTML=K.filter(function(k){return k[0]!==undefined&&k[0]!==""}).map(function(k){return '<div class="k"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join('');
 }
 
-function all(){renderHero();renderLanes();renderSteps(0);renderLadder();renderDec();renderTL()}
+function all(){renderHero();renderLanes();renderSteps(0);renderLadder();renderDec()}
 // Stages, decisions and the journey live in how_content.json, which the PDF builder also reads.
 Promise.all([fetch('how_content.json').then(function(r){return r.json()}),fetch('how_data.json').then(function(r){return r.json()}).catch(function(){return D})]).then(function(a){
- var c=a[0];STAGES=c.stages;DEC=c.decisions;BASIS=c.basis;KIND=c.kind;DAYS=c.days;INFRA=c.infra||[];D=a[1]||D;all();renderInfra()});
-var INFRA=[];function renderInfra(){var el=$('infradec');if(!el)return;el.innerHTML='<thead><tr><th>Part</th><th>Chosen</th><th>Instead of</th><th>Why</th><th>Where</th></tr></thead><tbody>'+INFRA.map(function(d){return '<tr><td><b>'+esc(d.h)+'</b></td><td>'+esc(d.c)+'</td><td>'+esc(d.x)+'</td><td>'+esc(d.y)+'</td><td><code>'+esc(d.w)+'</code></td></tr>'}).join('')+'</tbody>'}
+ var c=a[0];STAGES=c.stages;DEC=c.decisions;BASIS=c.basis;KIND=c.kind;DAYS=c.days;INFRA=c.infra_short||c.infra||[];D=a[1]||D;all();renderInfra()});
+var INFRA=[];function renderInfra(){var el=$('infradec');if(!el)return;el.innerHTML='<thead><tr><th>Part</th><th>Choice</th><th>Why</th><th>Where</th></tr></thead><tbody>'+INFRA.map(function(d){return '<tr><td><b>'+esc(d.h)+'</b></td><td>'+esc(d.c)+'</td><td>'+esc(d.y)+'</td><td><code>'+esc(d.w)+'</code></td></tr>'}).join('')+'</tbody>'}
 })();
 if(!document.querySelector('#flow svg'))fetch('flowchart.svg').then(r=>r.text()).then(s=>{document.getElementById('flow').innerHTML=s}).catch(()=>{document.getElementById('flow').innerHTML='<a href="flowchart.svg">Open the flowchart</a>'});
 </script></body></html>

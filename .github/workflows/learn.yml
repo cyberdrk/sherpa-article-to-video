@@ -1,0 +1,59 @@
+# Learning loop: digest the feedback, propose changes with one model call, let code decide what may happen,
+# run the regression gate on the result, and open a pull request for the owner. Manual only.
+# Cost: one model call (cents) plus the gate (about $4.60 an article where no saved answer applies, an estimate).
+# The gate runs here, inside this workflow, because a pull request opened with the workflow token starts no workflows.
+name: Learn from feedback
+on:
+  workflow_dispatch:
+    inputs:
+      gate:
+        description: "Run the regression gate on the proposed changes"
+        type: boolean
+        default: true
+permissions: {contents: write, pull-requests: write}
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      APPROVALS: "auto"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: install
+        run: |
+          pip install pyyaml beautifulsoup4 lxml jsonschema rapidfuzz requests playwright json-repair
+          python -m playwright install --with-deps chromium
+          pip install transformers torch --index-url https://download.pytorch.org/whl/cpu || true
+      - name: propose
+        run: python scripts/propose_changes.py --propose --apply
+      - name: gate
+        if: ${{ github.event.inputs.gate == 'true' }}
+        run: |
+          if git diff --quiet -- config prompts; then echo "No rule or prompt change proposed." > reports/gate_report.md
+          else python scripts/regression_gate.py --tag learn || echo "GATE_FAILED=1" >> "$GITHUB_ENV"; fi
+      - name: pull request
+        run: |
+          if git diff --quiet -- config prompts; then echo "Nothing to propose."; exit 0; fi
+          b="learn/$(date -u +%Y%m%d-%H%M)"
+          git config user.name "learning loop"; git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$b" && git add config prompts && git commit -m "Proposed from feedback and report cards"
+          git push origin "$b"
+          { echo "Proposed by the learning loop. The owner merges or closes."; echo;
+            python -c "import json;[print(f\"- [{p['verdict']}] {p.get('title','')}: {p['why']}\") for p in json.load(open('reports/proposals.json'))]";
+            echo; cat reports/gate_report.md 2>/dev/null; } > body.md
+          gh pr create --title "Learning loop: proposed changes" --body-file body.md --head "$b" --base main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: learning-reports
+          if-no-files-found: ignore
+          path: |
+            reports/feedback_digest.json
+            reports/proposals.json
+            reports/gate_report.*

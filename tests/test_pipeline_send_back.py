@@ -206,3 +206,77 @@ def test_the_shared_word_list_reaches_every_voice():
     voice = importlib.import_module("agent.09_voice.run")
     words = {x["from"]: x["to"] for x in voice.lexicon()}
     assert words.get("Sherpa") == "SHER-puh"
+
+
+def _gate():
+    import importlib, sys
+    from agent.core import ROOT
+    sys.path.insert(0, str(ROOT / "scripts"))
+    return importlib.import_module("regression_gate")
+
+
+def test_gate_flags_each_regression_per_article():
+    g = _gate()
+    base = {"held": False, "coverage": 1.0, "local_share": 0.9, "code_problems": 0, "words_before_first_step": 20,
+            "in_band": True, "planned_s": 200, "band_s": [150, 220], "steps": 6, "recaps": 6}
+    assert g.compare(base, dict(base)) == ([], [])
+    worse, _ = g.compare(base, dict(base, held=True, coverage=0.8, local_share=0.8, code_problems=2,
+                                    words_before_first_step=120, in_band=False, recaps=3))
+    assert len(worse) == 7
+    _, better = g.compare(dict(base, local_share=0.7), base)
+    assert better and "rose" in better[0]
+
+
+def test_gate_runs_an_article_to_step_7_only(pipeline):
+    g = _gate()
+    rd = g.run_article("s99_test", URL, "ci")
+    assert pipeline.calls[-1] == "07_verify" and "08_storyboard" not in pipeline.calls
+    m = g.golden.measure(rd)
+    assert m["held"] is False and m["scenes"] == 1
+
+
+def test_golden_set_is_the_approved_runs():
+    import importlib, sys
+    from agent.core import ROOT
+    sys.path.insert(0, str(ROOT / "scripts"))
+    gold = importlib.import_module("golden")
+    runs = [g["run"] for g in gold.golden_runs()]
+    assert {"s01_cliffhangers", "s02_gold", "s03_sherpa5", "s04_villains", "s05_listeners"} <= set(runs)
+    assert all(gold.measure(ROOT / "runs" / r)["coverage"] is not None for r in runs)
+
+
+def _proposer():
+    import importlib, sys
+    from agent.core import ROOT
+    sys.path.insert(0, str(ROOT / "scripts"))
+    return importlib.import_module("propose_changes")
+
+
+def test_proposals_cannot_touch_code_checks_or_limits():
+    pc = _proposer()
+    assert pc.validate({"kind": "rule_change", "file": "agent/07_verify/checks.py", "find": "x", "replace": "y"})[0] == "refuse"
+    assert pc.validate({"kind": "rule_change", "file": "tests/test_truth_gates.py", "find": "x", "replace": "y"})[0] == "refuse"
+    assert pc.validate({"kind": "rule_change", "file": "config/brief.yaml",
+                        "find": "repairs_per_script: {value: 5", "replace": "repairs_per_script: {value: 50"})[0] == "refuse"
+    assert pc.validate({"kind": "article_note", "file": "config/brief.yaml", "find": "a", "replace": "b"})[0] == "drop"
+    assert pc.validate({"kind": "word_fix", "word": "Sherpa", "say": "SHER-pah"})[0] == "apply"
+    ok = pc.validate({"kind": "rule_change", "file": "config/brief.yaml", "find": "max_words: {value: 12",
+                      "replace": "max_words: {value: 10", "scope": "every_video"})
+    assert ok[0] == "pull_request"
+
+
+def test_word_fixes_are_added_once(tmp_path, monkeypatch):
+    pc = _proposer()
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "pronunciations.yaml").write_text('Sherpa: "SHER-puh"\n')
+    monkeypatch.setattr(pc, "ROOT", tmp_path)
+    pc.apply({"word": "Kokoro", "say": "KO-ko-ro"}, "apply")
+    pc.apply({"word": "sherpa", "say": "SHER-pah"}, "apply")
+    import yaml
+    assert yaml.safe_load((tmp_path / "config" / "pronunciations.yaml").read_text()) == {"Sherpa": "SHER-puh", "Kokoro": "KO-ko-ro"}
+
+
+def test_digest_reads_the_committed_runs():
+    d = _proposer().digest()
+    assert d["videos"] >= 7 and d["send_backs"] and d["failed_checks"]
+    assert any(r[0].startswith("Pacing") for r in d["weak_report_rows"])

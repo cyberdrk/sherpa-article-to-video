@@ -23,3 +23,8 @@ runs/*/handoff/*.request.json
 runs/*/10_render/video_raw.mp4
 runs/*/11_master/video.mp4
 runs/*/10_render/project/
+
+# Learning loop outputs: rebuilt on each run. The digest quotes send-back notes, which can quote an article.
+reports/feedback_digest.json
+reports/proposals.json
+reports/gate_report.*

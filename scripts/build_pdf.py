@@ -136,13 +136,13 @@ def journey(days, kind):
 
 
 def decisions(dec, basis):
-    rows = "".join(f'<tr><td class="rk">{i}</td><td><b>{H.escape(d["h"])}</b><br><span class="muted">{H.escape(d["c"])}</span></td>'
-                   f'<td>{H.escape(d["x"])}</td><td>{H.escape(d["y"])}</td><td><span class="tag t-{d["b"]}">{H.escape(d.get("bl") or basis[d["b"]])}</span></td></tr>'
+    bad = lambda d: next((c.split(": ", 1)[1] for c in d.get("cons", []) if c.startswith("Cost")), "")
+    rows = "".join(f'<tr><td class="rk">{i}</td><td><b>{H.escape(d["h"])}</b><br><span class="muted">{"one-way" if d.get("door") == "one" else "two-way"} door</span></td>'
+                   f'<td>{H.escape(d["x"])}</td><td>{H.escape(d["y"])}</td><td>{H.escape(bad(d))}</td></tr>'
                    for i, d in enumerate(dec, 1))
-    return ('<p style="margin:2px 0 4px">Ranked by effect on what Pocket FM gets: trust first, then the writer\'s outcome, then cost.</p>'
-            '<table><tr><th>#</th><th>Decision, and what was chosen</th><th>Instead of</th><th>Why</th><th>Basis</th></tr>' + rows + '</table>'
-            '<p class="muted" style="margin:2px 0 0">Rules set by Pocket FM: only the Sherpa logo is used. Music was left to me, and I chose a service licensed for commercial use. '
-            'Every setting lives in <code>config/brief.yaml</code> with its source.</p>')
+    return ('<p style="margin:2px 0 4px">A one-way door is hard to undo, so it got the most thought.</p>'
+            '<table><tr><th>#</th><th>Decision</th><th>Instead of</th><th>Why</th><th>What it cost</th></tr>' + rows + '</table>'
+            '<p class="muted" style="margin:2px 0 0">Every setting lives in <code>config/brief.yaml</code> with its source.</p>')
 
 
 def infra(items):
@@ -175,7 +175,7 @@ def main():
               f'<li><strong>Run it on any article.</strong> Paste a Sherpa academy URL and the demo passcode, which is sent separately. '
               f'A run takes about 45 minutes of machine time and pauses for approval twice, or three times when the article has money figures: <a href="{S}/#run">Run it on an article</a></li>'
               f'<li><strong>Replay a finished run.</strong> The Gold run, decision by decision: <a href="{S}/track.html?run=s02_gold">Watch the run</a></li>'
-              f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 87 tests in about a second.</li></ul>')
+              f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 93 tests in about a second.</li></ul>')
     numbers = (f'<h3>Results per video<a href="{S}/report.html">Report cards</a></h3>' + md(how_worked)
                + f'<h3>Cost and time against the market<a href="{S}/#cost-sec">Cost on the site</a></h3>' + md(cost)
                + f'<h3>Reference videos<a href="{S}/references.html">Reference videos page</a></h3>'

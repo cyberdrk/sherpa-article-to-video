@@ -1,0 +1,44 @@
+# Regression gate: re-runs every golden article through step 7 with the current rules and compares each with its
+# baseline. Manual only, because a full run spends money: about $4.60 an article where no saved answer applies
+# (estimate). Unchanged steps reuse saved answers at $0. Nothing is committed; the report is uploaded.
+name: Regression gate
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Run ids to test, comma-separated. Empty means all golden articles."
+        required: false
+        default: ""
+      ref:
+        description: "Branch or commit to test. Empty means the branch this runs on."
+        required: false
+        default: ""
+permissions: {contents: read}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      APPROVALS: "auto"
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.inputs.ref || github.ref }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: install
+        run: |
+          pip install pyyaml beautifulsoup4 lxml jsonschema rapidfuzz requests playwright json-repair
+          python -m playwright install --with-deps chromium
+          pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main" || pip install transformers torch --index-url https://download.pytorch.org/whl/cpu || true
+      - name: gate
+        env: {ONLY: "${{ github.event.inputs.only }}"}
+        run: python scripts/regression_gate.py --only "$ONLY" --tag "$(git rev-parse --short HEAD)"
+      - name: summary
+        if: always()
+        run: cat reports/gate_report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: gate-report, path: "reports/gate_report.*", if-no-files-found: ignore}
