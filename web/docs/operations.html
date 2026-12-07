@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running it &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="Approvals, send-backs, holds, resuming a run, and what to do when something stops.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html" aria-current="page">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Guides / Running it</p>
+    <h1>Running it</h1>
+    <p class="lede">What to do while a run is going, and what to do when it stops. Written for whoever is on the other end of an approval request, engineer or not.</p>
+
+    <h2 id="approvals">Approving a script</h2>
+
+    <p>Three gates pause a run and wait for a person. Each names the stages it may send the
+    run back to.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Gate</th><th>Pauses before</th><th>You are checking</th><th>Can send back to</th></tr></thead>
+      <tbody>
+        <tr><td><code>script_and_storyboard</code></td><td>Screens and images</td><td>The script and the frame plan</td><td>06, 08</td></tr>
+        <tr><td><code>money_facts</code></td><td>Screens and images</td><td>Every money figure, against the article</td><td>06</td></tr>
+        <tr><td><code>final_cut</code></td><td>Filing the video</td><td>The rendered video</td><td>06, 08, 09, 11</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>The first two sit at the last cheap point in the run. Everything after them costs
+    money: screenshots, images, speech and rendering. <code>money_facts</code> fires only
+    when the article is flagged as money or contract.</p>
+
+    <h3>Approve</h3>
+
+<pre><code>python -m agent approve &lt;run_id&gt; script_and_storyboard --by dipti</code></pre>
+
+    <h3>Send it back</h3>
+
+<pre><code>python -m agent approve &lt;run_id&gt; final_cut --reject "Sherpa = SHER-pah" --back-to 09_voice</code></pre>
+
+    <p>Then resume the run, which the approve command prints for you:</p>
+
+<pre><code>python -m agent run &lt;url&gt; --run-id &lt;run_id&gt;</code></pre>
+
+    <div class="note">
+      <p class="nt">An approval is tied to the script it was given</p>
+      <p>Approving records a script hash: the first 16 hex characters of a SHA-256 of
+      <code>screenplay.json</code>. If the script changes afterwards, the approval is
+      deleted and you are asked again. A rewrite cannot inherit an earlier yes.</p>
+    </div>
+
+    <h3>Writing a useful note</h3>
+
+    <p>A note is read two ways. All of it is kept as a comment, and any line shaped like a
+    correction is applied automatically.</p>
+
+    <ul class="b">
+      <li><b>The shape is <code>wrong = right</code></b>, one a line. For example <code>Sherpa = SHER-pah</code>.</li>
+      <li><b>Limits.</b> At most 4 words replaced by at most 6. Longer lines are kept as comments only.</li>
+      <li><b>Questions are ignored</b> as corrections. Any line ending in a question mark stays a comment.</li>
+      <li><b>Where it lands depends on <code>--back-to</code>.</b> Sending to <code>09_voice</code> changes what is spoken. Sending to <code>11_master</code> changes the caption text. The script itself is untouched either way.</li>
+      <li><b>A correction that matches nothing is reported.</b> You get a warning naming it, so a silent no-op cannot happen.</li>
+    </ul>
+
+    <p>You can send one run back three times. The fourth holds it for the owner.</p>
+
+    <h3>Turning the gates off</h3>
+
+<pre><code>APPROVALS=auto python -m agent run &lt;url&gt;</code></pre>
+
+    <p>Use this for unattended runs and demos. It skips all three gates.</p>
+
+    <h2 id="holds">When a run holds</h2>
+
+    <p>A hold is the pipeline stopping on purpose and naming an owner. It writes
+    <code>status.json</code>, emits a <code>hold</code> event, and opens a GitHub issue
+    labelled <code>held</code>.</p>
+
+    <p>Across the eight committed runs there were ten holds, in four groups.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th class="num">Seen</th><th>Cause</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td class="num">4</td><td>A provider account out of credit, or refusing</td><td>Add credit, or switch to <code>--stack lean</code>, then resume</td></tr>
+        <tr><td class="num">3</td><td>Checks still failing after 5 repairs, shared by the whole script</td><td>Open <code>07_verify/verify.json</code>, read the failing scene, fix the source article or relax the rule in config</td></tr>
+        <tr><td class="num">2</td><td>The article page did not load fully</td><td>Re-run. If it repeats, refresh the stored snapshot with <code>scripts/capture.py</code></td></tr>
+        <tr><td class="num">1</td><td>The model returned an empty screenplay</td><td>Re-run. The cache means you do not pay twice for the stages before it</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Every one of those is a designed path that fired in a real run.</p>
+
+    <h2 id="resume">Resuming</h2>
+
+    <p>Pass the same <code>--run-id</code> and the run picks up from
+    <code>resume_at</code> in <code>status.json</code>. Three things make this safe.</p>
+
+    <ul class="b">
+      <li><b>Finished stages are skipped.</b> A stage whose output already exists reuses it.</li>
+      <li><b>The ledger is reloaded</b> from <code>cost.json</code>, so the $75 cap counts the whole run, across every pause.</li>
+      <li><b>The article is rebuilt.</b> <code>raw.json</code> and <code>article_ir.json</code> are git-ignored, so a resume on a fresh checkout re-runs the two free code stages first.</li>
+    </ul>
+
+    <div class="note warn">
+      <p class="nt">Rewinds reset on a resume, and send-backs do not</p>
+      <p>The rewind cap is 3 per attempt, and every pause starts a new attempt. The
+      send-back cap is 3 for the whole run and is stored in
+      <code>send_backs.json</code>, so it survives pauses. The cost cap also counts the
+      whole run.</p>
+    </div>
+
+    <h2 id="trouble">Troubleshooting</h2>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Exit code 2 with no error</td><td>The run is waiting at a gate</td><td>Read <code>status.json</code>. Approve, then resume</td></tr>
+        <tr><td>Both reviewers return HTTP 429</td><td>No credit on the Google and OpenAI accounts</td><td>Expected today. A second Claude model stands in and the verdict file says so. To stop instead, set <code>require_independent_review</code> true</td></tr>
+        <tr><td>Stage 02 fails with too few blocks</td><td>The page loaded partly</td><td>Re-run. The gate exists to catch this</td></tr>
+        <tr><td>Layer 3 reports <code>not run</code></td><td>The local checker could not load</td><td>Install the <code>check</code> extra. The layer is never counted as a pass</td></tr>
+        <tr><td>Speech sounds robotic</td><td>Fell through to espeak-ng</td><td>Install the <code>voice</code> extra for Kokoro, or set <code>ELEVENLABS_API_KEY</code></td></tr>
+        <tr><td>The run holds on a rules change</td><td>A config file changed mid-run</td><td>Finish or abandon the run before editing config</td></tr>
+        <tr><td>A correction in a note did nothing</td><td>Over 4 words, or it ended in a question mark</td><td>Shorten it. Check the warning naming unmatched fixes</td></tr>
+        <tr><td>Images are missing from the video</td><td>Both image accounts rate-limited</td><td>Frames fall back to designed backgrounds. The run still completes</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="scale">At 55 videos a month</h2>
+
+    <p>Two numbers decide what operating this looks like. Both are measured.</p>
+
+    <ul class="b">
+      <li><b>About 3.4 approval requests a run.</b> 24 requests across 7 runs. At 55 videos a month that is roughly 188 approvals, which is an estimate projected from the measured rate.</li>
+      <li><b>About $5.66 a video</b> on the premium stack, so roughly $311 a month at 55 videos. That is an estimate from the sample mean.</li>
+    </ul>
+
+    <div class="note warn">
+      <p class="nt">The operating risk is automation bias</p>
+      <p>A person approving 188 scripts a month will stop reading them. The gates exist to
+      catch what the checks cannot, so an approval given without reading is worse than no
+      gate, because it looks like review in the record. Deciding who approves, how often, and
+      what they are told to look at is a workflow question the repository does not answer.</p>
+    </div>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="events.html"><span class="d">Previous</span><span class="n">Event log</span></a>
+      <a href="extending.html" class="r"><span class="d">Next</span><span class="n">Extending</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

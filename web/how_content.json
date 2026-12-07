@@ -9,10 +9,11 @@
      "name": "Pocket FM's answers",
      "own": "ref",
      "sub": "3 December",
-     "what": "Pocket FM answered seven questions on 3 December. 14 settings in config/brief.yaml carry source: pocket_fm, such as 3 to 4 minutes for most articles, English only and review at critical stages.",
-     "why": "Pocket FM owns the brand, the product and the audience. Their answers outrank my assumptions.",
-     "check": "Each setting names its source, so a reader can tell Pocket FM's rules from my calls.",
-     "fail": "Where Pocket FM gave no number, such as the length band per module, the setting is marked as my assumption."
+     "what": "Pocket FM answered seven questions on 3 December. Their answers became 14 settings in the brief, such as 3 to 4 minutes for most articles and English only.",
+     "why": "Pocket FM owns the brand and the audience, so their answers outrank my assumptions.",
+     "check": "Each setting names its source: pocket_fm, reference, judgement and so on.",
+     "fail": "Where Pocket FM gave no number, the setting is marked as my assumption.",
+     "tools": "None. A document, then config/brief.yaml."
     },
     {
      "id": "00_audit",
@@ -20,10 +21,11 @@
      "name": "Article audit",
      "own": "ref",
      "sub": "58 articles",
-     "what": "Every academy article logged once in data/inventory.csv: module, read time, format, whether it needs product screens, and whether it covers money or contracts.",
-     "why": "Routing reads it. It sets each video's format and length band, and decides which articles get the extra approval for money figures.",
+     "what": "I logged all 58 academy articles once: module, read time, format, product screens and money content.",
+     "why": "It decides each video's format, its length band and whether money figures need an extra approval.",
      "check": "A test checks that routing gives every row the format the audit records.",
-     "fail": "The audit is a snapshot of 2 December. A new or changed article needs a new row before its run."
+     "fail": "It is a snapshot of 2 December. A new article needs a new row before its run.",
+     "tools": "data/inventory.csv, read by step 3."
     },
     {
      "id": "00_references",
@@ -31,10 +33,11 @@
      "name": "Reference videos",
      "own": "ref",
      "sub": "person, with vidIQ data",
-     "what": "Done once, before the build, with vidIQ. Search demand first, then a shortlist of 17, six picks and their measurements. 15 rules went into config/brief.yaml, each with its evidence.",
-     "why": "Every number in the brief needs a source a reviewer can check. Runs read that file and never call YouTube, so a YouTube outage cannot stop a run.",
-     "check": "Pace, first step and chapters were measured from transcripts. Shot length and on-screen text are vidIQ model estimates, labelled as such. A claim from automatic captions was withdrawn after vidIQ's watch found no error.",
-     "fail": "Frame-accurate measurement with yt-dlp, faster-whisper, PySceneDetect and FFmpeg was planned. YouTube blocks GitHub's machines, so it did not run. Refreshing the numbers is a manual step today."
+     "what": "Before the build, I measured six reference videos chosen from a shortlist of 17. Fifteen settings in the brief come from them, each with its evidence.",
+     "why": "Every number in the brief needs a source a reviewer can check. Runs read the brief and never call YouTube.",
+     "check": "Pace, first step, chapters and recaps were counted from real transcripts. Shot length and on-screen text share are vidIQ model estimates, labelled as such.",
+     "fail": "Frame-accurate measurement with yt-dlp and PySceneDetect was planned. YouTube blocks GitHub's machines, so it did not run.",
+     "tools": "vidIQ: keyword research, outlier scores, transcripts and its video-watch model."
     }
    ]
   },
@@ -46,30 +49,33 @@
      "n": "01",
      "name": "Fetch",
      "own": "code",
-     "what": "Opens the live article in a real browser and clicks every tab. Saves the full text and the Sherpa logo.",
-     "why": "Half of some articles hides behind tabs. Code can prove it opened every one.",
+     "what": "Opens the live article in a browser and clicks every tab, because text behind tabs is missing from the page source. Saves the full text and the Sherpa logo.",
+     "why": "Code can prove it opened every tab, the same way on every run.",
      "check": "Tabs opened must equal panels captured. Cliffhangers: 14 of 14. Gold: 10 of 10.",
-     "fail": "A half-loaded page is read again, up to three times, then the run holds. One run held twice on \"only 3 blocks found\"; the next attempt read all 87 blocks."
+     "fail": "A half-loaded page is read again, up to three times, then the run holds.",
+     "tools": "Playwright with Chromium. Falls back to requests and BeautifulSoup, then to a stored snapshot. Free."
     },
     {
      "id": "02_structure",
      "n": "02",
      "name": "Structure",
      "own": "code",
-     "what": "Splits the article into numbered blocks and flags money talk and disclaimers.",
-     "why": "Every later line cites a block number, so every claim can be traced back.",
-     "check": "The article's \"In short\" box must be found, and enough blocks must exist.",
-     "fail": "Holds with the reason. Nothing is guessed."
+     "what": "Splits the article into numbered blocks, b01 to bNN, each with a type and a text fingerprint. Flags money, disclaimers, dated facts and made-up examples.",
+     "why": "Every later line cites a block number, so every claim traces back to the article.",
+     "check": "The article's \"In short\" box must be found, and there must be at least 8 blocks.",
+     "fail": "Holds with the reason. Nothing is guessed.",
+     "tools": "BeautifulSoup. Free."
     },
     {
      "id": "03_route",
      "n": "03",
      "name": "Route",
      "own": "code",
-     "what": "Picks the format and length band for the article's module.",
-     "why": "Modules differ in length, as Pocket FM confirmed. Reads of two minutes or less get an image.",
-     "check": "Bands are soft: up to 15% either side passes, so content is never cut abruptly.",
-     "fail": "Short reads stop cleanly as image-only."
+     "what": "Picks the format and the length band from the article's module and read time.",
+     "why": "Two similar articles always get the same answer, for a reason anyone can read.",
+     "check": "Bands are soft: up to 15% either side passes, so content is never cut to fit.",
+     "fail": "A read of 2 minutes or less becomes an image, and the run stops cleanly.",
+     "tools": "Python, config/routing.yaml and the article audit. Free."
     }
    ]
   },
@@ -81,30 +87,33 @@
      "n": "04",
      "name": "Extract",
      "own": "model",
-     "what": "Pulls the teachable points, each tied to its block numbers.",
-     "why": "Deciding what matters is judgement.",
-     "check": "Every point must cite a block.",
-     "fail": "Broken answers are repaired and asked again, never cached."
+     "what": "A model lists every claim, step and example in the article, each tied to the blocks it came from.",
+     "why": "Telling a claim from an example is reading comprehension, which needs a model.",
+     "check": "Code checks that every cited block exists.",
+     "fail": "A broken answer is asked again and never saved.",
+     "tools": "Claude Opus 5.5 by API. Paid."
     },
     {
      "id": "05_plan",
      "n": "05",
      "name": "Plan",
      "own": "model",
-     "what": "Turns the points into beats that fill the length band.",
-     "why": "Pacing needs judgement; the arithmetic is checked by code.",
-     "check": "Planned length must fit the band.",
-     "fail": "A script of the wrong length comes back here to be re-planned."
+     "what": "A model decides what goes into each chapter and logs every cut with a reason.",
+     "why": "Choosing what to keep is judgement. The arithmetic is checked by code.",
+     "check": "Every point in the \"In short\" box is covered or cut with a reason. \"Hard to show\" is never an allowed reason.",
+     "fail": "A script of the wrong length comes back here to be re-planned.",
+     "tools": "Claude Opus 5.5 by API. Paid."
     },
     {
      "id": "06_screenplay",
      "n": "06",
      "name": "Screenplay",
      "own": "model",
-     "what": "Writes the voiceover, on-screen words, visual notes, music and sound effects, scene by scene, each citing its blocks.",
-     "why": "Writing for a tired, often non-native listener is judgement.",
-     "check": "It fixes its own length before the checks run.",
-     "fail": "When a check fails, only the failing scenes are rewritten."
+     "what": "A model writes the script in two columns: what the viewer hears and what they see, scene by scene, each scene citing its blocks.",
+     "why": "Writing for a tired listener, often in a second language, is judgement.",
+     "check": "Code fixes the length and the recap rule before the fact check runs.",
+     "fail": "When a check fails, only the failing scenes are rewritten.",
+     "tools": "Claude Opus 5.5 by API. Paid. Code sets the word budget from the length band and the pace."
     },
     {
      "id": "07_verify",
@@ -112,10 +121,11 @@
      "name": "Verify",
      "own": "code",
      "sub": "code + models",
-     "what": "Five layers: citations, 15 code checks, a local fact-checker, reviewer models, and a registry. The registry flags figures that differ across articles.",
-     "why": "The writer never checks itself.",
-     "check": "A reviewer that errors counts for nothing. If none can run, the run stops.",
-     "fail": "Failing scenes go back to 06. Unsure sentences go to the reviewer."
+     "what": "Checks every sentence of the script against the article in five layers: citations, 15 code checks, a local fact-checker, a reviewer model and a cross-article figure check.",
+     "why": "The writing model never checks its own work.",
+     "check": "A reviewer that errors counts for nothing. Questions are skipped, because they state no fact.",
+     "fail": "Failing scenes go back to step 6. Five rewrites in all, shared by the whole script, then the run holds.",
+     "tools": "Python checks with rapidfuzz. MiniCheck through transformers and PyTorch on the machine. Reviewers: Gemini 4 Neon and OpenAI gpt-6.1-sol, with Claude Sonnet 5.5 as the last resort."
     },
     {
      "id": "08_storyboard",
@@ -123,10 +133,11 @@
      "name": "Storyboard",
      "own": "model",
      "sub": "model + code",
-     "what": "Chooses a scene type for every line: step card, diagram, live screen, quote and so on, with timings.",
-     "why": "Art direction is judgement; timings are code.",
+     "what": "Picks a scene type for every line, such as step card, diagram, live screen or quote, and sets the timings.",
+     "why": "Art direction is judgement. Timings are arithmetic.",
      "check": "Every frame maps to a script line.",
-     "fail": "Scenes with no usable asset fall back to a designed card."
+     "fail": "A scene with no usable picture becomes a designed card.",
+     "tools": "Claude Opus 5.5 for the art direction. Code for the timings."
     }
    ]
   },
@@ -138,10 +149,11 @@
      "n": "✓",
      "name": "Script and storyboard",
      "own": "person",
-     "what": "A person reads the script and storyboard before the voice, images and render are made. Articles with money figures add a third approval: a person checks every figure against the article.",
+     "what": "A person reads the script and storyboard on the run page before any voice, picture or render is made. Money articles add an approval for every figure.",
      "why": "A change after this point means recording and rendering again.",
      "check": "The approval is tied to the exact script. If the script changes, it is asked again.",
-     "fail": "Sent back with a note, it returns to the script (6) or the storyboard (8), as the approver picks. Three scripts were sent back."
+     "fail": "Sent back with a note to the script (6) or the storyboard (8). Three sends per run, then a hold.",
+     "tools": "The run page and the relay."
     }
    ]
   },
@@ -153,10 +165,11 @@
      "n": "08b",
      "name": "Sherpa screens",
      "own": "code",
-     "what": "Captures real Sherpa pages, dated.",
-     "why": "A product screen must be real.",
-     "check": "Public pages only, no login.",
-     "fail": "A stored capture, then a text card. Never a mock."
+     "what": "Takes dated screenshots of real public Sherpa pages for scenes that show the product.",
+     "why": "A writer copies what the screen shows, so the screen must be real.",
+     "check": "Public pages only, with no sign-in.",
+     "fail": "A stored capture, then a text card. Never a mock-up.",
+     "tools": "Playwright with Chromium. Free."
     },
     {
      "id": "08c_imagery",
@@ -164,10 +177,11 @@
      "name": "Images + critic",
      "own": "model",
      "sub": "model + critic",
-     "what": "Generates illustrations and a critic picks the best or rejects all.",
-     "why": "No designer downstream, so the agent art-directs.",
-     "check": "The critic must pass an image.",
-     "fail": "Tries OpenAI, then three Gemini models, then a designed background. In these runs every account was out of credit."
+     "what": "Generates illustrations in Pocket FM's style. A critic from another company scores each one and picks the best or rejects all.",
+     "why": "There is no designer downstream, so the agent art-directs.",
+     "check": "The critic must pass an image on brand, relevance, defects and safety.",
+     "fail": "A rate-limited model is skipped for the rest of the run. Last resort: a designed background.",
+     "tools": "OpenAI gpt-image-2, then three Gemini image models. Critic: Gemini vision. Paid."
     },
     {
      "id": "09_voice",
@@ -175,30 +189,33 @@
      "name": "Voice",
      "own": "code",
      "sub": "text to speech",
-     "what": "Records each line, calibrated to 135 to 145 words a minute.",
-     "why": "Pace was measured from reference videos.",
-     "check": "The recording must fit the band plus 15%.",
-     "fail": "Too long goes back to 06. If the voice account fails, a free voice records instead."
+     "what": "Records each line and calibrates the speed to 135 to 145 words a minute. Applies the shared word list and any word fixes from a send-back.",
+     "why": "Pace came from the reference videos.",
+     "check": "The recording must fit the length band plus 15%.",
+     "fail": "Too long goes back to step 6 to cut words. If the voice account fails, the free voice records instead.",
+     "tools": "ElevenLabs eleven_v4, then Kokoro, then espeak-ng. FFmpeg measures each clip."
     },
     {
      "id": "10_render",
      "n": "10",
      "name": "Render",
      "own": "code",
-     "what": "Builds every scene as HTML and renders it to MP4 with HyperFrames.",
+     "what": "Builds every scene as an HTML page and renders the pages to an MP4. Lays the music bed under the voice.",
      "why": "The same input always gives the same file, and every word on screen is exact.",
      "check": "Every word on screen comes from the script.",
-     "fail": "An FFmpeg text render."
+     "fail": "An FFmpeg text render.",
+     "tools": "HyperFrames 0.10.10 through npx. FFmpeg for the fallback render and the music bed. Free."
     },
     {
      "id": "11_master",
      "n": "11",
      "name": "Master",
      "own": "code",
-     "what": "Sets loudness to -14 LUFS and writes captions and chapters.",
-     "why": "Loudness is a measurement, so code sets it.",
-     "check": "Loudness and true peak are measured and reported. They do not stop a run.",
-     "fail": "Reported on the scorecard."
+     "what": "Sets loudness to -14 LUFS, writes captions and chapters, and listens back to the voice.",
+     "why": "Loudness and word error are measurements, so code takes them.",
+     "check": "The transcript of the voice must match the script within a 9% word error.",
+     "fail": "Reported on the report card. These checks do not stop a run.",
+     "tools": "FFmpeg loudnorm. faster-whisper small.en and jiwer for the speech check. Free."
     }
    ]
   },
@@ -210,30 +227,33 @@
      "n": "✓",
      "name": "Final cut",
      "own": "person",
-     "what": "A person watches the rendered video.",
-     "why": "Nothing a check can't see ships unseen.",
+     "what": "A person watches the rendered video on the run page.",
+     "why": "Some faults only show on screen.",
      "check": "Tied to the exact script.",
-     "fail": "Sent back with a note to the step at fault: the script (6), storyboard (8), voice (9) or captions (11). Voice and caption notes carry word fixes, such as Sherpa = SHER-pah. Or held."
+     "fail": "Sent back with a note to the step at fault: script (6), storyboard (8), voice (9) or captions (11). Voice and caption notes can carry word fixes such as Sherpa = SHER-pah.",
+     "tools": "The run page and the relay."
     },
     {
      "id": "12_package",
      "n": "12",
      "name": "Package",
      "own": "code",
-     "what": "Video, captions, chapters, screenplay, storyboard and scorecard in one folder.",
+     "what": "Puts the video, captions, chapters, script, storyboard and scorecard in one folder.",
      "why": "One place to review.",
      "check": "Every number on the scorecard comes from the run.",
-     "fail": "n/a"
+     "fail": "n/a",
+     "tools": "Python. Free."
     },
     {
      "id": "13_library",
      "n": "13",
      "name": "Library",
      "own": "code",
-     "what": "Writes notes for the content team: possible typos and figures that differ across articles.",
-     "why": "The articles are the truth; the team should hear what the agent found.",
-     "check": "It flags issues. The article stays as written.",
-     "fail": "n/a"
+     "what": "Adds the video to the library and writes notes for the content team: possible typos and figures that differ across articles.",
+     "why": "The articles are the truth, so the team hears what the agent found.",
+     "check": "It flags issues and leaves the article as written.",
+     "fail": "n/a",
+     "tools": "Python with rapidfuzz. Free."
     }
    ]
   }
@@ -242,41 +262,46 @@
   {
    "b": "risk",
    "h": "Facts are checked by code and a second model",
-   "c": "Every scene cites article blocks. Fifteen code checks, a local fact-checker and a reviewer model test each sentence: another provider's when one is available, and the report card says when it was not. Made-up figures must be framed as examples. On the samples, a second Anthropic model stood in, because the other accounts were out of credit.",
+   "c": "Every scene cites article blocks. Code, a local fact-checker and a reviewer from another company check each sentence.",
    "x": "The writing model checking its own work.",
-   "y": "A model is a poor judge of its own inventions. A Gold draft added \"your contract governs\"; the reviewer caught it.",
+   "y": "A model is a poor judge of its own inventions.",
+   "e": "A Gold draft added \"your contract governs\". The reviewer caught it. On the samples a second Anthropic model reviewed, because the other accounts had no credit, and the report cards say so.",
    "w": "truth.layers"
   },
   {
    "b": "pfm",
    "h": "A person approves the script, then the final cut",
-   "c": "The script and storyboard, before voice, images and rendering. Articles with money figures add an approval for every figure. Then the final cut. A rejected cut goes back to the step the approver picks, with the note.",
-   "x": "Full automation, or a review at every stage.",
-   "y": "Review where a mistake is expensive, without slowing every step. Each approval is tied to the exact script version.",
+   "c": "Approval before voice and render, an extra one for money figures, then the final cut.",
+   "x": "Full automation, or a review at every step.",
+   "y": "Review where a mistake is expensive, without slowing every step.",
+   "e": "Each approval is tied to the exact script version. A rejected cut goes back to the step the approver picks.",
    "w": "approvals.gates"
   },
   {
    "b": "meas",
    "h": "Rules come from six measured reference videos",
-   "c": "vidIQ keyword research, outlier scores, transcripts and its video-watch model, used once before the build. Six picks from a shortlist of 17 set 15 rules in the brief, each with its evidence.",
-   "x": "Writing from taste; copying Pocket FM's current video; frame-accurate code measurement; the YouTube Data API; looking up references during each run.",
-   "y": "A reviewer can check every number against its source. Pocket FM's video is the baseline to beat: first tip at 3:24, 411 views in 15 months. Code measurement needs YouTube, which blocks GitHub's machines. The Data API gives views but no transcripts of other channels' videos. Lookups during a run would fail when YouTube does, and give 55 videos 55 different styles.",
-   "w": ""
+   "c": "vidIQ data on six videos from a shortlist of 17 set 15 settings, each with its evidence.",
+   "x": "Writing from taste, copying Pocket FM's current video, or looking up references during each run.",
+   "y": "A reviewer can check every number against its source.",
+   "e": "Pocket FM's video reaches its first tip at 3:24 and had 411 views in 15 months. Lookups during a run would fail when YouTube does and give 55 videos 55 styles.",
+   "w": "config/brief.yaml"
   },
   {
    "b": "meas",
    "h": "The video is built for the article page",
    "c": "Writers meet it while reading the article. It opens with the writer's question.",
-   "x": "Optimising for YouTube search.",
-   "y": "\"How to write a cliffhanger\" draws under 750 YouTube searches a month. The current video had 411 views in 15 months.",
+   "x": "Building for YouTube search.",
+   "y": "Search demand is small.",
+   "e": "\"How to write a cliffhanger\" draws under 750 YouTube searches a month.",
    "w": ""
   },
   {
    "b": "meas",
    "h": "The first useful step arrives by 0:30",
-   "c": "No greeting and no money talk in the opening. The samples' median is 0:10.",
+   "c": "No greeting and no money talk in the opening.",
    "x": "A greeting and context first.",
-   "y": "The strongest references reach it at 0:14 to 0:16. Pocket FM's current video takes 3:24, after 453 words.",
+   "y": "The best references reach their first step at 0:14 to 0:16.",
+   "e": "Pocket FM's current video takes 3:24 and 453 words. The samples' median is 0:10.",
    "w": "structure.first_step_by_s"
   },
   {
@@ -284,24 +309,27 @@
    "h": "Length follows the module, within 15%",
    "c": "Each module has its own length band. Up to 15% either side passes.",
    "x": "One length for every article.",
-   "y": "Pocket FM said 3 to 4 minutes for most articles and that modules differ. It gave no band per module, so the bands are my assumption from read times. Content is never cut or padded.",
+   "y": "Pocket FM said modules differ. Content is never cut or padded to fit.",
+   "e": "Pocket FM gave 3 to 4 minutes for most articles and no band per module, so the bands are my assumption from read times.",
    "w": "format.runtime_tolerance",
-   "bl": "Pocket FM guidance + assumption"
+   "bl": "Pocket FM guidance and my assumption"
   },
   {
    "b": "meas",
    "h": "Narration at 135 to 145 words a minute",
-   "c": "Each voice is calibrated to land inside the band. Two of the five samples did; the other three missed by 5 to 9 words a minute.",
+   "c": "Each voice is calibrated to land in the band.",
    "x": "The voice's default pace, 145 to 170.",
-   "y": "TED-Ed narrates at 137. Many writers listen in a second language, and early cuts at 170 were too fast.",
+   "y": "Many writers listen in a second language, and 170 was too fast.",
+   "e": "TED-Ed narrates at 137. Two of five samples landed in the band; three missed by 5 to 9 words a minute.",
    "w": "pace.wpm"
   },
   {
    "b": "risk",
    "h": "Product screens are real, or a text card",
-   "c": "Public Sherpa pages are captured live and dated. Otherwise the scene becomes a designed text card.",
-   "x": "Mocked screens.",
-   "y": "A writer copies what the screen shows. A mocked screen teaches the wrong click.",
+   "c": "Public Sherpa pages are captured live and dated.",
+   "x": "Mocked-up screens.",
+   "y": "A writer copies what the screen shows.",
+   "e": "A mock-up teaches the wrong click.",
    "w": "picture.mocked_screens"
   },
   {
@@ -309,39 +337,53 @@
    "h": "Every word on screen comes from the script",
    "c": "On-screen text is typeset from the screenplay.",
    "x": "Text drawn inside generated images.",
-   "y": "Image models misspell. On-screen text and captions stay exact.",
+   "y": "Image models misspell words.",
+   "e": "Captions and on-screen text stay exact.",
    "w": "picture.text_in_generated_images"
   },
   {
    "b": "pfm",
    "h": "The article is the source of truth",
-   "c": "Quote the article in hand. Figures that differ across articles go to the content team.",
+   "c": "Quote the article in hand. Send conflicts between articles to the content team.",
    "x": "Resolving conflicts between articles.",
-   "y": "Editing Pocket FM's content is not the agent's role. Possible typos go to the content team.",
+   "y": "Editing Pocket FM's content is the content team's job.",
+   "e": "Step 13 lists possible typos and figures that differ across articles.",
    "w": "source_of_truth.conflicts_rule"
   },
   {
    "b": "pfm",
    "h": "Short reads get an image",
-   "c": "Articles of two minutes or less produce an image.",
+   "c": "Articles of 2 minutes or less produce an image.",
    "x": "Merging short articles into one video.",
    "y": "A merged video teaches no single article well.",
+   "e": "",
    "w": "format.short_articles"
   },
   {
    "b": "cost",
    "h": "Premium models by default, with the cost shown",
    "c": "The most capable models run by default. A slider prices any volume.",
-   "x": "The cheapest stack, or an unpriced \"unlimited\" budget.",
-   "y": "At $5.66 a video, quality costs little against at least $3,500 from a freelancer.",
+   "x": "The cheapest stack, or an unpriced budget.",
+   "y": "Quality costs little next to a freelancer.",
+   "e": "$5.66 a video against at least $3,500 from a freelancer.",
    "w": "config/prices.yaml"
+  },
+  {
+   "b": "judge",
+   "h": "No agent framework",
+   "c": "Plain Python: 15 stages run in a fixed order, talking through files.",
+   "x": "LangChain, LangGraph or a similar framework.",
+   "y": "The path is fixed, so a framework adds layers without adding control.",
+   "e": "LangChain helps when a model picks tools and steps at run time. Here code fixes the order, and every call, cost and retry is logged by about 300 lines of orchestrator. Moving later would take about two days (estimate).",
+   "w": "agent/orchestrator.py"
   }
  ],
  "basis": {
   "risk": "Risk control",
   "pfm": "Pocket FM guidance",
   "meas": "Measured",
-  "cost": "Cost"
+  "cost": "Cost",
+  "judge": "My judgement"
  },
  "kind": {
   "build": "Built",
@@ -497,53 +539,53 @@
  ],
  "infra": [
   {
-   "h": "The heavy work runs on GitHub Actions",
-   "c": "Each run gets a fresh GitHub machine, free for a public repo. Logs and outputs are saved to the repo.",
-   "x": "A rented always-on server, or a laptop.",
-   "y": "There is nothing to pay, maintain or patch. A laptop only works while it is on, and gives reviewers no public link. At steady volume I would move to a container service with a queue.",
+   "h": "Runs",
+   "c": "GitHub Actions: a fresh machine per run, free for a public repo.",
+   "x": "A rented server, or a laptop.",
+   "y": "Nothing to pay or patch. A laptop gives reviewers no link. At steady volume, a container service with a queue.",
    "w": ".github/workflows/run.yml"
   },
   {
-   "h": "A small Cloudflare relay sits between the site and GitHub",
-   "c": "About 75 lines. It holds the GitHub key, checks the passcode, allows 6 runs an hour and streams progress to the page.",
-   "x": "Putting the GitHub key in the web page, or running a server.",
-   "y": "A static page cannot keep a secret. The relay is free and always on. It only starts runs, because serverless time limits are minutes and a run takes about 45.",
+   "h": "Relay",
+   "c": "A Cloudflare Worker of about 90 lines. It holds the GitHub key, checks the passcode, allows 6 runs an hour and streams progress.",
+   "x": "The GitHub key in the web page, or a server.",
+   "y": "A web page cannot keep a secret. The relay is free and always on.",
    "w": "relay/worker.js"
   },
   {
-   "h": "The site is static, on GitHub Pages",
-   "c": "Plain HTML pages rebuilt on every push and after every run.",
-   "x": "A web app with its own server and database.",
-   "y": "Free, fast and nothing to break. Live state comes from the relay.",
+   "h": "Site",
+   "c": "Static pages on GitHub Pages, rebuilt on every push and after every run.",
+   "x": "A web app with a server and a database.",
+   "y": "Free, and nothing to break. Live state comes from the relay.",
    "w": "scripts/build_site.py"
   },
   {
-   "h": "The repo is public, with no article text in it",
-   "c": "Code, scripts, storyboards and videos are public. Articles are fetched live at run time.",
+   "h": "Repo",
+   "c": "Public, with no article text. Articles are fetched at run time.",
    "x": "A private repo.",
-   "y": "Reviewers can read and run the code. Nothing licensed from Pocket FM is republished.",
+   "y": "Reviewers can read and run the code. Nothing Pocket FM licenses is republished.",
    "w": ".gitignore"
   },
   {
-   "h": "Models are called by API, with every answer cached",
-   "c": "The pipeline calls each provider directly. An identical request reuses the saved answer at $0.",
-   "x": "A person passing prompts to a model in a chat, as the earlier prototypes did.",
-   "y": "Anyone can start a run from a link, and nobody has to operate it. A re-run of an unchanged article reuses the saved answers at $0.",
+   "h": "Models",
+   "c": "Called by API from code. Every answer is saved, so an identical request costs $0.",
+   "x": "A person pasting prompts into a chat.",
+   "y": "Anyone can start a run from a link, and nobody has to operate it.",
    "w": "agent/llm.py"
   },
   {
-   "h": "Rendered videos are committed to the repo",
-   "c": "Each sample's MP4 sits next to its screenplay and storyboard.",
+   "h": "Videos",
+   "c": "Committed next to each script and storyboard.",
    "x": "A separate video host.",
-   "y": "The videos play straight from the site with no extra account. The cost is a repo of about 480 MB.",
+   "y": "Videos play from the site with no extra account. The repo is about 480 MB.",
    "w": "runs/*/package/"
   },
   {
-   "h": "One named person owns the queue",
-   "c": "Today Dipti approves each video, or delegates it, and receives held runs as GitHub issues. At Pocket FM, a content editor would do both, and would re-run a video when its article changes. The owner is one setting: owner_content in config/brief.yaml.",
-   "x": "A shared team inbox, or no owner.",
-   "y": "A held article or a stale video needs someone whose job it is. A shared inbox gets read by nobody.",
-   "w": "config/brief.yaml"
+   "h": "Owner",
+   "c": "One named person gets every approval and every held run as a GitHub issue.",
+   "x": "A shared inbox, or no owner.",
+   "y": "A held article needs someone whose job it is. At Pocket FM, a content editor.",
+   "w": "owner_content in config/brief.yaml"
   }
  ]
 }

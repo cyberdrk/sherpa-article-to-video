@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI and environment &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="Commands, flags, environment variables, make targets, scripts and GitHub workflows.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html" aria-current="page">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Reference / CLI and environment</p>
+    <h1>CLI and environment</h1>
+    <p class="lede">Two commands, eight environment variables, seven make targets and seven workflows.</p>
+
+    <h2 id="run">agent run</h2>
+
+<pre><code>python -m agent run &lt;url&gt; [--until STAGE] [--stack premium|lean] [--mode api|handoff] [--run-id ID]</code></pre>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Argument</th><th>Does</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>url</code></td><td>One Sherpa academy article URL. Required</td><td>n/a</td></tr>
+        <tr><td><code>--until</code></td><td>Stop after this stage, for example <code>08_storyboard</code></td><td>Run all 15</td></tr>
+        <tr><td><code>--stack</code></td><td>Which model set to use</td><td><code>STACK</code>, else <code>premium</code></td></tr>
+        <tr><td><code>--mode</code></td><td><code>api</code> calls providers. <code>handoff</code> writes the request to a file and pauses</td><td><code>MODEL_MODE</code>, else <code>api</code></td></tr>
+        <tr><td><code>--run-id</code></td><td>Resume an existing run folder</td><td>A new id</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>On exit it prints <code>status.json</code>. The exit code is 0 when the status is
+    <code>done</code> and 2 for anything else, including a run waiting at a gate. Exit code 2
+    means the run did not reach <code>done</code>. Read <code>status.json</code> to see why.</p>
+
+    <h2 id="approve">agent approve</h2>
+
+<pre><code>python -m agent approve &lt;run_id&gt; &lt;gate&gt; [--reject "note"] [--by NAME] [--back-to STAGE]</code></pre>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Argument</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td><code>run_id</code></td><td>The run folder under <code>runs/</code></td></tr>
+        <tr><td><code>gate</code></td><td><code>script_and_storyboard</code>, <code>money_facts</code> or <code>final_cut</code></td></tr>
+        <tr><td><code>--reject</code></td><td>Send it back with this note. Omit to approve</td></tr>
+        <tr><td><code>--by</code></td><td>Who decided. Defaults to <code>reviewer</code></td></tr>
+        <tr><td><code>--back-to</code></td><td>Which stage to return to, such as <code>09_voice</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>It records the decision and prints the command to resume. Approving does not restart
+    the run; you do that yourself.</p>
+
+    <h2 id="env">Environment variables</h2>
+
+    <p>Copy <code>.env.example</code> to <code>.env</code>. Never commit <code>.env</code>.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>MODEL_MODE</code></td><td><code>api</code> or <code>handoff</code></td></tr>
+        <tr><td><code>STACK</code></td><td><code>premium</code> or <code>lean</code></td></tr>
+        <tr><td><code>ANTHROPIC_API_KEY</code></td><td>The writer model and the last-resort reviewer</td></tr>
+        <tr><td><code>OPENAI_API_KEY</code></td><td>A reviewer model and image generation</td></tr>
+        <tr><td><code>GOOGLE_API_KEY</code></td><td>A reviewer model and the vision critic</td></tr>
+        <tr><td><code>ELEVENLABS_API_KEY</code></td><td>Speech in stage 09</td></tr>
+        <tr><td><code>VIDIQ_API_KEY</code></td><td>Reference measurement, which is not part of a run</td></tr>
+        <tr><td><code>RELAY_URL</code></td><td>Where to stream events. Unset means local only</td></tr>
+        <tr><td><code>RELAY_SHARED_SECRET</code></td><td>Signs event batches with HMAC-SHA256</td></tr>
+        <tr><td><code>APPROVALS</code></td><td>Set to <code>auto</code> to skip all three gates</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Model ids in <code>config/models.yaml</code> can be overridden by environment variable
+    too, which is how a run pins a specific model version without editing config.</p>
+
+    <h2 id="make">Make targets</h2>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Target</th><th>Runs</th></tr></thead>
+      <tbody>
+        <tr><td><code>make setup</code></td><td>Creates <code>.venv</code>, installs <code>[fetch,dev]</code>, installs Chromium</td></tr>
+        <tr><td><code>make run</code></td><td>The pipeline, using <code>URL</code>, <code>STACK</code> and <code>MODE</code></td></tr>
+        <tr><td><code>make lean</code></td><td>The pipeline on the lean stack</td></tr>
+        <tr><td><code>make test</code></td><td><code>pytest -q</code></td></tr>
+        <tr><td><code>make samples</code></td><td>Re-runs the five published samples</td></tr>
+        <tr><td><code>make note</code></td><td>Builds <code>NOTE.md</code> and checks its writing</td></tr>
+        <tr><td><code>make pdf</code></td><td>Builds the note, then the PDF</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p><code>URL</code>, <code>STACK</code> and <code>MODE</code> are overridable:
+    <code>make run URL=... STACK=lean</code>.</p>
+
+    <h2 id="scripts">Scripts</h2>
+
+    <p>Fifteen files under <code>scripts/</code>. None is in the run path. The ones you will
+    use:</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Script</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td><code>doctor.py</code></td><td>Reports which keys and tools are present and working. Prints no values</td></tr>
+        <tr><td><code>run_request.py</code></td><td>Runs a job from a JSON request file, including <code>from_stage</code></td></tr>
+        <tr><td><code>run_summary.py</code></td><td>Rolls the run folders up into <code>reports/run_summary.json</code></td></tr>
+        <tr><td><code>report_card.py</code></td><td>Grades finished samples against the brief, 24 rows each</td></tr>
+        <tr><td><code>build_site.py</code></td><td>Builds the static showcase site under <code>web/</code></td></tr>
+        <tr><td><code>check_writing.py</code></td><td>Scans <code>NOTE.md</code> and <code>README.md</code> against the writing rules</td></tr>
+        <tr><td><code>smoke_send_back.py</code></td><td>One real run exercising a send-back end to end</td></tr>
+        <tr><td><code>capture.py</code></td><td>Refreshes article snapshots and Sherpa screenshots</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="workflows">GitHub workflows</h2>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Workflow</th><th>Trigger</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td><code>ci.yml</code></td><td>Every push</td><td>The 50 tests</td></tr>
+        <tr><td><code>run.yml</code></td><td>Dispatch, or a pushed request file</td><td>The pipeline. 90-minute cap</td></tr>
+        <tr><td><code>pages.yml</code></td><td>Push to main</td><td>Rebuilds the showcase site</td></tr>
+        <tr><td><code>relay.yml</code></td><td>By hand</td><td>Deploys the Cloudflare worker, commits its address</td></tr>
+        <tr><td><code>doctor.yml</code></td><td>By hand</td><td>Reports which keys and tools work</td></tr>
+        <tr><td><code>capture.yml</code></td><td>By hand</td><td>Refreshes snapshots and screenshots</td></tr>
+        <tr><td><code>smoke.yml</code></td><td>By hand</td><td>One real run with a send-back. Estimated $1 to $4</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="relay">The relay</h2>
+
+    <p>A single Cloudflare Worker in <code>relay/worker.js</code> lets a static page start a
+    run and watch its events. It holds no model keys.</p>
+
+    <ul class="b">
+      <li><b>Starting a run</b> needs a demo passcode, and the URL must match the Sherpa academy pattern.</li>
+      <li><b>Rate limit</b> is 6 runs an hour.</li>
+      <li><b>Event batches are signed</b> with HMAC-SHA256 using <code>RELAY_SHARED_SECRET</code>. The worker rejects a batch whose signature does not match.</li>
+      <li><b>Resuming</b> reads the run's own <code>status.json</code> from GitHub and refuses unless the status is <code>held</code>, so the caller cannot supply the article link.</li>
+    </ul>
+
+    <div class="note warn">
+      <p class="nt">What the signature does not do</p>
+      <p>HMAC proves a batch came from something holding the shared secret. It does not
+      encrypt the events, and it does not stop a replay of a captured batch. Event bodies are
+      one plain sentence each and carry no secrets, which is why that is acceptable here.</p>
+    </div>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="configuration.html"><span class="d">Previous</span><span class="n">Configuration</span></a>
+      <a href="events.html" class="r"><span class="d">Next</span><span class="n">Event log</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

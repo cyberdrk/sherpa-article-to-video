@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="The ten YAML files under config/, the shape of a setting, and every cap.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html" aria-current="page">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Reference / Configuration</p>
+    <h1>Configuration</h1>
+    <p class="lede">Ten YAML files under config/. Every value that decides what a video is like lives here. Code reads them; code never writes them.</p>
+
+    <h2 id="files">The ten files</h2>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>File</th><th>Decides</th><th>Read by</th></tr></thead>
+      <tbody>
+        <tr><td><code>brief.yaml</code></td><td>Runtime bands, pace, banned words, sentence caps, first-step timing, loudness, gates, recovery caps, the budget cap</td><td>Nearly every stage, via <code>ctx.brief</code></td></tr>
+        <tr><td><code>thresholds.yaml</code></td><td>Every gate's number in one place. 11 values, 6 marked as not yet read by code</td><td><code>ctx.thresholds</code> in 07, 08c, 11</td></tr>
+        <tr><td><code>routing.yaml</code></td><td>Format by read time, runtime band per module, per-article overrides</td><td><code>03_route</code></td></tr>
+        <tr><td><code>stacks.yaml</code></td><td>Which model fills each role, for the premium and lean stacks</td><td><code>ctx.tools</code> in 07, 08c, 09</td></tr>
+        <tr><td><code>models.yaml</code></td><td>The exact model id per provider</td><td><code>agent/llm.py</code></td></tr>
+        <tr><td><code>prices.yaml</code></td><td>Unit prices per million tokens and per asset</td><td><code>llm.py</code>, <code>08c_imagery</code>, <code>09_voice</code></td></tr>
+        <tr><td><code>style_bible.yaml</code></td><td>Palette, type, illustration style, the closed set of 11 scene types</td><td>08, 08c, 10</td></tr>
+        <tr><td><code>canonical_terms.yaml</code></td><td>Four figures that differ between articles. The claim registry seed</td><td><code>07_verify</code> layer 5, <code>13_library</code></td></tr>
+        <tr><td><code>samples.yaml</code></td><td>The five published samples, in display order</td><td>The site build and report cards</td></tr>
+        <tr><td><code>pronunciations.yaml</code></td><td>Word fixes applied to every voice in step 9. A run's own send-back fix wins for the same word</td><td>n/a</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="setting">The shape of a setting</h2>
+
+    <p>A value in <code>brief.yaml</code> is an object with up to five keys, so the reason for
+    it travels with it.</p>
+
+<pre><code>wpm:
+  value: [135, 145]
+  source: reference
+  owner: measured
+  evidence: "TED-Ed 137; Pocket baseline 132; Sherpa hook article says 120-140"</code></pre>
+
+    <p><code>core.val()</code> unwraps <code>value</code>. The other keys are for people.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>value</code></td><td>What the code reads. A number, a range, a string or a boolean</td></tr>
+        <tr><td><code>source</code></td><td>Where it came from: <code>article</code>, <code>pocket_fm</code>, <code>audience</code>, <code>reference</code>, <code>judgement</code>, <code>dipti</code>, <code>measured</code></td></tr>
+        <tr><td><code>owner</code></td><td>Who stands behind it: <code>measured</code>, <code>model_estimate</code> or <code>dipti</code></td></tr>
+        <tr><td><code>evidence</code></td><td>The measurement or quote behind it, in plain words</td></tr>
+        <tr><td><code>note</code></td><td>Anything a later reader needs, including why a setting is off</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Where the 64 settings come from</h3>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Source</th><th class="num">Settings</th><th class="num">Share</th></tr></thead>
+      <tbody>
+        <tr><td><code>judgement</code></td><td class="num">22</td><td class="num">34.4%</td></tr>
+        <tr><td><code>reference</code></td><td class="num">15</td><td class="num">23.4%</td></tr>
+        <tr><td><code>pocket_fm</code></td><td class="num">14</td><td class="num">21.9%</td></tr>
+        <tr><td><code>dipti</code></td><td class="num">9</td><td class="num">14.1%</td></tr>
+        <tr><td><code>audience</code></td><td class="num">2</td><td class="num">3.1%</td></tr>
+        <tr><td><code>measured</code></td><td class="num">1</td><td class="num">1.6%</td></tr>
+        <tr><td><code>article</code></td><td class="num">1</td><td class="num">1.6%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Counted by grepping <code>source:</code> in <code>config/brief.yaml</code>. Judgement
+    is the largest single source.</p>
+
+    <h2 id="caps">Caps that bound a run</h2>
+
+    <p>The scope column matters more than the value. Two of these reset when a run pauses and
+    three do not.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Cap</th><th class="num">Value</th><th>Scope</th><th>Line</th><th>Enforced in</th></tr></thead>
+      <tbody>
+        <tr><td>Cost per run</td><td class="num">$75</td><td>whole run, across pauses</td><td class="num">78</td><td><code>core.charge()</code></td></tr>
+        <tr><td>Repairs per script (<code>repairs_per_script</code>)</td><td class="num">5</td><td>shared by every failing scene in one script</td><td class="num">82</td><td><code>orchestrator._repair_loop()</code></td></tr>
+        <tr><td>Rewinds</td><td class="num">3</td><td>per attempt</td><td class="num">83</td><td><code>orchestrator.run()</code></td></tr>
+        <tr><td>Send-backs by a person</td><td class="num">3</td><td>whole run, stored in a file</td><td class="num">84</td><td><code>orchestrator.approve()</code></td></tr>
+        <tr><td>Minutes per attempt</td><td class="num">45</td><td>per attempt</td><td class="num">85</td><td><code>orchestrator.run()</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="stacks">Stacks and model roles</h2>
+
+    <p>Models are assigned by role in <code>stacks.yaml</code>. Roles, never stage names. To
+    change which model a stage uses, change the role's entry.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Role</th><th>Premium</th><th>Lean</th><th>Used by</th></tr></thead>
+      <tbody>
+        <tr><td><code>writer</code></td><td>anthropic claude-opus-5-5</td><td>same</td><td>04, 05, 06, 08</td></tr>
+        <tr><td><code>reviewers</code></td><td>google gemini-4-neon, openai sol-6.1</td><td>none</td><td>07 layer 4</td></tr>
+        <tr><td><code>last-resort reviewer</code></td><td>anthropic claude-sonnet-5-5</td><td>n/a</td><td>07, on both failing</td></tr>
+        <tr><td><code>local_checker</code></td><td>minicheck</td><td>same</td><td>07 layer 3</td></tr>
+        <tr><td><code>critic</code></td><td>google gemini-4-neon, vision</td><td>code only</td><td>08c</td></tr>
+        <tr><td><code>image</code></td><td>openai gpt-image-2</td><td>none</td><td>08c</td></tr>
+        <tr><td><code>voice</code></td><td>elevenlabs eleven_v4</td><td>kokoro af_heart</td><td>09</td></tr>
+        <tr><td><code>music</code></td><td>elevenlabs music_v2</td><td>none</td><td>10, still unwired</td></tr>
+        <tr><td><code>render</code></td><td>hyperframes</td><td>same</td><td>10</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note warn">
+      <p class="nt">There is no small-model role</p>
+      <p>Every writing stage uses the flagship <code>writer</code>, including
+      <code>08_storyboard</code>, which only picks a layout from a closed set of 11. That
+      stage is 15.3% of spend at $0.87 a video. Moving it to a cheaper model means adding a
+      role to <code>stacks.yaml</code> first.</p>
+    </div>
+
+        <h2 id="every-setting">Every setting in brief.yaml</h2>
+    <p>64 settings: 22 judgement, 15 reference, 14 pocket_fm, 9 dipti, 2 audience, 1 measured, 1 article. Generated from <code>config/brief.yaml</code>. Judgement settings carry their reason in the note.</p>
+    <div class="tw">
+    <table>
+      <thead><tr><th>Section</th><th>Setting</th><th>Value</th><th>Source</th><th>Evidence or reason</th></tr></thead>
+      <tbody>
+        <tr><td>format</td><td><code>aspect</code></td><td>16:9</td><td>dipti</td><td>verticals rebuilt from scenes, never cropped</td></tr>
+        <tr><td>format</td><td><code>runtime_s</code></td><td>[180, 240]</td><td>pocket_fm</td><td>3-4 min for most; longer or shorter where merited (Pocket FM, 3 Dec)</td></tr>
+        <tr><td>format</td><td><code>module_bands</code></td><td>routing.yaml module_profiles</td><td>judgement</td><td>inferred from read times; Pocket FM confirmed modules differ but gave no numbers; set as soft targets</td></tr>
+        <tr><td>format</td><td><code>runtime_tolerance</code></td><td>0.15</td><td>dipti</td><td>bands are soft: +/-15% is fine; never cut content abruptly or pad it out</td></tr>
+        <tr><td>format</td><td><code>short_articles</code></td><td>no clubbing; reads of 2 minutes or less get an image instead (out of scope)</td><td>pocket_fm</td><td></td></tr>
+        <tr><td>format</td><td><code>scope</code></td><td>five samples, plus the ability to run any academy article on demand; not all 58</td><td>pocket_fm</td><td></td></tr>
+        <tr><td>format</td><td><code>long_chaptered_max_s</code></td><td>420</td><td>dipti</td><td>12+ minute reads with one arc</td></tr>
+        <tr><td>format</td><td><code>fps</code></td><td>30</td><td>judgement</td><td>standard for text and motion graphics. 24 judders on moving text; 60 doubles render time</td></tr>
+        <tr><td>format</td><td><code>resolution</code></td><td>[1920, 1080]</td><td>judgement</td><td>the article player and YouTube. 4K would quadruple render time with no gain on a phone</td></tr>
+        <tr><td>pace</td><td><code>wpm</code></td><td>[135, 145]</td><td>reference</td><td>TED-Ed 137; Pocket baseline 132; Sherpa hook article says 120-140</td></tr>
+        <tr><td>pace</td><td><code>wpm_excerpt</code></td><td>130</td><td>judgement</td><td>story excerpts are read a little slower than teaching lines, so the example lands</td></tr>
+        <tr><td>pace</td><td><code>wpm_scene_band</code></td><td>[120, 165]</td><td>judgement</td><td>one scene may run faster or slower while the whole video stays at 135 to 145</td></tr>
+        <tr><td>language</td><td><code>sentence_mean_words</code></td><td>10</td><td>reference</td><td>TED-Ed mean 9.9</td></tr>
+        <tr><td>language</td><td><code>sentence_max_words</code></td><td>20</td><td>reference</td><td>TED-Ed longest tenth 19</td></tr>
+        <tr><td>language</td><td><code>banned_words</code></td><td>[&quot;revenue share&quot;, &quot;monetise&quot;, &quot;leverage&quot;, &quot;unlock&quot;, &quot;game-changer&quot;, &quot;hack&quot;, &quot;secret sauce&quot;, &quot;retention&quot;]</td><td>audience</td><td>money and jargon off the craft videos; &#x27;retention&#x27; becomes &#x27;listeners who keep coming back&#x27;</td></tr>
+        <tr><td>language</td><td><code>greeting_opener_banned</code></td><td>true</td><td>reference</td><td>baseline opens &#x27;Hello Writers&#x27;</td></tr>
+        <tr><td>language</td><td><code>money_in_first_30s_banned</code></td><td>true</td><td>audience</td><td>except Earn videos, where money is the subject</td></tr>
+        <tr><td>structure</td><td><code>first_step_by_s</code></td><td>30</td><td>reference</td><td>Jed Herne 0:16, Bookfox 0:14; baseline 3:24</td></tr>
+        <tr><td>structure</td><td><code>words_before_first_step_max</code></td><td>90</td><td>reference</td><td>Jed 56, Bookfox 67; baseline 453</td></tr>
+        <tr><td>structure</td><td><code>chapters</code></td><td>one per step, always</td><td>reference</td><td>high performers 4-10 chapters; baseline 0</td></tr>
+        <tr><td>structure</td><td><code>example_placement</code></td><td>inside each step</td><td>reference</td><td></td></tr>
+        <tr><td>structure</td><td><code>chapter_recap_line</code></td><td>true</td><td>reference</td><td>StudioBinder ends each section with a one-line recap</td></tr>
+        <tr><td>structure</td><td><code>recap_words_max</code></td><td>15</td><td>judgement</td><td>one line on screen. Step 6 checks one recap per step and this length from 6 Dec; 2 of the 5 samples have fewer recaps than steps</td></tr>
+        <tr><td>structure</td><td><code>ending</code></td><td>one call to action: the article&#x27;s next step, or Sherpa; never like-and-subscribe on the article page</td><td>judgement</td><td>the viewer is already on the article page, so the next step is the article&#x27;s own</td></tr>
+        <tr><td>on_screen</td><td><code>max_words</code></td><td>12</td><td>judgement</td><td>on-screen text readable in about 3 seconds on a phone without fighting the voice</td></tr>
+        <tr><td>on_screen</td><td><code>max_lines</code></td><td>2</td><td>judgement</td><td>two lines fit every layout at phone size</td></tr>
+        <tr><td>on_screen</td><td><code>text_share_target</code></td><td>[0.6, 0.8]</td><td>reference</td><td>Pocket 80-90%, StudioBinder 75%, TED-Ed 40%</td></tr>
+        <tr><td>on_screen</td><td><code>repeat_vo_verbatim</code></td><td>false</td><td>reference</td><td>no reference repeats narration word for word</td></tr>
+        <tr><td>picture</td><td><code>mean_shot_s</code></td><td>[4, 6]</td><td>reference</td><td>Pocket house 3.5-5.5 s; StudioBinder 3.5 s; TED-Ed 8.6 s</td></tr>
+        <tr><td>picture</td><td><code>max_shot_s</code></td><td>10</td><td>reference</td><td>model_estimate</td></tr>
+        <tr><td>picture</td><td><code>long_camera_move_max_s</code></td><td>20</td><td>judgement</td><td>one deliberate move per video</td></tr>
+        <tr><td>picture</td><td><code>text_in_generated_images</code></td><td>false</td><td>judgement</td><td>all words rendered by HyperFrames from the script</td></tr>
+        <tr><td>picture</td><td><code>mocked_screens</code></td><td>false</td><td>dipti</td><td></td></tr>
+        <tr><td>sound</td><td><code>music_source</code></td><td>our pick: Eleven Music (licensed for commercial use); a licensed library as fallback</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: pick anything relevant</td></tr>
+        <tr><td>sound</td><td><code>music_under_vo</code></td><td>throughout, ducked</td><td>reference</td><td></td></tr>
+        <tr><td>sound</td><td><code>sfx</code></td><td>one at each section change and on story beats; no constant swishes</td><td>reference</td><td></td></tr>
+        <tr><td>sound</td><td><code>loudness_lufs</code></td><td>-14</td><td>judgement</td><td>platform standard; no reference was measured for it</td></tr>
+        <tr><td>sound</td><td><code>true_peak_dbtp</code></td><td>-1</td><td>judgement</td><td>platform standard: leaves headroom so encoding does not clip</td></tr>
+        <tr><td>voice</td><td><code>premium</code></td><td>elevenlabs:eleven_v4</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: indifferent to the voice; any professional-sounding voice. Our pick.</td></tr>
+        <tr><td>voice</td><td><code>lean</code></td><td>kokoro:af_heart</td><td>dipti</td><td></td></tr>
+        <tr><td>voice</td><td><code>calibrated_speed</code></td><td>null</td><td>measured</td><td>set by stage 09a on first run</td></tr>
+        <tr><td>truth</td><td><code>layers</code></td><td>[&quot;provenance&quot;, &quot;code_checks&quot;, &quot;local_grounded_checker&quot;, &quot;reviewer_models&quot;, &quot;claim_registry&quot;]</td><td>dipti</td><td></td></tr>
+        <tr><td>truth</td><td><code>local_checker</code></td><td>lytesyntax/MiniCheck-Flan-T5-Large or bespoke-minicheck class; fallback cross-encoder/nli-deberta-v3-base</td><td>judgement</td><td>a small model on the build machine checks every sentence for free; only unsure sentences go to the paid reviewer</td></tr>
+        <tr><td>truth</td><td><code>reviewers</code></td><td>[&quot;google:gemini&quot;, &quot;openai:gpt&quot;]</td><td>judgement</td><td>different companies from the writer</td></tr>
+        <tr><td>truth</td><td><code>require_independent_review</code></td><td>false</td><td>dipti</td><td>true holds a run when neither outside reviewer could run and only the same-company fallback checked it. Off while both outside accounts lack credit, so live runs still finish</td></tr>
+        <tr><td>truth</td><td><code>writer</code></td><td>anthropic:claude-opus-5-5</td><td>pocket_fm</td><td>email recommends Opus 5.5</td></tr>
+        <tr><td>truth</td><td><code>illustrative_framing_words</code></td><td>[&quot;for example&quot;, &quot;for instance&quot;, &quot;say&quot;, &quot;imagine&quot;, &quot;suppose&quot;, &quot;in this made-up&quot;, &quot;as an example&quot;, &quot;let&#x27;s say&quot;]</td><td>article</td><td></td></tr>
+        <tr><td>truth</td><td><code>dated_specifics_banned</code></td><td>true</td><td>judgement</td><td>contest dates and prizes expire</td></tr>
+        <tr><td>truth</td><td><code>excerpts_with_violence</code></td><td>describe, never read aloud</td><td>judgement</td><td>some excerpts are graphic, and the video plays on an education page</td></tr>
+        <tr><td>budget</td><td><code>stack</code></td><td>premium</td><td>dipti</td><td>a large budget with a limit; premium still costs a fraction of hand-made</td></tr>
+        <tr><td>budget</td><td><code>run_cap_usd</code></td><td>75</td><td>dipti</td><td></td></tr>
+        <tr><td>budget</td><td><code>handmade_cost_per_video_usd</code></td><td>1500</td><td>judgement</td><td>assumption for comparison; a slider on the pages</td></tr>
+        <tr><td>recovery</td><td><code>repairs_per_script</code></td><td>5</td><td>judgement</td><td>shared by every failing scene in one script, so one stubborn scene can use them all</td></tr>
+        <tr><td>recovery</td><td><code>rewinds_per_run</code></td><td>3</td><td>judgement</td><td>per attempt: stops a loop inside one attempt; each pause starts a new attempt and a new count</td></tr>
+        <tr><td>recovery</td><td><code>send_backs_per_run</code></td><td>3</td><td>judgement</td><td>whole run: a person can send one run back 3 times, then it holds. Three script rewrites cost about $15 (estimate)</td></tr>
+        <tr><td>recovery</td><td><code>run_minutes_max</code></td><td>45</td><td>judgement</td><td>per attempt: stops a stuck attempt. Whole-run machine time, 46.4 minutes on average, is in reports/run_summary.json</td></tr>
+        <tr><td>brand</td><td><code>logo</code></td><td>the Sherpa logo, downloaded from sherpa.pocketfm.com during the fetch; the only brand asset used</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: the brand kit is licensed and cannot be shared; do not solve for it</td></tr>
+        <tr><td>brand</td><td><code>palette_and_type</code></td><td>our own (style_bible.yaml); Pocket FM&#x27;s brand kit is licensed and not used</td><td>pocket_fm</td><td></td></tr>
+        <tr><td>audience</td><td><code>language</code></td><td>English only</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: English-speaking audience is the priority; languages are not built for this assignment</td></tr>
+        <tr><td>source_of_truth</td><td><code>article</code></td><td>the article is the source of truth</td><td>pocket_fm</td><td></td></tr>
+        <tr><td>source_of_truth</td><td><code>conflicts_rule</code></td><td>the article being narrated wins; conflicts with other articles go to content_notes.md and are not resolved</td><td>pocket_fm</td><td>also applies at the money_facts gate</td></tr>
+        <tr><td>source_of_truth</td><td><code>report_typos</code></td><td>true</td><td>pocket_fm</td><td>Pocket FM, 3 Dec: &#x27;unless you find a typo, then let me know&#x27;. Stage 13 writes content_notes.md: typos and cross-article conflicts, never auto-corrected</td></tr>
+        <tr><td>source_of_truth</td><td><code>internal_feed</code></td><td>not available to us; scrape the public pages</td><td>pocket_fm</td><td>raw article files exist internally but cannot be shared; 01_fetch keeps an adapter seam for them</td></tr>
+        <tr><td>approvals</td><td><code>mode</code></td><td>required</td><td>pocket_fm</td><td>APPROVALS=auto for unattended or demo runs</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="fingerprint">Rules are fingerprinted</h2>
+
+    <p>Five files are hashed at the start of a run and again at the end. A change between
+    those two points holds the run, because its output no longer matches the rules it
+    started under.</p>
+
+<pre><code>RULE_FILES = brief.yaml, thresholds.yaml, routing.yaml,
+             canonical_terms.yaml, style_bible.yaml</code></pre>
+
+    <p>The list lives in <code>agent/core.py</code>. The file comment states the reason: the
+    orchestrator may never edit a rule.</p>
+
+    <div class="note">
+      <p class="nt">Editing config during a run</p>
+      <p>Do not. If you change one of the five files while a run is paused at a gate, the
+      run holds when it resumes. Finish or abandon the run first.</p>
+    </div>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="stages.html"><span class="d">Previous</span><span class="n">Stages</span></a>
+      <a href="cli.html" class="r"><span class="d">Next</span><span class="n">CLI and environment</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

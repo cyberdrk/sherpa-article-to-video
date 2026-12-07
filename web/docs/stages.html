@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stages &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="All 16 stage folders: inputs, outputs, owner, model use and failure behaviour.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html" aria-current="page">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Reference / Stages</p>
+    <h1>Stage reference</h1>
+    <p class="lede">Sixteen folders under agent/. Fifteen run in a job, in the order below. Each exposes run(ctx) and talks to the others only through files.</p>
+
+    <h2 id="all">Every stage at a glance</h2>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Stage</th><th>Owner</th><th>Reads</th><th>Writes</th><th class="num">Lines</th></tr></thead>
+      <tbody>
+        <tr><td><code>01_fetch</code></td><td><span class="pill p-code">code</span></td><td>the URL</td><td><code>raw.json</code></td><td class="num">128</td></tr>
+        <tr><td><code>02_structure</code></td><td><span class="pill p-code">code</span></td><td><code>raw.json</code></td><td><code>article_ir.json</code></td><td class="num">155</td></tr>
+        <tr><td><code>03_route</code></td><td><span class="pill p-code">code</span></td><td><code>article_ir.json</code></td><td><code>route.json</code></td><td class="num">63</td></tr>
+        <tr><td><code>04_extract</code></td><td><span class="pill p-model">model</span></td><td><code>article_ir.json</code></td><td><code>ledger.json</code></td><td class="num">25</td></tr>
+        <tr><td><code>05_plan</code></td><td><span class="pill p-both">both</span></td><td><code>article_ir</code>, <code>ledger</code>, <code>route</code></td><td><code>plan.json</code></td><td class="num">39</td></tr>
+        <tr><td><code>06_screenplay</code></td><td><span class="pill p-both">both</span></td><td><code>article_ir</code>, <code>plan</code>, <code>route</code></td><td><code>screenplay.json</code></td><td class="num">84</td></tr>
+        <tr><td><code>07_verify</code></td><td><span class="pill p-both">both</span></td><td><code>screenplay</code>, <code>article_ir</code>, <code>route</code></td><td><code>verify.json</code></td><td class="num">557</td></tr>
+        <tr><td><code>08_storyboard</code></td><td><span class="pill p-both">both</span></td><td><code>screenplay.json</code></td><td><code>storyboard.json</code></td><td class="num">58</td></tr>
+        <tr><td><code>08b_capture</code></td><td><span class="pill p-code">code</span></td><td><code>storyboard.json</code></td><td>edits <code>storyboard.json</code></td><td class="num">59</td></tr>
+        <tr><td><code>08c_imagery</code></td><td><span class="pill p-model">model</span></td><td><code>storyboard.json</code></td><td>edits <code>storyboard.json</code></td><td class="num">165</td></tr>
+        <tr><td><code>09_voice</code></td><td><span class="pill p-code">code</span></td><td><code>screenplay</code>, <code>route</code></td><td><code>voice.json</code>, WAV files</td><td class="num">147</td></tr>
+        <tr><td><code>10_render</code></td><td><span class="pill p-code">code</span></td><td><code>storyboard</code>, <code>voice</code></td><td><code>video_raw.mp4</code></td><td class="num">308</td></tr>
+        <tr><td><code>11_master</code></td><td><span class="pill p-code">code</span></td><td><code>storyboard.json</code></td><td><code>video.mp4</code>, captions, chapters</td><td class="num">88</td></tr>
+        <tr><td><code>12_package</code></td><td><span class="pill p-code">code</span></td><td>most earlier artefacts</td><td><code>package/</code>, <code>scorecard.json</code></td><td class="num">51</td></tr>
+        <tr><td><code>13_library</code></td><td><span class="pill p-code">code</span></td><td><code>screenplay</code>, first draft</td><td><code>data/library.json</code></td><td class="num">51</td></tr>
+        <tr><td><code>00_references</code></td><td><span class="pill p-no">never runs</span></td><td>n/a</td><td>n/a</td><td class="num">16</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Line counts from <code>wc -l</code>. Stage 07 is three files:
+    <code>run.py</code> 191, <code>checks.py</code> 276, <code>local_checker.py</code> 90.</p>
+
+        <h2 id="tools">Tools and packages by stage</h2>
+    <p>Read from the imports and API calls in each stage. Stages not listed use only the standard library.</p>
+    <div class="tw">
+    <table>
+      <thead><tr><th>Stage</th><th>Package or service</th><th>What it does there</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><code>01_fetch</code></td><td>Playwright with Chromium</td><td>opens the article and clicks every tab</td><td>free</td></tr>
+        <tr><td><code>01_fetch</code></td><td>requests, BeautifulSoup</td><td>fallback fetch and parse when the browser fails</td><td>free</td></tr>
+        <tr><td><code>02_structure</code></td><td>BeautifulSoup</td><td>turns HTML into numbered blocks</td><td>free</td></tr>
+        <tr><td><code>03_route</code></td><td>PyYAML</td><td>reads routing.yaml and the article audit</td><td>free</td></tr>
+        <tr><td><code>04_extract, 05_plan, 06_screenplay, 08_storyboard</code></td><td>Claude Opus 5.5, by HTTPS</td><td>writes the claims list, the plan, the script and the storyboard</td><td>paid</td></tr>
+        <tr><td><code>07_verify</code></td><td>rapidfuzz</td><td>matches quotes and numbers against the cited blocks</td><td>free</td></tr>
+        <tr><td><code>07_verify</code></td><td>MiniCheck, or nli-deberta-v3-base, via transformers and PyTorch</td><td>scores each factual sentence on the machine</td><td>free</td></tr>
+        <tr><td><code>07_verify</code></td><td>Gemini 4 Neon, OpenAI gpt-6.1-sol, Claude Sonnet 5.5 as last resort</td><td>reviews statements against their source passage</td><td>paid</td></tr>
+        <tr><td><code>08b_capture</code></td><td>Playwright with Chromium</td><td>screenshots public Sherpa pages</td><td>free</td></tr>
+        <tr><td><code>08c_imagery</code></td><td>OpenAI gpt-image-2, three Gemini image models</td><td>generates illustrations</td><td>paid</td></tr>
+        <tr><td><code>08c_imagery</code></td><td>Gemini vision</td><td>scores and picks the images</td><td>paid</td></tr>
+        <tr><td><code>09_voice</code></td><td>ElevenLabs eleven_v4, then Kokoro, then espeak-ng</td><td>records each line</td><td>paid, then free</td></tr>
+        <tr><td><code>09_voice</code></td><td>FFmpeg, ffprobe, numpy</td><td>measures and trims each clip</td><td>free</td></tr>
+        <tr><td><code>10_render</code></td><td>HyperFrames 0.10.10 through npx</td><td>renders HTML scenes to MP4</td><td>free</td></tr>
+        <tr><td><code>10_render</code></td><td>FFmpeg</td><td>fallback text render and the synthesised music bed</td><td>free</td></tr>
+        <tr><td><code>11_master</code></td><td>FFmpeg loudnorm</td><td>sets loudness to -14 LUFS</td><td>free</td></tr>
+        <tr><td><code>11_master</code></td><td>faster-whisper small.en, jiwer</td><td>transcribes the voice and scores word error</td><td>free</td></tr>
+        <tr><td><code>13_library</code></td><td>rapidfuzz</td><td>finds figures that differ across articles</td><td>free</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="read">01 to 03, reading the article</h2>
+
+    <h3>01_fetch</h3>
+    <p>Opens the article with Playwright and clicks every tab, because panels behind tabs are
+    not in the served HTML. It also grabs the Sherpa logo from the page header once, the only
+    brand asset used.</p>
+    <ul class="b">
+      <li><b>Fallback chain.</b> Playwright, then plain HTTP, then a stored snapshot under <code>data/snapshots/</code>.</li>
+      <li><b>Gate.</b> Every tab the page shows must have a captured panel.</li>
+      <li><b>Owner is code</b>, because it must open every tab identically on every run.</li>
+    </ul>
+
+    <h3>02_structure</h3>
+    <p>Turns the HTML into numbered typed blocks, <code>b01</code> to <code>bNN</code>, each
+    with a text hash. Block ids are the unit of citation for the whole pipeline.</p>
+    <ul class="b">
+      <li><b>11 types</b>: title, subtitle, summary, heading, paragraph, list, excerpt, step and others.</li>
+      <li><b>5 flags</b>: illustrative, disclaimer, money, dated, sensitive. Four later checks read them.</li>
+      <li><b>Fails below 8 blocks</b>, which catches a half-loaded page.</li>
+      <li><b>Owner is code</b>, because block ids must never change between runs or citations break.</li>
+    </ul>
+
+    <h3>03_route</h3>
+    <p>Picks the format and the runtime band from the article's own read-time label and its
+    module, using <code>config/routing.yaml</code>. A 2-minute read returns
+    <code>image_only</code> and the run stops there. Owner is code, so two similar articles
+    always get the same answer for a reason anyone can read.</p>
+
+    <h2 id="write">04 to 06, deciding and writing</h2>
+
+    <h3>04_extract</h3>
+    <p>A model lists every claim, step and example, each tied to the block ids it came from.
+    Code then checks that every cited id exists and fails the stage if not. Owner is a model,
+    because recognising a claim, its certainty and its risk is reading comprehension.</p>
+
+    <h3>05_plan</h3>
+    <p>A model decides what survives into chapters and logs every cut with a reason. Two code
+    gates follow, and both rewind to <code>05_plan</code> so the run carries on.</p>
+    <ul class="b">
+      <li><b>Coverage.</b> Every point in the article's "In short" box is covered or cut with a reason.</li>
+      <li><b>Producibility bias guard.</b> A cut whose reason matches "hard to show" is rejected. Producibility is never an accepted reason to drop a point.</li>
+    </ul>
+
+    <h3>06_screenplay</h3>
+    <p>A model writes the two-column script. Code sets the word budget from the runtime band
+    and the calibrated pace.</p>
+    <ul class="b">
+      <li><b>It keeps the first draft</b> in <code>screenplay_first_draft.json</code>, which lets stage 13 measure how much the checks changed the writing.</li>
+      <li><b>It exposes <code>repair(ctx, scene_ids, problems)</code></b>, which the orchestrator calls to rewrite only the failing scenes against only their cited blocks.</li>
+    </ul>
+
+    <h2 id="check">07, checking</h2>
+    <p>Covered in full on <a href="verification.html">Verification</a>. It produced 1,119 of
+    the 2,819 logged events across the eight committed runs, 39.7% of the total.</p>
+
+    <h2 id="media">08 to 10, making the media</h2>
+
+    <h3>08_storyboard</h3>
+    <p>A model picks a scene type per line from a closed set of 11 in
+    <code>config/style_bible.yaml</code>. Code times every frame from the word count and the
+    calibrated pace, and checks every frame can be rendered. An unknown scene type is
+    replaced with <code>kinetic_type</code> and logged.</p>
+
+    <h3>08b_capture</h3>
+    <p>Screenshots the real Sherpa pages with Playwright. A product screen must be the real
+    screen on a known date, and a mocked screen is never produced.</p>
+    <ul class="b">
+      <li><b>Four public pages work without a login</b>, checked 3 December: home, series, earnings, academy.</li>
+      <li><b>The editor needs sign-in</b>, so it cannot be captured.</li>
+      <li><b>Fallback.</b> A stored capture under <code>data/screens/</code>, then changing the scene type.</li>
+    </ul>
+
+    <h3>08c_imagery</h3>
+    <p>Generates 4 illustration candidates, then a vision model from another company scores
+    each on brand fit, relevance, artefacts and safety. Code enforces a minimum of 7 out of
+    10 on every item. Three attempts, then the frame becomes a designed background.</p>
+    <ul class="b">
+      <li><b>No words are ever put inside a generated image</b>, set by <code>picture.text_in_generated_images: false</code> and enforced by a negative prompt.</li>
+      <li><b>Cached by prompt</b>, so re-renders cost nothing.</li>
+      <li><b>A rate-limited model is marked dead</b> for the rest of the run.</li>
+    </ul>
+
+    <h3>09_voice</h3>
+    <p>Text to speech, one file per scene, with a calibration step. The chosen voice is
+    measured once on a fixed passage and its speed set so the result lands at 135 to 145 words
+    a minute.</p>
+    <ul class="b">
+      <li><b>Chain.</b> ElevenLabs, then Kokoro, then espeak-ng, which is always available.</li>
+      <li><b>Length gate.</b> If the recorded audio runs more than 15% past the top of the runtime band, it rewinds to <code>06_screenplay</code> naming how many words to cut.</li>
+    </ul>
+
+    <h3>10_render</h3>
+    <p>Builds one HTML page with a GSAP timeline, one scene per line, and renders it to MP4
+    with HyperFrames. The same input always gives the same file. Every word on screen comes
+    from the script. Fallback is an FFmpeg text render. The largest stage file at 308 lines.</p>
+
+    <h2 id="finish">11 to 13, finishing</h2>
+
+    <h3>11_master</h3>
+    <p>Two-pass loudness normalisation to &minus;14 LUFS, captions and chapters from the timed
+    script, then transcribes the finished audio with faster-whisper and compares it with the
+    script. The word error rate is capped at 9% in <code>config/thresholds.yaml</code>.</p>
+
+    <h3>12_package</h3>
+    <p>Writes the same files in the same places every time, plus
+    <code>scorecard.json</code> and a flags file for the content team.</p>
+
+    <h3>13_library</h3>
+    <p>Measures the edit distance between the first draft and the final script, computes a
+    staleness index, rolls up the claim registry, and updates
+    <code>data/library.json</code>.</p>
+
+    <h2 id="refs">00_references, which never runs</h2>
+
+    <p>A 16-line stub, outside <code>ORDER</code>. It was written for frame-accurate
+    measurement with yt-dlp, faster-whisper, PySceneDetect and FFmpeg, writing
+    <code>references/measurements.csv</code>. It has never run, because YouTube blocks
+    GitHub's machines, so that CSV does not exist. The six reference videos were measured
+    once by hand with vidIQ before the build, and their numbers are the 15 settings marked
+    <code>source: reference</code> in <code>config/brief.yaml</code>.</p>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="verification.html"><span class="d">Previous</span><span class="n">Verification</span></a>
+      <a href="configuration.html" class="r"><span class="d">Next</span><span class="n">Configuration</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

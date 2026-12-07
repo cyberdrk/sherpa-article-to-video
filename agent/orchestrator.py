@@ -267,7 +267,8 @@ def run(url: str, until: str | None = None, stack: str | None = None, model_mode
 
 def _repair_loop(ctx: RunContext, failure: StageFailed):
     writer, verifier = _stage("06_screenplay"), _stage("07_verify")
-    limit = val(ctx.brief["recovery"]["repairs_per_scene"])
+    rec = ctx.brief["recovery"]
+    limit = val(rec.get("repairs_per_script") or rec["repairs_per_scene"])   # renamed 7 Dec: the 5 are shared by the whole script
     f = failure
     for attempt in range(1, limit + 1):
         ctx.state["repairs"] = ctx.state.get("repairs", 0) + 1

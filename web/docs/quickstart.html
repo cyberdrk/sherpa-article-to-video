@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="Install sherpa-article-to-video and run the pipeline on one article, with or without API keys.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html" aria-current="page">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Getting started / Quickstart</p>
+    <h1>Quickstart</h1>
+    <p class="lede">Install, then run the pipeline on one article. The first run needs no API key and costs nothing.</p>
+
+    <h2 id="requirements">Requirements</h2>
+
+    <ul class="b">
+      <li><b>Python 3.11 or newer</b>, and <a href="https://docs.astral.sh/uv/">uv</a> to create the environment.</li>
+      <li><b>FFmpeg</b> on your path, for audio and video work.</li>
+      <li><b>About 2 GB of disk</b> for the browser and the model weights the local checker downloads.</li>
+      <li><b>No API key</b>, for the lean path below. The premium path needs four.</li>
+    </ul>
+
+    <h2 id="install">Install</h2>
+
+    <p>From the repository root:</p>
+
+<pre><code>make setup</code></pre>
+
+    <p>That target runs three commands. Run them directly if you would rather not use make:</p>
+
+<pre><code>uv venv .venv
+. .venv/bin/activate &amp;&amp; uv pip install -e ".[fetch,dev]"
+python -m playwright install chromium</code></pre>
+
+    <p>The install extras are split so you take only what you need.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Extra</th><th>Installs</th><th>Needed for</th></tr></thead>
+      <tbody>
+        <tr><td><code>fetch</code></td><td>playwright</td><td>Opening the article and screenshotting product pages</td></tr>
+        <tr><td><code>api</code></td><td>anthropic</td><td>The premium stack's writer model</td></tr>
+        <tr><td><code>check</code></td><td>transformers, torch, sentencepiece</td><td>The local grounded checker in stage 07</td></tr>
+        <tr><td><code>voice</code></td><td>kokoro, soundfile, faster-whisper, jiwer</td><td>Free speech, and transcribing your own audio back</td></tr>
+        <tr><td><code>dev</code></td><td>pytest</td><td>The 50 tests</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="verify">Check the install</h2>
+
+    <p>Run the tests. They need no keys and no network.</p>
+
+<pre><code>make test</code></pre>
+
+    <p>Then ask the repository what it can reach:</p>
+
+<pre><code>. .venv/bin/activate &amp;&amp; python scripts/doctor.py</code></pre>
+
+    <p><code>doctor.py</code> writes <code>status/doctor.json</code> and
+    <code>status/doctor.md</code>, listing which keys and tools are present and working. It
+    prints no key values.</p>
+
+    <h2 id="firstrun">Your first run, with no keys</h2>
+
+    <p>The lean stack uses no paid model. It has no reviewers, no image generation and no
+    music, so it exercises the structure of the pipeline and produces a plain video.</p>
+
+<pre><code>make lean URL=https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers</code></pre>
+
+    <p>That expands to:</p>
+
+<pre><code>. .venv/bin/activate &amp;&amp; python -m agent run &lt;URL&gt; --stack lean</code></pre>
+
+    <p>The run prints one line per event and finishes by printing
+    <code>runs/&lt;run_id&gt;/status.json</code>. Exit code 0 means the status is
+    <code>done</code>; exit code 2 means anything else, including a run waiting for a person.</p>
+
+    <div class="note">
+      <p class="nt">Stop early while you are learning</p>
+      <p>Pass <code>--until 08_storyboard</code> to stop after the storyboard. That skips
+      every stage that produces media, which is the slow and expensive half.</p>
+    </div>
+
+    <h2 id="keys">Adding keys for the premium stack</h2>
+
+    <p>Copy the example file and fill it in. Never commit <code>.env</code>; it is already in
+    <code>.gitignore</code>.</p>
+
+<pre><code>cp .env.example .env</code></pre>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Variable</th><th>Used by</th><th>Needed</th></tr></thead>
+      <tbody>
+        <tr><td><code>MODEL_MODE</code></td><td>Every model call. <code>api</code> or <code>handoff</code></td><td>Defaults to <code>api</code></td></tr>
+        <tr><td><code>STACK</code></td><td>Model selection. <code>premium</code> or <code>lean</code></td><td>Defaults to <code>premium</code></td></tr>
+        <tr><td><code>ANTHROPIC_API_KEY</code></td><td>The writer model, stages 04, 05, 06, 08</td><td>Premium</td></tr>
+        <tr><td><code>OPENAI_API_KEY</code></td><td>A reviewer model and image generation</td><td>Premium</td></tr>
+        <tr><td><code>GOOGLE_API_KEY</code></td><td>A reviewer model and the vision critic</td><td>Premium</td></tr>
+        <tr><td><code>ELEVENLABS_API_KEY</code></td><td>Speech, stage 09</td><td>Optional. Falls back to Kokoro</td></tr>
+        <tr><td><code>VIDIQ_API_KEY</code></td><td>Reference measurement only, which is not part of a run</td><td>No</td></tr>
+        <tr><td><code>RELAY_URL</code></td><td>Streaming events to the tracker page</td><td>No</td></tr>
+        <tr><td><code>RELAY_SHARED_SECRET</code></td><td>Signing those event batches</td><td>With <code>RELAY_URL</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Then run the premium stack:</p>
+
+<pre><code>make run URL=https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers</code></pre>
+
+    <div class="note warn">
+      <p class="nt">Expect a 429 on the reviewer models</p>
+      <p>Stage 07 asks two models from other companies to check the script. In the eight
+      committed runs, neither could run.</p>
+      <ul class="b">
+        <li><b>Google returned HTTP 429</b> on quota.</li>
+        <li><b>OpenAI returned HTTP 429</b> with no credit.</li>
+        <li><b>A second Claude model stood in</b>, and the verdict file records <code>"same company as writer"</code>.</li>
+        <li><b>To stop the run instead</b>, set <code>require_independent_review</code> to true at <code>config/brief.yaml:70</code>.</li>
+      </ul>
+    </div>
+
+    <h2 id="cost">What a run costs</h2>
+
+    <p>Measured across the five published samples, model calls plus speech.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Stack</th><th class="num">A video</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>lean</code></td><td class="num">$0.00</td><td>No paid model. Speech via Kokoro or espeak-ng</td></tr>
+        <tr><td><code>premium</code></td><td class="num">$5.66</td><td>68.9% of it is the screenplay stage, which rewrites failing scenes</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>A run stops itself at $75, enforced in <code>agent/core.py</code>. The cap counts the
+    whole run across pauses and retries.</p>
+
+    <h2 id="next">Next</h2>
+
+    <ul class="b">
+      <li><b>Read the output.</b> Open <code>runs/&lt;run_id&gt;/07_verify/verify.json</code> to see every sentence and the article block it came from.</li>
+      <li><b>Understand the shape.</b> <a href="concepts.html">How it works</a>.</li>
+      <li><b>Handle a stopped run.</b> <a href="operations.html">Running it</a>.</li>
+    </ul>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="index.html"><span class="d">Previous</span><span class="n">Overview</span></a>
+      <a href="concepts.html" class="r"><span class="d">Next</span><span class="n">How it works</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

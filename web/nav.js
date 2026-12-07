@@ -5,14 +5,15 @@ var me=document.currentScript&&document.currentScript.src||'';
 var BASE=me?me.replace(/nav\.js(\?.*)?$/,''):'';
 var file=(location.pathname.split('/').pop()||'index.html');
 var RUNS=[["s02_gold","Gold contract"],["s01_cliffhangers","Cliffhangers"],["s03_sherpa5","Sherpa in five minutes"],["s04_villains","Villains and rivals"],["s05_listeners","How listeners find you"]];
-var TOP=[["The note","note.html"],["Samples","index.html#samples"],["How it works","how.html"],["References","references.html"],["Report cards","report.html"],["Cost","index.html#cost-sec"],["Run it","index.html#run"]];
+var TOP=[["The note","note.html"],["Samples","index.html#samples"],["How it works","how.html"],["References","references.html"],["Report cards","report.html"],["Cost","index.html#cost-sec"],["Run it","index.html#run"],["Docs","docs/index.html"]];
 var TREE=[
  {t:"Overview",h:"index.html",f:"index.html"},
  {t:"The note",h:"note.html",f:"note.html"},
  {t:"How it works",h:"how.html",f:"how.html"},
  {t:"Reference videos",h:"references.html",f:"references.html"},
  {t:"Report cards",h:"report.html",f:"report.html",kids:RUNS.map(function(r){return [r[1],"report.html#"+r[0]]})},
- {t:"Watch a run",h:"track.html?run=s02_gold",f:"track.html",kids:RUNS.map(function(r){return [r[1],"track.html?run="+r[0]]})}
+ {t:"Watch a run",h:"track.html?run=s02_gold",f:"track.html",kids:RUNS.map(function(r){return [r[1],"track.html?run="+r[0]]})},
+ {t:"Docs, for developers",h:"docs/index.html",f:"docs/index.html"}
 ];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'section'}

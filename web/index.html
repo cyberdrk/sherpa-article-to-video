@@ -11,21 +11,25 @@
 <section id="checks"><h2 data-nav="How they are checked">How they are checked</h2>
 <ul>
 <li><b>Every line cites the article.</b> 15 code checks, a local fact-checker and a reviewer model test each sentence. The public repo stores no article text, so a citation such as b37 is checked against the live article.</li>
-<li><b>A failing scene is rewritten, up to 5 times.</b> The reviewer raised 105 objections across the five samples, and each one was fixed.</li>
+<li><b>Failing scenes are rewritten.</b> The script gets 5 rewrites in all. The reviewer raised 105 objections across the five samples, and each one was fixed.</li>
 <li><b>A script that still fails is stopped.</b> That happened 3 times. Each run resumed after a fix.</li>
 <li><b>A person approves twice.</b> First the script and storyboard, before the voice and the render. Then the final cut. Articles with money figures add a third approval.</li>
-<li><b>Each video gets a report card of 29 checks.</b> No outside reviewer ran on the samples, because both accounts were out of credit. The cards grade that as Partial.</li>
+<li><b>Each video gets a report card of 29 checks.</b> The outside reviewers had no credit, so a second Claude model reviewed every sample. The cards grade that as Partial.</li>
 </ul>
 <p><a href="report.html">Report cards and pipeline measures</a> · <a href="how.html">How it works</a></p></section>
 <section id="run"><h2 data-nav="Run it on an article">Run it on an article</h2>
 <div class="runbox"><input id="url" placeholder="https://sherpa.pocketfm.com/academy/write-your-episodes/cliffhangers" aria-label="Article URL"><input id="pass" type="password" placeholder="Demo passcode" aria-label="Passcode" style="max-width:200px" aria-describedby="passnote"><button class="btn primary" id="go">Run</button></div>
-<p class="muted" id="runmsg">A run takes about 45 minutes of machine time, plus the time you take to approve, and costs $5.66 on average. It pauses for a person to approve the script and storyboard, and again for the final cut. Articles with money figures add a third pause, for the figures. While it runs, replay a sample above.</p><p class="muted" id="passnote">The passcode came with the submission email. It stops strangers spending on the model accounts. Without it, open any sample's run replay.</p></section>
+<p class="muted" id="runmsg">A run takes about 45 minutes of machine time and costs $5.66 on average. It pauses for you to approve the script and storyboard, then the final cut. Money articles add a pause for the figures.</p><p class="muted" id="passnote">The passcode came with the submission email. It stops strangers spending on the model accounts. Without it, open any sample's run replay.</p></section>
 <section id="cost-sec"><h2 data-nav="Cost">Cost: $5.66 a video, measured</h2>
-<p class="muted" style="max-width:780px">The five samples cost $28.31 in total, every retry included. Move the sliders to price the whole academy against freelance rates. The breakdown below shows where each dollar went.</p>
+<p class="muted" style="max-width:780px">The five samples cost $28.31 in total, every retry included. The sliders price the whole academy against freelance rates.</p>
 <div class="card" id="cost"></div></section>
 <section id="build"><h2 data-nav="Price a pipeline">Price a pipeline yourself</h2>
-<p class="muted" style="max-width:780px">Each stage is a decision. Pick one tool per stage: the line under it says what that choice means, and which option this build chose and why. Stage numbers match the pipeline. The panel adds up cost per video, setup hours and human minutes, and shows the weakest link, because a pipeline is only as truthful as its least careful stage.</p>
-<div class="card" style="margin-bottom:12px"><b>How to read it.</b> Prices for the model steps come from the five sample runs: the average spend per video, rewrites included. The screenplay step alone averaged $3.90, because failing scenes are rewritten up to five times. Other options are scaled by the same ratio or use published 2026 list prices. "As the samples ran" shows $5.79, within 3% of the measured $5.66. "The build as designed" adds the visual critic and licensed music, which did not run on the samples.</div>
+<p class="muted" style="max-width:780px">Pick one tool per step. The panel adds up the cost per video, setup hours and minutes of human work, and names the weakest step.</p>
+<ul class="muted" style="max-width:780px;font-size:14.5px">
+<li><b>Model step prices</b> are the five samples' average spend per video, rewrites included. The screenplay alone averaged $3.90.</li>
+<li><b>Other options</b> use published 2026 list prices, scaled the same way.</li>
+<li><b>"As the samples ran"</b> totals $5.79, within 3% of the measured $5.66. <b>"The build as designed"</b> adds the image critic and licensed music.</li>
+</ul>
 <div class="chips" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px">
  <button class="btn" data-preset="ran" type="button">As the samples ran</button>
  <button class="btn" data-preset="mine" type="button">The build as designed</button>

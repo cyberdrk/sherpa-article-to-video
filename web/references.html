@@ -80,8 +80,20 @@ table.t td a{font-weight:600}.br span a{color:inherit}.yt{font:600 11px var(--mo
 <tr><td>Transcripts</td><td>Pace, words before the first step, chapters, recaps, mid-video pitches.</td><td>The pace, first-step and recap rules.</td></tr>
 <tr><td>Video watch (model estimate)</td><td>Shot counts, share of time with text on screen, music, sound effects, openings and endings.</td><td>Shot length 4 to 6 seconds. Text on screen 60 to 80% of the time. Music under the voice throughout.</td></tr>
 </table>
+<h3 style="margin-top:24px">Measured or estimated</h3>
+<p>Every number in the brief is one of three kinds. The report cards and the brief keep the label.</p>
+<table class="t"><tr><th>Number</th><th>How I got it</th><th>Kind</th></tr>
+<tr><td>Pace and sentence length</td><td>Words counted in the vidIQ transcript, divided by the video's length</td><td>Measured. StudioBinder's pace is an estimate</td></tr>
+<tr><td>First step and words before it</td><td>Read from the timestamped transcript</td><td>Measured</td></tr>
+<tr><td>Chapters, recaps, mid-video pitches</td><td>Read from the transcript and the video's chapters</td><td>Measured</td></tr>
+<tr><td>Shot length, text on screen, music, sound effects</td><td>vidIQ's video-watch model</td><td>Estimated</td></tr>
+<tr><td>Search demand, views, outlier score</td><td>vidIQ keyword research and video stats</td><td>Reported by vidIQ</td></tr>
+</table>
+<p>Frame-accurate measurement with yt-dlp and PySceneDetect was planned for the shot numbers. Both need to download from YouTube, which blocks GitHub's machines, so neither ran on the reference videos. The stub is <code>agent/00_references/run.py</code>, 16 lines.</p>
+<p>FFmpeg and faster-whisper do run, on this build's own videos. FFmpeg renders and measures them. faster-whisper listens back to the voice in step 11.</p>
+
 <ul style="margin-top:14px">
-<li><b>Code measurement was planned, and blocked.</b> Frame-accurate tools (yt-dlp, faster-whisper, PySceneDetect, FFmpeg) need YouTube, which blocks GitHub's machines. So visual numbers stay labelled as estimates.</li>
+
 <li><b>One claim was withdrawn.</b> Automatic captions suggested Pocket FM's narrator mispronounced a word. vidIQ's watch found no error, so I dropped it.</li>
 <li><b>The rules are stored in the brief.</b> Runs read <code>config/brief.yaml</code> and never call YouTube, so a YouTube outage cannot stop a run. Refreshing the rules is a manual step today.</li>
 </ul></section>
@@ -98,7 +110,13 @@ table.t td a{font-weight:600}.br span a{color:inherit}.yt{font:600 11px var(--mo
 <tr><td>Watch each video and take notes by hand</td><td>Partly</td><td>Used to judge audience fit and reject DeeTheDot. Too slow and too subjective for pace and shot counts.</td></tr>
 </table>
 <h3 style="margin-top:18px">Where the results went</h3>
-<p>15 settings in <a href="https://github.com/cyberdrk/sherpa-article-to-video/blob/main/config/brief.yaml"><code>config/brief.yaml</code></a> carry <code>source: reference</code> with their evidence. Code reads the pace, the longest sentence, the first step by 0:30 and the words before it, and a code check stops a greeting opener. The writing prompts ask for a recap line per chapter and an example inside each step. Shot length and on-screen text share are targets the renderer does not meet yet; the report card grades them.</p>
+<p>15 settings in <a href="https://github.com/cyberdrk/sherpa-article-to-video/blob/main/config/brief.yaml"><code>config/brief.yaml</code></a> carry <code>source: reference</code> with their evidence. They reach the videos three ways:</p>
+<ul>
+<li><b>Code checks</b> the pace, the longest sentence, the first step by 0:30, the words before it, a greeting opener, and one recap per step.</li>
+<li><b>The writing prompts</b> ask for an example inside each step.</li>
+<li><b>The report card</b> grades shot length and on-screen text share. The renderer does not meet these yet.</li>
+</ul>
+<p>The <a href="docs/configuration.html#every-setting">Docs</a> list all 64 settings with their source and reason.</p>
 </section>
 <section class="sec" id="search"><h2 data-nav="Search demand">Search demand, from vidIQ</h2>
 <table class="t"><tr><th>Search</th><th>Monthly YouTube searches</th></tr>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event log &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="The schema of runs/<id>/events.jsonl: nine fields, fourteen types, and what each one tells you.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html" aria-current="page">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Reference / Event log</p>
+    <h1>Event log</h1>
+    <p class="lede">One JSON object a line, append only. Nine fields on every line and fourteen allowed types, enforced in code.</p>
+
+    <h2 id="schema">The schema</h2>
+
+    <p>Every line of <code>runs/&lt;run_id&gt;/events.jsonl</code> has the same nine fields.
+    <code>EventLog.emit()</code> in <code>agent/events.py</code> builds them, and it raises
+    on an unknown type, so there are no schema violations to filter out.</p>
+
+<pre><code>{
+  "ts":        "2026-12-06T11:41:02.118Z",
+  "run":       "s01_cliffhangers",
+  "seq":       417,
+  "stage":     "07_verify",
+  "type":      "check_fail",
+  "say":       "Scene 6 cites b12 but the number 97 is not in that block.",
+  "detail":    {"scene": "s6", "check": "numbers_cited"},
+  "cost_usd":  0.0,
+  "elapsed_s": 212.4
+}</code></pre>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>ts</code></td><td>string</td><td>UTC, ISO 8601, milliseconds, <code>Z</code> suffix</td></tr>
+        <tr><td><code>run</code></td><td>string</td><td>The run id. Ties every line of a run together</td></tr>
+        <tr><td><code>seq</code></td><td>int</td><td>Monotonic within the run, from 1</td></tr>
+        <tr><td><code>stage</code></td><td>string</td><td>The stage name, or <code>orchestrator</code></td></tr>
+        <tr><td><code>type</code></td><td>string</td><td>One of the fourteen below</td></tr>
+        <tr><td><code>say</code></td><td>string</td><td>One plain sentence a non-engineer can read aloud</td></tr>
+        <tr><td><code>detail</code></td><td>object</td><td>Structured context. Shape varies by type</td></tr>
+        <tr><td><code>cost_usd</code></td><td>float</td><td>Rounded to 4 places. 0.0 on most lines</td></tr>
+        <tr><td><code>elapsed_s</code></td><td>float</td><td>Seconds since the run started, 1 decimal</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note">
+      <p class="nt">The rule the file states about itself</p>
+      <p>From the module docstring: "<code>say</code> is one plain sentence a non-engineer
+      can read aloud. If it is not in the events, it did not happen." That is why the tracker
+      page can show a run to someone who does not read code.</p>
+    </div>
+
+    <h2 id="types">The fourteen types</h2>
+
+    <p>Counts are from the eight committed runs, 2,819 lines in total.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Type</th><th class="num">Count</th><th>Emitted when</th></tr></thead>
+      <tbody>
+        <tr><td><code>artifact</code></td><td class="num">618</td><td>Something was produced. Emitted explicitly by 11 stages and by every <code>llm.ask</code> answer</td></tr>
+        <tr><td><code>decision</code></td><td class="num">475</td><td>A choice was made, with its reason in <code>say</code></td></tr>
+        <tr><td><code>cache_hit</code></td><td class="num">348</td><td>A model answer was reused instead of bought</td></tr>
+        <tr><td><code>stage_start</code></td><td class="num">279</td><td>A stage began</td></tr>
+        <tr><td><code>stage_end</code></td><td class="num">241</td><td>A stage finished. The 38-line gap is holds and rewinds</td></tr>
+        <tr><td><code>fallback</code></td><td class="num">228</td><td>A planned alternative was used</td></tr>
+        <tr><td><code>check_pass</code></td><td class="num">199</td><td>A check passed</td></tr>
+        <tr><td><code>check_fail</code></td><td class="num">199</td><td>A check failed and named what to fix</td></tr>
+        <tr><td><code>repair</code></td><td class="num">74</td><td>Failing scenes were rewritten</td></tr>
+        <tr><td><code>run_start</code></td><td class="num">58</td><td>An attempt began. A resume starts a new attempt</td></tr>
+        <tr><td><code>rewind</code></td><td class="num">54</td><td>The run jumped back to an earlier stage</td></tr>
+        <tr><td><code>approval_requested</code></td><td class="num">27</td><td>A gate paused the run</td></tr>
+        <tr><td><code>hold</code></td><td class="num">11</td><td>The run stopped and named an owner</td></tr>
+        <tr><td><code>run_end</code></td><td class="num">8</td><td>A run completed</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>58 <code>run_start</code> against 8 <code>run_end</code> is the useful ratio: eight
+    finished runs took 58 attempts between them.</p>
+
+    <h2 id="query">Reading the log</h2>
+
+    <p>It is JSON Lines, so the usual tools work. From the repository root:</p>
+
+<pre><code># every failed check in one run, with its reason
+grep '"type":"check_fail"' runs/s01_cliffhangers/events.jsonl | python3 -m json.tool --json-lines
+
+# total spend for a run
+python3 -c "import json;print(round(sum(json.loads(l).get('cost_usd',0) for l in open('runs/s01_cliffhangers/events.jsonl')),2))"
+
+# what a non-engineer would read
+python3 -c "import json;[print(json.loads(l)['say']) for l in open('runs/s01_cliffhangers/events.jsonl')]"</code></pre>
+
+    <h2 id="cost">Cost in the log, and cost outside it</h2>
+
+    <p>Two sources hold spend, and summing only one of them undercounts.</p>
+
+    <ul class="b">
+      <li><b>Model calls</b> carry <code>cost_usd</code> on their event. <code>llm.ask()</code> prices tokens from <code>config/prices.yaml</code>.</li>
+      <li><b>Speech charges</b> are written to <code>cost.json</code> by <code>ctx.charge()</code> without emitting a priced event, so they never reach the log.</li>
+    </ul>
+
+    <p>For the five samples: $27.41 in the event log plus $0.90 of speech is $28.31, which is
+    $5.66 a video. <code>spent()</code> in <code>scripts/build_site.py</code> adds both.</p>
+
+    <h2 id="relay">Streaming to the relay</h2>
+
+    <p>Set <code>RELAY_URL</code> and <code>RELAY_SHARED_SECRET</code> and the log also goes
+    to a Cloudflare Worker, which the tracker page reads.</p>
+
+    <ul class="b">
+      <li><b>Batched</b>, flushed every 10 seconds and immediately on <code>run_end</code>, <code>hold</code> or <code>approval_requested</code>.</li>
+      <li><b>Signed</b> with HMAC-SHA256 over the batch.</li>
+      <li><b>Kept</b> for the last 4,000 lines or 7 days, whichever comes first.</li>
+      <li><b>Flushed at exit</b> through an <code>atexit</code> hook, so a crash still ships what it had.</li>
+    </ul>
+
+    <h2 id="gaps">What the log does not record</h2>
+
+    <div class="note warn">
+      <p class="nt">Two known gaps</p>
+      <ul class="b">
+        <li><b>No <code>terminated_by</code> field.</b> 58 attempts produced 8 completed runs, and nothing says why the other 50 stopped. This is the first thing most reviewers ask the log for.</li>
+        <li><b>No prompt version.</b> The version is in the filename, as <code>prompts/04_extract.v1.md</code>, and is not copied into the event. A regression cannot be attributed to a prompt change from the log alone.</li>
+      </ul>
+    </div>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="cli.html"><span class="d">Previous</span><span class="n">CLI and environment</span></a>
+      <a href="operations.html" class="r"><span class="d">Next</span><span class="n">Running it</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

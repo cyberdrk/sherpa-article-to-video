@@ -8,7 +8,7 @@ from pathlib import Path
 
 import requests
 
-from ..core import ROOT, StageFailed, apply_fixes, cache_get, cache_key, cache_put, load_fixes, report_fixes, val
+from ..core import ROOT, StageFailed, apply_fixes, cache_get, cache_key, cache_put, load_fixes, load_yaml, report_fixes, val
 
 START = "Recording the voiceover, after measuring the voice's natural pace."
 CAL_TEXT = ("A cliffhanger ends your episode just before an answer the listener wants. Name the question. "
@@ -107,11 +107,19 @@ def run(ctx):
         raise
 
 
+def lexicon() -> list[dict]:
+    """config/pronunciations.yaml: word fixes kept for every run. A person adds a line once and every later voice uses it."""
+    data = load_yaml("pronunciations.yaml") if (ROOT / "config" / "pronunciations.yaml").exists() else {}
+    return [{"from": str(k), "to": str(v)} for k, v in (data or {}).items()]
+
+
 def _record(ctx, sp, route, name, fn):
     speed = calibrate(ctx, name, fn)
     d = ctx.stage_dir("09_voice")
     lines, total = [], 0.0
-    fixes, counts = load_fixes(ctx.run_dir, "voice"), {}   # pronunciation fixes from a person's note; the script is unchanged
+    run_fixes = load_fixes(ctx.run_dir, "voice")   # this run's notes win over the shared list for the same word
+    fixes = run_fixes + [x for x in lexicon() if x["from"].lower() not in {f["from"].lower() for f in run_fixes}]
+    counts = {}                                    # the script is unchanged; only the text sent to the voice changes
     for s in sp["scenes"]:
         text = apply_fixes(s.get("vo", "").strip(), fixes, counts)
         if not text:
@@ -130,7 +138,8 @@ def _record(ctx, sp, route, name, fn):
         sec = dur(out)
         lines.append({"scene": s["id"], "file": str(out.relative_to(ctx.run_dir)), "seconds": round(sec, 2)})
         total += sec + 0.35
-    report_fixes(ctx, "09_voice", "voice", fixes, counts)
+    mine = {f["from"] for f in run_fixes}          # a shared word missing from this script is normal; a person's fix that matches nothing is not
+    report_fixes(ctx, "09_voice", "voice", fixes, {k: v for k, v in counts.items() if v or k in mine})
     words = sum(len(s.get("vo", "").split()) for s in sp["scenes"])
     real_wpm = words / max(1, sum(l["seconds"] for l in lines if l["file"])) * 60
     ctx.write_json("09_voice", "voice.json", {"engine": name, "speed": speed, "lines": lines, "total_s": round(total, 1),

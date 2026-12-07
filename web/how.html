@@ -47,7 +47,7 @@
 .basis{justify-self:start;align-self:start;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bc);background:color-mix(in srgb,var(--bc) 14%,transparent);padding:3px 8px;border-radius:999px}
 .dc dl{margin:6px 0 0;font-size:14px;grid-column:2}.dc dt{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}.dc dd{margin:2px 0 0}
 .dc code{font:12px var(--mono);background:var(--panel2);padding:1px 5px;border-radius:4px}
-.b-risk{--bc:var(--red)}.b-pfm{--bc:var(--accent)}.b-meas{--bc:var(--blue)}.b-cost{--bc:var(--green)}
+.b-risk{--bc:var(--red)}.b-pfm{--bc:var(--accent)}.b-meas{--bc:var(--blue)}.b-cost{--bc:var(--green)}.b-judge{--bc:var(--violet)}
 #decf .chip[data-w]{border-left:4px solid var(--bc)}
 .dc.plain{grid-template-columns:1fr}.dc.plain dl{grid-column:1}
 .rules{margin-top:14px;font-size:14px;color:var(--muted)}
@@ -61,6 +61,13 @@
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .card h3{margin-top:0}
 .two ul{margin:0;padding-left:18px}.two li{margin:8px 0;font-size:14.5px}
 .limits li{margin:8px 0}
+.tw{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl tr:last-child td{border-bottom:0}
+.tbl td[data-t]{font:600 15px var(--mono);color:var(--accent)}
+.dtbl tr.dr{cursor:pointer}.dtbl tr.dr:hover td{background:var(--panel2)}.dtbl .rk{font:700 15px var(--mono);color:var(--bc)}
+.dtbl tr.dx td{background:var(--panel2);font-size:14px;color:var(--ink)}.dtbl tr.dx[hidden]{display:none}
+.dtbl .basis{margin-left:6px}
 .foot{margin-top:56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:760px){.lane{grid-template-columns:1fr}.stepper{grid-template-columns:1fr}.two{grid-template-columns:1fr}.st{max-width:none}}
 @media (prefers-reduced-motion:reduce){.st{transition:none}}
@@ -70,58 +77,90 @@
 <main>
 <p class="kicker">1 to 3 December 2026</p>
 <h1>How it works, and how I got here</h1>
-<p class="lede">How the agent works and why it is built this way. Then the decisions, ranked by impact, and the three days that shaped them.</p>
+<p class="lede">What each step does and which tools it uses, how a sentence is checked, what happens when something fails, and the decisions behind the build.</p>
 <div class="hero-k" id="hero"></div>
 <p><a class="btn primary" href="track.html?run=s02_gold" style="text-decoration:none">Replay a real run, decision by decision</a> <a class="btn" href="note.html" style="text-decoration:none">Read the note</a> <a class="btn" href="index.html#samples" style="text-decoration:none">Watch the five videos</a></p>
 
 <section class="sec" id="pipeline"><h2 data-nav="The pipeline">The pipeline, stage by stage</h2>
-<p class="sub">Click a stage to see its owner, how it is checked and what happens when it fails. Code handles what must be exact, models handle judgement, and a person decides where a mistake is expensive.</p>
+<p class="sub">Code does what must be exact. A model does what needs judgement. A person approves where a mistake is expensive. Click a step to see what it does, its tools, its check and what happens if it fails.</p>
 <div class="chips" role="group" aria-label="View"><button class="chip" id="t-runs" aria-pressed="false">Show what went wrong in the five runs</button></div>
 <figure class="flow" id="flow" aria-label="Pipeline flowchart"></figure>
-<p class="sub" style="margin-top:4px">The same steps, by owner. Click one for its checks and failures.</p>
+<p class="sub" style="margin-top:4px">The same steps, grouped by owner.</p>
 <div class="lanes" id="lanes"></div>
 <div class="legend"><span><i style="background:var(--blue)"></i>Code: same answer every time</span><span><i style="background:var(--violet)"></i>Model: judgement</span><span><i style="background:var(--accent-fill)"></i>A person decides</span></div>
 <div class="detail" id="detail" aria-live="polite"></div>
-<p class="loops">Failure paths: a line that fails a check sends only its scene back to be rewritten. A script of the wrong length goes back to planning. A person can send the script back with a note. If repairs run out, the run holds and says why. Nothing unchecked ships.</p>
+<p class="loops">If a check fails, only the failing scenes are rewritten. A script of the wrong length goes back to planning. If the limits run out, the run holds and says why. <a href="#healing">Failure handling</a> has the limits.</p>
 </section>
 
-<section class="sec" id="sentence"><h2 data-nav="How a sentence is checked">How one sentence is checked</h2>
-<p class="sub">A real line from the Gold contract video, followed through the five layers. It passed the code checks and still did not survive.</p>
+<section class="sec" id="sentence"><h2 data-nav="Step 7: one sentence">Step 7: how one sentence is checked</h2>
+<p class="sub">Step 7 checks every sentence of the script before any voice or picture is made. Below is one real line from the Gold contract video, followed through the five layers. It passed the code checks. The reviewer still caught a clause the article never says.</p>
 <div class="stepper"><div class="slist" id="slist" role="tablist" aria-label="Checking steps"></div><div class="spanel" id="spanel" role="tabpanel"></div></div>
 </section>
 
-<section class="sec" id="healing"><h2 data-nav="Failure handling">It repairs, falls back, rewinds, and only then holds</h2>
-<p class="sub">Counted from the event logs of the five sample runs, every attempt included.</p>
-<div class="ladder" id="ladder"></div>
+<section class="sec" id="healing"><h2 data-nav="Failure handling">Failure handling</h2>
+<p class="sub">Five moves, in the order they happen. Limits come from <code>config/brief.yaml</code>. Counts come from the event logs of the five sample runs, every attempt included.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Move</th><th>When</th><th>What happens</th><th>Limit</th><th>In the samples</th></tr></thead><tbody>
+<tr><td><b>1. Repair</b></td><td>A sentence fails a check in step 7</td><td>Only the failing scenes go back to the writer with the reason and the cited blocks. Step 7 runs again.</td><td>5 rewrites, shared by the whole script</td><td data-t="repair"></td></tr>
+<tr><td><b>2. Fall back</b></td><td>A tool or account fails</td><td>Retry with a pause, then the next tool in the chain below. Logged as a fallback.</td><td>One chain per step</td><td data-t="tool_fallback"></td></tr>
+<tr><td><b>3. Rewind</b></td><td>A later step finds a problem made earlier</td><td>A voice over the length cap, or text that will not fit a layout, goes back to step 6 to cut words. A person's send-back goes to the step they pick.</td><td>3 automatic rewinds per attempt. 3 send-backs per run</td><td data-t="rewind"></td></tr>
+<tr><td><b>4. Diagnose</b></td><td>A step crashes</td><td>The crash is sorted as network, schema, bad input or a bug. Network and schema errors get one retry.</td><td>1 retry per step</td><td data-t="crash"></td></tr>
+<tr><td><b>5. Hold</b></td><td>A limit runs out</td><td>The run stops with the reason and opens a GitHub issue for the owner, with the run link. Other articles run as separate jobs and carry on.</td><td>45 minutes per attempt</td><td data-t="hold"></td></tr>
+</tbody></table></div>
+<h3 style="margin-top:26px">Fallback chains</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Step</th><th>Order tried</th></tr></thead><tbody>
+<tr><td>1 Fetch</td><td>Playwright, then plain HTTP, then a stored snapshot</td></tr>
+<tr><td>7 Reviewer</td><td>Gemini and OpenAI both review. If both fail, Claude Sonnet 5.5 reviews, and the report card says it is the same company as the writer. A reviewer that fails is never counted as agreement</td></tr>
+<tr><td>8c Images</td><td>gpt-image-2, then three Gemini image models, then a designed background. A rate-limited model is skipped for the rest of the run</td></tr>
+<tr><td>9 Voice</td><td>ElevenLabs, then Kokoro, then espeak-ng</td></tr>
+<tr><td>10 Render</td><td>HyperFrames, then an FFmpeg text render</td></tr>
+</tbody></table></div>
+<p class="rules">Two guards apply to every run. A run holds if the brief, checks or prompts change while it runs. Saved answers make a retry free, so a repeat never pays twice: <b data-t="cache_hit"></b> reuses in the samples.</p>
 </section>
 
-<section class="sec" id="decisions"><h2 data-nav="Key decisions">Key decisions, ranked by impact</h2>
-<p class="sub">Ranked by effect on what Pocket FM gets: trust first, then the writer's outcome, then cost. Each card shows the option rejected and the evidence. Every setting lives in <code>config/brief.yaml</code> with its source.</p>
+<section class="sec" id="learning"><h2 data-nav="How feedback is used">How feedback is used</h2>
+<p class="sub">No model is trained. Feedback changes the rules, the prompts or the word list. Each kind of feedback has its own route.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Feedback</th><th>Example</th><th>Where it goes</th><th>Status</th></tr></thead><tbody>
+<tr><td>A word said wrong</td><td>Sherpa = SHER-pah</td><td>This run's voice at once. Add it to <code>config/pronunciations.yaml</code> and every later voice uses it</td><td>Built</td></tr>
+<tr><td>A note on this article</td><td>"Use the step card in scene 2"</td><td>The step the approver picks, for this run only</td><td>Built</td></tr>
+<tr><td>A rule for every video</td><td>"Recaps are too long"</td><td>A change to the brief or a prompt, approved by the owner and tested before it ships</td><td>Planned</td></tr>
+<tr><td>Report card patterns</td><td>Pacing fails on all 7 videos</td><td>A model reads the cards and proposes a change. The owner decides</td><td>Planned</td></tr>
+<tr><td>Viewer results</td><td>Watch time, drop-off, writers who start a story</td><td>Decide which rules stay</td><td>Needs the videos live</td></tr>
+</tbody></table></div>
+<p class="rules">The test before a rule ships is missing. It needs a golden set: about 10 articles with known-good scripts, re-run after each change and compared article by article. 16 planted errors already run on every push, and CI fails if one gets through.</p>
+</section>
+
+<section class="sec" id="decisions"><h2 data-nav="Key decisions">Key decisions</h2>
+<p class="sub">Ranked by effect on what Pocket FM gets: trust first, then the writer's outcome, then cost. Click a row for the evidence and the setting.</p>
 <div class="chips" id="decf" role="group" aria-label="Filter decisions by basis"></div>
-<div class="dec" id="dec"></div>
-<p class="rules"><b>Rules set by Pocket FM:</b> only the Sherpa logo is used, because the brand kit is licensed. Music was left to me, and I chose a service whose paid plans allow commercial use.</p>
+<div class="tw"><table class="tbl dtbl" id="dec"></table></div>
+<p class="rules">Pocket FM set two more rules: use only the Sherpa logo, because the brand kit is licensed, and pick any suitable music. I chose Eleven Music. It is not connected yet, so the videos use a generated music bed.</p>
 </section>
 
-<section class="sec" id="infra"><h2 data-nav="How it runs, and why">How it runs, and why</h2>
-<p class="sub">Where each part runs is a decision too. Each card shows the option rejected and the reason.</p>
-<div class="dec" id="infradec"></div>
+<section class="sec" id="infra"><h2 data-nav="Where it runs">Where it runs</h2>
+<p class="sub">Each part, the option I chose, the one I did not, and why.</p>
+<div class="tw"><table class="tbl" id="infradec"></table></div>
 </section>
 
-<section class="sec" id="limits"><h2 data-nav="Limits">What it does not do yet</h2>
+<section class="sec" id="limits"><h2 data-nav="Limits">Limits</h2>
+<p class="sub">Open limits first. Then gaps in the five samples that later runs closed.</p>
 <ul class="limits">
-<li><b>The samples are voiced animatics.</b> The storyboard plans camera moves, sound effects and illustrations. The renderer makes the script, on-screen text and layouts. The <a href="report.html">report cards</a> list each gap.</li>
-<li><b>Outside reviewers did not run on these five.</b> Both providers' quotas were exhausted, so a second Anthropic model reviewed, labelled as such. With credit, they switch back on with no code change.</li>
-<li><b>No generated pictures in these five.</b> Both image accounts were out of credit. The videos use designed motion graphics and one live Sherpa screen.</li>
-<li><b>Two videos use a free voice.</b> The voice account ran out of credit partway through.</li>
-<li><b>The speech-to-text check did not run.</b> A library update broke the audio decoding, so captions come from the timed script. The fix is in the code for the next run.</li>
-<li><b>The local fact-checker is a general model.</b> MiniCheck, the planned checker, did not load on the build machine, so nli-deberta-v3-base ran instead.</li>
-<li><b>The build assistant made the sample approvals.</b> Dipti delegated them, with permission to send work back, and three scripts were sent back. The files are signed "dipti (delegated)". Dipti approved the live run herself on the run page, which now records the approver's name.</li>
-<li><b>No hold opened a GitHub issue.</b> The "held" label did not exist, so GitHub refused each one and the error was not logged. The next run creates the label and logs the outcome.</li>
-<li><b>The library file was never saved.</b> The workflow saved only the run folders. It is now rebuilt from them after each run, so each video's article fingerprint is kept.</li>
-<li><b>Music is a simple generated bed.</b> The licensed music service is not connected yet.</li>
-<li><b>The renderer is newer than the videos.</b> Later fixes are in the code but not in these renders. Examples: a transparent logo, no repeated "Step 1".</li>
-<li><b>Public pages only.</b> Signed-in Sherpa screens need a demo account. English only, as asked.</li>
-<li><b>No viewer data yet.</b> The test that matters, writers publishing within 7 days of watching, starts when videos ship.</li>
+<li><b>Pacing fails on every video.</b> Frames hold 9.8 to 16.1 seconds against a 4 to 6 second target, because step 8 makes one frame per scene. The fix is to split long scenes in step 8.</li>
+<li><b>No outside reviewer today.</b> The Google and OpenAI accounts are out of credit, so a second Claude model reviews. The report card says so.</li>
+<li><b>No generated pictures.</b> The image accounts are out of credit too. The videos use designed graphics and live Sherpa screens.</li>
+<li><b>Music is a generated bed.</b> Eleven Music is chosen and not connected.</li>
+<li><b>The local fact-checker is a general model.</b> MiniCheck does not load on GitHub's machines, so nli-deberta-v3-base runs instead.</li>
+<li><b>No golden set.</b> A change to a rule or prompt cannot yet be tested on known-good scripts before it ships.</li>
+<li><b>No viewer data.</b> The test that matters, writers publishing within 7 days of watching, starts when videos go live.</li>
+<li><b>Planted text in an article would pass.</b> The prompts mark the article as data and a person approves the script. No code check can tell planted text from real text. The articles come from Pocket FM's own site, so the risk is low.</li>
+<li><b>Public pages and English only.</b> Signed-in Sherpa screens need a demo account. English was the ask.</li>
+</ul>
+<h3 style="margin-top:22px">Closed after the samples</h3>
+<ul class="limits">
+<li><b>The speech-to-text check did not run on the samples.</b> A library update broke it. It passed on the 6 December live run.</li>
+<li><b>No hold opened a GitHub issue.</b> The "held" label was missing. The 6 December hold opened issue #1.</li>
+<li><b>The library file was never saved.</b> It is now rebuilt from the runs after each run.</li>
+<li><b>The renderer is newer than the sample videos.</b> Later fixes, such as a transparent logo, are in the code and not in these five renders.</li>
+<li><b>The build assistant made the sample approvals</b>, on Dipti's behalf, and sent three scripts back. Dipti approved the live runs on the run page, which records the name.</li>
 </ul>
 </section>
 
@@ -179,7 +218,8 @@ function open(id,btn){
  var calls=(b.calls||0),reused=(b.reused||0);
  var callTxt=calls||reused?'<div><b>Model calls in the five runs</b>'+calls+' sent, '+reused+' reused from earlier answers at $0. <a href="track.html?run=s02_gold&amp;tab=calls">See every request and response in the Gold run</a>.</div>':'';
  d.innerHTML='<div class="muted mono">'+esc(s.n)+' · owner: '+esc(s.sub||s.own)+'</div><h3>'+esc(s.name)+'</h3><p style="margin:6px 0 0">'+esc(s.what)+'</p>'+
-  '<div class="dgrid"><div><b>Why this owner</b>'+esc(s.why)+'</div><div><b>How it is checked</b>'+esc(s.check)+'</div><div><b>When it fails</b>'+esc(s.fail)+'</div><div><b>In the five runs</b>'+(runs.length?esc(runs.join(' · ')):'Ran clean.')+'</div>'+callTxt+'</div>';
+  '<div class="dgrid"><div><b>Tools</b>'+esc(s.tools||'')+'</div><div><b>Checked by</b>'+esc(s.check)+'</div><div><b>If it fails</b>'+esc(s.fail)+'</div><div><b>In the five sample runs</b>'+(runs.length?esc(runs.join(' · ')):'Ran clean.')+'</div>'+callTxt+'</div>'+
+  '<p class="muted" style="margin:10px 0 0;font-size:14px"><b>Why '+esc(s.own==='person'?'a person':s.own==='ref'?'done once':s.own)+':</b> '+esc(s.why)+'</p>';
  d.className='detail open';
 }
 $('t-runs').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);$('lanes').classList.toggle('showruns',on)};
@@ -203,21 +243,19 @@ function renderSteps(i){
  if($('sb'))$('sb').onclick=function(){renderSteps(i-1)};if($('sn'))$('sn').onclick=function(){renderSteps(i+1)};
 }
 
-function renderLadder(){var T=D.totals,max=Math.max(T.repair||1,T.fallback||1);
- var R=[["repair","Repair","Rewrite only the scene that failed, with the reason attached."],["fallback","Fall back","Use the next option: another model, the free voice, a designed card."],["rewind","Rewind","Go back a stage: re-plan a script of the wrong length, or rewrite after a send-back."],["hold","Hold","Stop and say why. Nothing unchecked ships."]];
- $('ladder').innerHTML=R.map(function(r){var v=T[r[0]]||0;return '<div class="rung"><b>'+v+'</b><h4>'+r[1]+'</h4><p>'+r[2]+'</p><div class="bar"><i style="width:'+Math.max(4,Math.round(100*v/max))+'%"></i></div></div>'}).join('')+
- '<div class="rung"><b>'+(T.cache_hit||0)+'</b><h4>Reuse</h4><p>Answers and assets cached by content, so a retry never pays twice for the same work.</p></div>';
-}
+function renderLadder(){var T=D.totals;Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(el){var v=T[el.dataset.t];el.textContent=(v===undefined?'':v)})}
 
 var DEC=[];
 var BASIS={};
-var BCLS={risk:"b-risk",pfm:"b-pfm",meas:"b-meas",cost:"b-cost"};
+var BCLS={risk:"b-risk",pfm:"b-pfm",meas:"b-meas",cost:"b-cost",judge:"b-judge"};
 var decSel="All";
 function renderDec(){
- $('decf').innerHTML=["All"].concat(Object.keys(BASIS)).map(function(w){return '<button class="chip '+(BCLS[w]||'')+'" aria-pressed="'+(w===decSel)+'"'+(w==="All"?'':' data-w="'+w+'"')+' data-k="'+w+'">'+(w==="All"?"All eleven":esc(BASIS[w]))+'</button>'}).join('');
+ $('decf').innerHTML=["All"].concat(Object.keys(BASIS)).map(function(w){return '<button class="chip '+(BCLS[w]||'')+'" aria-pressed="'+(w===decSel)+'"'+(w==="All"?'':' data-w="'+w+'"')+' data-k="'+w+'">'+(w==="All"?"All "+DEC.length:esc(BASIS[w]))+'</button>'}).join('');
  Array.prototype.forEach.call($('decf').children,function(b){b.onclick=function(){decSel=b.dataset.k;renderDec()}});
- $('dec').innerHTML=DEC.map(function(d,i){return [d,i+1]}).filter(function(p){return decSel==="All"||p[0].b===decSel}).map(function(p){var d=p[0];
-  return '<div class="dc '+BCLS[d.b]+'"><div class="rk">'+p[1]+'</div><h4>'+esc(d.h)+'</h4><span class="basis">'+esc(d.bl||BASIS[d.b])+'</span><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Instead of</dt><dd>'+esc(d.x)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd>'+(d.w?'<dt>Setting</dt><dd><code>'+esc(d.w)+'</code></dd>':'')+'</dl></div>'}).join('');
+ $('dec').innerHTML='<thead><tr><th>#</th><th>Decision</th><th>Chosen</th><th>Instead of</th><th>Why</th></tr></thead><tbody>'+DEC.map(function(d,i){return [d,i+1]}).filter(function(p){return decSel==="All"||p[0].b===decSel}).map(function(p){var d=p[0];
+  return '<tr class="dr '+BCLS[d.b]+'" data-i="'+p[1]+'" tabindex="0" aria-expanded="false"><td class="rk">'+p[1]+'</td><td><b>'+esc(d.h)+'</b><br><span class="basis">'+esc(d.bl||BASIS[d.b])+'</span></td><td>'+esc(d.c)+'</td><td>'+esc(d.x)+'</td><td>'+esc(d.y)+'</td></tr>'+
+   '<tr class="dx" id="dx'+p[1]+'" hidden><td></td><td colspan="4">'+(d.e?esc(d.e)+' ':'')+(d.w?'Setting: <code>'+esc(d.w)+'</code>':'')+'</td></tr>'}).join('')+'</tbody>';
+ Array.prototype.forEach.call(document.querySelectorAll('#dec tr.dr'),function(r){var tg=function(){var x=$('dx'+r.dataset.i),on=x.hidden;x.hidden=!on;r.setAttribute('aria-expanded',on)};r.onclick=tg;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}});
 }
 
 var KIND={};
@@ -241,7 +279,7 @@ function all(){renderHero();renderLanes();renderSteps(0);renderLadder();renderDe
 // Stages, decisions and the journey live in how_content.json, which the PDF builder also reads.
 Promise.all([fetch('how_content.json').then(function(r){return r.json()}),fetch('how_data.json').then(function(r){return r.json()}).catch(function(){return D})]).then(function(a){
  var c=a[0];STAGES=c.stages;DEC=c.decisions;BASIS=c.basis;KIND=c.kind;DAYS=c.days;INFRA=c.infra||[];D=a[1]||D;all();renderInfra()});
-var INFRA=[];function renderInfra(){var el=$('infradec');if(!el)return;el.innerHTML=INFRA.map(function(d){return '<div class="dc b-meas plain"><h4>'+esc(d.h)+'</h4><dl><dt>Chosen</dt><dd>'+esc(d.c)+'</dd><dt>Instead of</dt><dd>'+esc(d.x)+'</dd><dt>Why</dt><dd>'+esc(d.y)+'</dd><dt>Where</dt><dd><code>'+esc(d.w)+'</code></dd></dl></div>'}).join('')}
+var INFRA=[];function renderInfra(){var el=$('infradec');if(!el)return;el.innerHTML='<thead><tr><th>Part</th><th>Chosen</th><th>Instead of</th><th>Why</th><th>Where</th></tr></thead><tbody>'+INFRA.map(function(d){return '<tr><td><b>'+esc(d.h)+'</b></td><td>'+esc(d.c)+'</td><td>'+esc(d.x)+'</td><td>'+esc(d.y)+'</td><td><code>'+esc(d.w)+'</code></td></tr>'}).join('')+'</tbody>'}
 })();
 if(!document.querySelector('#flow svg'))fetch('flowchart.svg').then(r=>r.text()).then(s=>{document.getElementById('flow').innerHTML=s}).catch(()=>{document.getElementById('flow').innerHTML='<a href="flowchart.svg">Open the flowchart</a>'});
 </script></body></html>

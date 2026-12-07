@@ -47,7 +47,7 @@ td.rk{font:800 12pt Inter,Arial,sans-serif;color:#C8143F;width:22px}
 code{font:8.2pt ui-monospace,Menlo,monospace;background:#F7EDF0;padding:0 3px;border-radius:3px}
 .muted{color:#5E5560}
 .tag{display:inline-block;font:700 6.8pt ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:999px;white-space:nowrap}
-.t-risk{background:#FDEBDF;color:#A33A0A}.t-pfm{background:#FCE4EA;color:#B5123C}.t-meas{background:#E3ECFB;color:#1F4E9E}.t-cost{background:#E1F2E8;color:#1E6B45}
+.t-risk{background:#FDEBDF;color:#A33A0A}.t-pfm{background:#FCE4EA;color:#B5123C}.t-meas{background:#E3ECFB;color:#1F4E9E}.t-cost{background:#E1F2E8;color:#1E6B45}.t-judge{background:#EEEAFB;color:#4B3A9E}
 .lane{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center;margin:5px 0}
 .lane b.l{font-size:7.4pt;text-transform:uppercase;letter-spacing:.06em;color:#5E5560}
 .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
@@ -175,7 +175,7 @@ def main():
               f'<li><strong>Run it on any article.</strong> Paste a Sherpa academy URL and the demo passcode, which is sent separately. '
               f'A run takes about 45 minutes of machine time and pauses for approval twice, or three times when the article has money figures: <a href="{S}/#run">Run it on an article</a></li>'
               f'<li><strong>Replay a finished run.</strong> The Gold run, decision by decision: <a href="{S}/track.html?run=s02_gold">Watch the run</a></li>'
-              f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 85 tests in about a second.</li></ul>')
+              f'<li><strong>Read the code and run the tests.</strong> <a href="{REPO}">GitHub repository</a>; <code>pytest</code> runs 87 tests in about a second.</li></ul>')
     numbers = (f'<h3>Results per video<a href="{S}/report.html">Report cards</a></h3>' + md(how_worked)
                + f'<h3>Cost and time against the market<a href="{S}/#cost-sec">Cost on the site</a></h3>' + md(cost)
                + f'<h3>Reference videos<a href="{S}/references.html">Reference videos page</a></h3>'

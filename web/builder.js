@@ -171,8 +171,9 @@ function render(){
     });
     h+='</div>';
     var cur=st.opts.filter(function(x){return x.id===sel[si]})[0], ours=st.opts.filter(function(x){return x.id===W.pick})[0], ran=st.opts.filter(function(x){return x.id===W.ran})[0];
-    h+='<div class="why">'+(cur?'<p><b>'+cur.label+':</b> '+(IMP[cur.id]||'')+'</p>':'')+
-       (ours?'<p class="muted"><b>Our choice: '+ours.label+'.</b> '+W.why+(ran?' The samples ran with: '+ran.label+'.':'')+'</p>':'')+'</div>';
+    // One line when the reader's pick is this build's choice; two when it differs.
+    h+='<div class="why">'+(cur&&cur!==ours?'<p><b>'+cur.label+':</b> '+(IMP[cur.id]||'')+'</p>':'')+
+       (ours?'<p class="'+(cur===ours?'':'muted')+'"><b>'+(cur===ours?'This build\'s choice':'This build chose '+ours.label)+'.</b> '+W.why+(ran&&ran!==ours?' The samples ran with: '+ran.label+'.':'')+'</p>':'')+'</div>';
     d.innerHTML=h; sl.appendChild(d);
   });
   sl.querySelectorAll('.opt').forEach(function(b){

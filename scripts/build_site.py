@@ -127,6 +127,9 @@ def how_data(samples):
         r = {k: sum(1 for e in ev if e["type"] == k) for k in keys}
         r["reviewer_objections"] = sum(1 for e in ev if e["type"] == "check_fail" and e["say"].startswith("Reviewer ("))
         r["sent_back"] = sum(1 for e in ev if e["type"] == "rewind" and "sent it back" in e["say"])
+        r["crash"] = sum(1 for e in ev if e["type"] == "fallback" and " crashed (" in e["say"])
+        r["tool_fallback"] = r["fallback"] - r["crash"]
+        r["rewind_auto"] = r["rewind"] - r["sent_back"]
         r["spent"] = round(spent(d), 2)
         r["voice_spent"] = round(voice_spent(d), 2)
         sbs, sbp = {}, {}
@@ -230,10 +233,9 @@ def main():
         sp = json.loads((pk / "screenplay.json").read_text())
         gates = c.get("gates", {})
         rv = gates.get("reviewers", {}).get("completed") or []
-        who = "a second Anthropic model, because the outside reviewers were out of quota" if rv == ["anthropic_review"] else (", ".join(rv) or "no reviewer")
-        lc = gates.get("local_checker", {})
-        gate_txt = (f"{gates.get('provenance_and_code', {}).get('checks', 15)} code checks passed. "
-                    f"Local checker: {round(100 * lc.get('supported_share', 0))}% of factual sentences confirmed. Reviewed by {who}.")
+        who = "second Claude model" if rv == ["anthropic_review"] else (", ".join(rv) or "none")
+        lc = gates.get("local_checker", {})   # the reason for the same-company reviewer is said once, under "How they are checked"
+        gate_txt = f"Facts confirmed by the local checker: {round(100 * lc.get('supported_share', 0))}% · reviewer: {who}"
         published.append({"module": s["module"], "title": sp.get("title", ""), "run": s["run"], "base": f"runs/{s['run']}/package",
                           "runtime": fmt_t(c.get("runtime_s")), "first_step": fmt_t(c.get("first_step_s")),
                           "chapters": c.get("chapters"), "gates": gate_txt, "tally": tallies.get(s["run"], {}), "voice": {"elevenlabs": "ElevenLabs", "kokoro": "Kokoro (free)"}.get(c.get("voice", {}).get("engine", ""), c.get("voice", {}).get("engine", ""))})

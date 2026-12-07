@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="Turns one Pocket FM Sherpa academy article into a checked screenplay, a storyboard and a narrated video.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Getting started / Overview</p>
+    <h1>sherpa-article-to-video</h1>
+    <p class="lede">Turn one Pocket FM Sherpa academy article into a fact-checked screenplay, a storyboard and a narrated video. One article in, one folder of outputs out.</p>
+
+    <div class="cards">
+      <a class="card" href="quickstart.html"><h3>Quickstart</h3><p>Install, then run the pipeline on one article without an API key.</p></a>
+      <a class="card" href="concepts.html"><h3>How it works</h3><p>The orchestrator, the 15 stages, the run folder and the four recovery moves.</p></a>
+      <a class="card" href="stages.html"><h3>Stage reference</h3><p>Every stage: what it reads, what it writes, who owns it and how it fails.</p></a>
+      <a class="card" href="operations.html"><h3>Running it</h3><p>Approvals, send-backs, holds and what to do when a run stops.</p></a>
+    </div>
+
+    <h2 id="what">What it produces</h2>
+
+    <p>One run writes a folder under <code>runs/&lt;run_id&gt;/</code>. The folder holds every
+    intermediate artefact, the full event log, and a packaged output.</p>
+
+    <ul class="b">
+      <li><b>A screenplay</b>, two columns: what the viewer hears and what they see.</li>
+      <li><b>A storyboard</b>, one timed frame per line, with images or real product screenshots.</li>
+      <li><b>A narrated MP4</b>, loudness-normalised, with captions and chapters.</li>
+      <li><b>A verification record</b>, naming every factual sentence and the article block it came from.</li>
+      <li><b>A scorecard</b>, grading the output against the brief.</li>
+    </ul>
+
+    <h2 id="numbers">Measured on eight runs</h2>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Measure</th><th class="num">Value</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Cost a video</td><td class="num">$5.66</td><td>Mean of 5 samples, model calls plus speech</td></tr>
+        <tr><td>Stages in a run</td><td class="num">15</td><td><code>ORDER</code> in <code>agent/orchestrator.py</code></td></tr>
+        <tr><td>Deterministic checks</td><td class="num">15</td><td><code>HARD</code> in <code>agent/07_verify/checks.py</code></td></tr>
+        <tr><td>Tests</td><td class="num">50</td><td>13 files under <code>tests/</code></td></tr>
+        <tr><td>Logged events</td><td class="num">2,819</td><td>8 run folders under <code>runs/</code></td></tr>
+        <tr><td>Report card</td><td class="num">62.5%</td><td>75 Pass of 120 graded rows</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="design">Three design choices</h2>
+
+    <p>These decide most of what you will read in the rest of these docs.</p>
+
+    <ul class="b">
+      <li><b>Stages talk through files.</b> No stage imports another. Every handoff is JSON in
+      the run folder, so any stage re-runs on its own and a run survives being stopped. See
+      <a href="concepts.html#runfolder">the run folder</a>.</li>
+      <li><b>A model proposes, code decides.</b> Every model stage is followed by a
+      deterministic check in the same file. See <a href="verification.html">Verification</a>.</li>
+      <li><b>Rules live in YAML, never in code.</b> Ten files under <code>config/</code> hold
+      every value that decides what a video is like. They are hashed at the start of a run and
+      checked again at the end. See <a href="configuration.html">Configuration</a>.</li>
+    </ul>
+
+    <h2 id="limits">What it does not do</h2>
+
+    <p>Read this before you plan work around it.</p>
+
+    <ul class="b">
+      <li><b>It reads Pocket FM Sherpa academy articles only.</b> The URL pattern is enforced
+      in two places and any other address is refused.</li>
+      <li><b>It cuts no shots inside a scene.</b> One frame is one scene, so frames run 10 to
+      18 seconds against a target of 4 to 6. All five samples fail that check.</li>
+      <li><b>It has no golden set.</b> The tests check the checks. Nothing tests whether a
+      finished video is good.</li>
+      <li><b>It does not refresh its own rules.</b> The reference numbers in
+      <code>config/brief.yaml</code> were measured once, by hand, before the build.</li>
+    </ul>
+
+    <div class="note">
+      <p class="nt">Where to go next</p>
+      <p>If you want to run it, start with the <a href="quickstart.html">Quickstart</a>. If
+      you want to understand it before running anything, start with
+      <a href="concepts.html">How it works</a>.</p>
+    </div>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="quickstart.html" class="r"><span class="d">Next</span><span class="n">Quickstart</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="The orchestrator, the 15 stages, the run folder and the four recovery moves.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html" aria-current="page">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Concepts / How it works</p>
+    <h1>How it works</h1>
+    <p class="lede">One file holds the order of work. Everything else is a stage that reads files and writes files.</p>
+
+    <h2 id="shape">The shape</h2>
+
+    <p>One file decides the order of work: <code>agent/orchestrator.py</code>, 310 lines,
+    holding a list of 15 stage names and walking it.</p>
+
+    <ul class="b">
+      <li><b>A stage is a folder</b> under <code>agent/</code> with a <code>run.py</code> exposing <code>run(ctx)</code>.</li>
+      <li><b>Stages talk through files</b> in <code>runs/&lt;run_id&gt;/</code>. No stage imports another.</li>
+      <li><b>Five stages call a language model.</b> Two more call image, vision and speech models. The rest is code.</li>
+      <li><b>One stage checks the rest.</b> Stage 07 puts every factual sentence through five layers.</li>
+      <li><b>The orchestrator owns recovery.</b> It repairs, rewinds, retries or holds.</li>
+    </ul>
+
+<pre><code>01_fetch -> 02_structure -> 03_route       read the article
+04_extract -> 05_plan                      decide what to say
+06_screenplay                              write it
+07_verify                                  check every sentence
+08_storyboard -> 08b_capture -> 08c_imagery -> 09_voice -> 10_render
+11_master -> 12_package -> 13_library      finish and file it</code></pre>
+
+    <p>That list is <code>ORDER</code> in <code>agent/orchestrator.py</code>. There are 16
+    stage folders. <code>00_references</code> is not in <code>ORDER</code> and does not run
+    during a job.</p>
+
+    <h2 id="runfolder">The run folder</h2>
+
+    <p>The run folder is the whole of the shared state. Each stage reads named JSON written
+    by earlier stages and writes its own.</p>
+
+<pre><code>runs/&lt;run_id&gt;/
+  01_fetch/raw.json            the article as fetched   (git-ignored)
+  02_structure/article_ir.json numbered typed blocks    (git-ignored)
+  03_route/route.json          format and runtime band
+  04_extract/ledger.json       every claim, tied to block ids
+  05_plan/plan.json            chapters, and every cut with a reason
+  06_screenplay/screenplay.json
+  07_verify/verify.json        one record per truth layer
+  08_storyboard/storyboard.json
+  09_voice/voice.json
+  11_master/master.json
+  12_package/                  the deliverable
+  events.jsonl                 one line per event, append only
+  cost.json                    the ledger
+  status.json                  where the run stopped, and where to resume
+  approvals/&lt;gate&gt;.json        a decision, tied to a script hash</code></pre>
+
+    <p>Four properties follow from storing state in files.</p>
+
+    <ul class="b">
+      <li><b>Any stage re-runs alone.</b> A stage whose output already exists reuses it.</li>
+      <li><b>A run survives being stopped.</b> Restart with the same <code>--run-id</code> and it reads <code>resume_at</code> from <code>status.json</code>.</li>
+      <li><b>Nothing is hidden.</b> Every intermediate decision is a file you can open.</li>
+      <li><b>Article text is never committed.</b> <code>raw.json</code> and <code>article_ir.json</code> are git-ignored, because the repository is public. A resume re-runs the two free code stages to rebuild them.</li>
+    </ul>
+
+    <div class="note">
+      <p class="nt">The one exception to the file contract</p>
+      <p>Four stages write to <code>storyboard.json</code>. <code>08_storyboard</code>
+      creates it, <code>08b_capture</code> adds screenshot paths, <code>08c_imagery</code>
+      adds image paths and critic scores, and <code>10_render</code> adds the frame timings.
+      Re-running <code>08c_imagery</code> on its own drops the render timings until
+      <code>10_render</code> runs again.</p>
+    </div>
+
+    <h2 id="ctx">The run context</h2>
+
+    <p>Every stage receives one object and nothing else. <code>RunContext</code> lives in
+    <code>agent/core.py</code> and carries the paths, the config, the logger and the ledger.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Member</th><th>What it gives you</th></tr></thead>
+      <tbody>
+        <tr><td><code>ctx.read_json(stage, name)</code></td><td>An artefact written by an earlier stage</td></tr>
+        <tr><td><code>ctx.write_json(stage, name, obj)</code></td><td>Writes an artefact and returns its <code>Path</code>. It emits no event</td></tr>
+        <tr><td><code>ctx.brief</code>, <code>ctx.thresholds</code>, <code>ctx.tools</code></td><td>The parsed config for this run and stack</td></tr>
+        <tr><td><code>ctx.log.emit(stage, type, say, detail, cost_usd)</code></td><td>One line in the event log</td></tr>
+        <tr><td><code>ctx.charge(stage, provider, units, unit_price, what)</code></td><td>Adds to the ledger. Raises <code>Hold</code> past the cap. Pass <code>cache_hit=True</code> to record a reuse at zero</td></tr>
+        <tr><td><code>ctx.run_dir</code></td><td>The run folder as a <code>Path</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="recovery">The four recovery moves</h2>
+
+    <p>When a stage raises <code>StageFailed</code>, two optional fields on the exception
+    decide what happens next: <code>scenes</code> and <code>rewind_to</code>.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Move</th><th>Triggered by</th><th>What happens</th><th class="num">Cap</th></tr></thead>
+      <tbody>
+        <tr><td>Repair</td><td>The failure names scenes</td><td>Rewrite only those scenes, then re-run stage 07</td><td class="num">5 a script</td></tr>
+        <tr><td>Rewind</td><td>The failure names an earlier stage</td><td>Jump back to it, carrying a note</td><td class="num">3 an attempt</td></tr>
+        <tr><td>Diagnose</td><td>An unexpected crash</td><td>Classify it. Retry once if it looks like network or schema</td><td class="num">1 retry</td></tr>
+        <tr><td>Hold</td><td>Anything else, or a cap reached</td><td>Write <code>status.json</code>, open a GitHub issue labelled <code>held</code></td><td class="num">n/a</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Across the eight committed runs these fired 74 times, 54 times, and 11 times for
+    holds, with 228 fallbacks inside stages. The caps come from
+    <a href="configuration.html#caps">the recovery block</a> of <code>brief.yaml</code>.</p>
+
+    <h2 id="gates">Human gates</h2>
+
+    <p>Three gates pause a run and wait for a person. They are declared in
+    <code>brief.yaml</code>, never in code, and each names the stages it may send the run
+    back to. An approval records the SHA-256 of the exact screenplay it was given, so a
+    rewrite cannot inherit an earlier yes. See <a href="operations.html#approvals">Approvals</a>.</p>
+
+    <h2 id="rules">Rules are hashed</h2>
+
+    <p>Five config files are hashed when a run starts and hashed again when it ends:
+    <code>brief.yaml</code>, <code>thresholds.yaml</code>, <code>routing.yaml</code>,
+    <code>canonical_terms.yaml</code> and <code>style_bible.yaml</code>. A run whose rules
+    changed underneath it holds instead of finishing. The list is <code>RULE_FILES</code> in
+    <code>agent/core.py</code>.</p>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="quickstart.html"><span class="d">Previous</span><span class="n">Quickstart</span></a>
+      <a href="verification.html" class="r"><span class="d">Next</span><span class="n">Verification</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

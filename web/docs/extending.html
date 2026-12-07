@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extending &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="Add a stage, add a check, change a prompt, add a model role, and what the tests expect.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html" aria-current="page">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Guides / Extending</p>
+    <h1>Extending</h1>
+    <p class="lede">Five changes you are likely to make, and what each one touches.</p>
+
+    <h2 id="stage">Add a stage</h2>
+
+    <ol class="b">
+      <li><b>Make the folder.</b> <code>agent/14_yourstage/</code> with an empty <code>__init__.py</code> and a <code>run.py</code>.</li>
+      <li><b>Write <code>run(ctx)</code>.</b> Read earlier artefacts with <code>ctx.read_json</code>, write yours with <code>ctx.write_json</code>. Import only <code>..core</code>, <code>..llm</code> and <code>..prompting</code>.</li>
+      <li><b>Open with a docstring</b> naming the owner, code or model, and the reason. Every existing stage does, and the stage reference is generated from reading them.</li>
+      <li><b>Add the name to <code>ORDER</code></b> in <code>agent/orchestrator.py</code>, in position.</li>
+      <li><b>Emit events.</b> At minimum a <code>decision</code> for anything a reader would ask about.</li>
+    </ol>
+
+<pre><code>&quot;&quot;&quot;Stage 14, yourstage. Owner: code, because ....&quot;&quot;&quot;
+from __future__ import annotations
+from ..core import RunContext, StageFailed
+
+
+def run(ctx: RunContext) -> dict:
+    sb = ctx.read_json("08_storyboard", "storyboard.json")
+    out = {"frames": len(sb["frames"])}
+    ctx.log.emit("14_yourstage", "decision", f"Counted {out['frames']} frames.")
+    ctx.write_json("14_yourstage", "yourstage.json", out)
+    return out</code></pre>
+
+    <div class="note">
+      <p class="nt">Never import another stage</p>
+      <p>The rule holds across all 16 folders today and the design depends on it. If you need
+      something another stage computed, read its artefact. If you need its logic, move that
+      logic into <code>agent/core.py</code>.</p>
+    </div>
+
+    <h3>Failing on purpose</h3>
+
+    <p>Raise <code>StageFailed</code> and let the orchestrator decide what happens. The two
+    optional fields are the whole routing logic.</p>
+
+<pre><code>raise StageFailed("Scene 6 cites a number not in its block", scenes=["s6"])
+raise StageFailed("Planned runtime is 90 s under the band", rewind_to="05_plan")
+raise StageFailed("No usable frames")   # neither field: the run holds</code></pre>
+
+    <h2 id="check">Add a check</h2>
+
+    <ol class="b">
+      <li><b>Write the function</b> in <code>agent/07_verify/checks.py</code>. It takes the screenplay, the blocks, the brief and the route, and returns a list of problems. An empty list is a pass.</li>
+      <li><b>Add it to <code>HARD</code>.</b> Order matters only for reading the output.</li>
+      <li><b>Put its number in <code>config/thresholds.yaml</code></b> if it has one. Never hard-code a threshold in the function.</li>
+      <li><b>Plant an error for it</b> in <code>tests/test_truth_gates.py</code>. Take a passing screenplay, break exactly the thing your check catches, and assert it is caught.</li>
+    </ol>
+
+    <p>The fourth step is the one that matters. Sixteen planted errors are what make the
+    existing checks believable. A check is a gate only once a planted error proves it catches something.</p>
+
+    <h2 id="prompt">Change a prompt</h2>
+
+    <p>Prompts live in <code>prompts/</code> and carry their version in the filename, as
+    <code>04_extract.v1.md</code>. <code>agent/prompting.py</code> loads them by name.</p>
+
+    <ol class="b">
+      <li><b>Copy to the next version</b> and leave the old file as it is, so old runs stay explicable.</li>
+      <li><b>Change one thing.</b> Two changes at once cannot be attributed.</li>
+      <li><b>Re-run the same article</b> with <code>--until 08_storyboard</code>, which skips the expensive half.</li>
+      <li><b>Compare per scene.</b> A total hides a change that fixes 3 scenes and breaks 2, which shows as plus one and is usually a bad change.</li>
+    </ol>
+
+    <div class="note warn">
+      <p class="nt">There is no regression gate</p>
+      <p>The repository has no <code>evals/</code> directory and no golden set. Nothing will
+      tell you that a prompt change improved one article and damaged another. Until that
+      exists, compare by hand on more than one article.</p>
+    </div>
+
+    <h2 id="role">Add a model role</h2>
+
+    <p>Models are assigned by role in <code>config/stacks.yaml</code>, so a stage never names
+    a model. To put a stage on a cheaper model:</p>
+
+    <ol class="b">
+      <li><b>Add the role</b> to both stacks in <code>stacks.yaml</code>, for example <code>classifier</code>.</li>
+      <li><b>Add the model id</b> to <code>config/models.yaml</code>.</li>
+      <li><b>Add its price</b> to <code>config/prices.yaml</code>, or the run will under-report spend.</li>
+      <li><b>Point the stage at the role</b> through <code>ctx.tools</code>.</li>
+    </ol>
+
+    <p>The open candidate is <code>08_storyboard</code>, which uses the flagship
+    <code>writer</code> to pick a layout from a closed set of 11. It is 15.3% of spend at
+    $0.87 a video. The saving from re-tiering it is about $0.60 a video, which is an estimate,
+    since no small-model price is in <code>prices.yaml</code> yet.</p>
+
+    <h2 id="tests">What the tests expect</h2>
+
+    <p>50 test functions in 13 files. They need no keys and no network.</p>
+
+<pre><code>make test</code></pre>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Area</th><th>What is asserted</th></tr></thead>
+      <tbody>
+        <tr><td>Truth gates</td><td>16 planted errors are each caught</td></tr>
+        <tr><td>Reviewer behaviour</td><td>A dead reviewer falls back, and holds when the flag is on</td></tr>
+        <tr><td>Fixes</td><td>Corrections parse, apply, and report when they match nothing</td></tr>
+        <tr><td>Config</td><td>Every value unwraps, and the rules fingerprint is stable</td></tr>
+        <tr><td>Artefacts</td><td>Published outputs stay consistent with each other</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note warn">
+      <p class="nt">One test file overclaims in its name</p>
+      <p><code>tests/test_reviewers_fail_closed.py</code> holds three tests. Two assert that
+      a dead outside reviewer falls back and the run continues, which is failing open. Only
+      the third asserts a hold, and only when
+      <code>require_independent_review</code> is true. Read the file before trusting the
+      filename.</p>
+    </div>
+
+    <h2 id="conventions">Conventions worth keeping</h2>
+
+    <ul class="b">
+      <li><b>A model proposes, code decides.</b> Follow every model call with a deterministic check in the same file.</li>
+      <li><b>Thresholds live in config</b>, with a <code>source</code> and <code>evidence</code> key, never as a literal in code.</li>
+      <li><b>Every event's <code>say</code> is one plain sentence</b> a non-engineer could read aloud.</li>
+      <li><b>Fallbacks are logged</b> as <code>fallback</code> events, so the run shows what it had to do.</li>
+      <li><b>Never put words inside a generated image.</b> On-screen text comes from the script and is drawn by the renderer.</li>
+    </ul>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="operations.html"><span class="d">Previous</span><span class="n">Running it</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

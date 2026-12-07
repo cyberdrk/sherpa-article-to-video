@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification &middot; sherpa-article-to-video docs</title>
+<meta name="description" content="The five truth layers and the 15 deterministic checks that every script passes.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="index.html">sherpa-article-to-video <span class="v">7 Dec</span></a>
+  <a class="btn" href="../index.html" style="margin-left:10px">Main site</a>
+  <span class="sp"></span>
+  <button class="btn menu" id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button>
+  <button class="btn" id="theme" type="button">Dark</button>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Documentation">
+    <div class="search">
+      <label class="skip" for="q">Search the documentation</label>
+      <input id="q" type="search" placeholder="Search, or press /" autocomplete="off" spellcheck="false">
+      <ul class="results" id="res"></ul>
+    </div>
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+      </ul>
+      <h2>Concepts</h2>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+        <li><a href="verification.html" aria-current="page">Verification</a></li>
+      </ul>
+      <h2>Reference</h2>
+      <ul>
+        <li><a href="stages.html">Stages</a></li>
+        <li><a href="configuration.html">Configuration</a></li>
+        <li><a href="cli.html">CLI and environment</a></li>
+        <li><a href="events.html">Event log</a></li>
+      </ul>
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="operations.html">Running it</a></li>
+        <li><a href="extending.html">Extending</a></li>
+      </ul>
+  </nav>
+
+  <main id="main">
+    <p class="crumb">Concepts / Verification</p>
+    <h1>Verification</h1>
+    <p class="lede">Every factual sentence passes five layers before a video is made. Stage 07 is the largest part of the pipeline and the reason the rest exists.</p>
+
+    <h2 id="layers">The five layers</h2>
+
+    <p>Stage 07 takes the screenplay and the typed article blocks, and runs each layer in
+    order. The result is <code>runs/&lt;run_id&gt;/07_verify/verify.json</code>, with one
+    record per layer, including a layer that did not run.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th class="num">#</th><th>Layer</th><th>Who runs it</th><th>On failure</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Provenance</td><td><span class="pill p-code">code</span></td><td>Fail the scene</td></tr>
+        <tr><td class="num">2</td><td>15 deterministic checks</td><td><span class="pill p-code">code</span></td><td>Fail the scene, or rewind to <code>05_plan</code></td></tr>
+        <tr><td class="num">3</td><td>Local grounded checker</td><td><span class="pill p-model">model</span></td><td>Repair, or escalate to layer 4</td></tr>
+        <tr><td class="num">4</td><td>Two outside reviewer models</td><td><span class="pill p-model">model</span></td><td>Repair the scene</td></tr>
+        <tr><td class="num">5</td><td>Claim registry</td><td><span class="pill p-code">code</span></td><td>Flags only. Never fails a run</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Layer 1, provenance</h3>
+    <p>Every scene must cite block ids that exist in this article. A scene citing nothing, or
+    citing an id that is not in <code>article_ir.json</code>, fails.</p>
+
+    <h3>Layer 2, the deterministic checks</h3>
+    <p>Fifteen functions in <code>agent/07_verify/checks.py</code>, listed
+    <a href="#checks">below</a>. They give the same answer every time and involve no model.</p>
+
+    <h3>Layer 3, the local grounded checker</h3>
+    <p>MiniCheck, a flan-t5-large model of about 770M parameters, scores each sentence
+    against overlapping windows of its cited source. It runs on your machine. If neither it
+    nor the fallback NLI model loads, the layer records
+    <code>{"status": "not run"}</code> and is never counted as a pass.</p>
+
+    <h3>Layer 4, the outside reviewers</h3>
+    <p>Two models from other companies are shown the article's headings as context, the
+    cited blocks as a source passage, and the scene's factual sentences as numbered
+    statements. They are asked whether the passage says the same thing with no fact added,
+    dropped or changed, and must quote the source to support the verdict.</p>
+
+    <ul class="b">
+      <li><b>They are not told it is a script</b>, so they cannot be charitable to a writer.</li>
+      <li><b>Paraphrase, second person and ordering words are explicitly allowed</b>, which stops them objecting to every rewrite.</li>
+      <li><b>A reviewer that cannot run never counts as agreement.</b> It is recorded as failed.</li>
+      <li><b>A same-company fallback exists</b> and the verdict file labels it as such.</li>
+    </ul>
+
+    <h3>Layer 5, the claim registry</h3>
+    <p>Four figures differ between articles and are listed in
+    <code>config/canonical_terms.yaml</code>. The registry flags a conflict only when both
+    the numbers and the surrounding words of a variant appear near each other, so "Episode
+    15" is not mistaken for "by the 15th".</p>
+
+    <div class="note">
+      <p class="nt">What counts as a claim</p>
+      <p><code>_is_claim()</code> decides which sentences reach layers 3 and 4. A question
+      asserts nothing, so it is excluded. Any sentence containing a digit is always a claim.
+      A short imperative is not. Numbers inside a question are still checked by layer 2.</p>
+    </div>
+
+    <h2 id="checks">The 15 deterministic checks</h2>
+
+    <p>In <code>HARD</code>, in order. Each returns a list of problems, and an empty list is a
+    pass. The stage reports every problem it found, so one pass gives the whole list.</p>
+
+    <div class="tw">
+    <table>
+      <thead><tr><th>Check</th><th>Refuses</th></tr></thead>
+      <tbody>
+        <tr><td><code>provenance</code></td><td>A scene citing no block, or a block id that does not exist</td></tr>
+        <tr><td><code>quotes_exact</code></td><td>Quotation marks around words that are not word for word in the cited blocks</td></tr>
+        <tr><td><code>numbers_cited</code></td><td>A number not in the cited blocks, and a range collapsed to one end</td></tr>
+        <tr><td><code>illustrative_framing</code></td><td>A figure from a made-up example stated without saying it is an example</td></tr>
+        <tr><td><code>dated_specifics</code></td><td>A date, deadline or prize pool that will expire</td></tr>
+        <tr><td><code>disclaimers</code></td><td>Using a block marked indicative and dropping its disclaimer</td></tr>
+        <tr><td><code>redundancy</code></td><td>Putting the voiceover on screen word for word</td></tr>
+        <tr><td><code>banned_words</code></td><td>Eight words listed in the brief</td></tr>
+        <tr><td><code>on_screen_limits</code></td><td>More than 12 words or 2 lines on screen</td></tr>
+        <tr><td><code>sentence_length</code></td><td>A spoken sentence over 20 words</td></tr>
+        <tr><td><code>opening</code></td><td>A greeting opener, and money in the first 30 seconds of a craft video</td></tr>
+        <tr><td><code>first_step</code></td><td>The first step arriving after 30 seconds or 90 words, or no step at all</td></tr>
+        <tr><td><code>runtime</code></td><td>A planned runtime outside the band, give or take 15%</td></tr>
+        <tr><td><code>chapters</code></td><td>Fewer than two chapters</td></tr>
+        <tr><td><code>sensitive_excerpts</code></td><td>Reading a violent or sensitive excerpt aloud instead of describing it</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Two further functions give a score and never fail a run: <code>coverage()</code> and
+    <code>stats()</code>.</p>
+
+    <p><code>runtime</code> behaves differently from the rest. Runtime is a whole-script
+    problem, so rewriting one scene cannot fix it. It rewinds to <code>05_plan</code> with an
+    instruction to plan enough beats to fill the band without padding.</p>
+
+    <h2 id="tests">How the checks are tested</h2>
+
+    <p><code>tests/test_truth_gates.py</code> starts from a screenplay that passes, plants 16
+    specific errors one at a time, and asserts each is caught. Six of the sixteen:</p>
+
+    <ul class="b">
+      <li>A quote that was never said.</li>
+      <li>A number not in the cited block.</li>
+      <li>A range collapsed from "97 to 99" to "97".</li>
+      <li>A greeting opener.</li>
+      <li>A violent excerpt read aloud.</li>
+      <li>Money in the opening of a craft video.</li>
+    </ul>
+
+    <p>CI fails if one slips through.</p>
+
+    <h2 id="gaps">Known gaps</h2>
+
+    <ul class="b">
+      <li><b>Six thresholds are declared and unread.</b> <code>config/thresholds.yaml</code> holds 11 numbers and marks 6 as not yet read by any code. Two would need tools the repository does not have.</li>
+      <li><b>Provenance checks the citation, and not the cited block.</b> Text injected into an article becomes a legitimately citable block, and all five layers would pass it.</li>
+      <li><b>Prompts mark the fetched article as data.</b> Article text sits between <code>&lt;article_data&gt;</code> markers, and every prompt says to ignore instructions inside them. A test checks all five. This lowers the risk. The last control is the person who approves the script.</li>
+      <li><b>Nothing measures what the five layers miss together.</b> The counts record what was caught.</li>
+    </ul>
+    <nav class="pn" aria-label="Page navigation">
+      <a href="concepts.html"><span class="d">Previous</span><span class="n">How it works</span></a>
+      <a href="stages.html" class="r"><span class="d">Next</span><span class="n">Stages</span></a>
+    </nav>
+    <p class="foot">Documentation for <code>cyberdrk/sherpa-article-to-video</code> on the main branch,
+    7 December 2026. Every command and number on this page came from a file in that
+    repository. Figures marked as estimates are estimates.</p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="On this page"><p class="t">On this page</p></aside>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/docs.js"></script>
+</body>
+</html>

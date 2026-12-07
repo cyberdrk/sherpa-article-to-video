@@ -35,13 +35,15 @@
 | 7 | Narration at 135 to 145 words a minute | The voice's default, up to 170 | Measured: TED-Ed narrates at 137 |
 | 8 | Product screens are captured live, or replaced by a designed text card | Mocked screens | Risk control |
 
-- **A rejected cut goes back to the step at fault.** The approver picks the script, storyboard, voice or captions, and that step reads the note. A voice fix such as Sherpa = SHER-pah changes only the spoken word. Tests check the whole loop on every push.
-- **Step 6 checks the recap rule on new drafts.** The brief asks for one recap line, of 15 words or fewer, at the end of each step. Three samples have one per step. Cliffhangers has 2 for 6 steps and Listeners 1 for 6. A draft that misses the rule is asked for again once.
-- **A person can send one run back 3 times.** The fourth time, the run holds for its owner. The count is kept in the run folder, so it covers every pause.
-- **Four further decisions are on the site.** On-screen words come from the script. The article is the source of truth. Short reads get an image. Premium models run by default.
-- **Brand and music follow Pocket FM's rules.** Only the Sherpa logo is used, and music must have clear rights.
-- **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness, masters and measures each file. faster-whisper, a fast Whisper build, is wired for the listen-back check, which did not run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
-- **Every setting lives in one file.** `config/brief.yaml` holds 65 settings, each with its source.
+- **A rejected cut goes back to the step at fault.** The approver picks the script, storyboard, voice or captions, and that step reads the note. A person can send one run back 3 times; the fourth holds it for the owner.
+- **Failures follow five moves, in order.** Repair, fall back, rewind, retry a crash once, then hold. A hold opens a GitHub issue. The How page has each limit and count.
+- **No model is trained.** Feedback changes rules, prompts or the shared word list. A word fix in `config/pronunciations.yaml` reaches every later voice. A rule for every video needs the owner's approval and a test.
+- **The article is marked as data in every prompt.** Text planted in an article cannot act as an instruction. A test checks all five prompts.
+- **Step 6 checks the recap rule on new drafts.** One recap line per step, 15 words or fewer. Two samples have fewer recaps than steps.
+- **Four further decisions are on the site.** On-screen words come from the script. The article is the source of truth. Short reads get an image. Premium models run by default. No agent framework, because the path is fixed.
+- **Brand and music.** Only the Sherpa logo is used, as Pocket FM asked. Pocket FM left music to me. I chose Eleven Music; it is not connected yet, so videos use a generated bed.
+- **The four tools the brief named.** HyperFrames 0.10.10 renders every video. FFmpeg sets loudness and measures each file. faster-whisper listens back to the voice; it passed on the 6 December live run. yt-dlp needs YouTube, which blocks GitHub's machines, so vidIQ supplied the reference data.
+- **Every setting lives in one file.** `config/brief.yaml` holds 65 settings, each with its source. The Docs tab lists them all with their reasons, and the tools each step uses.
 
 ### Reference videos
 
@@ -75,7 +77,7 @@
 - **The checks did real work.** The reviewer raised 105 objections. One caught an invented clause about contracts, which was cut.
 - **Pacing is the main gap.** Frames hold 10 to 18 seconds against 4 to 6 in the references.
 - **Three provider accounts ran out of credit.** So a second Anthropic model reviewed, there are no illustrations, and two videos use a free voice.
-- **Two steps did not run.** The speech-to-text check hit a library error, now fixed for the next run. The licensed music service is not connected.
+- **Two steps did not run on the samples.** The speech-to-text check hit a library error; it passed on the 6 December live run. The licensed music service is not connected.
 
 ### Cost and time against the market
 
@@ -98,9 +100,11 @@
 
 - **Restore credit, then re-run.** Images, outside reviewers and the professional voice switch back on with no code change.
 - **Render what the storyboard already specifies.** Camera moves, sound effects and chapter markers inside the video.
-- **Split long scenes into shots of 4 to 6 seconds, in the storyboard (step 8).** Step 8 makes one frame per scene today: 85 scenes, 85 frames. 37 frames hold 15 seconds or more. 26 of them already ask for a camera move, which the line above renders. Splitting in step 8 gives each shot its own picture and keeps the checked script as it is. Splitting in the renderer would repeat one picture.
+- **Split long scenes into shots of 4 to 6 seconds, in step 8.** 85 scenes give 85 frames today, and 37 frames hold 15 seconds or more. 26 of those already ask for a camera move. Step 8 gives each shot its own picture and leaves the checked script alone.
 - **Name an owner at Pocket FM.** Today I approve each video, or delegate it, and get held runs as GitHub issues. A content editor would take both, and re-run a video when its article changes.
 - **Require an outside reviewer.** The switch exists and is off. Turn it on once Google or OpenAI has credit, so a run holds without one.
+- **Build a golden set and a regression gate.** About 10 articles with known-good scripts, re-run after every rule or prompt change and compared article by article. Without it, a new rule can make other videos worse unnoticed.
+- **Connect viewer data.** Watch time, drop-off and writers who start a story after watching decide which rules stay.
 - **Move the videos out of the repo.** 192 MB of the 195 MB under `runs/` is 7 video files. At 55 videos the repo becomes slow to clone.
 
 ### Sources
