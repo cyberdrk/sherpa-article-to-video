@@ -98,7 +98,7 @@ out = re.sub(r"\{([A-Z0-9_]+)\}", lambda m: str(fill.get(m.group(1), m.group(0))
 # the rule checker
 errs = []
 heads = re.findall(r"^## (.+)$", out, re.M)
-if heads[:4] != ["Summary", "Context", "Pipeline", "Decisions"]:
+if heads[:6] != ["Summary", "Context", "Reference videos", "Product metrics", "Result metrics", "Other metrics and gaps"]:
     errs.append(f"headings out of order: {heads}")
 for line in out.splitlines():
     if line.startswith("- ") and not line.startswith("- **"):

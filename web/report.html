@@ -35,24 +35,21 @@
 <section id="live" style="margin-top:34px"><h2 data-nav="Live runs against the samples">Live runs against the five samples</h2>
 <p class="muted">Each live run gets the same 29-check card. The samples column is the median of the five, or how many of them pass. <button class="btn" id="allive" type="button" aria-pressed="false">Show all measures</button></p>
 <div style="overflow-x:auto"><table class="mx" id="live-mx"><tr><td class="muted">Loading…</td></tr></table></div></section>
-<section id="kpi" style="margin-top:34px"><h2 data-nav="Pipeline measures">Pipeline measures</h2>
+<section id="kpi" style="margin-top:34px"><h2 data-nav="Product and result metrics">Product and result metrics</h2>
 <p class="muted">Pipeline numbers from the five samples' run logs, through <code>scripts/run_summary.py</code>.</p>
 <div id="kpi-now"><p class="muted">Loading…</p></div>
-<h3 style="margin-top:26px">Product and growth metrics</h3>
-<p class="muted">What decides whether the videos are worth making. None is measured yet; each needs the data source named.</p>
-<table class="mx"><tr><th>#</th><th>Metric</th><th>Definition</th><th>Why it matters</th><th>Data needed</th></tr>
-<tr><td>1</td><td><b>Activation</b></td><td>Writers who publish a first episode within 7 days of watching, against writers who only read the article</td><td>The outcome the academy exists for</td><td>Sherpa product events</td></tr>
-<tr><td>2</td><td>Time to first episode</td><td>Days from sign-up to first published episode, watchers against readers</td><td>Faster activation means more supply sooner</td><td>Sherpa product events</td></tr>
-<tr><td>3</td><td>30-day writer retention</td><td>Writers still publishing 30 days after watching, against readers</td><td>Shows whether the video builds a habit or only a first try</td><td>Sherpa product events</td></tr>
-<tr><td>4</td><td>Play rate</td><td>Article visitors who press play</td><td>Tests whether the article page is the right place for the video</td><td>Page analytics</td></tr>
-<tr><td>5</td><td>Completion</td><td>Viewers who reach the last chapter</td><td>Shows whether the length and pacing hold attention</td><td>Video player data</td></tr>
-<tr><td>6</td><td>Chapter jumps and replays</td><td>Where viewers skip ahead or rewatch</td><td>Points to the steps that confuse, so the script rules can change</td><td>Video player data</td></tr>
-<tr><td>7</td><td>Support questions</td><td>Tickets on the article's topic, before and after the video</td><td>A drop means the video answers the question</td><td>Support tool</td></tr>
-<tr><td>8</td><td>Cost per activated writer</td><td>Video cost divided by the extra writers activated</td><td>Compares the academy with paid acquisition</td><td>Metric 1</td></tr>
-<tr><td>9</td><td>Human minutes a video</td><td>Time spent on approvals</td><td>Sets how many videos one editor can ship a week</td><td>A timer on the run page</td></tr>
-<tr><td>10</td><td>Freshness</td><td>Videos whose article is unchanged since the render</td><td>A stale video teaches an old rule</td><td>Already logged: each run records the article's fingerprint</td></tr>
+<h3 id="result-metrics" style="margin-top:26px">Result metrics</h3>
+<p><b>North star: earning authors.</b> Writers who reach 50,000 words, apply for Gold and sign. None of the metrics below is measured yet; each needs Pocket FM's data.</p>
+<table class="mx"><tr><th>Viewpoint</th><th>Metric</th><th>Type</th><th>Data needed</th></tr>
+<tr><td>Writer</td><td>Play rate: plays &divide; article views</td><td>Leading</td><td>Page analytics</td></tr>
+<tr><td>Writer</td><td>Completion; chapter jumps</td><td>Leading</td><td>Video player</td></tr>
+<tr><td>Writer</td><td><b>Next episode published within 7 days of watching</b></td><td>Primary</td><td>Sherpa product events</td></tr>
+<tr><td>Writer</td><td>Still publishing at week 4</td><td>Lagging</td><td>Sherpa product events</td></tr>
+<tr><td>Listener</td><td>Episode-to-episode continuation on watchers' series, against matched writers</td><td>Lagging</td><td>Listening data</td></tr>
+<tr><td>Pocket FM</td><td>Incremental earning authors; cost an activated writer; cost a published minute</td><td>Decision</td><td>Product events and run costs</td></tr>
+<tr><td>Guardrail</td><td>Article helpfulness vote; support questions on the topic</td><td>Guard</td><td>Article page; support tool</td></tr>
 </table>
-<p><b>Test design.</b> Show the video to half of an article's visitors for four weeks. Compare activation (metric 1) between the two halves.</p></section>
+<p><b>Test.</b> Randomise writers 50/50 on the five sample articles: article with video against article alone. Primary metric: next episode within 7 days. About 3,700 writers an arm detects 3 points on a 30% base (est.). Read-out at 4 weeks.</p></section>
 </main>
 <script src="config.js"></script><script src="theme.js"></script><script src="nav.js"></script><script src="tour.js"></script>
 <script>

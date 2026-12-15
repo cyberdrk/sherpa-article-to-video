@@ -165,7 +165,7 @@ def main():
     context = md(N["Context"])
     how_worked = N["Results"].split("### ")[0]
     cost = N["Cost"].replace("<!-- COST_SLIDER -->", "")
-    refs_table = "\n".join(l for l in N["Reference videos"].splitlines() if l.startswith("|"))
+    refs_table = "\n".join(l for l in N["The six picks"].splitlines() if l.startswith("|"))
     compare = ('<table><tr><th>Measure</th><th>Target</th><th>This build</th><th>References</th><th>Pocket FM today</th></tr>'
                '<tr><td>Time to the first useful step</td><td>By 0:30</td><td>0:10 median</td><td>0:14 to 1:41</td><td>3:24</td></tr>'
                '<tr><td>Words a minute</td><td>135 to 145</td><td>129 to 154</td><td>137 to 224</td><td>132</td></tr>'
@@ -188,6 +188,8 @@ def main():
         f'<a href="{S}/report.html">Report cards</a> · <a href="{REPO}">Code</a></p></div>'
         + sec(1, "Summary", f"{S}/note.html#summary", md(N["Summary"]), True)
         + sec(2, "Context", f"{S}/note.html#context", context, True)
+        + sec("2b", "Reference videos", f"{S}/references.html", md(N["Reference videos"]) + "<h3>Measured, and the setting it produced</h3>" + md(N["Measured, and the setting it produced"]), True)
+        + sec("2c", "Product and result metrics", f"{S}/report.html#kpi", "<h3>Product metrics</h3>" + md(N["Product metrics"]) + "<h3>Result metrics</h3>" + md(N["Result metrics"]) + "<h3>Other metrics and gaps</h3>" + md(N["Other metrics and gaps"]))
         + sec(3, "Five sample videos, one per module", f"{S}/#samples", samples_table(), True)
         + sec(4, "The pipeline, stage by stage", f"{S}/how.html#pipeline", '<div class="flow">' + (ROOT / "web" / "flowchart.svg").read_text() + '</div>', True)
         + sec(5, "Ten decisions", f"{S}/how.html#decisions", decisions(content["decisions"], content["basis"]))
