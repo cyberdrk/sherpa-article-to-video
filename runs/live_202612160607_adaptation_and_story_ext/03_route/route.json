@@ -1,0 +1,14 @@
+{
+  "format": "explainer",
+  "reason": "5-minute read: explainer, length set by its module",
+  "runtime_s": [
+    180,
+    240
+  ],
+  "read_min": 5,
+  "topic": "plan-your-story",
+  "module_band_why": "craft method",
+  "needs_sherpa_ui": false,
+  "money_article": false,
+  "inventory_notes": "1,000-2,000 words/ep (differs from other articles)."
+}

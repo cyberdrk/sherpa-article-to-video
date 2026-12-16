@@ -1,0 +1,271 @@
+{
+  "core_idea": "Adapting a book for audio means rebuilding it for the ear while keeping the promise, characters and big turns. Extending a hit means giving a sequel or spin-off its own question and a front door that new listeners can walk through without homework.",
+  "key_points": [
+    {
+      "text": "Adapting a book for audio means rebuilding it for the ear: episodes instead of chapters, endings that pull, and scenes a listener can follow.",
+      "cites": [
+        "b06"
+      ]
+    },
+    {
+      "text": "Keep the promise, the characters, and the big turns. Change the shape, the length, and the way information arrives.",
+      "cites": [
+        "b06"
+      ]
+    },
+    {
+      "text": "A spin-off borrows the promise of a hit and gives it a new lead and a fresh start. A good spin-off stands on its own, so a new listener can begin there.",
+      "cites": [
+        "b06",
+        "b09"
+      ]
+    },
+    {
+      "text": "Adaptation means taking an existing story, usually a book or web novel, and rebuilding it as an audio series.",
+      "cites": [
+        "b11"
+      ]
+    },
+    {
+      "text": "Extension means growing a story beyond its first run. It can be a sequel, a new season, a spin-off with a new lead, or a story about a side character.",
+      "cites": [
+        "b12"
+      ]
+    },
+    {
+      "text": "Both adaptation and extension start from something listeners already love. The job is to keep what they love and rebuild everything else for the new form.",
+      "cites": [
+        "b13"
+      ]
+    },
+    {
+      "text": "A Dragon's Revenge borrows the original's name, genre and promise (a powerful being in a weak body). It does not borrow Quinn, vampires, or any need to have heard the original.",
+      "cites": [
+        "b09"
+      ]
+    },
+    {
+      "text": "In audio, backstory should arrive as something the character is about to lose or needs, so the listener cares about it.",
+      "cites": [
+        "b22"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "Find the episodes inside the chapters",
+      "text": "A book chapter isn't an episode. Find the moments where a listener will want the next one, and cut there. Episodes on Pocket FM often run about 1,000 to 2,000 words.",
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "name": "Move the openings forward",
+      "text": "Books can take a few pages to warm up, but audio can't. Start the first episode at the moment the lead's life changes.",
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "name": "Turn description into scene",
+      "text": "A paragraph of backstory becomes a line of dialogue, a memory in the middle of action, or a rule taught when it matters.",
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "name": "Rebuild every ending",
+      "text": "Book chapters often end on a calm note. Each episode should end on a question the listener wants answered.",
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "name": "Read it aloud",
+      "text": "Names, speaker tags and long sentences that work on the page can blur in the ear. Fix what you trip over.",
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "name": "Find the new question",
+      "text": "A sequel or spin-off needs its own spine. \"What happens next\" is a start. \"Can a dragon who hates humans love a human family?\" is a series.",
+      "cites": [
+        "b24"
+      ]
+    },
+    {
+      "name": "Keep the promise, change the person",
+      "text": "Listeners follow the feeling a show gave them. A new lead can deliver the same feeling in a new way.",
+      "cites": [
+        "b24"
+      ]
+    },
+    {
+      "name": "Make Episode 1 a front door",
+      "text": "Assume the listener has never heard the original. Teach every rule they need, and don't lean on old events.",
+      "cites": [
+        "b24"
+      ]
+    },
+    {
+      "name": "Reward the fans quietly",
+      "text": "Small links to the original, like a name, a place or an object, can delight loyal listeners without confusing new ones.",
+      "cites": [
+        "b24"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "text": "Premise of A Dragon's Revenge: the Great Dragon Sen, killed by humans, is reborn as a human baby with his memories and a vow to wipe out humans. His new parents keep being kind to him.",
+      "cites": [
+        "b07"
+      ],
+      "illustrative": false,
+      "show": "My Vampire System: A Dragon's Revenge",
+      "sensitive": true
+    },
+    {
+      "text": "Excerpt from Episode 2: Sen is confused that his parents answer his dominance with love and patience. He realizes he is beginning to care for them, and that thought terrifies him more than any army.",
+      "cites": [
+        "b08"
+      ],
+      "illustrative": false,
+      "show": "My Vampire System: A Dragon's Revenge",
+      "sensitive": false
+    },
+    {
+      "text": "By Episode 5, Sen has been rejected by a magic academy and decides to become a warrior: \"I'll become the strongest that anyone has ever seen.\" This delivers the original's promise of a weakling's climb to power through a new story.",
+      "cites": [
+        "b25"
+      ],
+      "illustrative": false,
+      "show": "My Vampire System: A Dragon's Revenge",
+      "sensitive": false
+    },
+    {
+      "text": "Made-up book version: a slow opening about the Ashford estate's history that takes 65 words to reach the news that the house has been sold.",
+      "cites": [
+        "b17",
+        "b19",
+        "b22"
+      ],
+      "illustrative": true,
+      "show": "",
+      "sensitive": false
+    },
+    {
+      "text": "Made-up audio version: it opens with \"The house is sold, Eleanor.\" The history comes in one line, framed as something Eleanor is about to lose.",
+      "cites": [
+        "b17",
+        "b21",
+        "b22"
+      ],
+      "illustrative": true,
+      "show": "",
+      "sensitive": false
+    },
+    {
+      "text": "The Duke's Masked Bride and Shadow Slave are named as adaptations among Pocket FM's biggest shows.",
+      "cites": [
+        "b11"
+      ],
+      "illustrative": false,
+      "show": "",
+      "sensitive": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "My Vampire System is Pocket FM's biggest show and has earned tens of millions of dollars.",
+      "cites": [
+        "b09"
+      ],
+      "certainty": "stated",
+      "risk": "money"
+    },
+    {
+      "text": "A Dragon's Revenge brings back a bigger share of its Episode 1 listeners than the original does, and more than most of Pocket FM's biggest shows.",
+      "cites": [
+        "b09"
+      ],
+      "certainty": "stated",
+      "risk": "money"
+    },
+    {
+      "text": "Several of Pocket FM's biggest shows are adaptations, and some writers on Pocket FM adapt their own earlier books.",
+      "cites": [
+        "b11"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "Episodes on Pocket FM often run about 1,000 to 2,000 words.",
+      "cites": [
+        "b15"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "In the made-up example, the book version takes 65 words to reach the news, while the audio version starts with it.",
+      "cites": [
+        "b22"
+      ],
+      "certainty": "illustrative",
+      "risk": "craft"
+    },
+    {
+      "text": "A book chapter pasted in as an episode usually ends in the wrong place and opens too slowly.",
+      "cites": [
+        "b27"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "If a new listener can't follow your spin-off without the original, you've shut the front door.",
+      "cites": [
+        "b27"
+      ],
+      "certainty": "conditional",
+      "risk": "craft"
+    },
+    {
+      "text": "A romance spin-off from a fantasy hit, with no fantasy, will disappoint the fans you were counting on.",
+      "cites": [
+        "b27"
+      ],
+      "certainty": "stated",
+      "risk": "craft"
+    },
+    {
+      "text": "Before you extend a story, make sure the new one has its own question.",
+      "cites": [
+        "b06"
+      ],
+      "certainty": "conditional",
+      "risk": "craft"
+    }
+  ],
+  "disclaimers": [
+    {
+      "text": "The Ashford passage is labelled \"Made-up example.\"",
+      "cites": [
+        "b17"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "b05 (the 'In this article' contents list) is flagged illustrative, but it is a table of contents rather than an example. The flag looks misapplied.",
+    "b09: 'tens of millions of dollars' gives no time period or exact figure. The retention comparison ('bigger share of its Episode 1 listeners') has no numbers, timeframe or definition of 'brings back'.",
+    "b07 is flagged sensitive, but no reason is given, possibly the vow to wipe out a species. b08 continues the same story and is not flagged.",
+    "b09 mentions 'Quinn' without explaining who Quinn is, presumably the original's lead. This is not stated.",
+    "The show is captioned 'My Vampire System: A Dragon's Revenge' in b08 and called 'A Dragon's Revenge' in b25. These are assumed to be the same show.",
+    "b15: the episode length is hedged ('often', 'about'). It is not a rule.",
+    "b03 and b04 are page furniture (share prompt, contents label) with no factual content.",
+    "b28 gives conditional exercises: if adapting, mark the episode breaks in one chapter; if extending, write the new story's question in one line first."
+  ]
+}

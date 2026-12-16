@@ -1,0 +1,145 @@
+{
+  "hook_question": "I want to turn my book into an audio series, or grow a new series out of a hit. What do I keep, and what do I change?",
+  "chapters": [
+    {
+      "title": "Find the episodes",
+      "point": "A book chapter is not an episode. Cut where a listener will want the next one. Pocket FM episodes often run about 1,000 to 2,000 words, but that is a common length, not a rule. A chapter pasted in whole usually ends in the wrong place and opens too slowly.",
+      "example": null,
+      "cites": [
+        "b15",
+        "b27"
+      ]
+    },
+    {
+      "title": "Move the opening forward",
+      "point": "Audio can't take pages to warm up. Start Episode 1 at the moment the lead's life changes.",
+      "example": "Made-up example, labelled as made up. The book version takes 65 words of Ashford estate history to reach the news that the house is sold. The audio version opens with \"The house is sold, Eleanor.\"",
+      "cites": [
+        "b15",
+        "b17",
+        "b19",
+        "b21",
+        "b22"
+      ]
+    },
+    {
+      "title": "Turn description into scene",
+      "point": "A paragraph of backstory becomes a line of dialogue, a memory in the middle of action, or a rule taught when it matters. The listener cares about backstory when it arrives as something the character is about to lose or needs.",
+      "example": "Same made-up Ashford scene: the estate's history comes in one line, framed as something Eleanor is about to lose.",
+      "cites": [
+        "b15",
+        "b21",
+        "b22"
+      ]
+    },
+    {
+      "title": "Rebuild every ending",
+      "point": "Book chapters often end on a calm note. Each episode should end on a question the listener wants answered.",
+      "example": null,
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "title": "Read it aloud",
+      "point": "Names, speaker tags and long sentences that work on the page can blur in the ear. Fix anything you trip over.",
+      "example": null,
+      "cites": [
+        "b15"
+      ]
+    },
+    {
+      "title": "Find the new question",
+      "point": "A sequel or spin-off needs its own spine. \"What happens next\" is only a start. Check that the new story has its own question before you begin.",
+      "example": "A Dragon's Revenge. Describe the premise; don't dramatize it. The Great Dragon Sen, killed by humans, is reborn as a human baby who still hates humans, and his new parents keep being kind to him. Then the Episode 2 moment: he realizes he is starting to care for them, and that scares him more than any army. The series question: \"Can a dragon who hates humans love a human family?\"",
+      "cites": [
+        "b24",
+        "b07",
+        "b08",
+        "b06"
+      ]
+    },
+    {
+      "title": "Keep the promise, change the person",
+      "point": "Listeners follow the feeling a show gave them. A new lead can deliver that same feeling in a new way. If you drop the genre, for example a romance spin-off with no fantasy from a fantasy hit, you will disappoint the fans you were counting on.",
+      "example": "A Dragon's Revenge keeps the original's name, genre and promise: a powerful being in a weak body. By Episode 5, Sen has been rejected by a magic academy and vows to become a warrior: \"I'll become the strongest that anyone has ever seen.\"",
+      "cites": [
+        "b24",
+        "b09",
+        "b25",
+        "b27"
+      ]
+    },
+    {
+      "title": "Make Episode 1 a front door",
+      "point": "Assume the listener has never heard the original. Teach every rule they need and don't lean on old events. If a new listener can't follow your spin-off without the original, you've shut the front door.",
+      "example": "A Dragon's Revenge does not borrow the original's lead, its vampires, or any need to have heard the first show.",
+      "cites": [
+        "b24",
+        "b09",
+        "b27"
+      ]
+    },
+    {
+      "title": "Reward fans quietly",
+      "point": "Small links to the original, such as a name, a place or an object, can delight loyal listeners without confusing new ones.",
+      "example": null,
+      "cites": [
+        "b24"
+      ]
+    }
+  ],
+  "covers_in_short": [
+    {
+      "item": 1,
+      "chapter": 1
+    },
+    {
+      "item": 1,
+      "chapter": 3
+    },
+    {
+      "item": 1,
+      "chapter": 4
+    },
+    {
+      "item": 2,
+      "chapter": 1
+    },
+    {
+      "item": 2,
+      "chapter": 3
+    },
+    {
+      "item": 3,
+      "chapter": 7
+    },
+    {
+      "item": 4,
+      "chapter": 8
+    },
+    {
+      "item": 5,
+      "chapter": 6
+    }
+  ],
+  "cuts": [
+    {
+      "what": "Separate definitions of adaptation, extension, and the shared idea of keeping what listeners love (b11, b12, b13)",
+      "why": "Time and repetition. The hook already says \"keep the promise, characters and big turns, and rebuild the rest for the ear\" in one or two sentences, so Step 1 starts within 30 seconds."
+    },
+    {
+      "what": "Earnings claim that My Vampire System has made tens of millions of dollars, and the claim that A Dragon's Revenge brings back a bigger share of its Episode 1 listeners (b09)",
+      "why": "Relevance. Neither helps a writer do a step tonight, and both lack numbers, a time period or a definition."
+    },
+    {
+      "what": "Naming The Duke's Masked Bride and Shadow Slave as big adaptations, and the note that some writers adapt their own books (b11)",
+      "why": "Time. These are proof that adaptation works, not part of a step."
+    },
+    {
+      "what": "Who the original's lead (Quinn) is",
+      "why": "Relevance. The article never explains it, and the front-door point only needs \"the original's lead\"."
+    }
+  ],
+  "end_action": "Tonight, take one chapter of your book and mark where the episode breaks should fall. If you're extending a hit instead, write your new story's question in one line before anything else."
+}
