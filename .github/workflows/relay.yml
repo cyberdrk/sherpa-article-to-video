@@ -27,7 +27,7 @@ jobs:
         run: |
           [ -f /tmp/ready ] || exit 0
           cd relay && npm i -g wrangler@4 >/dev/null 2>&1
-          ID=$(wrangler kv namespace list 2>/dev/null | python3 -c "import sys,json;d=json.load(sys.stdin);print(next((n['id'] for n in d if 'a2v_relay_kv' in n['title']),''))" || true)
+          ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces?per_page=100" | python3 -c "import sys,json;d=json.load(sys.stdin).get('result') or [];print(next((n['id'] for n in d if 'a2v_relay_kv' in n['title']),''))")
           if [ -z "$ID" ]; then wrangler kv namespace create a2v_relay_kv > kv.txt 2>&1 || cat kv.txt; ID=$(grep -oE '[0-9a-f]{32}' kv.txt | head -1); fi
           sed "s/__KV_ID__/$ID/" wrangler.toml.tpl > wrangler.toml
           wrangler deploy 2>&1 | tee deploy.txt
