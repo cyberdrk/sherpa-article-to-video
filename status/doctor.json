@@ -57,12 +57,12 @@
  {
   "check": "openai reviewer",
   "ok": false,
-  "note": "gpt-6.1-sol: HTTP 429 {\n    \"error\": {\n        \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n        \"type\": \"insufficient"
+  "note": "gpt-6.1-sol: HTTP 401 {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": 4"
  },
  {
   "check": "openai models",
-  "ok": true,
-  "note": "gpt-5, gpt-5-2025-08-07, gpt-5-mini, gpt-5-mini-2025-08-07, gpt-5-nano, gpt-5-nano-2025-08-07, gpt-5-pro, gpt-5-pro-2025-10-06, gpt-5-search-api, gpt-5-search-api-2025-10-14, gpt-5.1, gpt-5.1-2025-11-13, gpt-5.2, gpt-5.2-2025-12-11, gpt-5.2-pro, gpt-5.2-pro-2025-12-11, gpt-5.3-codex, gpt-5.4, gpt-5.4-2026-03-05, gpt-5.4-mini, gpt-5.4-mini-2026-03-17, gpt-5.4-nano, gpt-5.4-nano-2026-03-17, gpt-5.4-pro, gpt-5.4-pro-2026-03-05, gpt-5.5, gpt-5.5-2026-04-23, gpt-5.5-pro, gpt-5.5-pro-2026-04-23, gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, gpt-6-astra-healthcare, gpt-6-luna, gpt-6-sol, gpt-6.1-sol, gpt-6.1-sol-healthcare, gpt-6.1-terra, gpt-6.2-astra"
+  "ok": false,
+  "note": "HTTP 401"
  },
  {
   "check": "google models",
@@ -71,13 +71,13 @@
  },
  {
   "check": "elevenlabs",
-  "ok": true,
-  "note": "plan payg; 23 voices"
+  "ok": false,
+  "note": "plan HTTP 401; 0 voices"
  },
  {
   "check": "sherpa reachable",
   "ok": true,
-  "note": "HTTP 200, 375726 chars (server HTML; the headless browser renders the rest)"
+  "note": "HTTP 200, 398926 chars (server HTML; the headless browser renders the rest)"
  },
  {
   "check": "youtube reachable",
@@ -101,8 +101,8 @@
  },
  {
   "check": "cloudflare account",
-  "ok": true,
-  "note": "token sees 1 account(s); saved ID is 32 hex characters; matches one: yes; KV list: ok; Workers list: ok"
+  "ok": false,
+  "note": "token sees 0 account(s); saved ID is 32 hex characters; matches one: no; KV list: HTTP 401 Authentication error; Workers list: HTTP 401 Authentication error"
  },
  {
   "check": "relay github token",
@@ -112,11 +112,11 @@
  {
   "check": "image openai",
   "ok": false,
-  "note": "openai:gpt-image-2: HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  "note": "openai:gpt-image-2: HTTP 401: Your API key has expired. Create a new API key to continue."
  },
  {
   "check": "image google",
-  "ok": true,
-  "note": "google:gemini-3-pro-image: ok (1 image); google:gemini-3.1-flash-image: ok (1 image); google:gemini-2.5-flash-image: ok (1 image)"
+  "ok": false,
+  "note": "google:gemini-3-pro-image: HTTP 402: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Lea; google:gemini-3.1-flash-image: HTTP 402: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Lea; google:gemini-2.5-flash-image: HTTP 402: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Lea"
  }
 ]
