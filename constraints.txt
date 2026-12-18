@@ -1,0 +1,5 @@
+# Upper bounds for packages that broke a run. pip reads this through PIP_CONSTRAINT in the workflows.
+# torch 2.16 removed torch.jit.script, which curated-transformers (loaded by the Kokoro voice) uses.
+# Held run: issue #2, 18 December 2026. Last working set: torch 2.15.0, thinc 8.3.14.
+torch<2.16
+thinc<9

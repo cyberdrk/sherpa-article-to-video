@@ -15,7 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 fetch = ["playwright>=1.47"]
 api = ["anthropic>=0.40"]
-check = ["transformers>=4.44", "torch>=2.3", "sentencepiece"]
+check = ["transformers>=4.44", "torch>=2.3,<2.16", "sentencepiece"]
 voice = ["kokoro>=0.9", "soundfile", "faster-whisper>=1.0", "jiwer>=3.0"]
 dev = ["pytest>=8"]
 [tool.pytest.ini_options]

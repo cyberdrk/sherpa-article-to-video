@@ -90,7 +90,7 @@ Run the tests, from the repository root:
 make test
 ```
 
-93 tests, about 2 seconds. They include the whole run loop with stand-in stages.
+95 tests, about 2 seconds. They include the whole run loop with stand-in stages.
 
 ## Workflows
 
