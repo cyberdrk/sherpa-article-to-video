@@ -1,0 +1,6 @@
+{
+  "lufs": -14.05,
+  "true_peak": -0.9,
+  "asr": "faster-whisper small.en",
+  "word_error": 0.014
+}

@@ -1,0 +1,78 @@
+{
+  "run": "live_202612160607_adaptation_and_story_ext",
+  "url": "https://sherpa.pocketfm.com/academy/plan-your-story/adaptation-and-story-extension",
+  "format": "explainer",
+  "runtime_s": 248.9,
+  "first_step_s": 18.58,
+  "chapters": 9,
+  "scenes": 25,
+  "gates": {
+    "provenance_and_code": {
+      "checks": 15,
+      "problems": 0
+    },
+    "local_checker": {
+      "model": "nli-deberta-v3-base",
+      "sentences": 39,
+      "supported_share": 0.821,
+      "contradicts": 0,
+      "escalated": [
+        "Change the shape, the length and how information arrives.",
+        "Imagine a book spending 65 words on estate history before the news.",
+        "The audio version opens with it: \"The house is sold, Eleanor.\"",
+        "In our made-up scene, for example, the history survives in one line.",
+        "Swap the calm close for a question.",
+        "He hates humans, but his new parents keep being kind.",
+        "A Dragon's Revenge is a spin-off of My Vampire System."
+      ]
+    },
+    "reviewers": {
+      "google": {
+        "status": "failed",
+        "reason": "HTTP 402: Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with "
+      },
+      "openai": {
+        "status": "failed",
+        "reason": "HTTP 401: Your API key has expired. Create a new API key to continue."
+      },
+      "anthropic_review (same company as writer)": {
+        "objections": 0
+      },
+      "completed": [
+        "anthropic_review"
+      ]
+    },
+    "registry": {
+      "flags": [
+        {
+          "conflict": "episode_length_words",
+          "said": "1,000-2,000",
+          "note": "Other articles state this differently: 1,500-1,800, 1,500-2,000, 1,000-2,000, 1,100-2,100"
+        }
+      ]
+    }
+  },
+  "coverage": 1.0,
+  "stats": {
+    "planned_runtime_s": 246,
+    "vo_words": 539,
+    "mean_sentence_words": 7.9,
+    "scenes": 25,
+    "chapters": 9
+  },
+  "voice": {
+    "engine": "kokoro",
+    "measured_wpm": 138.1,
+    "speed": 0.813
+  },
+  "master": {
+    "lufs": -14.05,
+    "true_peak": -0.9,
+    "asr": "faster-whisper small.en",
+    "word_error": 0.014
+  },
+  "repairs": 4,
+  "cost_usd": 3.6156,
+  "stack": "premium",
+  "model_mode": "api"
+}
